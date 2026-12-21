@@ -19,9 +19,11 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Stromerzeugung nach Energieträgern über die Zeit.
    - Stromnetze je Spannungsebene (Länge, Rolle) mit Kennzahlen zu Last, Ausfällen, Engpässen und
      Investitionen.
-   - Wo Strom erzeugt (Leistung je Bundesland) und wo er verbraucht wird (Entnahme je Bundesland).
+   - Wo Strom erzeugt (Leistung je Bundesland und Energieträger) und wo er verbraucht wird
+     (Entnahme je Bundesland).
 2. **Ausblick**
-   - Wie sich der Strombedarf bis 2037 und 2045 ändert, in den genehmigten Szenarien.
+   - Wie sich der gesamte Energiebedarf und der Strombedarf bis 2037 und 2045 ändern, je Szenario
+     umschaltbar statt alle auf einmal.
    - Was dafür gebaut werden muss, je Szenario, und wie schnell der Ausbau heute vorankommt.
    - Was es kostet, mit klar benannten Systemgrenzen und Auftraggebern.
    - Was in allen Szenarien nötig ist und welche Entscheidungen noch offen sind.
@@ -29,7 +31,9 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    Interessen von Auftraggebern werden genannt. Nichts wird addiert oder verglichen, was nicht
    zusammenpasst (Leistung und Energie, Brutto und Netto, Studien mit anderen Grenzen).
 4. Jedes Diagramm hat eine Tabellenansicht und ist mit Tastatur und Screenreader lesbar.
-5. Teilen-Knopf: teilt den Link zum gerade gelesenen Abschnitt.
+5. Teilen: Der Teilen-Knopf teilt den Link zum gerade gelesenen Abschnitt; jede Überschrift (h2, h3)
+   ist ein Link auf sich selbst, ein Klick kopiert ihn. Die Kennungen sind kurze deutsche Wörter
+   (`#netzebenen`) und bleiben stabil, weil geteilte Links sie enthalten.
 6. Funktioniert offline nach dem ersten Besuch; installierbar.
 
 ## Keine Ziele

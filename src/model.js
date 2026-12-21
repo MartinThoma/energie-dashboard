@@ -115,6 +115,9 @@ export const getWithdrawal = (state) => state.distribution + state.transmission 
 export const REGION_METRICS = {
   wind: { label: "Wind", unit: "GW", source: "renewables", getValue: (state) => state.wind / 1000 },
   solar: { label: "Photovoltaik", unit: "GW", source: "renewables", getValue: (state) => state.solar / 1000 },
+  hydro: { label: "Wasserkraft", unit: "GW", source: "plants", getValue: (state) => state.hydro / 1000 },
+  biomass: { label: "Biomasse", unit: "GW", source: "plants", getValue: (state) => state.biomass / 1000 },
+  pumpedStorage: { label: "Pumpspeicher", unit: "GW", source: "plants", getValue: (state) => state.pumpedStorage / 1000 },
   fossil: { label: "Kohle und Gas", unit: "GW", source: "plants", getValue: (state) => state.fossil },
   withdrawal: { label: "Stromentnahme", unit: "TWh", source: "monitoring", getValue: getWithdrawal },
 };
@@ -131,13 +134,15 @@ function computeStateShare(names, getValue) {
 }
 
 /** Demand rows for the stacked bars; the tiny negative load shifting is left to the net total. */
-export function getDemand() {
-  return data.SCENARIO_COLUMNS.map((label, i) => ({
+export function getDemand(scenario) {
+  const rows = data.SCENARIO_COLUMNS.map((label, i) => ({
     label,
     total: data.DEMAND_TWH.net[i],
     gross: data.DEMAND_TWH.gross[i],
     parts: Object.fromEntries(Object.keys(DEMAND_SECTORS).map((key) => [key, data.DEMAND_TWH[key][i]])),
   }));
+  // Without a scenario all columns; with one, today and that scenario's 2037 and 2045.
+  return scenario ? rows.filter((row) => row.label === "2024" || row.label.startsWith(`${scenario} `)) : rows;
 }
 
 /** Building blocks for scenario "A", "B" or "C": today, 2037, 2045 and the factor until 2045. */

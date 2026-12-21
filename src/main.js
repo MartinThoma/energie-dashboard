@@ -152,8 +152,12 @@ function createRegionMap(metric, className) {
 
 function renderCapacityMap(metric) {
   const { label, source } = model.REGION_METRICS[metric];
-  getElement("capacity-map").replaceChildren(createRegionMap(metric, "supply"));
-  getElement("capacity-map-title").textContent = `${label}: installierte Leistung in GW`;
+  const abroad = data.PLANTS_ABROAD_MW[metric];
+  const note = abroad
+    ? createElement("p", { className: "source", text: `Dazu kommen ${formatNumber(abroad / 1000, 1)} GW in ${metric === "pumpedStorage" ? "Österreich und Luxemburg" : "Österreich und der Schweiz"}, die direkt in das deutsche Netz einspeisen.` })
+    : "";
+  getElement("capacity-map").replaceChildren(createRegionMap(metric, "supply"), note);
+  getElement("karte-leistung").firstElementChild.textContent = `${label}: installierte Leistung in GW`;
   getElement("capacity-map-source").replaceChildren(createSourceLine(source, "map"));
 }
 
@@ -163,11 +167,14 @@ function renderRegions() {
   getElement("region-table").replaceChildren(
     createTable({
       caption: "Installierte Leistung und Stromentnahme je Bundesland",
-      head: ["Bundesland", "Wind an Land, GW", "Photovoltaik, GW", "Kohle und Gas, GW", "Stromentnahme 2024, TWh"],
+      head: ["Bundesland", "Wind an Land, GW", "Photovoltaik, GW", "Wasserkraft, GW", "Biomasse, GW", "Pumpspeicher, GW", "Kohle und Gas, GW", "Stromentnahme 2024, TWh"],
       rows: data.STATES.map((state) => [
         state.name,
         formatNumber(state.wind / 1000, 1),
         formatNumber(state.solar / 1000, 1),
+        formatNumber(state.hydro / 1000, 2),
+        formatNumber(state.biomass / 1000, 2),
+        formatNumber(state.pumpedStorage / 1000, 2),
         formatNumber(state.fossil, 1),
         formatNumber(model.getWithdrawal(state), 1),
       ]),
@@ -177,11 +184,15 @@ function renderRegions() {
 
 // ---------- Ausblick ----------
 
-function renderDemand() {
+function renderDemand(scenario) {
   const rows = model.getDemand();
+  const { name, summary } = data.SCENARIOS.find((candidate) => candidate.id === scenario);
+  getElement("demand-summary").replaceChildren(createElement("b", { text: `${name}: ` }), summary);
+  // One scale for all scenarios, so that switching between them shows a real difference.
+  const max = Math.max(...rows.map((row) => row.total));
   getElement("demand-chart").replaceChildren(
     createLegend(model.DEMAND_SECTORS),
-    charts.createStackedBars({ rows, series: model.DEMAND_SECTORS, formatValue: formatRoundTwh }),
+    charts.createStackedBars({ rows: model.getDemand(scenario), max, series: model.DEMAND_SECTORS, formatValue: formatRoundTwh }),
     createTable({
       caption: "Nettostromverbrauch nach Bereichen und Bruttostromverbrauch in TWh",
       head: ["Szenario", ...Object.values(model.DEMAND_SECTORS), "Netto", "Brutto (mit Netzverlusten und Eigenbedarf)"],
@@ -300,6 +311,23 @@ async function sharePage() {
   }
 }
 
+/**
+ * A click on a heading goes to it, which puts its link into the address bar, and also copies the
+ * link: an installed app has no address bar to copy it from.
+ */
+async function copyHeadingLink(event) {
+  const link = event.target.closest("a.anchor");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const url = new URL(link.hash, location.href.split("#")[0]).href;
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast("Link zu diesem Abschnitt kopiert.");
+  } catch {
+    // No clipboard (plain http in the local network, or permission denied): show the link instead.
+    showToast(`Link zu diesem Abschnitt: ${url}`, { duration: 15_000 });
+  }
+}
+
 let install = null;
 const updates = startUpdates({
   isBusy: () => false,
@@ -319,7 +347,7 @@ renderPowerMix();
 renderGrid();
 renderRegions();
 startPicker("capacity-picker", renderCapacityMap);
-renderDemand();
+startPicker("demand-picker", renderDemand);
 startPicker("scenario-picker", renderBuildingBlocks);
 renderExpansion();
 renderCosts();
@@ -327,3 +355,4 @@ renderSources();
 linkSources();
 startScrollSpy();
 getElement("share").addEventListener("click", sharePage);
+document.addEventListener("click", copyHeadingLink);

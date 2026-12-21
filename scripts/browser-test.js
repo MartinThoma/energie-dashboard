@@ -94,7 +94,12 @@ try {
   await page.click('#year-picker label:has([value="1990"])');
   assert.match(await readTableRow("sector-chart", "Verkehr"), /66[0-9]/);
   await page.click('#capacity-picker label:has([value="solar"])');
-  assert.equal(await page.textContent("#capacity-map-title"), "Photovoltaik: installierte Leistung in GW");
+  assert.equal(await page.textContent("#karte-leistung"), "Photovoltaik: installierte Leistung in GW");
+  await page.click('#capacity-picker label:has([value="pumpedStorage"])');
+  assert.match(await page.textContent("#capacity-map"), /Österreich und Luxemburg/);
+  await page.click('#demand-picker label:has([value="C"])');
+  assert.equal(await page.locator("#demand-chart .bar-row").count(), 3);
+  assert.match(await page.textContent("#demand-chart .bars"), /C 2045/);
   await page.click('#scenario-picker label:has([value="C"])');
   assert.match(await page.textContent("#scenario-summary"), /^Szenario C/);
   assert.match(await page.textContent("#blocks-body"), /440/);
@@ -107,6 +112,13 @@ try {
   assert.match(await page.textContent(".tooltip"), /2025/);
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".tooltip.visible").count(), 0);
+
+  logStep("feature: a heading links to its section and copies the link");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
+  await page.click('#ausbau-title a');
+  assert.equal(await page.evaluate(() => location.hash), "#ausbau");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${base}#ausbau`);
+  await page.waitForSelector(".toast", { hasText: "Link zu diesem Abschnitt kopiert" });
 
   logStep("feature: the navigation marks the section being read");
   await page.click('#sections a[href="#kosten"]');

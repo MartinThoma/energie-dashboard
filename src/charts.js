@@ -164,9 +164,8 @@ const describeParts = (parts, series, formatValue) =>
 // ---------- Charts ----------
 
 /** Horizontal stacked bars: rows of { label, total, parts, note }. All rows share one scale. */
-export function createStackedBars({ rows, series, formatValue, formatTotal = formatValue }) {
+export function createStackedBars({ rows, series, formatValue, formatTotal = formatValue, max = Math.max(...rows.map((row) => row.total)) }) {
   const chart = createElement("div", { className: "bars" });
-  const max = Math.max(...rows.map((row) => row.total));
   const marks = [];
   for (const row of rows) {
     const bar = createElement("div", { className: "bar" });

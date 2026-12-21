@@ -274,30 +274,34 @@ export const TRANSMISSION_INVESTMENT = [
 /**
  * solar, wind (onshore), offshore: gross MW in operation, `renewables`, end of November 2026.
  * fossil: lignite, hard coal and natural gas, net GW, `plants`, without plants closed for good.
+ * hydro, biomass, pumpedStorage: net MW, sheet "Auswertung Regional" of `plants`, like fossil.
  * distribution (TWh) and transmission (GWh): withdrawals of final customers 2024, `monitoring`.
  */
 export const STATES = [
-  { name: "Baden-Württemberg", solar: 16761.5, wind: 2341.0, offshore: 0, fossil: 7.24, distribution: 52.09, transmission: 1072 },
-  { name: "Bayern", solar: 35554.4, wind: 2941.4, offshore: 0, fossil: 6.59, distribution: 63.02, transmission: 88 },
-  { name: "Berlin", solar: 605.1, wind: 16.6, offshore: 0, fossil: 1.85, distribution: 12.31, transmission: 1 },
-  { name: "Brandenburg", solar: 10475.3, wind: 9675.6, offshore: 0, fossil: 4.68, distribution: 11.59, transmission: 1365 },
-  { name: "Bremen", solar: 229.7, wind: 187.9, offshore: 0, fossil: 0.6, distribution: 4.47, transmission: 1 },
-  { name: "Hamburg", solar: 322.1, wind: 121.7, offshore: 0, fossil: 0.44, distribution: 9.91, transmission: 0 },
-  { name: "Hessen", solar: 6232.5, wind: 3137.2, offshore: 0, fossil: 3.27, distribution: 40.45, transmission: 1820 },
-  { name: "Mecklenburg-Vorpommern", solar: 5585.0, wind: 4500.9, offshore: 305.5, fossil: 0.89, distribution: 6.06, transmission: 11 },
-  { name: "Niedersachsen", solar: 12164.6, wind: 14583.3, offshore: 224.1, fossil: 5.81, distribution: 35.58, transmission: 3697 },
-  { name: "Nordrhein-Westfalen", solar: 16450.4, wind: 10325.2, offshore: 0, fossil: 20.4, distribution: 86.94, transmission: 12296 },
-  { name: "Rheinland-Pfalz", solar: 6831.8, wind: 4491.7, offshore: 0, fossil: 2.28, distribution: 17.97, transmission: 2571 },
-  { name: "Saarland", solar: 1374.4, wind: 601.9, offshore: 0, fossil: 2.09, distribution: 5.07, transmission: 654 },
-  { name: "Sachsen", solar: 6052.3, wind: 1567.6, offshore: 0, fossil: 5.53, distribution: 19.81, transmission: 1403 },
-  { name: "Sachsen-Anhalt", solar: 6476.0, wind: 5757.7, offshore: 0, fossil: 2.15, distribution: 13.48, transmission: 0 },
-  { name: "Schleswig-Holstein", solar: 5553.2, wind: 10221.6, offshore: 0, fossil: 0.91, distribution: 11.22, transmission: 462 },
-  { name: "Thüringen", solar: 3623.4, wind: 2022.5, offshore: 0, fossil: 0.6, distribution: 10.05, transmission: 3296 },
+  { name: "Baden-Württemberg", solar: 16761.5, wind: 2341.0, offshore: 0, fossil: 7.24, hydro: 846.5, biomass: 953.5, pumpedStorage: 1877.3, distribution: 52.09, transmission: 1072 },
+  { name: "Bayern", solar: 35554.4, wind: 2941.4, offshore: 0, fossil: 6.59, hydro: 2757.7, biomass: 1919, pumpedStorage: 551.3, distribution: 63.02, transmission: 88 },
+  { name: "Berlin", solar: 605.1, wind: 16.6, offshore: 0, fossil: 1.85, hydro: 0, biomass: 50, pumpedStorage: 0, distribution: 12.31, transmission: 1 },
+  { name: "Brandenburg", solar: 10475.3, wind: 9675.6, offshore: 0, fossil: 4.68, hydro: 4.7, biomass: 501.2, pumpedStorage: 0, distribution: 11.59, transmission: 1365 },
+  { name: "Bremen", solar: 229.7, wind: 187.9, offshore: 0, fossil: 0.6, hydro: 9.7, biomass: 11.6, pumpedStorage: 0, distribution: 4.47, transmission: 1 },
+  { name: "Hamburg", solar: 322.1, wind: 121.7, offshore: 0, fossil: 0.44, hydro: 0.1, biomass: 49.6, pumpedStorage: 0, distribution: 9.91, transmission: 0 },
+  { name: "Hessen", solar: 6232.5, wind: 3137.2, offshore: 0, fossil: 3.27, hydro: 88.1, biomass: 278.2, pumpedStorage: 625, distribution: 40.45, transmission: 1820 },
+  { name: "Mecklenburg-Vorpommern", solar: 5585.0, wind: 4500.9, offshore: 305.5, fossil: 0.89, hydro: 2.5, biomass: 434.6, pumpedStorage: 0, distribution: 6.06, transmission: 11 },
+  { name: "Niedersachsen", solar: 12164.6, wind: 14583.3, offshore: 224.1, fossil: 5.81, hydro: 72.7, biomass: 1869.6, pumpedStorage: 200, distribution: 35.58, transmission: 3697 },
+  { name: "Nordrhein-Westfalen", solar: 16450.4, wind: 10325.2, offshore: 0, fossil: 20.4, hydro: 184.5, biomass: 1096, pumpedStorage: 300, distribution: 86.94, transmission: 12296 },
+  { name: "Rheinland-Pfalz", solar: 6831.8, wind: 4491.7, offshore: 0, fossil: 2.28, hydro: 236.6, biomass: 180.7, pumpedStorage: 0, distribution: 17.97, transmission: 2571 },
+  { name: "Saarland", solar: 1374.4, wind: 601.9, offshore: 0, fossil: 2.09, hydro: 17.6, biomass: 13.4, pumpedStorage: 0, distribution: 5.07, transmission: 654 },
+  { name: "Sachsen", solar: 6052.3, wind: 1567.6, offshore: 0, fossil: 5.53, hydro: 91.9, biomass: 315.5, pumpedStorage: 1045.2, distribution: 19.81, transmission: 1403 },
+  { name: "Sachsen-Anhalt", solar: 6476.0, wind: 5757.7, offshore: 0, fossil: 2.15, hydro: 33.2, biomass: 469.9, pumpedStorage: 79.8, distribution: 13.48, transmission: 0 },
+  { name: "Schleswig-Holstein", solar: 5553.2, wind: 10221.6, offshore: 0, fossil: 0.91, hydro: 4.9, biomass: 599.4, pumpedStorage: 119.1, distribution: 11.22, transmission: 462 },
+  { name: "Thüringen", solar: 3623.4, wind: 2022.5, offshore: 0, fossil: 0.6, hydro: 97.9, biomass: 271.2, pumpedStorage: 1449.4, distribution: 10.05, transmission: 3296 },
 ];
 /** Offshore wind farms outside the coastal waters of the states, gross MW, `renewables`. */
 export const OFFSHORE_ZONE_MW = 11234.2;
 export const CAPACITY_TOTALS_MW = { solar: 134292.0, wind: 72493.8, offshore: 11763.7 };
 export const FOSSIL_TOTAL_GW = 65.34;
+/** Totals of "Auswertung Regional" in `plants` (MW), and the part of them abroad that feeds the German grid. */
+export const PLANT_TOTALS_MW = { hydro: 5298.5, biomass: 9013.6, pumpedStorage: 9880.1 };
+export const PLANTS_ABROAD_MW = { hydro: 652 + 197.7, biomass: 0, pumpedStorage: 1294 + 2339 };
 
 // ---------- Ausblick ----------
 

@@ -15,11 +15,12 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
 - **Netze**: Stromkreislänge je Spannungsebene, Höchstlast, Ausfallzeit, Engpasskosten und
   Investitionen der Übertragungsnetzbetreiber, Monitoringbericht von Bundesnetzagentur und
   Bundeskartellamt.
-- **Regionen**: Karten mit Wind-, Solar- und Kohle-/Gasleistung je Bundesland neben der
-  Stromentnahme je Bundesland.
+- **Regionen**: Karten mit der Leistung von Wind, Photovoltaik, Wasserkraft, Biomasse,
+  Pumpspeichern sowie Kohle und Gas je Bundesland neben der Stromentnahme je Bundesland.
 
 **Ausblick**
-- **Bedarf**: Stromverbrauch 2037 und 2045 in den drei Szenarien des Netzentwicklungsplans.
+- **Bedarf**: Endenergie gesamt und Ziele; Stromverbrauch 2037 und 2045 im gewählten Szenario des
+  Netzentwicklungsplans.
 - **Bausteine**: Photovoltaik, Wind, Batterien, regelbare Kraftwerke, Elektrolyse, Wärmepumpen und
   Elektroautos heute, 2037 und 2045, je Szenario.
 - **Ausbau**: Leistung heute gegen die gesetzlichen Ziele, Zubau der letzten zwölf Monate gegen den
@@ -27,7 +28,8 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
 - **Kosten**: Stromgestehungskosten neuer Anlagen und die großen Kostenposten bis 2045.
 - **Der Weg**: was in allen Szenarien nötig ist, und welche Fragen noch offen sind.
 
-Jedes Diagramm hat eine Tabellenansicht, lässt sich mit der Tastatur lesen (Tab, dann Pfeiltasten)
+Jede Überschrift ist ein Link auf ihren Abschnitt: Ein Klick setzt die Adresse und kopiert den
+Link zum Teilen. Jedes Diagramm hat eine Tabellenansicht, lässt sich mit der Tastatur lesen (Tab, dann Pfeiltasten)
 und nennt seine Quelle. Hell und dunkel, vom Handy bis zum großen Bildschirm.
 
 ## Daten aktualisieren

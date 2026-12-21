@@ -63,6 +63,9 @@ for (const [id, key, total, tolerance] of [
   ["photovoltaics", "solar", data.CAPACITY_TOTALS_MW.solar, 1],
   ["onshore-wind", "wind", data.CAPACITY_TOTALS_MW.wind, 1],
   ["coal-and-gas", "fossil", data.FOSSIL_TOTAL_GW, 0.1],
+  ["hydro-power", "hydro", data.PLANT_TOTALS_MW.hydro - data.PLANTS_ABROAD_MW.hydro, 0.5],
+  ["biomass", "biomass", data.PLANT_TOTALS_MW.biomass - data.PLANTS_ABROAD_MW.biomass, 0.5],
+  ["pumped-storage", "pumpedStorage", data.PLANT_TOTALS_MW.pumpedStorage - data.PLANTS_ABROAD_MW.pumpedStorage, 0.5],
 ]) {
   test(`the states add up to the installed capacity of Germany: ${id}`, () => {
     assertClose(sum(data.STATES.map((state) => state[key])), total, tolerance);
@@ -73,6 +76,12 @@ test("every state has a shape on the map", () => {
   assert.equal(data.STATES.length, 16);
   assert.deepEqual(data.STATES.map((state) => state.name).sort(), Object.keys(STATE_SHAPES).sort());
 });
+
+for (const scenario of ["A", "B", "C"]) {
+  test(`one scenario shows today, 2037 and 2045: ${scenario}`, () => {
+    assert.deepEqual(model.getDemand(scenario).map((row) => row.label), ["2024", `${scenario} 2037`, `${scenario} 2045`]);
+  });
+}
 
 for (const { id, values } of data.BUILDING_BLOCKS) {
   test(`a building block has today's value and every scenario: ${id}`, () => {

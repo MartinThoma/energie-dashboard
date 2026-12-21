@@ -31,6 +31,12 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   `--accent` (Petrol), jeweils hell und dunkel. Systemschrift, Zahlen in Tabellen mit Tabellenziffern.
 - Seitenaufbau: große Überschrift, die die Aussage ist; darunter kurzer Text und die Abbildung auf
   einer weißen (dunkel: grauen) Fläche. „Heute“ und „Ausblick“ trennen eine dicke Linie.
+- Überschriften sind Links auf sich selbst (`a.anchor`, statisch im HTML, auch ohne JavaScript). Das
+  „#“ erscheint bei Hover und Fokus, auf Touch-Geräten immer, aber blass. Ein Klick kopiert den Link
+  zusätzlich, weil eine installierte App keine Adressleiste hat. `tests/page.test.js` prüft, dass
+  jede h2/h3 einen Link hat und alle Kennungen eindeutig sind.
+- Umschalter (Jahr, Energieträger, Szenario) sind Radiobuttons im Stil eines Segment-Schalters; sie
+  brechen auf schmalen Bildschirmen um. Szenarien werden einzeln gezeigt, auf einer gemeinsamen Skala.
 - Navigationsleiste klebt oben, markiert den gelesenen Abschnitt und scrollt auf dem Handy mit.
 - Berührflächen mindestens 44 px; keine seitliche Scrollleiste ab 320 px Breite (der Browsertest
   prüft 320, 360 und 768 px).
