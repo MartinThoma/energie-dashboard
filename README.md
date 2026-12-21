@@ -1,0 +1,69 @@
+# Energie-Kompass
+
+Wie verbraucht Deutschland heute Energie, wie sehen die Stromnetze aus, und was braucht der Weg zu
+sauberer und bezahlbarer Energie? Diese Seite zeigt es mit amtlichen Daten, jede Zahl mit Quelle.
+Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App installieren.
+
+![Energie-Kompass: Endenergie 2024 nach Energieträgern](docs/screenshot.png)
+
+## Inhalt
+
+**Heute**
+- **Verbrauch**: Endenergie nach Sektor und Energieträger (1990, 2024, 2025) und nach Zweck
+  (Wärme, Bewegung, Kälte …), AG Energiebilanzen.
+- **Strommix**: Bruttostromerzeugung 2005 bis 2025, BDEW; Stand 2026 im Text.
+- **Netze**: Stromkreislänge je Spannungsebene, Höchstlast, Ausfallzeit, Engpasskosten und
+  Investitionen der Übertragungsnetzbetreiber, Monitoringbericht von Bundesnetzagentur und
+  Bundeskartellamt.
+- **Regionen**: Karten mit Wind-, Solar- und Kohle-/Gasleistung je Bundesland neben der
+  Stromentnahme je Bundesland.
+
+**Ausblick**
+- **Bedarf**: Stromverbrauch 2037 und 2045 in den drei Szenarien des Netzentwicklungsplans.
+- **Bausteine**: Photovoltaik, Wind, Batterien, regelbare Kraftwerke, Elektrolyse, Wärmepumpen und
+  Elektroautos heute, 2037 und 2045, je Szenario.
+- **Ausbau**: Leistung heute gegen die gesetzlichen Ziele, Zubau der letzten zwölf Monate gegen den
+  nötigen Zubau bis 2030; der am 10.12.2026 bestätigte Netzentwicklungsplan.
+- **Kosten**: Stromgestehungskosten neuer Anlagen und die großen Kostenposten bis 2045.
+- **Der Weg**: was in allen Szenarien nötig ist, und welche Fragen noch offen sind.
+
+Jedes Diagramm hat eine Tabellenansicht, lässt sich mit der Tastatur lesen (Tab, dann Pfeiltasten)
+und nennt seine Quelle. Hell und dunkel, vom Handy bis zum großen Bildschirm.
+
+## Daten aktualisieren
+
+Alle Zahlen stehen in [src/data.js](src/data.js), jede mit ihrer Quelle in `SOURCES`. Die Texte in
+[index.html](index.html) nennen berechnete Zahlen in `<data data-fact="…">`. `make test` prüft, dass
+die Summen zu den veröffentlichten Gesamtwerten passen und dass jede Zahl im Text zu den Daten
+passt. Nach einer Änderung also: Werte in `data.js` ändern, `make test`, und den Text dort
+anpassen, wo der Test es verlangt.
+
+Die Umrisse der Bundesländer erzeugt `node scripts/build-map.mjs` aus den Verwaltungsgebieten
+VG5000 des Bundesamts für Kartographie und Geodäsie (© BKG (2026) dl-de/by-2-0, Datenquellen:
+https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf). Das ist nur nötig, wenn
+sich Grenzen ändern.
+
+## Entwicklung
+
+Kein Build-Schritt: Die Dateien in diesem Ordner sind die App. Node.js 22 oder neuer braucht man nur
+für die Entwicklungswerkzeuge.
+
+| Befehl              | macht                                                                   |
+|---------------------|-------------------------------------------------------------------------|
+| `make run`          | startet die App unter http://localhost:8000/ und im lokalen Netz        |
+| `make test`         | Unit-Tests: Daten, Summen, Zahlen im Text                               |
+| `make install`      | installiert Playwright (einmal), für den Browsertest und die Icons      |
+| `make test-browser` | End-to-End-Test in Chrome ohne Fenster; erneuert die Screenshots        |
+| `make check`        | prüft die App gegen die PWA-Standards                                   |
+| `make manifest`     | schreibt `asset-manifest.js` neu, nach jeder Dateiänderung              |
+| `make icons`        | rendert `icons/*.svg` in die PNG-Icons                                  |
+
+## Veröffentlichen
+
+Den Ordner (ohne `node_modules/`) auf einen beliebigen statischen Webserver mit HTTPS kopieren oder
+GitHub Pages für den Hauptzweig einschalten. Eine Serverkonfiguration ist nicht nötig.
+
+## Lizenz
+
+Code: MIT. Die Daten gehören ihren Herausgebern, siehe Quellen auf der Seite; die Kartengrundlage
+steht unter dl-de/by-2-0 (© BKG (2026), Daten vereinfacht).

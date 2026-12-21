@@ -1,0 +1,218 @@
+// Turns the raw source tables of data.js into what the charts and texts show. No DOM access, so
+// tests/model.test.js covers all of it. The sentences of index.html carry their numbers in
+// <data data-fact="…"> elements; getFacts() is where each of those numbers is computed.
+
+import * as data from "./data.js";
+
+const PJ_PER_TWH = 3.6;
+const NORTHERN_WIND_STATES = ["Niedersachsen", "Schleswig-Holstein", "Brandenburg", "Mecklenburg-Vorpommern", "Sachsen-Anhalt"];
+const LARGE_CONSUMER_STATES = ["Nordrhein-Westfalen", "Bayern", "Baden-Württemberg", "Hessen"];
+
+export const convertPjToTwh = (petajoule) => petajoule / PJ_PER_TWH;
+const sum = (values) => values.reduce((total, value) => total + value, 0);
+
+export function formatNumber(value, digits = 0) {
+  return new Intl.NumberFormat("de-DE", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+}
+
+/** One decimal below 100, none above: 9,4 and 1.112, so that small values keep their meaning. */
+export const formatAmount = (value) => formatNumber(value, Math.abs(value) < 100 && !Number.isInteger(value) ? 1 : 0);
+
+/** The names of the series; the colour belongs to the key in styles.css and is the same in every chart. */
+export const CARRIERS = {
+  oil: "Mineralöl",
+  electricity: "Strom",
+  gas: "Gase, vor allem Erdgas",
+  coal: "Kohle",
+  renewables: "Erneuerbare direkt (ohne Strom)",
+  districtHeat: "Fernwärme",
+  other: "Sonstige",
+};
+export const SECTORS = { industry: "Industrie", households: "Haushalte", services: "Gewerbe, Handel, Dienstleistungen", transport: "Verkehr" };
+export const PURPOSES = {
+  heat: "Wärme",
+  motion: "Bewegung und Antriebe",
+  cold: "Kälte",
+  computing: "Information und Kommunikation",
+  light: "Beleuchtung",
+};
+export const POWER_SOURCES = {
+  nuclear: "Kernenergie",
+  coal: "Kohle",
+  gas: "Erdgas",
+  other: "Öl und sonstige fossile",
+  renewables: "Wasser, Biomasse, Abfall, Geothermie",
+  wind: "Wind",
+  solar: "Photovoltaik",
+};
+export const DEMAND_SECTORS = {
+  industry: "Industrie",
+  services: "Gewerbe, Handel, Rechenzentren",
+  households: "Haushalte",
+  transport: "Verkehr",
+  electrolysis: "Elektrolyse (Wasserstoff)",
+  districtHeat: "Fernwärmeerzeugung",
+  conversion: "Umwandlungssektor",
+};
+
+function groupCarriers(source, year) {
+  const pick = (key) => convertPjToTwh(source[key][year]);
+  return {
+    oil: pick("oil"),
+    electricity: pick("electricity"),
+    gas: pick("gas"),
+    coal: pick("hardCoal") + pick("lignite"),
+    renewables: pick("renewables"),
+    districtHeat: pick("districtHeat"),
+    other: pick("other"),
+  };
+}
+
+/** Final energy per sector and carrier in TWh, for one of FINAL_ENERGY_YEARS. */
+export function getFinalEnergy(year) {
+  const index = data.FINAL_ENERGY_YEARS.indexOf(year);
+  return Object.entries(SECTORS).map(([id, label]) => ({
+    label,
+    total: convertPjToTwh(data.FINAL_ENERGY_PJ[id].total[index]),
+    parts: groupCarriers(data.FINAL_ENERGY_PJ[id], index),
+  }));
+}
+
+export function getFinalEnergyByCarrier(year) {
+  return groupCarriers(data.FINAL_ENERGY_PJ.all, data.FINAL_ENERGY_YEARS.indexOf(year));
+}
+
+/** Final energy 2024 per sector and purpose in TWh. */
+export function getEnergyUse() {
+  return Object.entries(SECTORS).map(([id, label]) => {
+    const use = data.ENERGY_USE_2024_PJ[id];
+    // In the order of the legend, whose neighbouring colours are the ones checked against each other.
+    const parts = Object.fromEntries(Object.keys(PURPOSES).map((key) => [key, convertPjToTwh(use[key])]));
+    return { label, total: convertPjToTwh(use.total), parts };
+  });
+}
+
+export function getPowerMix() {
+  const table = data.POWER_GENERATION_TWH;
+  return data.POWER_YEARS.map((year, i) => ({
+    label: String(year),
+    total: table.total[i],
+    parts: {
+      nuclear: table.nuclear[i],
+      coal: table.lignite[i] + table.hardCoal[i],
+      gas: table.gas[i],
+      other: table.oil[i] + table.otherFossil[i],
+      renewables: table.hydro[i] + table.biomass[i] + table.waste[i] + table.geothermal[i],
+      wind: table.windOnshore[i] + table.windOffshore[i],
+      solar: table.solar[i],
+    },
+  }));
+}
+
+/** Withdrawals from the public grid in TWh: distribution plus transmission level. */
+export const getWithdrawal = (state) => state.distribution + state.transmission / 1000;
+
+export const REGION_METRICS = {
+  wind: { label: "Wind", unit: "GW", source: "renewables", getValue: (state) => state.wind / 1000 },
+  solar: { label: "Photovoltaik", unit: "GW", source: "renewables", getValue: (state) => state.solar / 1000 },
+  fossil: { label: "Kohle und Gas", unit: "GW", source: "plants", getValue: (state) => state.fossil },
+  withdrawal: { label: "Stromentnahme", unit: "TWh", source: "monitoring", getValue: getWithdrawal },
+};
+
+/** States with their value for one metric, largest first. */
+export function rankStates(metric) {
+  const { getValue } = REGION_METRICS[metric];
+  return data.STATES.map((state) => ({ name: state.name, value: getValue(state) })).sort((a, b) => b.value - a.value);
+}
+
+function computeStateShare(names, getValue) {
+  const chosen = data.STATES.filter((state) => names.includes(state.name));
+  return (100 * sum(chosen.map(getValue))) / sum(data.STATES.map(getValue));
+}
+
+/** Demand rows for the stacked bars; the tiny negative load shifting is left to the net total. */
+export function getDemand() {
+  return data.SCENARIO_COLUMNS.map((label, i) => ({
+    label,
+    total: data.DEMAND_TWH.net[i],
+    gross: data.DEMAND_TWH.gross[i],
+    parts: Object.fromEntries(Object.keys(DEMAND_SECTORS).map((key) => [key, data.DEMAND_TWH[key][i]])),
+  }));
+}
+
+/** Building blocks for scenario "A", "B" or "C": today, 2037, 2045 and the factor until 2045. */
+export function getBuildingBlocks(scenario) {
+  const in2037 = data.SCENARIO_COLUMNS.indexOf(`${scenario} 2037`);
+  const in2045 = data.SCENARIO_COLUMNS.indexOf(`${scenario} 2045`);
+  return data.BUILDING_BLOCKS.map((block) => ({
+    ...block,
+    steps: [block.values[0], block.values[in2037], block.values[in2045]],
+    factor: block.values[in2045] / block.values[0],
+    // One scale for all scenarios, so that switching between them shows a real difference.
+    max: Math.max(...block.values),
+  }));
+}
+
+/** The smallest value any scenario has for 2045: what is needed whichever path is taken. */
+export function getRobustMinimum(id) {
+  const block = data.BUILDING_BLOCKS.find((candidate) => candidate.id === id);
+  return Math.min(...block.values.slice(4));
+}
+
+/** Current capacity, targets and the yearly pace needed for 2030 against the last twelve months, in GW. */
+export function getExpansion() {
+  return data.EXPANSION.map((entry) => {
+    const current = entry.currentMw / 1000;
+    const pace = sum(entry.additionsMw) / 1000;
+    const needed = ((entry.targets[0][1] - current) / data.MONTHS_TO_2030) * 12;
+    return { id: entry.id, name: entry.name, current, targets: entry.targets, pace, needed, ratio: needed / pace };
+  });
+}
+
+/** Every computed number the text of index.html mentions, formatted the way it appears there. */
+export function getFacts() {
+  const final2024 = data.FINAL_ENERGY_YEARS.indexOf(2024);
+  const all = data.FINAL_ENERGY_PJ.all;
+  const primary = data.PRIMARY_ENERGY_2024_PJ;
+  const use = data.ENERGY_USE_2024_PJ.all;
+  const transport = data.FINAL_ENERGY_PJ.transport;
+  const demand = getDemand();
+  const levels = data.GRID_LEVELS;
+  const [solar, windOnshore, windOffshore] = getExpansion();
+  const investment = Object.fromEntries(data.TRANSMISSION_INVESTMENT);
+  const percent = (part, whole) => formatNumber((100 * part) / whole);
+  return {
+    finalEnergy: formatNumber(convertPjToTwh(all.total[final2024])),
+    finalEnergy1990: formatNumber(convertPjToTwh(all.total[0])),
+    finalEnergyCut: formatNumber(100 * (1 - all.total[final2024] / all.total[0])),
+    finalEnergyTarget: formatNumber(data.FINAL_ENERGY_TARGET_2030_TWH),
+    finalEnergyAim: formatNumber(data.FINAL_ENERGY_AIM_2045_PERCENT),
+    electricityShare: percent(all.electricity[final2024], all.total[final2024]),
+    fossilPrimaryShare: percent(primary.hardCoal + primary.lignite + primary.oil + primary.gas, primary.total),
+    heatShare: percent(use.heat, use.total),
+    transportOilShare: percent(transport.oil[final2024], transport.total[final2024]),
+    householdHeatShare: percent(data.ENERGY_USE_2024_PJ.households.heat, data.ENERGY_USE_2024_PJ.households.total),
+    renewables2026: formatNumber(data.POWER_2026.renewablesShareOfConsumption, 1),
+    lowMediumShare: percent(levels[2].length + levels[3].length, data.GRID_FACTS.totalLength),
+    investmentFactor: formatNumber(investment[2024] / investment[2014]),
+    northWindShare: formatNumber(computeStateShare(NORTHERN_WIND_STATES, (state) => state.wind)),
+    northWithdrawalShare: formatNumber(computeStateShare(NORTHERN_WIND_STATES, getWithdrawal)),
+    southWindShare: formatNumber(computeStateShare(LARGE_CONSUMER_STATES, (state) => state.wind)),
+    southWithdrawalShare: formatNumber(computeStateShare(LARGE_CONSUMER_STATES, getWithdrawal)),
+    demandFactorLow: formatNumber(demand[4].gross / demand[0].gross, 1),
+    demandFactorHigh: formatNumber(demand[6].gross / demand[0].gross, 1),
+    solarPace: formatNumber(solar.pace, 1),
+    solarNeeded: formatNumber(solar.needed, 1),
+    windPace: formatNumber(windOnshore.pace, 1),
+    windNeeded: formatNumber(windOnshore.needed, 1),
+    offshorePace: formatNumber(windOffshore.pace, 1),
+    offshoreNeeded: formatNumber(windOffshore.needed, 1),
+    minSolar: formatNumber(getRobustMinimum("solar")),
+    minWindOnshore: formatNumber(getRobustMinimum("windOnshore")),
+    minWindOffshore: formatNumber(getRobustMinimum("windOffshore")),
+    minBatteries: formatNumber(getRobustMinimum("smallBatteries") + getRobustMinimum("largeBatteries")),
+    minThermal: formatNumber(getRobustMinimum("thermal")),
+    minHeatPumps: formatNumber(getRobustMinimum("heatPumps")),
+    minVehicles: formatNumber(getRobustMinimum("electricVehicles")),
+  };
+}

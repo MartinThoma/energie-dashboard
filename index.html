@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Nothing may be loaded from or sent to another server (PWA standards ARCH-03, HTML-03). -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Energie-Kompass: Deutschlands Energieversorgung in Zahlen</title>
+  <meta name="description" content="Wie Deutschland heute Energie verbraucht, wie die Stromnetze aussehen und was der Weg zu sauberer, bezahlbarer Energie braucht.">
+  <meta name="theme-color" content="#eef3f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1615" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-install" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 20h7M12 7v6m-2.5-2.5L12 13l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-update" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1L4.5 15m0-3a7.5 7.5 0 0 1 13-5.1l2 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4.5V9H15M4.5 19.5V15H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m-4 3.5L12 3.5l4 4M6 11.5H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#top"><img src="icons/icon.svg" alt="" width="28" height="28"><span>Energie-Kompass</span></a>
+    <div class="topbar-actions">
+      <button type="button" class="button ghost" id="share"><svg aria-hidden="true"><use href="#i-share"/></svg><span class="label">Teilen</span></button>
+      <button type="button" class="button ghost" id="install" lang="en" data-state="plain" title="Install Energie-Kompass; version">
+        <svg aria-hidden="true"><use href="#i-install"/></svg><span class="label">Install</span>
+      </button>
+    </div>
+  </header>
+
+  <nav id="sections" class="sections" aria-label="Abschnitte">
+    <a href="#verbrauch">Verbrauch</a>
+    <a href="#strom">Strommix</a>
+    <a href="#netze">Netze</a>
+    <a href="#regionen">Regionen</a>
+    <a href="#bedarf">Bedarf</a>
+    <a href="#bausteine">Bausteine</a>
+    <a href="#ausbau">Ausbau</a>
+    <a href="#kosten">Kosten</a>
+    <a href="#weg">Der Weg</a>
+    <a href="#quellen">Quellen</a>
+  </nav>
+
+  <noscript><p class="noscript">Die Diagramme, Tabellen und Quellenangaben dieser Seite brauchen JavaScript. Der Text ist auch ohne lesbar.</p></noscript>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Nur ein Fünftel unserer Energie ist Strom</h1>
+      <p class="lead">Deutschland verbrauchte 2024 rund <data data-fact="finalEnergy">2.261</data> Terawattstunden Endenergie. Der größte Teil davon steckt in Heizöl, Benzin, Diesel und Gas. Diese Seite zeigt mit amtlichen Daten, wo wir stehen, was sich ändern muss und was der Weg zu sauberer und bezahlbarer Energie braucht.</p>
+      <figure class="figure">
+        <figcaption><h2>Endenergie 2024 nach Energieträgern</h2></figcaption>
+        <div id="intro-chart"></div>
+      </figure>
+    </section>
+
+    <div class="part"><h2>Heute</h2><p>Was wir verbrauchen, woher der Strom kommt und wie er zu uns gelangt</p></div>
+
+    <section id="verbrauch" tabindex="-1" aria-labelledby="verbrauch-title">
+      <div class="text">
+        <h2 id="verbrauch-title">Verkehr fährt mit Öl, Gebäude heizen mit Gas</h2>
+        <p>Der Verkehr hängt zu <data data-fact="transportOilShare">92</data> Prozent am Mineralöl. In Haushalten gehen <data data-fact="householdHeatShare">89</data> Prozent der Energie in Wärme. Nimmt man die Verluste bei der Umwandlung hinzu, stammen <data data-fact="fossilPrimaryShare">77</data> Prozent der gesamten Primärenergie aus Kohle, Öl und Gas.</p>
+      </div>
+      <figure class="figure">
+        <figcaption>
+          <h3>Endenergieverbrauch nach Sektor und Energieträger</h3>
+          <p>„Erneuerbare direkt“ heißt: im Verkehr Biokraftstoffe, die Diesel und Benzin beigemischt werden; in Gebäuden vor allem Holz, Umweltwärme von Wärmepumpen und Solarwärme; in der Industrie vor allem Biomasse.</p>
+          <fieldset class="picker" id="year-picker">
+            <legend>Jahr</legend>
+            <label><input type="radio" name="year" value="1990"><span>1990</span></label>
+            <label><input type="radio" name="year" value="2024" checked><span>2024</span></label>
+            <label><input type="radio" name="year" value="2025"><span>2025 (vorläufig)</span></label>
+          </fieldset>
+        </figcaption>
+        <div id="sector-chart"></div>
+      </figure>
+      <div class="text">
+        <h3>Mehr als die Hälfte ist Wärme</h3>
+        <p><data data-fact="heatShare">53</data> Prozent der Endenergie werden als Wärme gebraucht: für Räume, warmes Wasser und Industrieprozesse. Wer die Energieversorgung umbauen will, muss deshalb vor allem Heizungen, Öfen und Motoren ersetzen, nicht nur Kraftwerke.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3>Endenergieverbrauch 2024 nach Zweck</h3></figcaption>
+        <div id="purpose-chart"></div>
+      </figure>
+    </section>
+
+    <section id="strom" tabindex="-1" aria-labelledby="strom-title">
+      <div class="text">
+        <h2 id="strom-title">Beim Strom ist mehr als die Hälfte geschafft</h2>
+        <p>2026 deckten erneuerbare Energien nach vorläufigen Zahlen <data data-fact="renewables2026">58,6</data> Prozent des Bruttostromverbrauchs (<a data-source="bdew2026">BDEW</a>). Das Gesetz verlangt mindestens 80 Prozent bis 2030. Kohle liefert weit weniger als vor zehn Jahren, Erdgas hält sich. Von 2023 bis 2025 führte Deutschland im Saldo Strom ein; für 2026 meldet der BDEW wieder einen kleinen Ausfuhrüberschuss.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3>Bruttostromerzeugung 2005 bis 2025 in TWh</h3><p>2025 vorläufig</p></figcaption>
+        <div id="power-chart"></div>
+      </figure>
+    </section>
+
+    <section id="netze" tabindex="-1" aria-labelledby="netze-title">
+      <div class="text">
+        <h2 id="netze-title">Das Stromnetz ist vor allem ein Verteilnetz</h2>
+        <p><data data-fact="lowMediumShare">93</data> Prozent der Leitungslänge liegen in Mittel- und Niederspannung. Dort werden Wärmepumpen, Ladepunkte, Dachsolaranlagen und viele Windräder angeschlossen. Die großen Trassen, über die am meisten gestritten wird, sind nur ein kleiner Teil.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3>Stromkreislänge je Netzebene 2024</h3></figcaption>
+        <div id="grid-chart"></div>
+      </figure>
+      <dl class="stats">
+        <div><dt>Höchste Last 2024</dt><dd>75,8 GW</dd><dd class="hint">am 15. Januar, 11:30 bis 11:45 Uhr</dd></div>
+        <div><dt>Stromausfall je Kunde</dt><dd>11,7 min</dd><dd class="hint">Durchschnitt 2024, ungeplant</dd></div>
+        <div><dt>Eingriffe gegen Engpässe</dt><dd>30,3 TWh</dd><dd class="hint">rund 2,9 Mrd. Euro im Jahr 2024</dd></div>
+        <div><dt>Netzbetreiber</dt><dd>855</dd><dd class="hint">davon 4 für das Übertragungsnetz</dd></div>
+      </dl>
+      <div class="text">
+        <h3>Der Ausbau hat Fahrt aufgenommen</h3>
+        <p>Die vier Übertragungsnetzbetreiber investierten 2024 das <data data-fact="investmentFactor">11</data>-Fache von 2014. Solange Leitungen fehlen, müssen Kraftwerke vor dem Engpass gedrosselt und dahinter hochgefahren werden. Diese Eingriffe zahlen alle über die Netzentgelte.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3>Investitionen der Übertragungsnetzbetreiber in Mrd. Euro</h3><p>2025 ist ein Planwert</p></figcaption>
+        <div id="investment-chart"></div>
+      </figure>
+    </section>
+
+    <section id="regionen" tabindex="-1" aria-labelledby="regionen-title">
+      <div class="text">
+        <h2 id="regionen-title">Der Wind weht im Norden, der Strom wird im Süden und Westen gebraucht</h2>
+        <p>In Niedersachsen, Schleswig-Holstein, Brandenburg, Mecklenburg-Vorpommern und Sachsen-Anhalt stehen <data data-fact="northWindShare">62</data> Prozent der Windleistung an Land. Dort werden aber nur <data data-fact="northWithdrawalShare">19</data> Prozent des Stroms entnommen. In Nordrhein-Westfalen, Bayern, Baden-Württemberg und Hessen ist es umgekehrt: <data data-fact="southWindShare">26</data> Prozent der Windleistung, <data data-fact="southWithdrawalShare">60</data> Prozent der Entnahme.</p>
+      </div>
+      <div class="maps">
+        <figure class="figure">
+          <figcaption>
+            <h3 id="capacity-map-title">Wind: installierte Leistung in GW</h3>
+            <fieldset class="picker" id="capacity-picker">
+              <legend>Erzeugung</legend>
+              <label><input type="radio" name="capacity" value="wind" checked><span>Wind</span></label>
+              <label><input type="radio" name="capacity" value="solar"><span>Solar</span></label>
+              <label><input type="radio" name="capacity" value="fossil"><span>Kohle, Gas</span></label>
+            </fieldset>
+          </figcaption>
+          <div id="capacity-map"></div>
+          <div id="capacity-map-source"></div>
+        </figure>
+        <figure class="figure">
+          <figcaption><h3>Stromentnahme 2024 in TWh</h3><p>Entnahme aus dem öffentlichen Netz, ohne selbst erzeugten und verbrauchten Strom</p></figcaption>
+          <div id="withdrawal-map"></div>
+          <div id="withdrawal-map-source"></div>
+        </figure>
+      </div>
+      <div id="region-table"></div>
+      <p class="note">Die erste Karte zeigt Leistung, die zweite Energie. Sie lassen sich nicht voneinander abziehen: Ein Gigawatt Wind liefert im Jahr mehr Strom als ein Gigawatt Photovoltaik. Vollständige und aktuelle Zahlen zur erzeugten Strommenge je Bundesland gibt es nicht; die gemeinsame Statistik der Länder endet 2021 und hat Lücken. Kohle und Gas enthält auch Reservekraftwerke und vorläufig stillgelegte Anlagen.</p>
+    </section>
+
+    <div class="part"><h2>Ausblick</h2><p>Wie sich der Bedarf ändert und was dafür gebaut werden muss</p></div>
+
+    <section id="bedarf" tabindex="-1" aria-labelledby="bedarf-title">
+      <div class="text">
+        <h2 id="bedarf-title">Weniger Energie, aber etwa doppelt so viel Strom</h2>
+        <p>Seit 1990 ist der Endenergieverbrauch um <data data-fact="finalEnergyCut">14</data> Prozent gesunken, von <data data-fact="finalEnergy1990">2.631</data> auf <data data-fact="finalEnergy">2.261</data> TWh. Er soll weiter sinken: Das <a data-source="efficiencyAct">Energieeffizienzgesetz</a> verlangt bis 2030 höchstens <data data-fact="finalEnergyTarget">1.867</data> TWh und strebt bis 2045 <data data-fact="finalEnergyAim">45</data> Prozent weniger als 2008 an. Das Gesetz zählt nach den Regeln der EU; seine Werte sind mit der Energiebilanz oben nur ungefähr vergleichbar.</p>
+        <p>Der Grund: Ein Elektromotor braucht für dieselbe Strecke deutlich weniger Energie als ein Verbrenner, eine Wärmepumpe holt den größten Teil ihrer Wärme aus Luft oder Boden. Strom ersetzt also mehr Öl und Gas, als er selbst an Energie braucht. Deshalb wächst der Strombedarf, während der gesamte Bedarf sinkt.</p>
+        <h3>Der Strombedarf</h3>
+        <p>Bis 2045 soll Deutschland klimaneutral sein, bis 2030 sollen die Emissionen um mindestens 65 Prozent und bis 2040 um mindestens 88 Prozent gegenüber 1990 sinken (<a data-source="climateAct">§ 3 Klimaschutzgesetz</a>). Dafür ersetzt Strom Öl und Gas im Verkehr, in Heizungen und in der Industrie. Der Bruttostromverbrauch steigt je nach Szenario auf das <data data-fact="demandFactorLow">1,9</data>- bis <data data-fact="demandFactorHigh">2,5</data>-Fache.</p>
+        <p>Für 2030 rechnet das Monitoring der Bundesregierung mit 600 bis 700 TWh, weniger als früher angenommen (<a data-source="demand2030">BDEW</a>). Heute sind es rund 524 TWh.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3>Nettostromverbrauch 2024 und in den Szenarien des Netzentwicklungsplans</h3><p>Rechenergebnis der Netzbetreiber auf Grundlage des genehmigten Szenariorahmens</p></figcaption>
+        <div id="demand-chart"></div>
+      </figure>
+    </section>
+
+    <section id="bausteine" tabindex="-1" aria-labelledby="bausteine-title">
+      <div class="text">
+        <h2 id="bausteine-title">Was dafür gebaut und getauscht werden muss</h2>
+        <p>Die Bundesnetzagentur hat drei Pfade genehmigt. Alle drei führen 2045 zur Klimaneutralität, unterscheiden sich aber darin, wie viel direkt mit Strom läuft und wie viel mit Wasserstoff.</p>
+      </div>
+      <figure class="figure">
+        <figcaption>
+          <h3>Bausteine heute, 2037 und 2045</h3>
+          <fieldset class="picker" id="scenario-picker">
+            <legend>Szenario</legend>
+            <label><input type="radio" name="scenario" value="A"><span>A</span></label>
+            <label><input type="radio" name="scenario" value="B" checked><span>B</span></label>
+            <label><input type="radio" name="scenario" value="C"><span>C</span></label>
+          </fieldset>
+        </figcaption>
+        <p id="scenario-summary" aria-live="polite"></p>
+        <table class="blocks">
+          <caption class="visually-hidden">Bausteine des Energiesystems im gewählten Szenario</caption>
+          <thead><tr><th scope="col">Baustein</th><th scope="col">2024</th><th scope="col">2037</th><th scope="col">2045</th><th scope="col">bis 2045</th></tr></thead>
+          <tbody id="blocks-body"></tbody>
+        </table>
+        <p class="source">Quelle: <a data-source="framework">Bundesnetzagentur, Genehmigung des Szenariorahmens 2025-2037/2045</a> (April 2025). Für Wind an Land in Szenario A 2037 ist zusätzlich ein Wert von 140,5 GW genehmigt.</p>
+      </figure>
+    </section>
+
+    <section id="ausbau" tabindex="-1" aria-labelledby="ausbau-title">
+      <div class="text">
+        <h2 id="ausbau-title">Solar ist fast auf Kurs, Wind ist halb so schnell wie nötig</h2>
+        <p>Für das Ziel 2030 müssten jedes Jahr <data data-fact="windNeeded">10,4</data> GW Wind an Land hinzukommen. In den letzten zwölf Monaten waren es <data data-fact="windPace">5,2</data> GW. Bei der Photovoltaik fehlt weniger: <data data-fact="solarPace">17,9</data> GW gebaut, <data data-fact="solarNeeded">19,8</data> GW nötig.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3>Installierte Leistung Ende November 2026 und gesetzliche Ziele</h3><p>Jeder Balken endet beim letzten Ziel der jeweiligen Technik</p></figcaption>
+        <div id="target-chart"></div>
+        <div class="table-scroll" role="region" tabindex="0" aria-label="Zubau pro Jahr">
+        <table class="pace">
+          <caption>Zubau pro Jahr, abzüglich Stilllegungen</caption>
+          <thead><tr><th scope="col">Technik</th><th scope="col">Dez. 2025 bis Nov. 2026</th><th scope="col">nötig bis Ende 2030</th><th scope="col">Faktor</th></tr></thead>
+          <tbody id="pace-body"></tbody>
+        </table>
+        </div>
+      </figure>
+      <div class="text">
+        <h3>Die Netze: Plan bestätigt, aber nicht vollständig</h3>
+        <p>Am 10. Dezember 2026 hat die <a data-source="gridPlanApproval">Bundesnetzagentur den Netzentwicklungsplan bestätigt</a>:</p>
+        <ul>
+          <li>rund 2.850 Kilometer neue Leitungen und 2.250 Kilometer Verstärkungen, zusätzlich zum geltenden Bundesbedarfsplan</li>
+          <li>118 von 159 weiteren Wechselstrommaßnahmen; bei den großen Gleichstromleitungen nur die schon bekannten Projekte DC42 und DC42plus</li>
+          <li>acht weitere Anbindungen in der Nordsee, womit bis 2038 bis zu 53,8 GW Wind auf See ans Netz können</li>
+        </ul>
+        <p>Für die übrigen großen Projekte verlangt die Behörde bessere Vorschläge. Den Ausbau selbst stellt sie nicht infrage: Er sei auch unter konservativen Annahmen nötig.</p>
+      </div>
+    </section>
+
+    <section id="kosten" tabindex="-1" aria-labelledby="kosten-title">
+      <div class="text">
+        <h2 id="kosten-title">Neuer Wind- und Solarstrom ist günstig, das System drumherum kostet</h2>
+        <p>Große Solaranlagen und Windräder an Land erzeugen Strom billiger als neue Kohle-, Gas- und Kernkraftwerke. Diese Zahlen enthalten aber weder Netze noch Speicher noch Reservekraftwerke. Umgekehrt fehlen bei der Kernkraft Folgekosten und Endlagerung.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3>Stromgestehungskosten neuer Anlagen 2024 in Cent je kWh</h3></figcaption>
+        <div id="cost-chart"></div>
+      </figure>
+      <div class="text">
+        <h3>Die großen Posten bis 2045</h3>
+        <p>Die folgenden Zahlen haben verschiedene Systemgrenzen. Sie dürfen nicht addiert werden.</p>
+      </div>
+      <dl class="stats wide">
+        <div><dt>Verteilnetze</dt><dd>207 Mrd. €</dd><dd class="hint">Ausbaubedarf laut Netzbetreibern, dazu rund 30 Mrd. Euro Ersatz (<a data-source="monitoring">Bundesnetzagentur</a>)</dd></div>
+        <div><dt>Übertragungsnetz an Land und auf See</dt><dd>365 bis 392 Mrd. €</dd><dd class="hint">Vorschlag der Netzbetreiber vom Frühjahr 2026, seitdem nur teilweise bestätigt (<a data-source="gridPlanSummary">NEP</a>)</dd></div>
+        <div><dt>Mehrkosten der Energiewende pro Jahr</dt><dd>16 bis 26 Mrd. €</dd><dd class="hint">nach Abzug eingesparter Importe; die Investitionen selbst liegen bei 116 bis 131 Mrd. Euro pro Jahr (<a data-source="ariadne">Ariadne</a>)</dd></div>
+      </dl>
+    </section>
+
+    <section id="weg" tabindex="-1" aria-labelledby="weg-title">
+      <div class="text">
+        <h2 id="weg-title">Der Weg: fünf sichere Schritte, fünf offene Fragen</h2>
+        <p>Ein „bester Weg“ hängt davon ab, was einem wichtiger ist: niedrige Kosten, wenig Importe, wenig Leitungen in der Landschaft. Die drei Szenarien zeigen aber, was in jedem Fall gebraucht wird. Sie setzen Klimaneutralität bis 2045 voraus und rechnen ohne neue Kernkraftwerke.</p>
+        <h3>In allen drei Szenarien nötig</h3>
+      </div>
+      <ol class="steps">
+        <li><h4>Wind und Sonne weiter ausbauen</h4><p>Selbst das sparsamste Szenario braucht 2045 rund <data data-fact="minSolar">315</data> GW Photovoltaik, <data data-fact="minWindOnshore">144</data> GW Wind an Land und <data data-fact="minWindOffshore">60</data> GW Wind auf See. Der größte Rückstand besteht bei der Windkraft.</p></li>
+        <li><h4>Verteilnetze stärken</h4><p>Hier entstehen neue Lasten und neue Erzeugung zugleich. Ohne Anschlüsse vor Ort nützt die beste Fernleitung wenig.</p></li>
+        <li><h4>Verbrauch und Speicher beweglich machen</h4><p>Rund <data data-fact="minBatteries">101</data> GW Batterieleistung stehen 2045 mindestens im Plan, 2024 waren es 11,6. Dazu kommen Autos und Wärmepumpen, die dann laden und heizen, wenn viel Strom da ist.</p></li>
+        <li><h4>Gesicherte Leistung bereithalten</h4><p>Für windstille, dunkle Wochen sehen alle Szenarien regelbare Kraftwerke vor, 2045 mindestens rund <data data-fact="minThermal">63</data> GW, dann überwiegend mit Wasserstoff.</p></li>
+        <li><h4>Wärme und Verkehr elektrifizieren</h4><p>Mindestens rund <data data-fact="minHeatPumps">11</data> Millionen Wärmepumpen und <data data-fact="minVehicles">37</data> Millionen Elektrofahrzeuge. Ariadne nennt die direkte Nutzung von Strom in den meisten Bereichen den effizientesten und günstigsten Pfad.</p></li>
+      </ol>
+      <div class="text"><h3>Darüber muss noch entschieden werden</h3></div>
+      <div class="questions">
+        <article><h4>Wie viel Wind auf See?</h4><p>Das Gesetz nennt 70 GW bis 2045. <a data-source="aurora">Aurora</a> hält im Auftrag der EnBW 55 GW zusammen mit mehr Gas- und Wasserstoffkraftwerken für günstiger und beziffert die Ersparnis auf 78 Mrd. Euro von 2025 bis 2045. <a data-source="ariadne">Ariadne</a> sieht gemessen am Netzplan von 2023 in 6 GW weniger nur eine kleine Ersparnis beim Netz, knapp 8 Mrd. Euro, und in flexibleren Anbindungen mit rund 50 Mrd. Euro den größeren Hebel.</p></article>
+        <article><h4>Freileitung oder Erdkabel?</h4><p>Freileitungen für neue Gleichstromtrassen ab 2030 könnten laut <a data-source="ariadne">Ariadne</a> rund 18 Mrd. Euro sparen. Dagegen steht die Akzeptanz vor Ort.</p></article>
+        <article><h4>Ein Strompreis für alle Regionen?</h4><p>Die Szenarien behalten eine einheitliche Preiszone bei. <a data-source="ariadne">Ariadne</a> erwartet von regionalen Preisen und besserer Planung im Schnitt 7,5 Cent je kWh niedrigere Netzentgelte. Die Preise lägen dann je nach Region auseinander, laut der Studie aber überall unter dem heutigen Weg.</p></article>
+        <article><h4>Wie viel Wasserstoff aus dem eigenen Land?</h4><p>Die Szenarien reichen 2045 von 32 bis 70 GW Elektrolyse. Weniger davon senkt den Strombedarf, erhöht aber den Importbedarf.</p></article>
+        <article><h4>Wie schnell wächst der Bedarf wirklich?</h4><p>Wird weniger Strom gebraucht als geplant, lässt sich der Ausbau strecken. Der <a data-source="demand2030">BDEW</a> warnt jedoch: Wird der Ausbau der Erneuerbaren gebremst, wird das 80-Prozent-Ziel für 2030 verfehlt.</p></article>
+      </div>
+    </section>
+
+    <section id="quellen" tabindex="-1" aria-labelledby="quellen-title">
+      <div class="text">
+        <h2 id="quellen-title">Quellen und Rechenwege</h2>
+        <ul>
+          <li><b>Endenergie</b> ist, was bei Verbrauchern ankommt. <b>Primärenergie</b> enthält zusätzlich die Verluste in Kraftwerken und Raffinerien.</li>
+          <li>Die Energiebilanz rechnet in Petajoule; umgerechnet wird mit 3,6 Petajoule je Terawattstunde.</li>
+          <li>Der nötige Zubau ist die Lücke zum Ziel für 2030, verteilt auf die 49 Monate von Ende November 2026 bis Ende 2030.</li>
+          <li>Leistung von Wind und Sonne ist Bruttoleistung, die von Kohle und Gas Nettoleistung.</li>
+          <li>Studien von Verbänden und Unternehmen vertreten auch Interessen. Auftraggeber sind genannt, wo sie bekannt sind.</li>
+        </ul>
+      </div>
+      <ul id="source-list" class="source-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer"><p>Datenstand: Dezember 2026</p><p id="version">Version</p></footer>
+
+  <dialog id="install-dialog" lang="en" aria-labelledby="install-title">
+    <form method="dialog">
+      <header>
+        <h2 id="install-title">Energie-Kompass</h2>
+        <button class="button ghost icon-only" value="close" title="Close"><svg aria-hidden="true"><use href="#i-close"/></svg><span class="label">Close</span></button>
+      </header>
+      <h3>Version</h3>
+      <p>This is version <b data-version-current></b>.</p>
+      <p class="status-line" data-version-status data-state="checking"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></p>
+      <div class="row">
+        <button type="button" class="button small primary" data-update-now hidden>Update now</button>
+        <button type="button" class="button small" data-check-again>Check again</button>
+      </div>
+      <div data-install-section>
+        <h3>Install</h3>
+        <p>Installed, Energie-Kompass opens in its own window like any other app and works without an internet connection.</p>
+        <p><button type="button" class="button small primary" data-install-now hidden>Install now</button></p>
+        <p data-install-steps></p>
+      </div>
+      <p class="status-line" data-offline-status data-state="pending"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></p>
+      <div class="row end"><button class="button" value="close">Close</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

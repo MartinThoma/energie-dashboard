@@ -1,0 +1,54 @@
+# Design: Energie-Kompass
+
+## Architektur
+
+Folgt den PWA-Standards 1.0.0 ohne Abweichungen. Keine Bibliotheken, keine Build-Schritte.
+
+- `src/data.js`: alle Zahlen, abgeschrieben aus den Quellen in `SOURCES` (Herausgeber, Titel, Datum,
+  URL). Kommentare sagen, aus welcher Tabelle oder Abbildung ein Wert stammt. Eine Datenreihe hat
+  einen Stand; Reihen verschiedener Stände werden nicht in einem Diagramm gemischt.
+- `src/model.js`: rechnet ohne DOM (Umrechnung PJ → TWh, Gruppen, Anteile, Zubau-Tempo,
+  Mindestwerte über alle Szenarien) und liefert in `getFacts()` jede Zahl, die der Text nennt.
+- `src/charts.js`: kleine Diagrammbausteine aus HTML und SVG (gestapelte Balken, Säulen, Spannen,
+  Ziele, Blasenkarte), jeweils mit Tooltip, Tastaturbedienung und Tabellenansicht.
+- `src/main.js`: zeichnet die Abbildungen und verbindet Auswahlfelder, Teilen und Navigation.
+  Die Seite hat keine ungespeicherte Arbeit; `isBusy()` ist immer false.
+- `src/map-data.js` wird von `scripts/build-map.mjs` erzeugt (BKG VG5000, UTM 32N, 1 Einheit = 1 km).
+- Der Text steht statisch in `index.html`, damit er ohne JavaScript lesbar bleibt (Diagramme,
+  Tabellen und Quellenlinks brauchen JavaScript; ein `<noscript>`-Hinweis sagt das) und
+  Suchmaschinen ihn finden. Zahlen darin stehen in `<data data-fact>`, und ein Test vergleicht sie mit
+  `getFacts()`.
+
+## Bekannte Grenze
+
+Installations- und Versionsdialog kommen aus den generischen Dateien `src/install.js` und
+`src/update.js` der Standards und sind englisch (deshalb `lang="en"` am Dialog und am Knopf). Eine
+Übersetzung gehört in die Standards (eine Option für Texte), nicht in diese App.
+
+## Gestaltung
+
+- Tokens in `src/styles.css`: `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--grid`,
+  `--accent` (Petrol), jeweils hell und dunkel. Systemschrift, Zahlen in Tabellen mit Tabellenziffern.
+- Seitenaufbau: große Überschrift, die die Aussage ist; darunter kurzer Text und die Abbildung auf
+  einer weißen (dunkel: grauen) Fläche. „Heute“ und „Ausblick“ trennen eine dicke Linie.
+- Navigationsleiste klebt oben, markiert den gelesenen Abschnitt und scrollt auf dem Handy mit.
+- Berührflächen mindestens 44 px; keine seitliche Scrollleiste ab 320 px Breite (der Browsertest
+  prüft 320, 360 und 768 px).
+
+## Farben in Diagrammen
+
+- Eine Farbe gehört zu einer Sache und bleibt in allen Diagrammen gleich: Öl rot, Strom aqua, Gas
+  orange, Kohle violett, Erneuerbare grün, Fernwärme und Kernenergie magenta, Wind blau, Photovoltaik
+  gelb, Sonstiges grau. Die Klassen heißen `c-<schlüssel>`.
+- Jede Farbfolge, die nebeneinander steht, ist mit dem Farbsehschwäche-Prüfer der dataviz-Regeln
+  geprüft, hell gegen `#ffffff` und dunkel gegen `#17201f`. Wer eine Reihenfolge ändert, prüft neu.
+- Dunkel hat eigene Stufen derselben Farben, keine automatische Umkehrung.
+- Werte und Beschriftungen stehen in Textfarben, nie in der Serienfarbe; in Flächen steht
+  fast schwarze Schrift (weiß auf Violett und Grün im hellen Modus).
+- Zwischen Segmenten 2 px Abstand, Balken höchstens 24 px dick, Ecken am Datenende 4 px rund.
+
+## Bewegung
+
+Die Balken der Bausteine-Tabelle gleiten beim Szenariowechsel (250 ms), Knöpfe geben beim Drücken
+kurz nach, Meldungen blenden ein. Bei
+`prefers-reduced-motion` ist alle Bewegung aus.

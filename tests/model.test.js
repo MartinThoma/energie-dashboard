@@ -1,0 +1,116 @@
+// The numbers of the page: that the figures typed into data.js are complete and add up to the totals
+// their sources print, and that the text of index.html says what the data says.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import * as data from "../src/data.js";
+import { STATE_SHAPES } from "../src/map-data.js";
+import * as model from "../src/model.js";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const sum = (values) => values.reduce((total, value) => total + value, 0);
+const assertClose = (actual, expected, tolerance) =>
+  assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} is not within ${tolerance} of ${expected}`);
+
+for (const year of data.FINAL_ENERGY_YEARS) {
+  test(`final energy by sector and carrier adds up to the balance: ${year}`, () => {
+    const rows = model.getFinalEnergy(year);
+    assert.equal(rows.length, 4);
+    for (const row of rows) assertClose(sum(Object.values(row.parts)), row.total, 0.1);
+    const total = model.convertPjToTwh(data.FINAL_ENERGY_PJ.all.total[data.FINAL_ENERGY_YEARS.indexOf(year)]);
+    assertClose(sum(rows.map((row) => row.total)), total, 0.1);
+    assertClose(sum(Object.values(model.getFinalEnergyByCarrier(year))), total, 0.1);
+  });
+}
+
+for (const [sector, { total, ...purposes }] of Object.entries(data.ENERGY_USE_2024_PJ)) {
+  test(`energy use by purpose adds up to the final energy of the sector: ${sector}`, () => {
+    assertClose(sum(Object.values(purposes)), total, 0.2);
+    assertClose(total, data.FINAL_ENERGY_PJ[sector].total[data.FINAL_ENERGY_YEARS.indexOf(2024)], 0.1);
+  });
+}
+
+test("primary energy sources add up to the total", () => {
+  const { total, ...sources } = data.PRIMARY_ENERGY_2024_PJ;
+  assertClose(sum(Object.values(sources)), total, 0.2);
+});
+
+data.POWER_YEARS.forEach((year, index) => {
+  test(`power sources add up to the gross generation: ${year}`, () => {
+    const item = model.getPowerMix()[index];
+    assert.equal(item.label, String(year));
+    assertClose(sum(Object.values(item.parts)), data.POWER_GENERATION_TWH.total[index], 0.4);
+  });
+  test(`generation and exchange add up to the gross consumption: ${year}`, () => {
+    const { total, exchange, grossConsumption } = data.POWER_GENERATION_TWH;
+    assertClose(total[index] + exchange[index], grossConsumption[index], 0.2);
+  });
+});
+
+test("the voltage levels add up to the length of the power grid", () => {
+  assertClose(sum(data.GRID_LEVELS.map((level) => level.length)), data.GRID_FACTS.totalLength, 0.15);
+});
+
+data.SCENARIO_COLUMNS.forEach((column, index) => {
+  test(`power demand by sector adds up to the net demand: ${column}`, () => {
+    const { net, gross, ...sectors } = data.DEMAND_TWH;
+    assertClose(sum(Object.values(sectors).map((values) => values[index])), net[index], 0.3);
+    assert.ok(gross[index] > net[index]);
+  });
+});
+
+for (const [id, key, total, tolerance] of [
+  ["photovoltaics", "solar", data.CAPACITY_TOTALS_MW.solar, 1],
+  ["onshore-wind", "wind", data.CAPACITY_TOTALS_MW.wind, 1],
+  ["coal-and-gas", "fossil", data.FOSSIL_TOTAL_GW, 0.1],
+]) {
+  test(`the states add up to the installed capacity of Germany: ${id}`, () => {
+    assertClose(sum(data.STATES.map((state) => state[key])), total, tolerance);
+  });
+}
+
+test("every state has a shape on the map", () => {
+  assert.equal(data.STATES.length, 16);
+  assert.deepEqual(data.STATES.map((state) => state.name).sort(), Object.keys(STATE_SHAPES).sort());
+});
+
+for (const { id, values } of data.BUILDING_BLOCKS) {
+  test(`a building block has today's value and every scenario: ${id}`, () => {
+    assert.equal(values.length, data.SCENARIO_COLUMNS.length);
+    assert.ok(values.every((value) => value > 0));
+    assert.equal(model.getRobustMinimum(id), Math.min(...values.slice(4)));
+  });
+}
+
+for (const entry of model.getExpansion()) {
+  test(`the needed expansion reaches the 2030 target in the remaining months: ${entry.id}`, () => {
+    assert.equal(data.EXPANSION.find(({ id }) => id === entry.id).additionsMw.length, 12);
+    assertClose(entry.current + (entry.needed / 12) * data.MONTHS_TO_2030, entry.targets[0][1], 0.001);
+  });
+}
+
+for (const [id, source] of Object.entries(data.SOURCES)) {
+  test(`a source names publisher, title, date and address: ${id}`, () => {
+    assert.ok(source.publisher && source.title && source.asOf);
+    assert.equal(new URL(source.url).protocol, "https:");
+  });
+}
+
+test("source links in the text point to known sources", () => {
+  const keys = [...html.matchAll(/data-source="([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(keys.length > 5);
+  assert.deepEqual(keys.filter((key) => !data.SOURCES[key]), []);
+});
+
+const facts = model.getFacts();
+for (const [, key, text] of html.matchAll(/<data data-fact="([^"]+)">([^<]*)<\/data>/g)) {
+  test(`a number in the text equals the data: ${key}`, () => assert.equal(text, facts[key]));
+}
+
+for (const [id, value, digits, expected] of [
+  ["thousands-separator", 12345.6, 0, "12.346"],
+  ["four-digits", 2261.3, 0, "2.261"],
+  ["decimal-comma", 58.6, 1, "58,6"],
+]) {
+  test(`numbers are written the German way: ${id}`, () => assert.equal(model.formatNumber(value, digits), expected));
+}
