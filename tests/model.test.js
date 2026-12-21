@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as data from "../src/data.js";
+import { HEAT_PLAN_LINKS } from "../src/heat-plan-links.js";
 import { STATE_SHAPES } from "../src/map-data.js";
 import * as model from "../src/model.js";
 
@@ -152,6 +153,46 @@ test("the pace of a state is set against what it needs, the largest gap first", 
   assertClose(rows[0].needed, ((20.3 - 9.6756) * 12) / 133, 0.001);
   assert.equal(rows.find((row) => row.name === "Nordrhein-Westfalen").gap, 0);
   assert.equal(rows.find((row) => row.name === "Berlin").needed, 0);
+});
+
+test("the city search knows every large city and every town in Niederbayern once", () => {
+  const { large, largeFinished } = data.HEAT_PLAN_STATUS;
+  const { towns, public: publicPlans } = data.LOWER_BAVARIA_HEAT_PLANS;
+  assert.equal(HEAT_PLAN_LINKS.length, largeFinished + publicPlans);
+  assert.equal(HEAT_PLAN_LINKS.length + data.CITIES_WITHOUT_HEAT_PLAN.length, large + towns);
+  assert.equal(new Set([...HEAT_PLAN_LINKS, ...data.CITIES_WITHOUT_HEAT_PLAN].map(({ name }) => name)).size, large + towns);
+  assert.ok(data.CITIES_WITHOUT_HEAT_PLAN.every(({ status }) => status));
+});
+
+test("every link of the city search leads to the data room or, for a small town, to an encrypted page", () => {
+  for (const [i, { name, year, url }] of HEAT_PLAN_LINKS.entries()) {
+    assert.ok(year >= 2021 && year <= 2026, name);
+    if (i >= data.HEAT_PLAN_STATUS.largeFinished) assert.match(url, /^https:\/\/[^\s"<>]+$/, name);
+    else assert.match(url, /^https:\/\/datenraum-waermeplanung\.de\/public\/v1\/waermeplan\/\d{12}\/[0-9a-f-]{36}$/, name);
+  }
+});
+
+for (const [id, query, expected] of [
+  ["exact-name", "Köln", ["Köln"]],
+  ["beginning-in-lower-case", "wupp", ["Wuppertal"]],
+  ["umlaut-written-out", "Muenster", ["Münster"]],
+  ["umlaut-left-out", "munster", ["Münster"]],
+  ["decomposed-umlaut", "Mu\u0308nster", ["Münster"]],
+  ["words-with-a-gap", "frankfurt main", ["Frankfurt am Main"]],
+  ["hyphen-instead-of-space", "Bergisch-Glad", ["Bergisch Gladbach"]],
+  ["city-without-plan", "dortmund", ["Dortmund"]],
+  ["town-in-niederbayern", "vilshofen", ["Vilshofen an der Donau"]],
+  ["town-with-umlaut-written-out", "geiselhoering", ["Geiselhöring"]],
+  ["town-without-plan", "straubing", ["Straubing"]],
+  ["unknown-place", "Buxtehude", []],
+  ["only-spaces", "  ", []],
+]) {
+  test(`the city search finds the heat plan of a city by its name: ${id}`, () => assert.deepEqual(model.findHeatPlans(query).map((city) => city.name), expected));
+}
+
+test("the city search lists names that begin with the query first", () => {
+  const names = model.findHeatPlans("ha").map((city) => city.name);
+  assert.ok(names.indexOf("Halle (Saale)") < names.indexOf("Ludwigshafen am Rhein"), names.join());
 });
 
 for (const plan of data.HEAT_PLANS) {

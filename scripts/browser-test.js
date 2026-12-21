@@ -131,6 +131,18 @@ try {
   await page.click('#heat-plan-picker label:has([value="hamburg"])');
   assert.equal(await page.locator("#heat-plan-chart .bar-row").count(), 4);
   assert.match(await page.textContent("#heat-plan-summary"), /^Hamburg: .*2040 keine/);
+  await page.fill("#city-query", "koln");
+  assert.match(await page.getAttribute("#city-results a", "href"), /waermeplan\/053150000000\//);
+  await page.fill("#city-query", "Dortmund");
+  assert.match(await page.textContent("#city-results"), /noch in Arbeit/);
+  await page.fill("#city-query", "rottenburg");
+  assert.match(await page.textContent("#city-results a"), /Stand in Rottenburg an der Laaber/);
+  await page.fill("#city-query", "kelheim");
+  assert.match(await page.textContent("#city-results"), /Wärmeplan Kelheim.*Entwurf, PDF von 2026/);
+  await page.fill("#city-query", "Buxtehude");
+  assert.match(await page.textContent("#city-status"), /Keine Stadt mit „Buxtehude“/);
+  await page.fill("#city-query", "");
+  assert.equal(await page.locator("#city-results li").count(), 0);
   await page.click('#demand-picker label:has([value="C"])');
   assert.equal(await page.locator("#demand-chart .bar-row").count(), 3);
   assert.match(await page.textContent("#demand-chart .bars"), /C 2045/);

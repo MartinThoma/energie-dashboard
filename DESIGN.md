@@ -61,6 +61,10 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   Stromheizungen blau, Wärmenetze magenta, Andere grün. Blau statt Aqua für Strom, weil Aqua neben
   Magenta schlecht zu unterscheiden ist. Die Balken zeigen Anteile, damit Pläne mit sehr
   verschiedenen Energiemengen dieselbe Skala haben; die Energiemenge steht rechts am Balken.
+- Die Städtesuche zeigt Treffer beim Tippen als Liste mit Links statt als Vorschlagsliste (`datalist`):
+  Ein Tipp öffnet den Plan, und „Koeln“ oder „Koln“ findet Köln. Die Links stehen in
+  `src/heat-plan-links.js`, erzeugt aus `research/waermeplaene/staedte.json`; Städte ohne öffentlichen
+  Plan stehen mit ihrem Stand in `CITIES_WITHOUT_HEAT_PLAN` in `src/data.js`.
 - Jede Farbfolge, die nebeneinander steht, ist mit dem Farbsehschwäche-Prüfer der dataviz-Regeln
   geprüft, hell gegen `#ffffff` und dunkel gegen `#17201f`. Wer eine Reihenfolge ändert, prüft neu.
 - Dunkel hat eigene Stufen derselben Farben, keine automatische Umkehrung.

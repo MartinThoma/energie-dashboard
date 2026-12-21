@@ -1,0 +1,4933 @@
+[
+ {
+  "name": "Berlin",
+  "ars": "110000000000",
+  "land": "BE",
+  "einwohner": 3685265,
+  "planjahr": 2026,
+  "datei": "berlin-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/110000000000/ee6ecf0a-bdb5-4603-8b0f-69ec50cb867d",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "Tabelle 34",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 33800,
+    "2030": 30700,
+    "2035": 29700,
+    "2040": 28100,
+    "2045": 26800
+   },
+   "fossil": {
+    "heute": 65,
+    "2030": 50,
+    "2035": 32,
+    "2040": 14,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 30,
+    "2030": 36,
+    "2035": 41,
+    "2040": 49,
+    "2045": 54
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 13,
+    "2035": 25,
+    "2040": 34,
+    "2045": 43
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate im Zielszenario im Mittel 1,7% pro Jahr; das Szenario mit 2,0% wurde verworfen.",
+    "seite": 89
+   },
+   {
+    "thema": "netze",
+    "text": "Das Fernwärmenetz wächst heute um rund 20 km Leitung und 25.000 Wohneinheiten pro Jahr.",
+    "seite": 24
+   },
+   {
+    "thema": "geld",
+    "text": "Stromnetz Berlin will in fünf Jahren 2,9 Mrd. €, Berliner Energie und Wärme 3,3 Mrd. € investieren.",
+    "seite": 121
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Abwärme der Rechenzentren: 2025 über 400 GWh, bis 2030 rund 1.000 GWh pro Jahr mehr als 2023 erwartet.",
+    "seite": 55
+   }
+  ]
+ },
+ {
+  "name": "Hamburg",
+  "ars": "020000000000",
+  "land": "HH",
+  "einwohner": 1862565,
+  "planjahr": 2026,
+  "datei": "hamburg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/020000000000/336574f2-b033-49cf-b9fd-d4a6c23d3dfb",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "Abbildung 22",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 16818,
+    "2030": 16337,
+    "2035": 15867,
+    "2040": 15400
+   },
+   "fossil": {
+    "heute": 61,
+    "2030": 40,
+    "2035": 22,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 38,
+    "2030": 44,
+    "2035": 50,
+    "2040": 56
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 15,
+    "2035": 28,
+    "2040": 43
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "Für das Ziel 2040 müssen im Schnitt rund 15.000 Gebäude pro Jahr umgestellt werden; für 2045 wären es 11.250. Heute werden 8.000 bis 10.000 Heizungen pro Jahr getauscht.",
+    "seite": 34
+   },
+   {
+    "thema": "tempo",
+    "text": "Von den heute getauschten Heizungen sind nur etwa 1.500 Wärmepumpen und 500 Wärmenetzanschlüsse pro Jahr.",
+    "seite": 53
+   },
+   {
+    "thema": "tempo",
+    "text": "Nötig sind im Zielszenario 13.400 dezentrale Lösungen pro Jahr. Ein Szenario mit rund 230 km Netzausbau und 6.000 Anschlüssen pro Jahr hält der Plan für nicht machbar.",
+    "seite": 39
+   }
+  ]
+ },
+ {
+  "name": "München",
+  "ars": "091620000000",
+  "land": "BY",
+  "einwohner": 1505005,
+  "planjahr": 2024,
+  "datei": "muenchen-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091620000000/8b92fd20-f54d-4e2b-86d5-2bff9537e50c",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "17",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 10920,
+    "2030": 10620,
+    "2035": 9990,
+    "2040": 9330,
+    "2045": 8730
+   },
+   "fossil": {
+    "heute": 56,
+    "2030": 40,
+    "2035": 27,
+    "2040": 16,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 39,
+    "2030": 45,
+    "2035": 50,
+    "2040": 55,
+    "2045": 62
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 13,
+    "2035": 20,
+    "2040": 25,
+    "2045": 33
+   }
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Investitionen: rund 3,6 Mrd. € in Heizsysteme (S. 17), 14,2 Mrd. € in energetische Sanierung, jeweils ohne Förderung.",
+    "seite": 166
+   },
+   {
+    "thema": "strom",
+    "text": "Die Stadtwerke erwarten im Stromnetz Ausbaukosten von über 1 Mrd. € und mehr als 100 zusätzliche Vollzeitstellen bis 2050.",
+    "seite": 168
+   }
+  ]
+ },
+ {
+  "name": "Köln",
+  "ars": "053150000000",
+  "land": "NRW",
+  "einwohner": 1024621,
+  "planjahr": 2026,
+  "datei": "koeln-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/053150000000/ec34620f-45ae-47c4-9402-a16c58a90d15",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "89",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 9200,
+    "2030": 7820,
+    "2035": 6560,
+    "2040": 5340,
+    "2045": 4450
+   },
+   "fossil": {
+    "heute": 85,
+    "2030": 69,
+    "2035": 51,
+    "2040": 27,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 13,
+    "2030": 18,
+    "2035": 24,
+    "2040": 33,
+    "2045": 42
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 13,
+    "2035": 24,
+    "2040": 37,
+    "2045": 52
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "RheinEnergie erwartet, dass der Leistungsbedarf im Stromnetz auf das 2- bis 2,5-Fache steigt (Wärme, Verkehr, Speicher, Rechenzentren zusammen).",
+    "seite": 104
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 2 Mrd. € für Umbau und Ausbau der Energieinfrastruktur bis 2035, wenn die Bedingungen stimmen.",
+    "seite": 104
+   },
+   {
+    "thema": "tempo",
+    "text": "Im Schnitt müssen 5% der Gas- und Ölheizungen pro Jahr ersetzt werden.",
+    "seite": 96
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Klimaneutralität 2045 braucht laut Plan eine Sanierungsrate von 2,5% pro Jahr; Ausgangswert ist 1% (S. 79).",
+    "seite": 97
+   },
+   {
+    "thema": "abwaerme",
+    "text": "In Niehl baut RheinEnergie eine Großwärmepumpe mit 150 MW Wärmeleistung.",
+    "seite": 30
+   }
+  ]
+ },
+ {
+  "name": "Frankfurt am Main",
+  "ars": "064120000000",
+  "land": "HE",
+  "einwohner": 756021,
+  "planjahr": 2026,
+  "datei": "frankfurt-am-main-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/064120000000/a9d72cbf-c594-48c1-b0df-1d465babedd4",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "147",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 6540,
+    "2030": 6420,
+    "2035": 6260,
+    "2040": 6040,
+    "2045": 5690
+   },
+   "fossil": {
+    "heute": 70,
+    "2030": 55,
+    "2035": 36,
+    "2040": 22,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 30,
+    "2030": 31,
+    "2035": 34,
+    "2040": 37,
+    "2045": 40
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 9,
+    "2035": 20,
+    "2040": 27,
+    "2045": 36
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 600,
+   "bisMW": 600,
+   "jahr": 2045,
+   "seite": 62
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Lastspitze 2025: 860 MW, davon 280 MW Rechenzentren. Bis 2045 könnten Rechenzentren 1.000 bis 1.500 MW, Elektroautos 650 MW und Wärmepumpen 600 MW brauchen; die Anschlusskapazität müsste sich verdreifachen.",
+    "seite": 62
+   },
+   {
+    "thema": "strom",
+    "text": "Geplant sind ein 380-kV-Umspannwerk in Eschborn (bis 2031), neue Umspannwerke in Griesheim und Frankfurt-Ostend und eine neue 380-kV-Leitung.",
+    "seite": 62
+   },
+   {
+    "thema": "abwaerme",
+    "text": "951 GWh Abwärme pro Jahr aus bestehenden Rechenzentren, dazu rund 4.185 GWh aus dem Industriepark Höchst (S. 122, theoretisch).",
+    "seite": 113
+   },
+   {
+    "thema": "besonderes",
+    "text": "Maßgeblich ist Szenario 2 von dreien. Auch 2045 kommen noch 13% aus Biomethan.",
+    "seite": 147
+   }
+  ]
+ },
+ {
+  "name": "Düsseldorf",
+  "ars": "051110000000",
+  "land": "NRW",
+  "einwohner": 618685,
+  "planjahr": 2026,
+  "datei": "duesseldorf-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051110000000/53540e14-7816-46fe-adfb-0df5dec3a38f",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "107",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 8670,
+    "2030": 8230,
+    "2035": 7930,
+    "2040": 7650,
+    "2045": 7400
+   },
+   "fossil": {
+    "heute": 81,
+    "2030": 67,
+    "2035": 47,
+    "2040": 24,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 12,
+    "2030": 17,
+    "2035": 23,
+    "2040": 30,
+    "2045": 36
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 12,
+    "2035": 21,
+    "2040": 34,
+    "2045": 48
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate nur 1% pro Jahr (bundesweit 0,7%); das sind bis 2045 rund 26.000 von 134.000 Gebäuden und 520 GWh weniger Wärmebedarf.",
+    "seite": 88
+   },
+   {
+    "thema": "besonderes",
+    "text": "Die Stadt will schon 2035 klimaneutral sein, der Wärmeplan rechnet aber bis 2045.",
+    "seite": 3
+   }
+  ]
+ },
+ {
+  "name": "Stuttgart",
+  "ars": "081110000000",
+  "land": "BW",
+  "einwohner": 612663,
+  "planjahr": 2023,
+  "datei": "stuttgart-waermeplan-2023.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/081110000000/95a67e00-c340-4004-b36c-91e000a82d5e",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "97",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 6340,
+    "2030": 5300,
+    "2035": 4200
+   },
+   "fossil": {
+    "heute": 70,
+    "2030": 31,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 27,
+    "2030": 43,
+    "2035": 51
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 21,
+    "2035": 41
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "Pro Jahr nötig: 5.500 Heizungswechsel, 3.400 Wärmepumpen, 1.500 Anschlüsse ans Wärmenetz und 2.600 Sanierungen (gezählt in Flurstücken).",
+    "seite": 15
+   },
+   {
+    "thema": "netze",
+    "text": "Im Schnitt 27 km neue Trasse pro Jahr bis 2035, im Spitzenjahr 2031 sogar 50 km.",
+    "seite": 100
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 3,7% pro Jahr auf KfW-55-Niveau, das spart 33% Energie. Das ist ein Vielfaches des heutigen Tempos.",
+    "seite": 14
+   }
+  ]
+ },
+ {
+  "name": "Leipzig",
+  "ars": "147130000000",
+  "land": "SN",
+  "einwohner": 611850,
+  "planjahr": 2026,
+  "datei": "leipzig-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/147130000000/64951d45-55f0-46dd-9c0c-f906eaa31c1c",
+  "zieljahr": 2038,
+  "zeitreihe": {
+   "seite": "95",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 4800,
+    "2030": 4670,
+    "2035": 4520,
+    "2040": 4370,
+    "2045": 4170
+   },
+   "fossil": {
+    "heute": 70,
+    "2030": 44,
+    "2035": 25,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 29,
+    "2030": 34,
+    "2035": 42,
+    "2040": 47,
+    "2045": 49
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 14,
+    "2035": 23,
+    "2040": 30,
+    "2045": 35
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Spitzenlast im Stromnetz: von rund 365 MW (2023) auf rund 1.110 MW (2033) und 1.400 MW (2045), abgelesen aus dem Diagramm; darin auch Elektroautos und Großverbraucher.",
+    "seite": 100
+   },
+   {
+    "thema": "strom",
+    "text": "Mindestens sieben neue Umspannwerke und hunderte Ortsnetzstationen nötig. Die Reserven im Netz sind laut Plan schon heute weitgehend ausgeschöpft.",
+    "seite": 101
+   },
+   {
+    "thema": "geld",
+    "text": "Leipziger Stadtwerke: rund 3 Mrd. € für Wärme und Netze, über 1 Mrd. € für Ökostrom bis 2038. Eigentümer: 8 bis 25 Mrd. € für Sanierung.",
+    "seite": 97
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 1,5% pro Jahr; 87% der Menschen wohnen zur Miete (S. 99).",
+    "seite": 100
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Ab 2028 soll eine Leitung mehrere hundert GWh Abwärme pro Jahr aus dem Chemiepark Leuna bringen.",
+    "seite": 98
+   },
+   {
+    "thema": "besonderes",
+    "text": "Die Stadt will 2038 klimaneutral sein; restliche Kessel laufen dann mit Biomethan oder synthetischem Gas, dessen Verfügbarkeit offen ist (S. 97).",
+    "seite": 95
+   }
+  ]
+ },
+ {
+  "name": "Bremen",
+  "ars": "040110000000",
+  "land": "HB",
+  "einwohner": 586271,
+  "planjahr": 2026,
+  "datei": "bremen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/040110000000/173f803d-39c5-47d2-bbdb-e1a660060a05",
+  "zieljahr": 2038,
+  "zeitreihe": {
+   "seite": "188-189",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 7005,
+    "2030": 5646,
+    "2035": 4886,
+    "2038": 4301
+   },
+   "fossil": {
+    "heute": 80,
+    "2030": 60,
+    "2035": 41,
+    "2038": 0
+   },
+   "waermenetze": {
+    "heute": 15,
+    "2030": 27,
+    "2035": 38,
+    "2038": 47
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 5,
+    "2035": 9,
+    "2038": 14
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 239,
+   "bisMW": 354,
+   "jahr": 2038,
+   "seite": 186
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Jahreshöchstlast steigt durch Wärme von 732 MW (2023) auf 971 MW (+33%, Szenario 1) oder 1.086 MW (+48%, Szenario 2) im Jahr 2038, ohne Speicher und Gleichzeitigkeit gerechnet.",
+    "seite": 186
+   },
+   {
+    "thema": "geld",
+    "text": "Investitionskosten zusammen 18,9 Mrd. €.",
+    "seite": 11
+   },
+   {
+    "thema": "netze",
+    "text": "Gebäude am Wärmenetz: 7.817 auf 23.456 (7% auf 20%) in Szenario 2. Der Netzausbau müsste von 10 auf 16 km pro Jahr steigen (S. 198).",
+    "seite": 189
+   },
+   {
+    "thema": "besonderes",
+    "text": "Zwei gleichrangige Szenarien; die Zeitreihe oben ist Szenario 2. In Szenario 1 haben 2038 noch 33% der Gebäude einen Gasanschluss.",
+    "seite": 188
+   },
+   {
+    "thema": "besonderes",
+    "text": "2038 sind 1.120 GWh (26%) „synthetische Gase/Elektrifizierung“, vor allem für die Industrie.",
+    "seite": 189
+   }
+  ]
+ },
+ {
+  "name": "Essen",
+  "ars": "051130000000",
+  "land": "NRW",
+  "einwohner": 574682,
+  "planjahr": 2025,
+  "datei": "essen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051130000000/38e333e7-1533-4d27-9530-bee42ae9cff3",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "75",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 5622,
+    "2045": 3380
+   },
+   "fossil": {
+    "heute": 78,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 17,
+    "2045": 56
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2045": 27
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 270,
+   "bisMW": 450,
+   "jahr": 2045,
+   "seite": 79
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "+270 bis +450 MW Spitzenlast durch Wärme, örtlich das Zwei- bis Dreifache von heute. Der Netzbetreiber sieht trotzdem viele Lastreserven.",
+    "seite": 79
+   },
+   {
+    "thema": "netze",
+    "text": "332 km neue Fernwärmetrassen (+70%).",
+    "seite": 80
+   }
+  ]
+ },
+ {
+  "name": "Dresden",
+  "ars": "146120000000",
+  "land": "SN",
+  "einwohner": 564904,
+  "planjahr": 2026,
+  "datei": "dresden-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/146120000000/d865ddc2-e60b-44a6-8560-3cb734e2dd0d",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "132",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 4693,
+    "2030": 4250,
+    "2035": 4154,
+    "2040": 4104,
+    "2045": 4090
+   },
+   "fossil": {
+    "heute": 51,
+    "2030": 38,
+    "2035": 18,
+    "2040": 4,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 46,
+    "2030": 45,
+    "2035": 54,
+    "2040": 65,
+    "2045": 67
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 13,
+    "2035": 20,
+    "2040": 23,
+    "2045": 26
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 195,
+   "bisMW": 195,
+   "jahr": 2045,
+   "seite": 32
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "+195 MW Spitzenlast durch Wärme in der Niederspannung bis 2045, mit Gleichzeitigkeitsfaktor 0,7. Höchstlast heute: 435 MW (S. 55).",
+    "seite": 32
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 5 Mrd. € insgesamt: 2,26 Mrd. € für neue Heizungen, 1,77 Mrd. € für Fernwärme, 0,69 Mrd. € für Effizienz. Für das Stromnetz 0,33 Mrd. € (S. 141).",
+    "seite": 13
+   },
+   {
+    "thema": "netze",
+    "text": "Netzanschlüsse steigen auf etwa 22.000; Fernwärme deckt dann 63% der Nutzwärme.",
+    "seite": 119
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate nur 0,2%, dafür werden 5,3% der Heizungen pro Jahr gewechselt.",
+    "seite": 114
+   }
+  ]
+ },
+ {
+  "name": "Nürnberg",
+  "ars": "095640000000",
+  "land": "BY",
+  "einwohner": 529508,
+  "planjahr": 2025,
+  "datei": "nuernberg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095640000000/c0cb5553-1d26-4ef2-9c08-6237ea1b665e",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "128",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 5958,
+    "2030": 5186,
+    "2035": 4631,
+    "2040": 4121,
+    "2045": 3589
+   },
+   "fossil": {
+    "heute": 72,
+    "2030": 60,
+    "2035": 44,
+    "2040": 24,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 20,
+    "2030": 26,
+    "2035": 34,
+    "2040": 43,
+    "2045": 50
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 9,
+    "2035": 16,
+    "2040": 25,
+    "2045": 38
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Drei Effizienzszenarien mit 0,99%, 1,87% und 2,41% Sanierungsrate pro Jahr.",
+    "seite": 56
+   },
+   {
+    "thema": "geld",
+    "text": "Altholzkraftwerk für die Fernwärme: rund 110 Mio. €.",
+    "seite": 160
+   }
+  ]
+ },
+ {
+  "name": "Hannover",
+  "ars": "032410001001",
+  "land": "NI",
+  "einwohner": 522131,
+  "planjahr": 2024,
+  "datei": "hannover-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/032410001001/a51270cd-22df-4161-b617-8e251d3c23e0",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "21",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 5346,
+    "2045": 3200
+   },
+   "fossil": {
+    "heute": 72,
+    "2030": 43,
+    "2035": 20,
+    "2040": 9,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 28,
+    "2030": 46,
+    "2035": 62,
+    "2040": 64,
+    "2045": 65
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 11,
+    "2035": 19,
+    "2040": 27,
+    "2045": 34
+   }
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "enercity investiert über 750 Mio. € in den Umbau der Fernwärme.",
+    "seite": 76
+   },
+   {
+    "thema": "netze",
+    "text": "Der Anteil der Wärmenetze steigt von 28% auf 65%; der größte Teil des Zuwachses fällt in die Zeit bis 2035.",
+    "seite": 21
+   }
+  ]
+ },
+ {
+  "name": "Duisburg",
+  "ars": "051120000000",
+  "land": "NRW",
+  "einwohner": 502270,
+  "planjahr": 2026,
+  "datei": "duisburg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051120000000/709f4712-a789-4707-a3e9-860b0f62d4b5",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "128",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 4030,
+    "2030": 3310,
+    "2035": 2860,
+    "2040": 2460,
+    "2045": 2000
+   },
+   "fossil": {
+    "heute": 74,
+    "2030": 56,
+    "2035": 42,
+    "2040": 25,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 21,
+    "2030": 34,
+    "2035": 43,
+    "2040": 56,
+    "2045": 71
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 3,
+    "2035": 5,
+    "2040": 8,
+    "2045": 15
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 186,
+   "bisMW": 186,
+   "jahr": 2045,
+   "seite": 133
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Zusätzliche Lastspitzen bis 2045: Wärmepumpen bis +186 MW, Ladesäulen bis +113 MW, Einspeisung aus Photovoltaik bis 518 MW.",
+    "seite": 133
+   },
+   {
+    "thema": "tempo",
+    "text": "Hausanschlüsse ans Fernwärmenetz: von rund 150 auf rund 350 pro Jahr.",
+    "seite": 145
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 350 Mio. € für die Umstellung der Fernwärmeerzeugung, darin 75 Mio. € für eine Flusswärmepumpe.",
+    "seite": 142
+   }
+  ]
+ },
+ {
+  "name": "Bochum",
+  "ars": "059110000000",
+  "land": "NRW",
+  "einwohner": 358676,
+  "planjahr": 2026,
+  "datei": "bochum-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/059110000000/d4dbbca6-21bb-4d86-8fa0-039b1f8c9ded",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "104",
+   "bilanz": "unklar",
+   "gesamtGWh": {
+    "heute": 2820,
+    "2030": 2650,
+    "2035": 2520,
+    "2040": 2340,
+    "2045": 2220
+   },
+   "fossil": {
+    "heute": 81,
+    "2030": 58,
+    "2035": 35,
+    "2040": 19,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 18,
+    "2030": 25,
+    "2035": 28,
+    "2040": 33,
+    "2045": 37
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 17,
+    "2035": 38,
+    "2040": 48,
+    "2045": 63
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate steigt von 0,8% (2026) auf 1,5% (2035).",
+    "seite": 80
+   },
+   {
+    "thema": "strom",
+    "text": "Das Stromnetz stößt laut Plan zunehmend an seine Kapazitätsgrenzen.",
+    "seite": 149
+   },
+   {
+    "thema": "besonderes",
+    "text": "Industrie (360 GWh) ist nicht enthalten. Der Plan nennt statt Wärmepumpen „dezentrale Versorgung“.",
+    "seite": 104
+   }
+  ]
+ },
+ {
+  "name": "Wuppertal",
+  "ars": "051240000000",
+  "land": "NRW",
+  "einwohner": 358193,
+  "planjahr": 2026,
+  "datei": "wuppertal-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051240000000/526acd7b-901b-4d4a-b776-281b6bb3779f",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "105",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 3570,
+    "2030": 2850,
+    "2035": 2370,
+    "2040": 1930,
+    "2045": 1476
+   },
+   "fossil": {
+    "heute": 82,
+    "2030": 66,
+    "2035": 51,
+    "2040": 31,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 14,
+    "2030": 24,
+    "2035": 32,
+    "2040": 42,
+    "2045": 57
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 6,
+    "2035": 11,
+    "2040": 19,
+    "2045": 33
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "73% der Gebäude heizen 2045 mit Luft- oder Erdwärmepumpen; sie brauchen 483 GWh Strom.",
+    "seite": 105
+   },
+   {
+    "thema": "netze",
+    "text": "Wärmenetze: 484 auf 840 GWh.",
+    "seite": 105
+   }
+  ]
+ },
+ {
+  "name": "Bielefeld",
+  "ars": "057110000000",
+  "land": "NRW",
+  "einwohner": 331605,
+  "planjahr": 2025,
+  "datei": "bielefeld-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/057110000000/beefa792-78db-4f48-9963-b95f7376493d",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "55",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 3290,
+    "2030": 2350,
+    "2040": 1500
+   },
+   "fossil": {
+    "heute": 80,
+    "2030": 54,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 16,
+    "2030": 35,
+    "2040": 75
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 7,
+    "2040": 17
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "Rund 3.000 neue Wärmepumpen pro Jahr nötig.",
+    "seite": 53
+   },
+   {
+    "thema": "tempo",
+    "text": "Hausanschlüsse ans Wärmenetz: von rund 50 auf rund 350 pro Jahr.",
+    "seite": 77
+   },
+   {
+    "thema": "strom",
+    "text": "Erneuerung des Niederspannungsnetzes soll sich versechsfachen, von 5 auf 30 km pro Jahr.",
+    "seite": 84
+   }
+  ]
+ },
+ {
+  "name": "Bonn",
+  "ars": "053140000000",
+  "land": "NRW",
+  "einwohner": 323336,
+  "planjahr": 2025,
+  "datei": "bonn-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/053140000000/cf2f1381-fecc-47b9-8db2-94a7edb0d001",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "195",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 3423,
+    "2030": 3130,
+    "2035": 2877,
+    "2040": 2695,
+    "2045": 2468
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 64,
+    "2035": 43,
+    "2040": 25,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 12,
+    "2030": 19,
+    "2035": 25,
+    "2040": 31,
+    "2045": 40
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 15,
+    "2035": 30,
+    "2040": 42,
+    "2045": 60
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Strom für Wärme: 38 auf 399 GWh pro Jahr. Der Ausbau des Stromnetzes „wird notwendig sein“.",
+    "seite": 196
+   },
+   {
+    "thema": "tempo",
+    "text": "Nötig sind mindestens 1.000 neue Gebäude am Wärmenetz pro Jahr (Ziel 2045); bisher waren es etwa 20.",
+    "seite": 264
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 1,5% pro Jahr für 2045; für das Ziel 2035 wären es 2,8%.",
+    "seite": 5
+   }
+  ]
+ },
+ {
+  "name": "Mannheim",
+  "ars": "082220000000",
+  "land": "BW",
+  "einwohner": 318035,
+  "planjahr": 2024,
+  "datei": "mannheim-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/082220000000/0dc0aa38-3a3c-4f23-b51a-6ee720e2854a",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "87",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 3560,
+    "2030": 2600,
+    "2040": 1708
+   },
+   "fossil": {
+    "heute": 50,
+    "2030": 22,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 47,
+    "2030": 68,
+    "2040": 81
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 4,
+    "2040": 6
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Wärmenetze liefern schon heute 47%, 2040 sollen es 81% sein.",
+    "seite": 87
+   }
+  ]
+ },
+ {
+  "name": "Karlsruhe",
+  "ars": "082120000000",
+  "land": "BW",
+  "einwohner": 309050,
+  "planjahr": 2023,
+  "datei": "karlsruhe-waermeplan-2023.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/082120000000/c1cbead8-14a9-4044-b68e-a47e94060138",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "109",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 3180,
+    "2030": 2620,
+    "2040": 2080
+   },
+   "fossil": {
+    "heute": 72,
+    "2030": 44,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 26,
+    "2030": 40,
+    "2040": 58
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 16,
+    "2040": 42
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Der Plan nennt sein Szenario für 2040 selbst „ambitioniert und theoretisch“: 4,8% Sanierungsrate und jedes Jahr 4,8% der Heizungen auf Wärmepumpen.",
+    "seite": 108
+   },
+   {
+    "thema": "strom",
+    "text": "Wärmepumpen allein bräuchten rund 800 GWh Strom zusätzlich.",
+    "seite": 84
+   }
+  ]
+ },
+ {
+  "name": "Münster",
+  "ars": "055150000000",
+  "land": "NRW",
+  "einwohner": 308258,
+  "planjahr": 2026,
+  "datei": "muenster-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/055150000000/39786cb0-7f46-48ca-9dfe-66d415d3b3d6",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "211",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 2740,
+    "2030": 2190,
+    "2035": 1820,
+    "2040": 1590,
+    "2045": 1330
+   },
+   "fossil": {
+    "heute": 76,
+    "2030": 57,
+    "2035": 45,
+    "2040": 25,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 20,
+    "2030": 25,
+    "2035": 30,
+    "2040": 36,
+    "2045": 46
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 9,
+    "2035": 18,
+    "2040": 28,
+    "2045": 41
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "Pro Jahr über 2.000 Gebäude auf dezentrale Heizungen und 120 bis 170 auf Fernwärme umstellen; heute sind es rund 1.000 neue Zentralheizungen pro Jahr. Zusammen 48.000 Gebäude bis 2045.",
+    "seite": 143
+   },
+   {
+    "thema": "strom",
+    "text": "Dezentrale Wärmepumpen brauchen 2045 rund 555 GWh Strom.",
+    "seite": 224
+   },
+   {
+    "thema": "geld",
+    "text": "Sanierung kostet 1,73 Mrd. €, das sind 46% der Investitionen, trägt aber nur rund 24% zum Ziel bei.",
+    "seite": 215
+   }
+  ]
+ },
+ {
+  "name": "Augsburg",
+  "ars": "097610000000",
+  "land": "BY",
+  "einwohner": 301105,
+  "planjahr": 2026,
+  "datei": "augsburg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097610000000/d6dcb110-b3a7-42ed-970b-4dbbf7fd5dae",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "104",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "2030": 1505,
+    "2035": 1306,
+    "2040": 1150,
+    "2045": 992
+   },
+   "fossil": {
+    "2030": 51,
+    "2035": 19,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "2030": 15,
+    "2035": 24,
+    "2040": 33,
+    "2045": 42
+   },
+   "waermepumpen": {
+    "2030": 19,
+    "2035": 45,
+    "2040": 58,
+    "2045": 52
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "2.200 Heizungen pro Jahr austauschen (6,7%).",
+    "seite": 81
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate steigt von 1,8% auf bis zu 2,6% ab 2036.",
+    "seite": 55
+   }
+  ]
+ },
+ {
+  "name": "Wiesbaden",
+  "ars": "064140000000",
+  "land": "HE",
+  "einwohner": 288850,
+  "planjahr": 2026,
+  "datei": "wiesbaden-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/064140000000/a5e8f752-7686-481f-a7b9-fd1bbe287fef",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "97",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "2030": 2789,
+    "2035": 2676,
+    "2040": 2533,
+    "2045": 2385
+   },
+   "fossil": {
+    "2030": 76,
+    "2035": 60,
+    "2040": 40,
+    "2045": 17
+   },
+   "waermenetze": {
+    "2030": 16,
+    "2035": 20,
+    "2040": 24,
+    "2045": 27
+   },
+   "waermepumpen": {
+    "2030": 7,
+    "2035": 19,
+    "2040": 35,
+    "2045": 56
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "2045 sind in der Tabelle noch 17% Gas; ob es klimaneutral ist, steht dort nicht.",
+    "seite": 97
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Die Sanierungsrate liegt heute unter 0,7% pro Jahr.",
+    "seite": 88
+   }
+  ]
+ },
+ {
+  "name": "Gelsenkirchen",
+  "ars": "055130000000",
+  "land": "NRW",
+  "einwohner": 267930,
+  "planjahr": 2026,
+  "datei": "gelsenkirchen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/055130000000/3e13a4e6-f18a-4b09-b71f-e4dcd192c3a6",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "77",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 1649,
+    "2045": 1445
+   },
+   "fossil": {
+    "2045": 0
+   },
+   "waermenetze": {
+    "2045": 39
+   },
+   "waermepumpen": {
+    "2045": 60
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Die Tabelle für 2045 enthält noch 11.880 GWh Heizöl für die Industrie. Die Anteile oben gelten ohne Industrie.",
+    "seite": 77
+   },
+   {
+    "thema": "netze",
+    "text": "Beide Fernwärmenetze sollen um je rund 2 km pro Jahr wachsen.",
+    "seite": 81
+   }
+  ]
+ },
+ {
+  "name": "Mönchengladbach",
+  "ars": "051160000000",
+  "land": "NRW",
+  "einwohner": 267213,
+  "planjahr": 2024,
+  "datei": "moenchengladbach-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051160000000/7cbe60b6-cdbc-4ace-9a0d-5ff1c3110ae0",
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Das Dokument ist ein „Energiekonzept“ (2024) für die ganze Energie, kein Wärmeplan nach Wärmeplanungsgesetz. Keine Zeitreihe nur für Wärme.",
+    "seite": 175
+   },
+   {
+    "thema": "strom",
+    "text": "Stromverbrauch der Stadt: 889 GWh (2020) auf 2.150 GWh (2045).",
+    "seite": 178
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 2,8% pro Jahr angenommen.",
+    "seite": 175
+   }
+  ]
+ },
+ {
+  "name": "Aachen",
+  "ars": "053340002002",
+  "land": "NRW",
+  "einwohner": 262670,
+  "planjahr": 2025,
+  "datei": "aachen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/053340002002/571396f1-6ae2-49dd-9296-b902f7148753",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "142",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 2400,
+    "2030": 2175,
+    "2035": 2060,
+    "2040": 1970,
+    "2045": 1880
+   },
+   "fossil": {
+    "heute": 77,
+    "2030": 54,
+    "2035": 36,
+    "2040": 15,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 14,
+    "2030": 23,
+    "2035": 31,
+    "2040": 36,
+    "2045": 41
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 19,
+    "2035": 27,
+    "2040": 36,
+    "2045": 46
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 230,
+   "bisMW": 230,
+   "jahr": 2045,
+   "seite": 136
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "+320 GWh Strom und +230 MW Netzlast durch dezentrale Wärmepumpen bis 2045.",
+    "seite": 136
+   },
+   {
+    "thema": "tempo",
+    "text": "Neue Fernwärmeleitungen: von 1,5 auf 4,5 km pro Jahr, laut Plan „sehr ambitioniert“. Dazu 2.000 Gebäude pro Jahr umstellen (S. 138).",
+    "seite": 122
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 4,04 Mrd. € Investitionen, davon gehen 450 Mio. € für nicht mehr nötige Kessel ab.",
+    "seite": 146
+   },
+   {
+    "thema": "besonderes",
+    "text": "Die Fassung im Datenraum ist ein Entwurf vom 4.11.2025.",
+    "seite": 1
+   }
+  ]
+ },
+ {
+  "name": "Braunschweig",
+  "ars": "031010000000",
+  "land": "NI",
+  "einwohner": 252962,
+  "planjahr": 2026,
+  "datei": "braunschweig-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/031010000000/0a6c384a-3e1a-4662-abc1-b5ef0cf0f33c",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "44",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 2665,
+    "2030": 2400,
+    "2040": 2105
+   },
+   "fossil": {
+    "heute": 69,
+    "2030": 39,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 29,
+    "2030": 38,
+    "2040": 50
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 18,
+    "2040": 41
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Wärmenetze steigen von 29% auf 50% bis 2040.",
+    "seite": 44
+   }
+  ]
+ },
+ {
+  "name": "Kiel",
+  "ars": "010020000000",
+  "land": "SH",
+  "einwohner": 252668,
+  "planjahr": 2024,
+  "datei": "kiel-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/010020000000/5f9fe7a3-e4fd-4b09-bf6a-efb45577d4d2",
+  "zieljahr": 2040,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Heute: 42% Fernwärme, 1% Nahwärme, 34% Gas, 19% Heizöl, 4% feste Biomasse von rund 2.400 GWh Wärmebedarf.",
+    "seite": 3
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Bis 2040 sinkt der Wärmebedarf um 18%. Eine Sanierungsrate von 2% bei Wohngebäuden hält die Stadt für nicht realistisch und rechnet mit 1,2%.",
+    "seite": 3
+   },
+   {
+    "thema": "besonderes",
+    "text": "Im Datenraum liegt nur die Ratsvorlage mit Anhängen, keine Zeitreihe bis 2040.",
+    "seite": 1
+   }
+  ]
+ },
+ {
+  "name": "Chemnitz",
+  "ars": "145110000000",
+  "land": "SN",
+  "einwohner": 245618,
+  "planjahr": 2026,
+  "datei": "chemnitz-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/145110000000/8dd7974f-7cde-4660-9446-67c89f3dbe9b",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "83",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 2335,
+    "2030": 2270,
+    "2035": 2220,
+    "2040": 2140
+   },
+   "fossil": {
+    "heute": 58,
+    "2030": 46,
+    "2035": 38,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 33,
+    "2030": 41,
+    "2035": 47,
+    "2040": 61
+   },
+   "waermepumpen": {
+    "heute": 8,
+    "2030": 11,
+    "2035": 13,
+    "2040": 18
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Wärmenetze steigen von 33% auf 61% bis 2040.",
+    "seite": 83
+   }
+  ]
+ },
+ {
+  "name": "Magdeburg",
+  "ars": "150030000000",
+  "land": "ST",
+  "einwohner": 244329,
+  "planjahr": 2025,
+  "datei": "magdeburg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/150030000000/fb1453ce-6410-40ac-a9c0-77323ec5b303",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "57",
+   "bilanz": "waerme",
+   "gesamtGWh": {},
+   "fossil": {
+    "heute": 74,
+    "2030": 52,
+    "2035": 38,
+    "2040": 19,
+    "2045": 1
+   },
+   "waermenetze": {
+    "heute": 23,
+    "2030": 36,
+    "2035": 45,
+    "2040": 53,
+    "2045": 60
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 10,
+    "2035": 17,
+    "2040": 27,
+    "2045": 38
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Wärmenetze steigen von 23% auf 60% bis 2045.",
+    "seite": 57
+   }
+  ]
+ },
+ {
+  "name": "Freiburg im Breisgau",
+  "ars": "083110000000",
+  "land": "BW",
+  "einwohner": 237460,
+  "planjahr": 2021,
+  "datei": "freiburg-im-breisgau-waermeplan-2021.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/083110000000/c47d317f-67ae-42c6-9bf8-d2dced3a7ce4",
+  "zieljahr": 2050,
+  "zeitreihe": {
+   "seite": "63",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1890,
+    "2030": 1600
+   },
+   "fossil": {
+    "heute": 72,
+    "2030": 48
+   },
+   "waermenetze": {
+    "heute": 22,
+    "2030": 32
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 9
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "„Masterplan Wärme“ von 2021: Der Ausstieg aus Gas und Öl ist erst für 2050 vorgesehen (Wärmenetze 51%, Wärmepumpen 27%).",
+    "seite": 63
+   }
+  ]
+ },
+ {
+  "name": "Krefeld",
+  "ars": "051140000000",
+  "land": "NRW",
+  "einwohner": 231406,
+  "planjahr": 2026,
+  "datei": "krefeld-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051140000000/550fbf72-65b7-4ac2-9af5-f34939000c47",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "90",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 3110,
+    "2030": 2300,
+    "2035": 1960,
+    "2040": 1520,
+    "2045": 1000
+   },
+   "fossil": {
+    "heute": 90,
+    "2030": 77,
+    "2035": 69,
+    "2040": 49,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 9,
+    "2030": 14,
+    "2035": 17,
+    "2040": 24,
+    "2045": 40
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 8,
+    "2035": 12,
+    "2040": 20,
+    "2045": 55
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 300,
+   "bisMW": 400,
+   "jahr": 2045,
+   "seite": 87
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "44.000 Wärmepumpen brauchen 300 bis 400 MW elektrische Leistung. Der Netzbetreiber sieht das Netz dafür gerüstet.",
+    "seite": 87
+   },
+   {
+    "thema": "besonderes",
+    "text": "2040 sind noch 49% fossil; der Rest soll in fünf Jahren wegfallen.",
+    "seite": 90
+   }
+  ]
+ },
+ {
+  "name": "Halle (Saale)",
+  "ars": "150020000000",
+  "land": "ST",
+  "einwohner": 226767,
+  "planjahr": 2025,
+  "datei": "halle-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/150020000000/4e3dcda3-3746-4c43-82c1-34af050d1fd7",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "46",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 1695,
+    "2030": 1640,
+    "2035": 1565,
+    "2040": 1485,
+    "2045": 1405
+   },
+   "fossil": {
+    "heute": 61,
+    "2030": 47,
+    "2035": 29,
+    "2040": 9,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 38,
+    "2030": 43,
+    "2035": 47,
+    "2040": 55,
+    "2045": 55
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 7,
+    "2035": 18,
+    "2040": 28,
+    "2045": 36
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Wärmenetze steigen von 38% auf 55%.",
+    "seite": 46
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate steigt von 1,2% auf 2% im Jahr 2045.",
+    "seite": 33
+   }
+  ]
+ },
+ {
+  "name": "Mainz",
+  "ars": "073150000000",
+  "land": "RLP",
+  "einwohner": 224684,
+  "planjahr": 2026,
+  "datei": "mainz-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/073150000000/c47b20ef-0f98-4e4c-b9ec-a599bc1ef826",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "136",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 2670,
+    "2030": 2540,
+    "2035": 2440,
+    "2040": 2350
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 53,
+    "2035": 14,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 15,
+    "2030": 17,
+    "2035": 31,
+    "2040": 50
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 31,
+    "2035": 55,
+    "2040": 50
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 2% pro Jahr.",
+    "seite": 134
+   }
+  ]
+ },
+ {
+  "name": "Erfurt",
+  "ars": "160510000000",
+  "land": "TH",
+  "einwohner": 218793,
+  "planjahr": 2026,
+  "datei": "erfurt-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/160510000000/e021e1eb-c1a9-4237-80ed-45049aabfeff",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "179",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1833,
+    "2030": 1748,
+    "2035": 1664,
+    "2040": 1611,
+    "2045": 1557
+   },
+   "fossil": {
+    "heute": 65,
+    "2030": 53,
+    "2035": 36,
+    "2040": 18,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 29,
+    "2030": 34,
+    "2035": 38,
+    "2040": 42,
+    "2045": 47
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 2,
+    "2035": 2,
+    "2040": 3,
+    "2045": 4
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "2045 sind 568 GWh (36%) „unbekannt“: Für die Prüfgebiete steht die Technik noch nicht fest. Deshalb ist der Anteil der Wärmepumpen oben zu klein.",
+    "seite": 179
+   },
+   {
+    "thema": "strom",
+    "text": "In einigen Ortsteilen gibt es schon heute Engpässe im Stromnetz.",
+    "seite": 121
+   }
+  ]
+ },
+ {
+  "name": "Lübeck",
+  "ars": "010030000000",
+  "land": "SH",
+  "einwohner": 216889,
+  "planjahr": 2024,
+  "datei": "luebeck-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/010030000000/780ad32d-26d8-4ad5-8724-a1e040029988",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "83,84",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 2527,
+    "2030": 1998,
+    "2040": 1647
+   },
+   "fossil": {
+    "heute": 78,
+    "2030": 38,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 11,
+    "2030": 40,
+    "2040": 67
+   },
+   "waermepumpen": {
+    "heute": 8,
+    "2030": 14,
+    "2040": 18
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierung soll die Wärmeabnahme bis 2040 um rund 35% senken.",
+    "seite": 70
+   },
+   {
+    "thema": "strom",
+    "text": "Den Ausbau des Stromnetzes klammert der Plan ausdrücklich aus.",
+    "seite": 45
+   }
+  ]
+ },
+ {
+  "name": "Oberhausen",
+  "ars": "051190000000",
+  "land": "NRW",
+  "einwohner": 213646,
+  "planjahr": 2026,
+  "datei": "oberhausen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051190000000/81d0f7da-79b9-4cc3-917a-c9cb3ccdcaca",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Anteil der Wärmenetze an der Nutzwärme: 26% (2030), 28% (2035), 30% (2040), 33% (2045). Nur auf Raumwärme bezogen 55% im Jahr 2045.",
+    "seite": 87
+   },
+   {
+    "thema": "netze",
+    "text": "1.800 Gebäude sollen neu ans Netz. Gebäude am Gasnetz: 23.218 (2030) auf 6 (2045, S. 87).",
+    "seite": 88
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Tiefe Geothermie soll 2045 26% der Fernwärme liefern.",
+    "seite": 89
+   },
+   {
+    "thema": "besonderes",
+    "text": "Wasserstoff und seine Derivate: 616 GWh im Jahr 2045, fast alles für einen Industriepark.",
+    "seite": 87
+   }
+  ]
+ },
+ {
+  "name": "Rostock",
+  "ars": "130030000000",
+  "land": "MV",
+  "einwohner": 205307,
+  "planjahr": 2022,
+  "datei": "rostock-waermeplan-2022.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/130030000000/199533f0-f2ba-4c6b-a1de-296bf8f4666c",
+  "zieljahr": 2035,
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Der Strombedarf der Stadt steigt allein durch die Wärmewende um bis zu 40%.",
+    "seite": 18
+   },
+   {
+    "thema": "netze",
+    "text": "Beim heutigen Ausbautempo sind +100 GWh Fernwärme bis 2035 erreichbar; das Ziel von +200 GWh nennt der Plan „sehr ambitioniert“.",
+    "seite": 81
+   },
+   {
+    "thema": "geld",
+    "text": "368 bis 616 Mio. € für Erzeuger, Speicher und Netze bis 2035; 860 Mio. € für Sanierung bei 1,2% pro Jahr (S. 111).",
+    "seite": 110
+   },
+   {
+    "thema": "heute",
+    "text": "Heute: 44% Fernwärme, 44% Erdgas der Stadtwerke, 12% anderes. Der Plan von 2022 behandelt vor allem die Fernwärme.",
+    "seite": 80
+   }
+  ]
+ },
+ {
+  "name": "Kassel",
+  "ars": "066110000000",
+  "land": "HE",
+  "einwohner": 197230,
+  "planjahr": 2026,
+  "datei": "kassel-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/066110000000/89155077-37f5-4f5e-843e-f3e7d3ba573a",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "18,163-165",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 2464,
+    "2030": 2029,
+    "2035": 1718,
+    "2040": 1332,
+    "2045": 1248
+   },
+   "fossil": {
+    "heute": 78,
+    "2030": 60,
+    "2035": 39,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 21,
+    "2030": 31,
+    "2035": 40,
+    "2040": 57,
+    "2045": 57
+   },
+   "waermepumpen": {
+    "2030": 6,
+    "2035": 14,
+    "2040": 29,
+    "2045": 29
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Gebäude am Wärmenetz: 4.147 (2030) auf 5.289 (2040); am Gasnetz 21.125 auf 3.163.",
+    "seite": 88
+   },
+   {
+    "thema": "abwaerme",
+    "text": "2040 kommen 56% der Fernwärme aus Siedlungsabfall.",
+    "seite": 88
+   }
+  ]
+ },
+ {
+  "name": "Hagen",
+  "ars": "059140000000",
+  "land": "NRW",
+  "einwohner": 190384,
+  "planjahr": 2025,
+  "datei": "hagen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/059140000000/0ad8e4bc-0eb5-472b-ab34-3ff22f053654",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "80",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 2845,
+    "2030": 2780,
+    "2035": 2715,
+    "2040": 2650,
+    "2045": 2585
+   },
+   "fossil": {
+    "heute": 95,
+    "2030": 73,
+    "2035": 50,
+    "2040": 25,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 3,
+    "2035": 3,
+    "2040": 10,
+    "2045": 21
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 23,
+    "2035": 45,
+    "2040": 62,
+    "2045": 76
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "Der Netzausbau beginnt erst spät: Fernwärme bleibt bis 2035 bei 3% und steigt dann in zehn Jahren auf 21% (900 auf bis zu 8.000 Anschlüsse, S. 70).",
+    "seite": 80
+   },
+   {
+    "thema": "besonderes",
+    "text": "Für den Rückbau der 22.000 Gasanschlüsse gibt es laut Plan keine Anhaltspunkte, obwohl 2045 kein Gas mehr fließen soll.",
+    "seite": 83
+   }
+  ]
+ },
+ {
+  "name": "Potsdam",
+  "ars": "120540000000",
+  "land": "BB",
+  "einwohner": 184754,
+  "planjahr": 2026,
+  "datei": "potsdam-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/120540000000/7523fc67-33c9-4aea-8938-bfe9756307d5",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "72",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1349,
+    "2030": 1215,
+    "2035": 1201,
+    "2040": 1213,
+    "2045": 1207
+   },
+   "fossil": {
+    "heute": 54,
+    "2030": 35,
+    "2035": 22,
+    "2040": 10,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 45,
+    "2030": 47,
+    "2035": 50,
+    "2040": 52,
+    "2045": 54
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 12,
+    "2035": 20,
+    "2040": 28,
+    "2045": 36
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Fernwärmenetz: 220 km heute, mindestens 120 km mehr bis 2045.",
+    "seite": 88
+   },
+   {
+    "thema": "strom",
+    "text": "Bis zu 80 GWh Strom für Wärmepumpen im Jahr 2035.",
+    "seite": 71
+   }
+  ]
+ },
+ {
+  "name": "Saarbrücken",
+  "ars": "100410100100",
+  "land": "SL",
+  "einwohner": 182971,
+  "planjahr": 2026,
+  "datei": "saarbruecken-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/100410100100/87782e3b-23be-41f0-a339-7e147c6cf6bc",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "35,85",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 2037,
+    "2045": 852
+   },
+   "fossil": {
+    "heute": 64,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 26,
+    "2045": 60
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2045": 34
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate nur 1,1% pro Jahr; der Wärmebedarf sinkt um 22% (S. 74).",
+    "seite": 72
+   },
+   {
+    "thema": "strom",
+    "text": "80% der Gebäude heizen 2045 mit Wärmepumpen (291 GWh Strom, S. 85); der Plan warnt vor einer Belastung des Verteilnetzes.",
+    "seite": 84
+   }
+  ]
+ },
+ {
+  "name": "Hamm",
+  "ars": "059150000000",
+  "land": "NRW",
+  "einwohner": 179968,
+  "planjahr": 2026,
+  "datei": "hamm-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/059150000000/c927d213-71b8-409c-906f-c10a07ccf569",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "31",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1541,
+    "2030": 1458,
+    "2035": 1374,
+    "2040": 1298,
+    "2045": 1235
+   },
+   "fossil": {
+    "heute": 91,
+    "2030": 72,
+    "2035": 50,
+    "2040": 24,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 7,
+    "2030": 12,
+    "2035": 17,
+    "2040": 23,
+    "2045": 29
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 13,
+    "2035": 25,
+    "2040": 40,
+    "2045": 53
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 1,25% pro Jahr, „realistisch, aber ambitioniert“.",
+    "seite": 18
+   }
+  ]
+ },
+ {
+  "name": "Ludwigshafen am Rhein",
+  "ars": "073140000000",
+  "land": "RLP",
+  "einwohner": 177222,
+  "planjahr": 2025,
+  "datei": "ludwigshafen-am-rhein-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/073140000000/e35e89ff-4e07-47eb-8b53-6d76b787bf51",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "118",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1315,
+    "2030": 1050,
+    "2035": 910,
+    "2040": 810,
+    "2045": 710
+   },
+   "fossil": {
+    "heute": 71,
+    "2030": 52,
+    "2035": 35,
+    "2040": 20,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 24,
+    "2030": 33,
+    "2035": 42,
+    "2040": 50,
+    "2045": 59
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 10,
+    "2035": 18,
+    "2040": 23,
+    "2045": 32
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Strom für Wärmepumpen: 61 GWh (2030) auf 155 GWh (2045).",
+    "seite": 116
+   },
+   {
+    "thema": "netze",
+    "text": "40 km neue Wärmenetze, rund 3 km pro Jahr bis 2038.",
+    "seite": 100
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 2,1 Mrd. € Investitionen, davon 47% für Sanierung (S. 122).",
+    "seite": 121
+   }
+  ]
+ },
+ {
+  "name": "Oldenburg (Oldb)",
+  "ars": "034030000000",
+  "land": "NI",
+  "einwohner": 176614,
+  "planjahr": 2025,
+  "datei": "oldenburg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/034030000000/372a4058-5964-4d47-927c-140ad68fa672",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "119",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1950,
+    "2030": 1060,
+    "2035": 710
+   },
+   "fossil": {
+    "heute": 93,
+    "2030": 47,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 25,
+    "2035": 48
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 23,
+    "2035": 45
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "4.300 Wärmepumpen pro Jahr ab 2026, bei heute insgesamt rund 1.300. Ziel ist 2035. Dazu 300 Hausanschlüsse ans Wärmenetz pro Jahr.",
+    "seite": 122
+   }
+  ]
+ },
+ {
+  "name": "Mülheim an der Ruhr",
+  "ars": "051170000000",
+  "land": "NRW",
+  "einwohner": 173050,
+  "planjahr": 2026,
+  "datei": "muelheim-an-der-ruhr-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051170000000/0117c871-fc6b-421f-954c-a0b2daa06c39",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "185",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1739,
+    "2030": 1605,
+    "2035": 1524,
+    "2040": 1455,
+    "2045": 1395
+   },
+   "fossil": {
+    "heute": 89,
+    "2030": 63,
+    "2035": 43,
+    "2040": 19,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 7,
+    "2030": 18,
+    "2035": 24,
+    "2040": 29,
+    "2045": 34
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 17,
+    "2035": 31,
+    "2040": 41,
+    "2045": 54
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 230,
+   "bisMW": 230,
+   "jahr": 2045,
+   "seite": 120
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "+240 GWh Strom und +230 MW Netzlast durch dezentrale Wärmepumpen, dazu rund 40 MW für zentrale Anlagen.",
+    "seite": 120
+   },
+   {
+    "thema": "tempo",
+    "text": "Über 1.500 Gebäude pro Jahr auf dezentrale Heizungen, 150 auf Fernwärme umstellen; über 4 km Trasse pro Jahr (S. 115).",
+    "seite": 122
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 2,5 Mrd. € bis 2045, die Hälfte für den Umstieg auf Wärmepumpen.",
+    "seite": 128
+   }
+  ]
+ },
+ {
+  "name": "Leverkusen",
+  "ars": "053160000000",
+  "land": "NRW",
+  "einwohner": 168581,
+  "planjahr": 2026,
+  "datei": "leverkusen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/053160000000/fa4c9ea0-380c-4f24-b672-b385d32ca7f8",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "149",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1310,
+    "2030": 1070,
+    "2035": 820,
+    "2040": 570,
+    "2045": 382
+   },
+   "fossil": {
+    "heute": 88,
+    "2030": 88,
+    "2035": 64,
+    "2040": 36,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 11,
+    "2030": 4,
+    "2035": 17,
+    "2040": 28,
+    "2045": 43
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 7,
+    "2035": 18,
+    "2040": 34,
+    "2045": 56
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Bis 2030 bleibt der fossile Anteil bei 88%; danach muss er in 15 Jahren auf null fallen.",
+    "seite": 149
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 2% pro Jahr.",
+    "seite": 143
+   }
+  ]
+ },
+ {
+  "name": "Darmstadt",
+  "ars": "064110000000",
+  "land": "HE",
+  "einwohner": 167029,
+  "planjahr": 2026,
+  "datei": "darmstadt-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/064110000000/a079b2c6-6d22-4c27-98b8-34b3a39c3549",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "134",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1386,
+    "2035": 1182,
+    "2045": 1009
+   },
+   "fossil": {
+    "heute": 77,
+    "2035": 42,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 15,
+    "2035": 24,
+    "2045": 32
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2035": 30,
+    "2045": 65
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Verglichen werden 1% (Trend) und 2% Sanierungsrate pro Jahr.",
+    "seite": 84
+   }
+  ]
+ },
+ {
+  "name": "Osnabrück",
+  "ars": "034040000000",
+  "land": "NI",
+  "einwohner": 166057,
+  "planjahr": 2025,
+  "datei": "osnabrueck-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/034040000000/5f89904a-c6fc-4829-888a-c0af6cd6b7dd",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "96",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 2330,
+    "2030": 2300,
+    "2035": 2285,
+    "2040": 2265,
+    "2045": 2250
+   },
+   "fossil": {
+    "heute": 95,
+    "2030": 82,
+    "2035": 57,
+    "2040": 12,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 2,
+    "2035": 4,
+    "2040": 11,
+    "2045": 14
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 7,
+    "2035": 24,
+    "2040": 51,
+    "2045": 61
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 1,25% pro Jahr.",
+    "seite": 26
+   },
+   {
+    "thema": "besonderes",
+    "text": "Der fossile Anteil fällt vor allem zwischen 2035 (57%) und 2040 (12%).",
+    "seite": 96
+   }
+  ]
+ },
+ {
+  "name": "Solingen",
+  "ars": "051220000000",
+  "land": "NRW",
+  "einwohner": 165626,
+  "planjahr": 2025,
+  "datei": "solingen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051220000000/f3962678-219d-4d8b-b575-4a5f079b7b05",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "132",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1559,
+    "2030": 1135,
+    "2035": 930,
+    "2040": 750,
+    "2045": 596
+   },
+   "fossil": {
+    "heute": 90,
+    "2030": 72,
+    "2035": 55,
+    "2040": 31,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 11,
+    "2035": 16,
+    "2040": 22,
+    "2045": 30
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 11,
+    "2035": 19,
+    "2040": 33,
+    "2045": 53
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 183,
+   "bisMW": 183,
+   "jahr": 2045,
+   "seite": 125
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "+280 GWh Strom und +183 MW Netzlast durch dezentrale Wärmepumpen, dazu 28 MW für zentrale Anlagen.",
+    "seite": 125
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 2,7 Mrd. € Investitionen; die Hälfte ist Sanierung, die rund 30% zum Ziel beiträgt.",
+    "seite": 140
+   }
+  ]
+ },
+ {
+  "name": "Paderborn",
+  "ars": "057740032032",
+  "land": "NRW",
+  "einwohner": 156378,
+  "planjahr": 2026,
+  "datei": "paderborn-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/057740032032/f6eeae99-ce6a-4131-85e0-9ab8e0d2525b",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "91",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1625,
+    "2030": 1450,
+    "2035": 1385,
+    "2040": 1310,
+    "2045": 1275
+   },
+   "fossil": {
+    "heute": 96,
+    "2030": 71,
+    "2035": 38,
+    "2040": 5,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 10,
+    "2035": 12,
+    "2040": 21,
+    "2045": 22
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 15,
+    "2035": 39,
+    "2040": 54,
+    "2045": 54
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Strom für Wärme: 140 GWh (2030) auf 270 GWh (ab 2035).",
+    "seite": 121
+   }
+  ]
+ },
+ {
+  "name": "Herne",
+  "ars": "059160000000",
+  "land": "NRW",
+  "einwohner": 155851,
+  "planjahr": 2026,
+  "datei": "herne-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/059160000000/5b827f3d-d627-46e0-9587-b7c30576528f",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "64",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1014,
+    "2030": 846,
+    "2035": 706,
+    "2040": 566,
+    "2045": 426
+   },
+   "fossil": {
+    "heute": 82,
+    "2030": 70,
+    "2035": 56,
+    "2040": 35,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 17,
+    "2030": 24,
+    "2035": 32,
+    "2040": 45,
+    "2045": 69
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 6,
+    "2035": 11,
+    "2040": 19,
+    "2045": 31
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 78,
+   "bisMW": 103,
+   "jahr": 2045,
+   "seite": 69
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Anschlussleistung für Wärme: 2 MW auf 80 bis 105 MW, das sind 67% bis 88% der heutigen Kapazität des Verteilnetzes. Elektroautos kommen dazu.",
+    "seite": 69
+   },
+   {
+    "thema": "tempo",
+    "text": "Rund 1.200 fossile Heizungen pro Jahr ersetzen.",
+    "seite": 86
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 2,1 Mrd. €: 920 Mio. € für Sanierung, 659 Mio. € für Wärmenetze.",
+    "seite": 65
+   }
+  ]
+ },
+ {
+  "name": "Heidelberg",
+  "ars": "082210000000",
+  "land": "BW",
+  "einwohner": 155756,
+  "planjahr": 2023,
+  "datei": "heidelberg-waermeplan-2023.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/082210000000/3921a6b2-1b21-491d-8c0d-9340988322eb",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "173",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1475,
+    "2030": 1279,
+    "2040": 1125
+   },
+   "fossil": {
+    "heute": 49,
+    "2030": 29,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 46,
+    "2030": 66,
+    "2040": 84
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 3,
+    "2040": 4
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Wärmenetze steigen von 46% auf 84% bis 2040.",
+    "seite": 173
+   },
+   {
+    "thema": "geld",
+    "text": "Rund 2,8 Mrd. € für die ganze Wärmewende, davon über 500 Mio. € für die Fernwärme.",
+    "seite": 164
+   },
+   {
+    "thema": "strom",
+    "text": "Volle Dachflächen-Photovoltaik würde 200 bis 250 MW einspeisen, ein Vielfaches der heutigen Netzhöchstlast (65 MW Niederspannung, 125 MW Mittelspannung).",
+    "seite": 107
+   }
+  ]
+ },
+ {
+  "name": "Neuss",
+  "ars": "051620024024",
+  "land": "NRW",
+  "einwohner": 154317,
+  "planjahr": 2025,
+  "datei": "neuss-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051620024024/f1112516-36f8-41be-baf6-913da61b0696",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "55",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 779,
+    "2030": 728,
+    "2035": 686,
+    "2040": 638,
+    "2045": 580
+   },
+   "fossil": {
+    "heute": 93,
+    "2030": 73,
+    "2035": 54,
+    "2040": 31,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 8,
+    "2035": 13,
+    "2040": 20,
+    "2045": 29
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 17,
+    "2035": 30,
+    "2040": 45,
+    "2045": 66
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Die Zeitreihe gilt nur für Wohngebäude (770 GWh). Industrie und Gewerbe brauchen 2.580 GWh.",
+    "seite": 43
+   },
+   {
+    "thema": "tempo",
+    "text": "Austauschrate der Heizungen steigt von 4,0% auf 5,5% pro Jahr.",
+    "seite": 54
+   }
+  ]
+ },
+ {
+  "name": "Regensburg",
+  "ars": "093620000000",
+  "land": "BY",
+  "einwohner": 151389,
+  "planjahr": 2026,
+  "datei": "regensburg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093620000000/181067dc-c6e6-4afe-97b4-70da88a25779",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "69",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1890,
+    "2030": 1540,
+    "2035": 1130,
+    "2040": 900
+   },
+   "fossil": {
+    "heute": 90,
+    "2030": 71,
+    "2035": 34,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 14,
+    "2030": 16,
+    "2035": 36,
+    "2040": 47
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 12,
+    "2035": 27,
+    "2040": 38
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "2040 kommt je rund ein Drittel aus Biomethan, Biomasse und Strom. Für das Gebiet Altstadt gibt es noch keine Lösung.",
+    "seite": 10
+   },
+   {
+    "thema": "netze",
+    "text": "Rund 10.000 Gebäude am Wärmenetz im Jahr 2040, ein Drittel aller Gebäude.",
+    "seite": 69
+   },
+   {
+    "thema": "strom",
+    "text": "Die Leitung von Schwandorf wird schon verstärkt, ein neues Umspannwerk in Wenzenbach entsteht.",
+    "seite": 74
+   },
+   {
+    "thema": "besonderes",
+    "text": "Die Anteile fossil und Strom enthalten hier auch die Erzeugung der Wärmenetze, sie überschneiden sich also mit dem Netzanteil.",
+    "seite": 69
+   }
+  ]
+ },
+ {
+  "name": "Ingolstadt",
+  "ars": "091610000000",
+  "land": "BY",
+  "einwohner": 141185,
+  "planjahr": 2024,
+  "datei": "ingolstadt-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091610000000/f53fa85e-3610-4333-91f2-ed636776f49b",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "83",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1990,
+    "2030": 1360,
+    "2035": 990
+   },
+   "fossil": {
+    "heute": 85,
+    "2030": 30,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 12,
+    "2030": 29,
+    "2035": 51
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 7,
+    "2035": 14
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "138 GWh Strom für Wärmepumpen im Zielszenario 2035.",
+    "seite": 43
+   }
+  ]
+ },
+ {
+  "name": "Pforzheim",
+  "ars": "082310000000",
+  "land": "BW",
+  "einwohner": 134912,
+  "planjahr": 2023,
+  "datei": "pforzheim-waermeplan-2023.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/082310000000/fdf82b05-2733-470d-92a3-3df527451018",
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Heute: 71% Gas, 17% Wärmenetz, 11% Öl.",
+    "seite": 19
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate heute 0,9%. Der Plan von 2023 prüft einzelne Gebiete und hat keine Zeitreihe für die ganze Stadt.",
+    "seite": 87
+   }
+  ]
+ },
+ {
+  "name": "Würzburg",
+  "ars": "096630000000",
+  "land": "BY",
+  "einwohner": 133258,
+  "planjahr": 2025,
+  "datei": "wuerzburg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096630000000/90b52010-07db-4afd-a549-0e67691ceff7",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "129",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 1550,
+    "2030": 1400,
+    "2035": 1330,
+    "2040": 1240
+   },
+   "fossil": {
+    "heute": 71,
+    "2030": 37,
+    "2035": 19,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 25,
+    "2030": 38,
+    "2035": 46,
+    "2040": 53
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 20,
+    "2035": 33,
+    "2040": 45
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Angeschlossene Leistung der Verbraucher +350%, der Erzeuger +400%.",
+    "seite": 42
+   }
+  ]
+ },
+ {
+  "name": "Offenbach am Main",
+  "ars": "064130000000",
+  "land": "HE",
+  "einwohner": 132746,
+  "planjahr": 2026,
+  "datei": "offenbach-am-main-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/064130000000/79d33bb1-cd54-4f10-a554-3df2cd5e330b",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "143",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1029,
+    "2030": 885,
+    "2035": 770,
+    "2040": 663,
+    "2045": 562
+   },
+   "fossil": {
+    "heute": 65,
+    "2030": 53,
+    "2035": 40,
+    "2040": 23,
+    "2045": 0
+   },
+   "waermenetze": {
+    "2045": 82
+   },
+   "waermepumpen": {
+    "2045": 16
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "2045 kommen 82% aus Fernwärme, rund 40% davon aus Abwärme von Rechenzentren (S. 82).",
+    "seite": 143
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 1% pro Jahr.",
+    "seite": 122
+   }
+  ]
+ },
+ {
+  "name": "Fürth",
+  "ars": "095630000000",
+  "land": "BY",
+  "einwohner": 132036,
+  "planjahr": 2026,
+  "datei": "fuerth-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095630000000/fc1da9d8-5558-4744-8a27-fbf9bd586057",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "91",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1200,
+    "2030": 895,
+    "2035": 715,
+    "2040": 501
+   },
+   "fossil": {
+    "heute": 89,
+    "2030": 65,
+    "2035": 41,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 23,
+    "2035": 41,
+    "2040": 67
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 8,
+    "2035": 13,
+    "2040": 26
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "1.260 neue Wärmepumpen pro Jahr bis 2040.",
+    "seite": 89
+   }
+  ]
+ },
+ {
+  "name": "Heilbronn",
+  "ars": "081210000000",
+  "land": "BW",
+  "einwohner": 131986,
+  "planjahr": 2023,
+  "datei": "heilbronn-waermeplan-2023.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/081210000000/659ed361-ce17-42c0-aa62-3b45d5bcf090",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "63",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1800,
+    "2030": 920,
+    "2035": 785
+   },
+   "fossil": {
+    "heute": 85,
+    "2030": 40,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 10,
+    "2030": 30,
+    "2035": 64
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 11,
+    "2035": 13
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "988 Wärmepumpen pro Jahr, gerechnet ab 2020; Ziel ist 2035.",
+    "seite": 62
+   }
+  ]
+ },
+ {
+  "name": "Ulm",
+  "ars": "084210000000",
+  "land": "BW",
+  "einwohner": 129882,
+  "planjahr": 2023,
+  "datei": "ulm-waermeplan-2023.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/084210000000/d6008cd4-1005-47fb-8e02-5e54d5b69b6e",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "91",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 2106,
+    "2030": 1686,
+    "2040": 1422
+   },
+   "fossil": {
+    "heute": 46,
+    "2030": 22,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 34,
+    "2030": 48,
+    "2040": 59
+   },
+   "waermepumpen": {
+    "heute": 17,
+    "2030": 20,
+    "2040": 23
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate 1,5% pro Jahr, das spart 15% bis 2040.",
+    "seite": 53
+   },
+   {
+    "thema": "besonderes",
+    "text": "„Strom“ enthält auch Strom, der nicht in Wärmepumpen geht.",
+    "seite": 91
+   }
+  ]
+ },
+ {
+  "name": "Wolfsburg",
+  "ars": "031030000000",
+  "land": "NI",
+  "einwohner": 129560,
+  "planjahr": 2026,
+  "datei": "wolfsburg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/031030000000/58fab69d-5c90-40a4-a4c2-53cb0dbbb64a",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "78",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1140,
+    "2030": 1060,
+    "2035": 990,
+    "2040": 918
+   },
+   "fossil": {
+    "heute": 29,
+    "2030": 19,
+    "2035": 8,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 67,
+    "2030": 71,
+    "2035": 76,
+    "2040": 81
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 5,
+    "2035": 8,
+    "2040": 11
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Die Tabelle nennt für 2025 nur 41,6 GWh Gas und Öl, das Diagramm rund 330 GWh; hier gilt das Diagramm. Wärmenetze liefern schon 67%.",
+    "seite": 78
+   }
+  ]
+ },
+ {
+  "name": "Göttingen",
+  "ars": "031590016016",
+  "land": "NI",
+  "einwohner": 127259,
+  "planjahr": 2025,
+  "datei": "goettingen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/031590016016/3ac7f0f2-d4b6-4f29-8a91-5a0810a768e9",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "104",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "2030": 1365,
+    "2035": 1224,
+    "2040": 1046
+   },
+   "fossil": {
+    "2030": 57,
+    "2035": 35,
+    "2040": 1
+   },
+   "waermenetze": {
+    "2030": 24,
+    "2035": 33,
+    "2040": 47
+   },
+   "waermepumpen": {
+    "2030": 16,
+    "2035": 26,
+    "2040": 40
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Strom für Wärme steigt auf 392 GWh pro Jahr.",
+    "seite": 58
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate steigt von 1,2% auf 2%.",
+    "seite": 73
+   }
+  ]
+ },
+ {
+  "name": "Reutlingen",
+  "ars": "084150061061",
+  "land": "BW",
+  "einwohner": 118852,
+  "planjahr": 2024,
+  "datei": "reutlingen-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/084150061061/eac84171-d97d-4dc0-bb96-c614a0ce2b89",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "98",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1301,
+    "2030": 1134,
+    "2040": 999
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 29,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 12,
+    "2030": 22,
+    "2040": 29
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 32,
+    "2040": 52
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "170 GWh Strom für Wärmepumpen und 68 GWh für Großwärmepumpen und Elektrokessel im Jahr 2040.",
+    "seite": 108
+   }
+  ]
+ },
+ {
+  "name": "Bremerhaven",
+  "ars": "040120000000",
+  "land": "HB",
+  "einwohner": 118610,
+  "planjahr": 2025,
+  "datei": "bremerhaven-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/040120000000/b2e1ac13-e1ca-496c-a32b-4f4f22e361c4",
+  "zieljahr": 2038,
+  "zeitreihe": {
+   "seite": "93",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1380,
+    "2030": 1050,
+    "2035": 840,
+    "2038": 685
+   },
+   "fossil": {
+    "heute": 63,
+    "2030": 41,
+    "2035": 27,
+    "2038": 4
+   },
+   "waermenetze": {
+    "heute": 12,
+    "2030": 25,
+    "2035": 31,
+    "2038": 47
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 5,
+    "2035": 9,
+    "2038": 13
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Bis zu 44 GWh Strom für Wärmepumpen im Jahr 2030.",
+    "seite": 92
+   },
+   {
+    "thema": "netze",
+    "text": "Fernwärme: 257 auf 329 GWh, Erdgas: 418 GWh auf null (Ziel 2038).",
+    "seite": 157
+   }
+  ]
+ },
+ {
+  "name": "Bottrop",
+  "ars": "055120000000",
+  "land": "NRW",
+  "einwohner": 118535,
+  "planjahr": 2026,
+  "datei": "bottrop-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/055120000000/e8d1fca0-c47d-430d-b2ea-bd0c42c9f36d",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "77",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 690,
+    "2030": 662,
+    "2035": 638,
+    "2040": 620,
+    "2045": 598
+   },
+   "fossil": {
+    "heute": 67,
+    "2030": 47,
+    "2035": 27,
+    "2040": 10,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 25,
+    "2030": 27,
+    "2035": 31,
+    "2040": 35,
+    "2045": 38
+   },
+   "waermepumpen": {
+    "heute": 8,
+    "2030": 25,
+    "2035": 40,
+    "2040": 52,
+    "2045": 59
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate steigt von 1,7% auf 2,5%.",
+    "seite": 65
+   },
+   {
+    "thema": "besonderes",
+    "text": "Die Fernwärme nutzt bis etwa 2035 Gas aus der Kokerei.",
+    "seite": 77
+   }
+  ]
+ },
+ {
+  "name": "Erlangen",
+  "ars": "095620000000",
+  "land": "BY",
+  "einwohner": 115928,
+  "planjahr": 2025,
+  "datei": "erlangen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095620000000/d1dcf276-6288-47b0-87b9-11a30b60757d",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "43",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1396,
+    "2030": 1063,
+    "2035": 912,
+    "2040": 764
+   },
+   "fossil": {
+    "heute": 70,
+    "2030": 43,
+    "2035": 21,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 25,
+    "2030": 47,
+    "2035": 57,
+    "2040": 69
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 4,
+    "2035": 7,
+    "2040": 12
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "96 GWh Strom für Wärmepumpen und 235 GWh für Ladesäulen im Jahr 2040. Ohne Gleichzeitigkeit gerechnet +460 MW.",
+    "seite": 49
+   },
+   {
+    "thema": "abwaerme",
+    "text": "2040 kommen 25% der Fernwärme aus der Abwärme eines Rechenzentrums.",
+    "seite": 43
+   }
+  ]
+ },
+ {
+  "name": "Recklinghausen",
+  "ars": "055620032032",
+  "land": "NRW",
+  "einwohner": 115344,
+  "planjahr": 2026,
+  "datei": "recklinghausen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/055620032032/9e84fad5-1e81-46cb-8a43-04003ddf9e52",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "97",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 835,
+    "2030": 762,
+    "2035": 718,
+    "2040": 670,
+    "2045": 608
+   },
+   "fossil": {
+    "heute": 65,
+    "2030": 53,
+    "2035": 28,
+    "2040": 10,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 31,
+    "2030": 36,
+    "2035": 50,
+    "2040": 64,
+    "2045": 72
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 8,
+    "2035": 17,
+    "2040": 21,
+    "2045": 23
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Wärmepumpen erhöhen die Spitzenlast im Stromnetz deutlich, der Plan nennt aber keine Zahl.",
+    "seite": 19
+   }
+  ]
+ },
+ {
+  "name": "Remscheid",
+  "ars": "051200000000",
+  "land": "NRW",
+  "einwohner": 113828,
+  "planjahr": 2025,
+  "datei": "remscheid-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051200000000/f2594122-150d-4b9b-969e-6332faeb3ae1",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "101",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1121,
+    "2030": 1042,
+    "2045": 1016
+   },
+   "fossil": {
+    "heute": 97,
+    "2030": 84,
+    "2035": 56,
+    "2040": 27,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 2,
+    "2035": 5,
+    "2040": 8,
+    "2045": 10
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 12,
+    "2035": 34,
+    "2040": 55,
+    "2045": 76
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Wärmepumpen liefern 2045 76%, Wärmenetze nur 10%.",
+    "seite": 101
+   }
+  ]
+ },
+ {
+  "name": "Koblenz",
+  "ars": "071110000000",
+  "land": "RLP",
+  "einwohner": 113378,
+  "planjahr": 2024,
+  "datei": "koblenz-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/071110000000/d0cb26ce-a2c5-491e-8246-b3a22001ae1c",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "63",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 1480,
+    "2030": 1450,
+    "2035": 1420,
+    "2040": 1394,
+    "2045": 1360
+   },
+   "fossil": {
+    "heute": 90,
+    "2030": 61,
+    "2035": 41,
+    "2040": 13,
+    "2045": 3
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 7,
+    "2035": 10,
+    "2040": 14,
+    "2045": 17
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 30,
+    "2035": 45,
+    "2040": 65,
+    "2045": 73
+   }
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "1,37 Mrd. € Investitionsbedarf.",
+    "seite": 7
+   },
+   {
+    "thema": "tempo",
+    "text": "1.600 neue Heizungen pro Jahr (5,5%).",
+    "seite": 62
+   },
+   {
+    "thema": "strom",
+    "text": "415 GWh Strom für Wärmepumpen im Zielszenario.",
+    "seite": 60
+   }
+  ]
+ },
+ {
+  "name": "Bergisch Gladbach",
+  "ars": "053780004004",
+  "land": "NRW",
+  "einwohner": 111361,
+  "planjahr": 2024,
+  "datei": "bergisch-gladbach-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/053780004004/42edd8b6-4dc9-4ff7-a516-0d1370442706",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "128",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1426,
+    "2030": 1281,
+    "2035": 1152,
+    "2040": 986,
+    "2045": 851
+   },
+   "fossil": {
+    "heute": 94,
+    "2030": 81,
+    "2035": 66,
+    "2040": 28,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 3,
+    "2035": 5,
+    "2040": 9,
+    "2045": 15
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 12,
+    "2035": 22,
+    "2040": 38,
+    "2045": 54
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "2045 kommen noch 26% aus synthetischem Methan.",
+    "seite": 128
+   }
+  ]
+ },
+ {
+  "name": "Jena",
+  "ars": "160530000000",
+  "land": "TH",
+  "einwohner": 109725,
+  "planjahr": 2025,
+  "datei": "jena-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/160530000000/ffb9b76f-1b61-48dc-8ad5-f07ff0bd5e77",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "86",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 980,
+    "2030": 825,
+    "2035": 700
+   },
+   "fossil": {
+    "heute": 38,
+    "2030": 19,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 42,
+    "2030": 61,
+    "2035": 86
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 5,
+    "2035": 10
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Wärmenetze steigen von 42% auf 86% bis 2035.",
+    "seite": 86
+   },
+   {
+    "thema": "strom",
+    "text": "70 GWh Strom für Wärmepumpen im Jahr 2035.",
+    "seite": 84
+   }
+  ]
+ },
+ {
+  "name": "Salzgitter",
+  "ars": "031020000000",
+  "land": "NI",
+  "einwohner": 104970,
+  "planjahr": 2026,
+  "datei": "salzgitter-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/031020000000/75fc880e-183e-474e-85bc-6f58e0da6bd2",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "107",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1790,
+    "2030": 1700,
+    "2035": 1613,
+    "2040": 1525
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 58,
+    "2035": 31,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 15,
+    "2030": 20,
+    "2035": 26,
+    "2040": 33
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 15,
+    "2035": 31,
+    "2040": 49
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Wärmenetze steigen von 15% auf 33% bis 2040.",
+    "seite": 107
+   }
+  ]
+ },
+ {
+  "name": "Trier",
+  "ars": "072110000000",
+  "land": "RLP",
+  "einwohner": 104342,
+  "planjahr": 2025,
+  "datei": "trier-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/072110000000/5b26988a-b39e-4be7-931a-af12adbe3f4e",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "87",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1381,
+    "2030": 1113,
+    "2035": 958,
+    "2040": 811,
+    "2045": 672
+   },
+   "fossil": {
+    "heute": 91,
+    "2030": 72,
+    "2035": 55,
+    "2040": 34,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 5,
+    "2035": 8,
+    "2040": 11,
+    "2045": 18
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 12,
+    "2035": 22,
+    "2040": 33,
+    "2045": 48
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "225 GWh Strom für Wärmepumpen im Jahr 2045, dazu rund 103 GWh für Prozesswärme.",
+    "seite": 87
+   }
+  ]
+ },
+ {
+  "name": "Siegen",
+  "ars": "059700040040",
+  "land": "NRW",
+  "einwohner": 102685,
+  "planjahr": 2026,
+  "datei": "siegen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/059700040040/b19e6da5-dfe2-41a7-beaf-3f4a552e1acc",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "93",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 910,
+    "2030": 900,
+    "2035": 870,
+    "2040": 815,
+    "2045": 745
+   },
+   "fossil": {
+    "heute": 95,
+    "2030": 71,
+    "2035": 48,
+    "2040": 24,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 2,
+    "2035": 5,
+    "2040": 7,
+    "2045": 9
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 21,
+    "2035": 41,
+    "2040": 61,
+    "2045": 82
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Die Zeitreihe gilt nur für Wohngebäude. 2045 liefern Wärmepumpen 82%.",
+    "seite": 93
+   }
+  ]
+ },
+ {
+  "name": "Moers",
+  "ars": "051700024024",
+  "land": "NRW",
+  "einwohner": 101503,
+  "planjahr": 2026,
+  "datei": "moers-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/051700024024/6adab4d4-9e09-4a0f-9a2f-38f04a955460",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "111",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 1000,
+    "2030": 915,
+    "2035": 835,
+    "2040": 749
+   },
+   "fossil": {
+    "heute": 63,
+    "2030": 51,
+    "2035": 37,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 31,
+    "2030": 37,
+    "2035": 43,
+    "2040": 71
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 8,
+    "2035": 16,
+    "2040": 23
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 18.2,
+   "bisMW": 18.2,
+   "jahr": 2040,
+   "seite": 118
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "+18,2 MW Netzlast, so viel wie 45 Ortsnetzstationen. Der Wert ist je Einwohner viel kleiner als in Nachbarstädten.",
+    "seite": 118
+   }
+  ]
+ },
+ {
+  "name": "Gütersloh",
+  "ars": "057540008008",
+  "land": "NRW",
+  "einwohner": 100479,
+  "planjahr": 2025,
+  "datei": "guetersloh-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/057540008008/4b392855-be57-4558-8e39-8977b13d2421",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "50",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 1210,
+    "2030": 1055,
+    "2035": 880,
+    "2040": 690,
+    "2045": 600
+   },
+   "fossil": {
+    "heute": 95,
+    "2030": 76,
+    "2035": 57,
+    "2040": 28,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 3,
+    "2035": 5,
+    "2040": 10,
+    "2045": 12
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 16,
+    "2035": 31,
+    "2040": 55,
+    "2045": 77
+   }
+  },
+  "spitzenlast": {
+   "vonMW": 219,
+   "bisMW": 219,
+   "jahr": 2045,
+   "seite": 50
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "+219 MW Spitzenlast, örtlich bis zum Doppelten. Strom für Wärme: 31 auf 462 GWh; die ganze Stadt braucht heute rund 570 GWh.",
+    "seite": 50
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Sanierungsrate soll auf 2% steigen.",
+    "seite": 42
+   }
+  ]
+ },
+ {
+  "name": "Kaiserslautern",
+  "ars": "073120000000",
+  "land": "RLP",
+  "einwohner": 100426,
+  "planjahr": 2026,
+  "datei": "kaiserslautern-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/073120000000/df58da33-71e0-4e32-a066-414bb31c4904",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "63",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 965,
+    "2030": 915,
+    "2035": 860,
+    "2040": 805
+   },
+   "fossil": {
+    "heute": 73,
+    "2030": 54,
+    "2035": 33,
+    "2040": 8
+   },
+   "waermenetze": {
+    "heute": 21,
+    "2030": 29,
+    "2035": 38,
+    "2040": 48
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 13,
+    "2035": 27,
+    "2040": 42
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "Pro Jahr 900 Wärmepumpen, 330 Anschlüsse ans Wärmenetz und 500 Sanierungen; 1.100 Öl- und Gaskessel ersetzen.",
+    "seite": 65
+   },
+   {
+    "thema": "besonderes",
+    "text": "Im Zieljahr 2040 bleiben 8% fossil.",
+    "seite": 63
+   }
+  ]
+ },
+ {
+  "name": "Passau",
+  "ars": "092620000000",
+  "land": "BY",
+  "einwohner": 53039,
+  "planjahr": 2026,
+  "datei": "passau-waermeplan-2026.pdf",
+  "quelle": "https://www.passau.de/fileadmin/user_upload/Kommunale_W%C3%A4rmeplanung_Passau_2026_Bericht.pdf",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Rund 900 GWh Wärme und 220.000 t CO₂ im Jahr.",
+    "seite": 88
+   },
+   {
+    "thema": "heute",
+    "text": "Erdgas deckt 57% des Wärmebedarfs.",
+    "seite": 33
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Die Donau könnte mit 30 MW rund 150 GWh Wärme im Jahr liefern.",
+    "seite": 52
+   },
+   {
+    "thema": "tempo",
+    "text": "CO₂ sinkt auf 145.000 t (2030), 39.000 t (2040) und 400 t (2045).",
+    "seite": 89
+   }
+  ]
+ },
+ {
+  "name": "Deggendorf",
+  "ars": "092710119119",
+  "land": "BY",
+  "einwohner": 35044,
+  "planjahr": 2026,
+  "datei": "deggendorf-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092710119119/9fcd3912-1d17-486d-b93c-869e74d10b65",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "104",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 422,
+    "2030": 368,
+    "2035": 301,
+    "2040": 235,
+    "2045": 167
+   },
+   "fossil": {
+    "heute": 69,
+    "2030": 63,
+    "2035": 51,
+    "2040": 33,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 8,
+    "2030": 11,
+    "2035": 15,
+    "2040": 20,
+    "2045": 31
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 8,
+    "2035": 12,
+    "2040": 19,
+    "2045": 32
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Das Stromnetz ist schon stark ausgelastet; viele Wärmepumpen gehen nur mit Netzausbau.",
+    "seite": 13
+   },
+   {
+    "thema": "geld",
+    "text": "Neue Heizungen kosten bis 2045 rund 213 Mio. €, 10,7 Mio. € pro Jahr.",
+    "seite": 14
+   },
+   {
+    "thema": "besonderes",
+    "text": "Der Plan widerspricht sich: 2045 laut Zusammenfassung 146 GWh und 5% Wärmenetze, im Diagramm auf S. 104 rund 167 GWh und 31% Fernwärme, auf S. 106 bis zu 16%.",
+    "seite": 14
+   }
+  ]
+ },
+ {
+  "name": "Dingolfing",
+  "ars": "092790112112",
+  "land": "BY",
+  "einwohner": 20749,
+  "planjahr": 2026,
+  "datei": "dingolfing-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092790112112/b0333171-4f7f-4364-bf8f-4976abc2a3ab",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "745 GWh im Jahr 2022, davon 541,5 GWh Industrie.",
+    "seite": 32
+   },
+   {
+    "thema": "heute",
+    "text": "Erdgas liefert 86% der Endenergie.",
+    "seite": 40
+   },
+   {
+    "thema": "besonderes",
+    "text": "2045: 383 GWh Wasserstoff, 170 GWh Biomasse, 34 GWh Fernwärme und nur 10 GWh Strom für Wärmepumpen.",
+    "seite": 91
+   },
+   {
+    "thema": "besonderes",
+    "text": "Wasserstoff kommt für die Industrie ab 2035, für Haushalte erst ab 2040.",
+    "seite": 92
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Ein Biomasse-Heizwerk am BMW-Werk läuft seit Ende 2025 hoch.",
+    "seite": 88
+   }
+  ]
+ },
+ {
+  "name": "Vilshofen an der Donau",
+  "ars": "092750154154",
+  "land": "BY",
+  "einwohner": 18084,
+  "planjahr": 2026,
+  "datei": "vilshofen-an-der-donau-waermeplan-2026.pdf",
+  "quelle": "https://www.vilshofen.de/fileadmin/Gemeinde/Bauen-Stadtentwicklung/Energie-Klimaschutz/KWP_Bericht_INEV_Vilshofen_final.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "91, 94",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 193,
+    "2045": 171
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 3,
+    "2035": 5,
+    "2040": 11,
+    "2045": 15
+   }
+  },
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "46,2% Heizöl, 27,2% Erdgas, 19,9% Biomasse.",
+    "seite": 34
+   },
+   {
+    "thema": "netze",
+    "text": "Ab 2030 entsteht das Netz Jahnallee und Stadtplatz; bis 2035 sollen dort 60% der Gebäude angeschlossen sein.",
+    "seite": 94
+   }
+  ]
+ },
+ {
+  "name": "Kelheim",
+  "ars": "092730137137",
+  "land": "BY",
+  "einwohner": 17066,
+  "planjahr": 2026,
+  "datei": "kelheim-waermeplan-2026.pdf",
+  "quelle": "https://www.kelheim.de/wp-content/uploads/2026/02/2026-01-22_KWP_Kelheim_Endbericht.pdf",
+  "art": "Entwurf, PDF",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "60",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 190,
+    "2030": 179,
+    "2035": 172,
+    "2040": 165,
+    "2045": 158
+   },
+   "fossil": {
+    "heute": 72,
+    "2030": 46,
+    "2035": 30,
+    "2040": 13,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 13,
+    "2030": 16,
+    "2035": 18,
+    "2040": 21,
+    "2045": 23
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 23,
+    "2035": 35,
+    "2040": 49,
+    "2045": 63
+   }
+  },
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "80% Erdgas; die Industrie verbraucht 525,95 GWh, das sind 72%.",
+    "seite": 26
+   },
+   {
+    "thema": "besonderes",
+    "text": "Das Zielszenario und die Zeitreihe lassen die Industrie aus (gezeigt ist Szenario 1).",
+    "seite": 56
+   },
+   {
+    "thema": "besonderes",
+    "text": "Die Datei heißt Endbericht, ist auf jeder Seite aber als Entwurf gekennzeichnet.",
+    "seite": 1
+   }
+  ]
+ },
+ {
+  "name": "Pocking",
+  "ars": "092750141141",
+  "land": "BY",
+  "einwohner": 16414,
+  "planjahr": 2026,
+  "datei": "pocking-waermeplan-2026.pdf",
+  "quelle": "https://pocking.de/images/pdf/20260330_KWP_Bericht_BAG_Pocking-10.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "79, 81",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 166,
+    "2030": 152,
+    "2035": 146,
+    "2040": 140,
+    "2045": 135
+   },
+   "fossil": {
+    "heute": 68,
+    "2030": 39,
+    "2035": 23,
+    "2040": 11,
+    "2045": 0
+   },
+   "waermenetze": {
+    "2045": 10
+   }
+  },
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "2022 noch 78,8% fossil: 38,3% Erdgas und 33,4% Heizöl.",
+    "seite": 96
+   },
+   {
+    "thema": "besonderes",
+    "text": "Der Bedarf sinkt auch, weil ein Industriestandort schließt.",
+    "seite": 78
+   }
+  ]
+ },
+ {
+  "name": "Mainburg",
+  "ars": "092730147147",
+  "land": "BY",
+  "einwohner": 15271,
+  "planjahr": 2025,
+  "datei": "mainburg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092730147147/2d139e3c-09ec-402a-8bb9-96fcb7fdb924",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "65/66",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 184,
+    "2045": 160
+   },
+   "fossil": {
+    "heute": 79,
+    "2030": 72,
+    "2035": 48,
+    "2040": 27,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 3,
+    "2035": 26,
+    "2040": 31,
+    "2045": 39
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Ein Netz soll Wärme aus der Abens nutzen: Die Wärmepumpe leistet 3,87 MW und braucht 1,49 MW Strom.",
+    "seite": 36
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Abwärme könnte rund 30 GWh liefern, etwa 20% des Bedarfs von 2045.",
+    "seite": 45
+   }
+  ]
+ },
+ {
+  "name": "Abensberg",
+  "ars": "092730111111",
+  "land": "BY",
+  "einwohner": 15061,
+  "planjahr": 2024,
+  "datei": "abensberg-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092730111111/51ae4472-3377-43cb-bbfd-efb6320e4543",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "62",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 179,
+    "2030": 120,
+    "2035": 91,
+    "2040": 66,
+    "2045": 59
+   },
+   "fossil": {
+    "heute": 81,
+    "2030": 58,
+    "2035": 35,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 8,
+    "2030": 19,
+    "2035": 29,
+    "2040": 43,
+    "2045": 43
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 10,
+    "2035": 20,
+    "2040": 35,
+    "2045": 34
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Gebäude am Wärmenetz: von 343 auf 1.124.",
+    "seite": 59
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Abwärme der Bayernoil-Raffinerie könnte 2045 77% der Netzwärme liefern.",
+    "seite": 61
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Wärmepumpen decken 2045 65% des Wärmebedarfs.",
+    "seite": 61
+   }
+  ]
+ },
+ {
+  "name": "Neustadt an der Donau",
+  "ars": "092730152152",
+  "land": "BY",
+  "einwohner": 14778,
+  "planjahr": 2026,
+  "datei": "neustadt-an-der-donau-waermeplan-2026.pdf",
+  "quelle": "https://www.neustadt-donau.de/fileadmin/Dateien/Newsartikel/Dateien/2026-07-23_KWP_Neustadt_ad_Donau_komp.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "83",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 294,
+    "2030": 262,
+    "2035": 239,
+    "2040": 217,
+    "2045": 198
+   },
+   "fossil": {
+    "heute": 90,
+    "2030": 63,
+    "2035": 38,
+    "2040": 15,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 22,
+    "2035": 40,
+    "2040": 54,
+    "2045": 60
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 9,
+    "2035": 16,
+    "2040": 24,
+    "2045": 34
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Gebäude am Wärmenetz: von 184 auf 2.486, dann 49%.",
+    "seite": 80
+   },
+   {
+    "thema": "abwaerme",
+    "text": "2045 kommen 96% der Netzwärme aus Abwärme von Bayernoil und der Kläranlage.",
+    "seite": 82
+   }
+  ]
+ },
+ {
+  "name": "Eggenfelden",
+  "ars": "092770116116",
+  "land": "BY",
+  "einwohner": 14271,
+  "planjahr": 2025,
+  "datei": "eggenfelden-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092770116116/0a7667fa-e8a4-45ea-bd4d-3570d34401cb",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "61",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 219,
+    "2030": 206,
+    "2035": 198,
+    "2040": 190
+   },
+   "fossil": {
+    "heute": 81,
+    "2030": 44,
+    "2035": 21,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 15,
+    "2035": 21,
+    "2040": 27
+   },
+   "waermepumpen": {
+    "heute": 7,
+    "2030": 31,
+    "2035": 48,
+    "2040": 66
+   }
+  },
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Gebäude am Wärmenetz: von 78 auf 560.",
+    "seite": 64
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Die Endenergie sinkt um 42%, vor allem durch Wärmepumpen.",
+    "seite": 61
+   },
+   {
+    "thema": "besonderes",
+    "text": "Wasserstoff für Haushalte nennt der Plan unrealistisch.",
+    "seite": 56
+   }
+  ]
+ },
+ {
+  "name": "Plattling",
+  "ars": "092710146146",
+  "land": "BY",
+  "einwohner": 13160,
+  "planjahr": 2026,
+  "datei": "plattling-waermeplan-2026.pdf",
+  "quelle": "https://www.esb.de/_Resources/Persistent/e/c/a/1/eca199fc9757124c855397e74907b697dfecbe35/20260319_Kommunale%20W%C3%A4rmeplanung%20Plattling_Abschlussbericht_final.pdf",
+  "art": "Entwurf, PDF",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "98% fossil; 78% des Verbrauchs entfallen auf die Industrie.",
+    "seite": 43
+   },
+   {
+    "thema": "besonderes",
+    "text": "2045 sind 567 GWh Wasserstoff eingeplant.",
+    "seite": 77
+   },
+   {
+    "thema": "strom",
+    "text": "Der gesamte Stromverbrauch steigt von 95 auf 168 GWh, die Winterspitze auf rund 30 MW im Jahr 2045.",
+    "seite": 92
+   },
+   {
+    "thema": "netze",
+    "text": "Der Anteil der Wärmenetze steigt von 1,5 auf 4%.",
+    "seite": 81
+   },
+   {
+    "thema": "besonderes",
+    "text": "Der Plan ist ein Entwurf zur Auslegung vom März 2026.",
+    "seite": 1
+   }
+  ]
+ },
+ {
+  "name": "Pfarrkirchen",
+  "ars": "092770138138",
+  "land": "BY",
+  "einwohner": 12764,
+  "planjahr": 2026,
+  "datei": "pfarrkirchen-waermeplan-2026.pdf",
+  "quelle": "https://pfarrkirchen.de/media/kwp_abschlussbericht_pfarrkirchen.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "28, 86/87",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 138,
+    "2045": 55
+   },
+   "waermenetze": {
+    "2045": 69
+   }
+  },
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "63% Erdgas, 20% Heizöl, 2,5% Wärmenetze.",
+    "seite": 28
+   },
+   {
+    "thema": "tempo",
+    "text": "177 neue Wärmepumpen pro Jahr.",
+    "seite": 84
+   },
+   {
+    "thema": "netze",
+    "text": "2045 hängen 20,4% der Gebäude am Wärmenetz.",
+    "seite": 84
+   },
+   {
+    "thema": "besonderes",
+    "text": "Wärmenetze liefern 2045 38 von 55 GWh Endenergie, weil bei Wärmepumpen nur der Strom zählt.",
+    "seite": 87
+   }
+  ]
+ },
+ {
+  "name": "Osterhofen",
+  "ars": "092710141141",
+  "land": "BY",
+  "einwohner": 12280,
+  "planjahr": 2024,
+  "datei": "osterhofen-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092710141141/4eaf1fba-a531-4a08-b689-c6aad242342a",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "3.310 Zentralheizungen laufen fossil.",
+    "seite": 28
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Ein geplanter Elektrolyseur könnte rund 5 GWh Abwärme im Jahr liefern.",
+    "seite": 65
+   },
+   {
+    "thema": "besonderes",
+    "text": "Was aus dem Gasnetz wird, lässt der Plan offen.",
+    "seite": 110
+   }
+  ]
+ },
+ {
+  "name": "Vilsbiburg",
+  "ars": "092740184184",
+  "land": "BY",
+  "einwohner": 12237,
+  "planjahr": 2025,
+  "quelle": "https://www.vilsbiburg.de/abschlussbericht-kommunale-waermeplanung",
+  "art": "Seite der Stadt",
+  "fakten": []
+ },
+ {
+  "name": "Hauzenberg",
+  "ars": "092750126126",
+  "land": "BY",
+  "einwohner": 11965,
+  "planjahr": 2026,
+  "datei": "hauzenberg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092750126126/c6ea6117-9617-415f-b99e-f677f746ec74",
+  "art": "Gemeinsamer Plan mehrerer Kommunen, PDF",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Gemeinsamer Plan der ILE Abteiland: 1.306,6 GWh für alle Kommunen zusammen.",
+    "seite": 27
+   },
+   {
+    "thema": "heute",
+    "text": "500 GWh Heizöl, 309,2 GWh Erdgas, 304,6 GWh Biomasse.",
+    "seite": 15
+   }
+  ]
+ },
+ {
+  "name": "Waldkirchen",
+  "ars": "092720151151",
+  "land": "BY",
+  "einwohner": 11356,
+  "planjahr": 2026,
+  "datei": "waldkirchen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092720151151/bfea45dc-3f6a-4dcf-b0e3-035735abafa1",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Der Plan widerspricht sich: hier 253,8 GWh Verbrauch, die Tabelle auf S. 23 ergibt rund 420 GWh.",
+    "seite": 30
+   },
+   {
+    "thema": "netze",
+    "text": "Zuerst geplant sind Netze im Ortskern, in Karoli und an der Schulstraße.",
+    "seite": 105
+   }
+  ]
+ },
+ {
+  "name": "Bogen",
+  "ars": "092780118118",
+  "land": "BY",
+  "einwohner": 10453,
+  "planjahr": 2026,
+  "datei": "bogen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092780118118/7b02399d-2eb4-4586-8aa5-86bf7bb29dde",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "72, 79",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 227,
+    "2030": 198,
+    "2035": 164,
+    "2040": 132,
+    "2045": 113
+   },
+   "fossil": {
+    "heute": 88,
+    "2030": 60,
+    "2035": 45,
+    "2045": 0
+   }
+  },
+  "fakten": [
+   {
+    "thema": "tempo",
+    "text": "Bis 2045 sind 3.705 Heizungen zu tauschen, rund 185 pro Jahr.",
+    "seite": 82
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Angenommen sind 2% Sanierungen pro Jahr.",
+    "seite": 71
+   },
+   {
+    "thema": "strom",
+    "text": "Das Umspannwerk kann 20 MW übernehmen, die Spitzenlast liegt bei rund 4 MW.",
+    "seite": 20
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Ein Ziegelwerk hat 10 bis 25 GWh Abwärme im Jahr.",
+    "seite": 50
+   }
+  ]
+ },
+ {
+  "name": "Zwiesel",
+  "ars": "092760148148",
+  "land": "BY",
+  "einwohner": 9059,
+  "planjahr": 2026,
+  "datei": "zwiesel-waermeplan-2026.pdf",
+  "quelle": "https://www.zwiesel.de/media/user_upload/20260306-abschlussbereicht-kwp-zwiesel.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "81",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 160,
+    "2030": 147,
+    "2035": 136,
+    "2040": 120,
+    "2045": 108
+   },
+   "fossil": {
+    "heute": 81,
+    "2030": 59,
+    "2035": 39,
+    "2040": 21,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 8,
+    "2035": 8,
+    "2040": 9,
+    "2045": 11
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 17,
+    "2035": 24,
+    "2040": 31,
+    "2045": 44
+   }
+  },
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "177,3 GWh, davon 98,5 GWh Erdgas und 41,9 GWh Heizöl.",
+    "seite": 26
+   },
+   {
+    "thema": "gebaeude",
+    "text": "2045 liefern Biomasse 48,7 und Wärmepumpen 47,4 GWh Nutzwärme.",
+    "seite": 81
+   }
+  ]
+ },
+ {
+  "name": "Viechtach",
+  "ars": "092760144144",
+  "land": "BY",
+  "einwohner": 8361,
+  "planjahr": 2025,
+  "datei": "viechtach-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092760144144/3b4e6f90-699b-455c-8cfb-f9e23212799b",
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Heizungen: 45% Öl, 31% Gas, 21% Biomasse.",
+    "seite": 14
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Der Wärmebedarf sinkt bis 2045 um 20%.",
+    "seite": 53
+   },
+   {
+    "thema": "netze",
+    "text": "Rund 6% der Gebäude kommen ans Wärmenetz.",
+    "seite": 48
+   },
+   {
+    "thema": "tempo",
+    "text": "Treibhausgase: 30% weniger bis 2030, 74,5% weniger bis 2040.",
+    "seite": 52
+   }
+  ]
+ },
+ {
+  "name": "Grafenau",
+  "ars": "092720120120",
+  "land": "BY",
+  "einwohner": 8203,
+  "planjahr": 2026,
+  "datei": "grafenau-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092720120120/0b7d296e-eda9-40e6-aab6-a17122a0ffb6",
+  "art": "Gemeinsamer Plan mehrerer Kommunen, PDF",
+  "zieljahr": 2040,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Gemeinsamer Plan der ILE Ilzer Land; Heizöl deckt 45,8% des Bedarfs von 1.047,8 GWh.",
+    "seite": 119
+   },
+   {
+    "thema": "netze",
+    "text": "Gebäude am Wärmenetz in allen Kommunen: von 413 auf 1.517 von 13.584.",
+    "seite": 100
+   },
+   {
+    "thema": "besonderes",
+    "text": "Der Plan nennt 15,1% weniger Verbrauch, dann 666,1 GWh; das passt nicht zu den 1.047,8 GWh von heute.",
+    "seite": 119
+   }
+  ]
+ },
+ {
+  "name": "Freyung",
+  "ars": "092720118118",
+  "land": "BY",
+  "einwohner": 7078,
+  "planjahr": 2026,
+  "datei": "freyung-waermeplan-2026.pdf",
+  "quelle": "https://www.freyung.de/de/satzungenundverordnungen/kwp_freyung_bericht_final.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "84",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 120,
+    "2030": 115,
+    "2035": 110,
+    "2040": 105,
+    "2045": 100
+   },
+   "fossil": {
+    "heute": 60,
+    "2030": 48,
+    "2035": 32,
+    "2040": 14,
+    "2045": 0
+   }
+  },
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "45,9% Heizöl, 20,5% Erdgas, 20,2% Biomasse, 9,2% Nahwärme.",
+    "seite": 32
+   },
+   {
+    "thema": "tempo",
+    "text": "Treibhausgase: von 27.476 auf 2.914 t.",
+    "seite": 86
+   }
+  ]
+ },
+ {
+  "name": "Geiselhöring",
+  "ars": "092780123123",
+  "land": "BY",
+  "einwohner": 6964,
+  "planjahr": 2025,
+  "datei": "geiselhoering-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092780123123/cd5b394a-6e0f-4b64-84ad-eac0a2f46666",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Über 60% Heizöl.",
+    "seite": 26
+   },
+   {
+    "thema": "tempo",
+    "text": "Die Zahl der Wärmepumpen verdreifacht sich bis 2030; bis 2045 kommen knapp 200 Anschlüsse ans Wärmenetz.",
+    "seite": 63
+   },
+   {
+    "thema": "besonderes",
+    "text": "Zwei Rechenwege, zwei Ergebnisse: 159,9 GWh aus den Gebäuden, 110,1 GWh aus den Heizungen.",
+    "seite": 28
+   }
+  ]
+ },
+ {
+  "name": "Riedenburg",
+  "ars": "092730164164",
+  "land": "BY",
+  "einwohner": 6090,
+  "planjahr": 2026,
+  "datei": "riedenburg-waermeplan-2026.pdf",
+  "quelle": "https://www.riedenburg.de/fileadmin/Dateien/Website/Dateien/Sonstiges/Kommunale_W%C3%A4rmeplanung/260303_-_KWP_Riedenburg_-_Abschlussbericht.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "102",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 90,
+    "2030": 78,
+    "2035": 61,
+    "2040": 46,
+    "2045": 29
+   },
+   "fossil": {
+    "heute": 73,
+    "2030": 67,
+    "2035": 56,
+    "2040": 38,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 0,
+    "2035": 1,
+    "2040": 3,
+    "2045": 6
+   },
+   "waermepumpen": {
+    "heute": 6,
+    "2030": 9,
+    "2035": 15,
+    "2040": 25,
+    "2045": 47
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Das Stromnetz ist schon stark ausgelastet.",
+    "seite": 11
+   },
+   {
+    "thema": "geld",
+    "text": "Neue Heizungen kosten bis 2045 rund 58 Mio. €, 2,9 Mio. € pro Jahr.",
+    "seite": 12
+   },
+   {
+    "thema": "besonderes",
+    "text": "Die Zusammenfassung nennt höchstens 2% Wärmenetze, aus den Werten auf S. 102 folgen 6%.",
+    "seite": 12
+   }
+  ]
+ }
+]

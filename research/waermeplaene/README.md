@@ -1,8 +1,115 @@
-# Kommunale Wärmepläne der drei größten Städte
+# Kommunale Wärmepläne
 
-Die PDFs liegen nur lokal in diesem Ordner (`.gitignore`), hier stehen ihre Quellen. Stand der
-Abrufe: 21.12.2026. Mit `sha256sum -c SHA256SUMS` lässt sich prüfen, ob eine neu geladene Datei
-dieselbe Fassung ist.
+Ausgewertet sind die Pläne aller 79 Städte mit mehr als 100.000 Einwohnern, die einen haben, und 22 Pläne
+aus Niederbayern. Dortmund arbeitet noch daran. Abgerufen am 21.12.2026, meist aus dem Datenraum
+Wärmeplanung des Bundes, sonst von den Seiten der Städte und ihrer Versorger.
+
+| Datei | Inhalt | im Repository |
+| --- | --- | --- |
+| `STAEDTE.md` | das Wichtigste je Stadt zum Lesen, mit PDF-Seite und Link | ja, erzeugt |
+| `staedte.json` | dieselben Angaben als Daten, hier wird geändert | ja |
+| `SHA256SUMS` | Prüfsummen aller 101 PDFs | ja |
+| `*.pdf` | die Pläne der zehn größten Städte mit Plan | nein, nur lokal |
+| `texte/*.txt.xz` | Volltext von 99 Plänen, lesen mit `xz -dc` | nein, nur lokal |
+
+Nach einer Änderung an `staedte.json`: `node scripts/build-heat-plan-notes.mjs`. Das schreibt auch
+`src/heat-plan-links.js` für die Städtesuche der App. Ein neu geladenes PDF prüft
+`sha256sum --ignore-missing -c SHA256SUMS`. Im Volltext trennt ein Seitenvorschub die PDF-Seiten.
+Leipzig und Regensburg haben keine Textebene; ihre Werte sind von den Seitenbildern abgelesen.
+
+## Was in `staedte.json` steht
+
+- `zeitreihe`: Energie für Wärme in GWh und die Anteile in Prozent von Gas/Öl/Kohle (`fossil`),
+  Wärmenetzen und Wärmepumpen samt Stromheizungen. Bei 74 Großstädten; Kiel, Mönchengladbach,
+  Oberhausen, Pforzheim und Rostock nennen keine vollständige für die ganze Stadt.
+- `art`: nur wenn der Link kein gewöhnliches PDF des Plans ist (Entwurf, gemeinsamer Plan, Internetseite).
+- `zieljahr`: Jahr, in dem das Zielszenario ohne Gas, Öl und Kohle auskommt.
+- `spitzenlast`: zusätzliche Last im Stromnetz durch Wärme, wo der Plan sie nennt.
+- `fakten`: Tempo, Stromnetz, Wärmenetze, Gebäude, Kosten, Besonderheiten, je mit PDF-Seite.
+
+Viele Zeitreihen gibt es nur als Diagramm. Abgelesene Anteile sind auf etwa 2 Prozentpunkte genau.
+
+**Die Bilanz (`bilanz`) entscheidet, was vergleichbar ist.** Anteile zweier Städte nur vergleichen,
+wenn sie gleich ist:
+
+- `umwelt`: Endenergie, die Umweltwärme der Wärmepumpen zählt mit.
+- `strom`: Endenergie, von den Wärmepumpen zählt nur der Strom. Ihr Anteil sieht dadurch klein aus,
+  der Anteil der Wärmenetze groß.
+- `waerme`: Wärmebedarf der Gebäude.
+
+Dazu kommt: manche Pläne enthalten Prozesswärme der Industrie, andere nicht, Neuss und Siegen nur
+Wohngebäude. „Fossil“ meint Heizungen; Gas in Fernwärmekraftwerken steckt im Anteil der Wärmenetze.
+
+**Gegenprobe:** Für zwölf Städte hat auch der Wärmewendeatlas der dena Werte. Acht passen bis auf
+kleinere Abweichungen (Ulm, Heilbronn und Ingolstadt beim Gesamtwert). Leipzig, Dresden, Chemnitz und
+Lübeck weichen beim fossilen Anteil ab, weil der Atlas die Fernwärme nach Brennstoffen aufteilt oder
+Endenergie statt Nutzwärme zählt.
+
+## Was in den Großstädten auffällt
+
+- **Ziel erreicht, auf dem Papier:** Fast alle Pläne enden bei null Gas und Öl: 44 Städte 2045, 32
+  schon 2035 bis 2040. Freiburg plante 2021 noch mit 2050. In Wiesbaden stehen 2045 noch 17% Gas.
+- **Wer spät dran ist:** Unter den Städten mit Ziel 2045 liegt der fossile Anteil 2040 im Mittel (Median)
+  bei 24%. Mehr als 30% haben Krefeld (49%), Wiesbaden (40%), Leverkusen (36%), Herne (35%), Trier (34%),
+  Neuss, Solingen und Wuppertal (je 31%). Sie müssen das meiste in den letzten fünf Jahren schaffen.
+  Wegen der verschiedenen Bilanzen ist das ein Hinweis, keine Rangliste.
+- **Das Tempo muss sich vervielfachen:** neue Anschlüsse ans Wärmenetz pro Jahr in Bonn von 20 auf
+  1.000, in Bielefeld von 50 auf 350, in Duisburg von 150 auf 350; neue Fernwärmeleitungen in Aachen
+  von 1,5 auf 4,5 km.
+- **Stromnetz:** Zwölf Pläne nennen die zusätzliche Spitzenlast durch Wärme (Tabelle unten). Frankfurt
+  rechnet mit der dreifachen Anschlusskapazität, Köln mit dem 2- bis 2,5-Fachen, Leipzig mit fast der
+  vierfachen Spitzenlast und sieben neuen Umspannwerken; darin stecken auch Rechenzentren und Elektroautos.
+
+| Stadt | zusätzliche Spitzenlast durch Wärme | je Einwohner |
+| --- | ---: | ---: |
+| Frankfurt am Main | 600 MW bis 2045 | 0,8 kW |
+| Bremen | 239 bis 354 MW bis 2038 | 0,4 bis 0,6 kW |
+| Essen | 270 bis 450 MW bis 2045 | 0,5 bis 0,8 kW |
+| Dresden | 195 MW bis 2045 | 0,3 kW |
+| Duisburg | 186 MW bis 2045 | 0,4 kW |
+| Aachen | 230 MW bis 2045 | 0,9 kW |
+| Krefeld | 300 bis 400 MW bis 2045 | 1,3 bis 1,7 kW |
+| Mülheim an der Ruhr | 230 MW bis 2045 | 1,3 kW |
+| Solingen | 183 MW bis 2045 | 1,1 kW |
+| Herne | 78 bis 103 MW bis 2045 | 0,5 bis 0,7 kW |
+| Moers | 18 MW bis 2040 | 0,2 kW |
+| Gütersloh | 219 MW bis 2045 | 2,2 kW |
+
+Die Werte je Einwohner sind selbst gerechnet. Sie unterscheiden sich um mehr als das Zehnfache, weil die
+Pläne verschieden annehmen, wie viele Wärmepumpen gleichzeitig laufen, und Moers einen viel kleineren
+Bedarf ansetzt. Für eine Hochrechnung auf Deutschland taugen sie deshalb nicht.
+
+## Niederbayern
+
+Von den 30 Städten haben 23 einen öffentlichen Plan. Die Auswertung ist knapper als bei den Großstädten.
+13 Städte haben eine Zeitreihe; in sechs davon (Vilshofen, Pocking, Mainburg, Pfarrkirchen, Bogen, Freyung)
+fehlen Teile, weil der Plan sie nicht als Zahl nennt.
+
+| Ohne öffentlichen Plan | Stand laut dena (08.12.2026) und eigener Suche |
+| --- | --- |
+| Landshut | in Arbeit |
+| Straubing | abgeschlossen, aber kein Dokument gefunden; der Entwurf lag im November 2025 einem Ausschuss des Stadtrats vor |
+| Landau an der Isar | nichts gefunden |
+| Regen | in Arbeit |
+| Simbach am Inn | in Arbeit |
+| Bad Griesbach im Rottal | in Arbeit |
+| Rottenburg an der Laaber | Start im Oktober 2026, zusammen mit sieben Nachbarn |
+
+- **Vilsbiburg** hat einen Abschlussbericht, die Seite lehnt aber automatische Abrufe ab. Die App verlinkt
+  sie, Werte fehlen.
+- **Entwürfe:** Kelheim und Plattling. Vor einer Nutzung prüfen, ob es eine beschlossene Fassung gibt.
+- **Gemeinsame Pläne:** Grafenau (ILE Ilzer Land) und Hauzenberg (ILE Abteiland). Ihre Werte gelten für
+  alle beteiligten Kommunen.
+- **Industrie entscheidet:** Sie braucht in Dingolfing, Plattling und Kelheim mehr als 70% der Energie.
+  Dingolfing und Plattling setzen dafür auf Wasserstoff (383 und 567 GWh im Jahr 2045), Kelheim lässt die
+  Industrie im Zielszenario aus.
+- **Widersprüche in den Plänen:** Deggendorf, Grafenau, Riedenburg und Waldkirchen nennen für dieselbe
+  Größe verschiedene Werte; bei jeder Stadt steht, welche.
+- **Diagramme:** Die Werte von Deggendorf und Riedenburg sind teils aus dem Diagramm abgelesen.
+
+# Quellen im Einzelnen
+
+Titel und Fundstellen der drei Pläne, die das Diagramm der App zeigt.
 
 ## Berlin
 
@@ -68,8 +175,8 @@ Anlage 2 des Wärmeplanungsgesetzes schreibt die mit \* markierten Angaben vor
 6. **Gebäude:** Sanierungsrate und Rückgang des Wärmebedarfs
 7. **Tempo:** Zubau pro Jahr heute und im Zielszenario (Heizungen, Anschlüsse, Netz-km), Investitionen
 
-Nicht in den Plänen: elektrische Spitzenlast an kalten Tagen und freie Leistung im Verteilnetz
-(Netzausbaupläne der Verteilnetzbetreiber), Verlauf über das Jahr.
+Nicht vorgeschrieben: elektrische Spitzenlast an kalten Tagen (zwölf Großstädte nennen sie trotzdem),
+freie Leistung im Verteilnetz (Netzausbaupläne der Verteilnetzbetreiber), Verlauf über das Jahr.
 
 ## Beim Vergleichen beachten
 

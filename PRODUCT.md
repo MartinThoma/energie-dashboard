@@ -43,6 +43,10 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      Dazu, ob das Tempo reicht und was das für das Stromnetz heißt. Der Strom für Wärmepumpen steckt
      schon in den Szenarien des Netzentwicklungsplans und wird nie dazugezählt. Städte werden mit den
      Angaben ihrer eigenen Pläne gezeigt; die App bildet keine eigene Rangliste.
+   - Zum eigenen Wärmeplan kommen: Man sucht nach dem Namen der Stadt und bekommt den Link zum Plan. Die
+     Suche kennt alle Städte mit mehr als 100.000 Einwohnern und alle Städte in Niederbayern. Ohne
+     öffentlichen Plan zeigt sie den Stand; Entwürfe und gemeinsame Pläne sind als solche benannt. Für
+     andere Orte verweist sie auf den Wärmewendeatlas der dena.
    - Wie viel auf welcher Netzebene gebaut wird: Übertragungsnetz im Text, Verteilnetz je
      Netzebene in Mrd. Euro und in km, umschaltbar.
    - Was es kostet, mit klar benannten Systemgrenzen und Auftraggebern.

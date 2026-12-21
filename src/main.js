@@ -529,6 +529,31 @@ function renderHeatPlan(id) {
   );
 }
 
+const MAX_CITIES = 6;
+
+/** One hit of the city search: the link to the plan, or what is known about a missing one. */
+function createCityItem({ name, year, url, kind = "PDF", status }) {
+  const label = status ? `Stand in ${name}` : `Wärmeplan ${name}`;
+  const title = url ? createElement("a", { href: url, rel: "noopener", text: label }) : createElement("b", { text: name });
+  return createElement("li", {}, title, createElement("span", { text: status ?? `${kind} von ${year}` }));
+}
+
+/** Lists the cities that match the query, each linked to its heat plan. */
+function renderCitySearch() {
+  const query = getElement("city-query").value.trim();
+  const cities = model.findHeatPlans(query);
+  const shown = cities.slice(0, MAX_CITIES);
+  const hidden = cities.length - shown.length;
+  let status = "";
+  if (query && !cities.length) status = `Keine Stadt mit „${query}“ gefunden.`;
+  else if (hidden) status = `${cities.length} Städte gefunden, hier die ersten ${MAX_CITIES}.`;
+  else if (query) status = cities.length === 1 ? "1 Stadt gefunden." : `${cities.length} Städte gefunden.`;
+  getElement("city-status").textContent = status;
+  getElement("city-results").replaceChildren(
+    ...shown.map(createCityItem),
+  );
+}
+
 const joinNames = (names) => new Intl.ListFormat("de-DE").format(names);
 
 function renderStatePace(technology) {
@@ -716,6 +741,8 @@ startPicker("demand-picker", renderDemand);
 startPicker("distribution-picker", renderDistributionPlans);
 startPicker("scenario-picker", renderBuildingBlocks);
 renderExpansion();
+getElement("city-query").addEventListener("input", renderCitySearch);
+renderCitySearch(); // The browser may keep the text of the field over a reload.
 startPicker("heat-plan-picker", renderHeatPlan);
 startPicker("pace-picker", renderStatePace);
 renderStateBatteries();
