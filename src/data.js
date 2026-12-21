@@ -73,19 +73,19 @@ export const SOURCES = {
   },
   climateAct: {
     publisher: "Bundesrecht",
-    title: "Bundes-Klimaschutzgesetz, § 3",
+    title: "Bundes-Klimaschutzgesetz, §\u00a03",
     asOf: "abgerufen im Dezember 2026",
     url: "https://www.gesetze-im-internet.de/ksg/__3.html",
   },
   renewablesAct: {
     publisher: "Bundesrecht",
-    title: "Erneuerbare-Energien-Gesetz, §§ 1 und 4",
+    title: "Erneuerbare-Energien-Gesetz, §§\u00a01 und 4",
     asOf: "abgerufen im Dezember 2026",
     url: "https://www.gesetze-im-internet.de/eeg_2014/__4.html",
   },
   offshoreAct: {
     publisher: "Bundesrecht",
-    title: "Windenergie-auf-See-Gesetz, § 1",
+    title: "Windenergie-auf-See-Gesetz, §\u00a01",
     asOf: "abgerufen im Dezember 2026",
     url: "https://www.gesetze-im-internet.de/windseeg/__1.html",
   },
@@ -169,7 +169,7 @@ export const SOURCES = {
   },
   efficiencyAct: {
     publisher: "Bundesrecht",
-    title: "Energieeffizienzgesetz, § 4",
+    title: "Energieeffizienzgesetz, §\u00a04",
     asOf: "abgerufen im Dezember 2026",
     url: "https://www.gesetze-im-internet.de/enefg/__4.html",
   },

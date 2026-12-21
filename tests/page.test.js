@@ -28,3 +28,8 @@ test("percentages are written as 65%, so that a line never breaks between number
   const text = main.replace(/<[^>]+>/g, "");
   assert.deepEqual(text.match(/\d\s+(%|Prozent\b(?!-))/g) ?? [], []);
 });
+
+test("a paragraph sign stays on one line with its number", () => {
+  const files = ["index.html", "src/data.js", "src/main.js"].map((name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8"));
+  assert.deepEqual(files.join("\n").match(/§\s+\d+/g) ?? [], []);
+});
