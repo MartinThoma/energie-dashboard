@@ -337,6 +337,32 @@ export function createTargets({ rows, formatValue }) {
   return chart;
 }
 
+/** Pace against need: rows of { name, pace, needed, details }. The bar is what is built, the line what is needed. */
+export function createPaceBars({ rows, formatValue, unit }) {
+  const max = Math.max(...rows.flatMap((row) => [row.pace, row.needed]));
+  const toWidth = (value) => `${(100 * Math.max(0, value)) / max}%`;
+  const chart = createElement("div", { className: "pace-bars" });
+  const marks = rows.map((row) => {
+    const gap = createElement("span", { className: "pace-gap" });
+    gap.style.width = toWidth(row.needed);
+    const fill = createElement("span", { className: "pace-fill" });
+    fill.style.width = toWidth(row.pace);
+    const line = createElement("span", { className: "target-line" });
+    line.style.left = toWidth(row.needed);
+    const element = createElement(
+      "div",
+      { className: "pace-row" },
+      createElement("span", { className: "pace-name", text: row.name }),
+      createElement("div", { className: "pace-track" }, gap, fill, line),
+      createElement("span", { className: "pace-value" }, createElement("b", { text: formatValue(row.pace) }), ` von ${formatValue(row.needed)}\u00a0${unit}`),
+    );
+    chart.append(element);
+    return [element, { title: row.name, rows: row.details }];
+  });
+  connectMarks(chart, marks);
+  return chart;
+}
+
 /** Plain bars for one series: rows of { label, value, detail }. */
 export function createSimpleBars({ rows, formatValue, className = "" }) {
   const max = Math.max(...rows.map((row) => row.value));

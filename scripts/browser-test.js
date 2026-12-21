@@ -83,7 +83,7 @@ try {
   await page.keyboard.press("Escape");
 
   logStep("feature: every figure is drawn and names its source");
-  const figures = ["intro-chart", "sector-chart", "purpose-chart", "power-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "distribution-chart", "target-chart", "cost-chart"];
+  const figures = ["intro-chart", "sector-chart", "purpose-chart", "power-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "distribution-chart", "target-chart", "pace-chart", "cost-chart"];
   for (const id of figures) assert.ok(await page.locator(`#${id} .mark`).count(), `${id} shows no data`);
   assert.equal(await page.locator("figure").count(), await page.locator("figure:has(.source a[href^='https://'])").count(), "a figure has no source");
   assert.equal(await page.locator('a[data-source]:not([href^="https://"])').count(), 0, "a source link in the text is dead");
@@ -123,6 +123,9 @@ try {
   assert.equal(await page.locator("#distribution-chart .bar-row").count(), 5);
   await page.click('#distribution-picker label:has([value="km"])');
   assert.equal(await page.locator("#distribution-chart .bar-row").count(), 3);
+  assert.equal(await page.locator("#pace-chart .pace-row").count(), 13);
+  await page.click('#pace-picker label:has([value="solar"])');
+  assert.equal(await page.locator("#pace-chart .pace-row").count(), 16);
   await page.click('#demand-picker label:has([value="C"])');
   assert.equal(await page.locator("#demand-chart .bar-row").count(), 3);
   assert.match(await page.textContent("#demand-chart .bars"), /C 2045/);

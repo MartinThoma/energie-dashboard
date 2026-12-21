@@ -259,6 +259,21 @@
         </div>
       </figure>
       <div class="text">
+        <h3 id="zubau-laender"><a class="anchor" href="#zubau-laender">Wo der Zubau fehlt</a></h3>
+        <p>Das EEG nennt Ziele nur für ganz Deutschland. Wie sich der Ausbau auf die Länder verteilen könnte, haben die Netzbetreiber für 2037 durchgerechnet (<a data-source="gridPlan">Netzentwicklungsplan, Szenario B</a>). Daran gemessen müssten im Schnitt <data data-fact="stateWindNeeded">7,7</data> GW Wind und <data data-fact="stateSolarNeeded">19,0</data> GW Photovoltaik im Jahr hinzukommen; 2026 waren es hochgerechnet <data data-fact="stateWindPace">4,8</data> und <data data-fact="stateSolarPace">17,6</data> GW. Beim Wind ist weniger nötig als oben, weil das Gesetz den schnellsten Zubau schon bis 2030 verlangt.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3 id="zubau-je-land"><a class="anchor" href="#zubau-je-land">Zubau 2026 und nötiger Zubau je Bundesland in GW pro Jahr</a></h3>
+          <fieldset class="picker" id="pace-picker">
+            <legend>Technik</legend>
+            <label><input type="radio" name="pace" value="wind" checked><span>Wind an Land</span></label>
+            <label><input type="radio" name="pace" value="solar"><span>Photovoltaik</span></label>
+          </fieldset>
+          <p>Januar bis November 2026, auf zwölf Monate hochgerechnet</p></figcaption>
+        <p id="pace-summary" class="scenario-note" aria-live="polite"></p>
+        <div id="pace-chart"></div>
+      </figure>
+      <div class="text">
         <h3 id="netzplan"><a class="anchor" href="#netzplan">Die Netze: Plan bestätigt, aber nicht vollständig</a></h3>
         <p>Am 10. Dezember 2026 hat die <a data-source="gridPlanApproval">Bundesnetzagentur den Netzentwicklungsplan bestätigt</a>:</p>
         <ul>

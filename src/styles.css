@@ -307,6 +307,16 @@ main section[id] { padding-top: clamp(2.5rem, 7vw, 4.5rem); outline: none; }
 .axis span:first-child { transform: none; }
 .axis span:last-child { transform: translateX(-100%); }
 
+.pace-bars { display: grid; gap: 0.7rem; }
+.pace-row { display: grid; grid-template-columns: 12.5rem 1fr 9.5rem; align-items: center; gap: 0.15rem 1rem; font-size: 0.95rem; }
+.pace-track { position: relative; height: 16px; }
+.pace-gap, .pace-fill { position: absolute; inset-block: 0; left: 0; border-radius: 0 4px 4px 0; }
+.pace-gap { background: var(--line); }
+.pace-fill { background: var(--accent); }
+.pace-value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.swatch.gap { background: var(--line); }
+.swatch.built { background: var(--accent); }
+.swatch.need { width: 0; height: 14px; border-left: 2px dashed var(--text); border-radius: 0; background: none; transform: translateY(2px); }
 .targets { display: grid; gap: 1.1rem; }
 .target-track { position: relative; height: 18px; background: var(--grid); border-radius: 0 4px 4px 0; }
 .target-fill { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
@@ -385,6 +395,8 @@ tbody th { font-weight: 500; }
   .blocks td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
   .pace th, .pace td { padding-inline: 0.35rem; }
   .pace td { white-space: nowrap; }
+  .pace-row { grid-template-columns: 1fr auto; }
+  .pace-track { grid-area: 2 / 1 / auto / -1; }
   .target-labels { height: auto; display: flex; flex-wrap: wrap; gap: 0 0.9rem; margin-top: 0.5rem; }
   .target-labels span, .target-labels .last, .target-labels .close { position: static; display: inline; transform: none; }
   .topbar .button .label { font-size: 0.92rem; }
@@ -395,7 +407,7 @@ tbody th { font-weight: 500; }
 }
 
 @media (forced-colors: active) {
-  .segment, .bar.single, .range, .target-fill, .swatch, .step, .stack { forced-color-adjust: none; }
+  .segment, .bar.single, .range, .target-fill, .pace-fill, .pace-gap, .swatch, .step, .stack { forced-color-adjust: none; }
 }
 
 /* ---------- Dialog ---------- */

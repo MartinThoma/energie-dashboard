@@ -505,6 +505,49 @@ function renderExpansion() {
   );
 }
 
+const joinNames = (names) => new Intl.ListFormat("de-DE").format(names);
+
+function renderStatePace(technology) {
+  const all = model.getStatePace(technology);
+  const rows = all.filter(model.checkNeedsExpansion);
+  const omitted = all.filter((row) => !model.checkNeedsExpansion(row)).map((row) => row.name);
+  const onTrack = rows.filter((row) => row.gap === 0).map((row) => row.name);
+  const shrinking = rows.filter((row) => row.pace < 0).map((row) => row.name);
+  const formatPace = (value) => formatNumber(value, 2);
+  const isWind = technology === "wind";
+  const describeRow = (row) => [
+    { value: `${formatPace(row.pace)} GW`, label: "Zubau pro Jahr" },
+    { value: `${formatPace(row.needed)} GW`, label: "nötig pro Jahr" },
+    { value: `${formatNumber(row.current, 1)} GW`, label: "heute in Betrieb" },
+    { value: `${formatNumber(row.plan2037, 1)} GW`, label: "Szenario B 2037" },
+    ...(isWind ? [{ value: `${formatNumber(row.approved, 1)} GW`, label: "2026 genehmigt" }] : []),
+  ];
+  getElement("pace-summary").textContent = `Schnell genug: ${joinNames(onTrack)}. Am meisten fehlt: ${joinNames(rows.slice(0, 3).map((row) => row.name))}.`;
+  getElement("pace-chart").replaceChildren(
+    createElement(
+      "ul",
+      { className: "legend" },
+      ...[["built", "gebaut, abzüglich Stilllegungen"], ["gap", "fehlt"], ["need", "nötig bis 2037"]].map(([key, text]) => createElement("li", {}, createElement("i", { className: `swatch ${key}` }), text)),
+    ),
+    charts.createPaceBars({ rows: rows.map((row) => ({ ...row, details: describeRow(row) })), formatValue: formatPace, unit: "GW" }),
+    createElement("p", {
+      className: "source",
+      text: [
+        "Die Verteilung auf die Länder ist ein Rechenergebnis der Netzbetreiber, kein Ziel der Länder.",
+        isWind ? `Ein einzelnes Jahr sagt nicht alles: ${rows[0].name} hat 2026 Windräder mit ${formatNumber(rows[0].approved, 1)} GW genehmigt, die noch nicht laufen.` : "Nachmeldungen für November fehlen noch, sie machen rund 1% aus.",
+        shrinking.length ? `Unter null heißt: In ${joinNames(shrinking)} ging mehr Leistung vom Netz als ans Netz.` : "",
+        omitted.length ? `${joinNames(omitted)} brauchen nach dem Plan kaum weiteren Ausbau und sind nur in der Tabelle.` : "",
+      ].filter(Boolean).join(" "),
+    }),
+    createTable({
+      caption: `${isWind ? "Wind an Land" : "Photovoltaik"} je Bundesland in GW`,
+      head: ["Bundesland", "Zubau pro Jahr", "nötig pro Jahr", "in Betrieb, Nov. 2026", "Szenario B 2037", ...(isWind ? ["2026 genehmigt"] : [])],
+      rows: [...all, model.getTotalPace(technology)].map((row) => [row.name, formatPace(row.pace), formatPace(row.needed), formatNumber(row.current, 1), formatNumber(row.plan2037, 1), ...(isWind ? [formatNumber(row.approved, 1)] : [])]),
+    }),
+    createSourceLine("renewables", "gridPlan"),
+  );
+}
+
 function renderCosts() {
   const groups = { renewable: "Wind und Sonne", dispatchable: "Regelbare Kraftwerke" };
   const formatRange = ([low, high]) => `${formatNumber(low, 1)} bis ${formatNumber(high, 1)} ct`;
@@ -619,6 +662,7 @@ startPicker("demand-picker", renderDemand);
 startPicker("distribution-picker", renderDistributionPlans);
 startPicker("scenario-picker", renderBuildingBlocks);
 renderExpansion();
+startPicker("pace-picker", renderStatePace);
 renderCosts();
 renderSources();
 linkSources();

@@ -515,6 +515,40 @@ export const EXPANSION = [
 /** From the end of November 2026, the date of `renewables`, to the end of 2030. */
 export const MONTHS_TO_2030 = 49;
 
+/**
+ * Expansion per state. added: net additions January to November 2026 in MW, table 3 of `renewables`
+ * (solar without the 186 MW that the national table adds for late registrations); approved: wind
+ * turbines approved in the same months and not yet running, in MW, table 10. plan2037: GW in scenario
+ * B 2037, figure 14 of `gridPlan`: how the grid operators spread the path of the renewables act over
+ * the states. It is a model result, not a target of the states.
+ */
+export const STATE_EXPANSION = {
+  "Baden-Württemberg": { solar: { added: 2018.2, plan2037: 39.5 }, wind: { added: 262.0, plan2037: 10.3, approved: 659.0 } },
+  "Bayern": { solar: { added: 3825.3, plan2037: 78.5 }, wind: { added: 180.1, plan2037: 12.8, approved: 1080.2 } },
+  "Berlin": { solar: { added: 105.1, plan2037: 2.6 }, wind: { added: 0, plan2037: 0, approved: 0 } },
+  "Brandenburg": { solar: { added: 1599.5, plan2037: 20.3 }, wind: { added: 132.9, plan2037: 20.3, approved: 2646.6 } },
+  "Bremen": { solar: { added: 37.5, plan2037: 1.0 }, wind: { added: -11.4, plan2037: 0.2, approved: 0 } },
+  "Hamburg": { solar: { added: 63.8, plan2037: 1.7 }, wind: { added: 0, plan2037: 0.1, approved: 0 } },
+  "Hessen": { solar: { added: 752.3, plan2037: 16.7 }, wind: { added: 341.2, plan2037: 8.7, approved: 772.9 } },
+  "Mecklenburg-Vorpommern": { solar: { added: 519.2, plan2037: 17.6 }, wind: { added: 564.7, plan2037: 10.7, approved: 1159.3 } },
+  "Niedersachsen": { solar: { added: 1592.7, plan2037: 41.2 }, wind: { added: 642.8, plan2037: 26.2, approved: 4432.2 } },
+  "Nordrhein-Westfalen": { solar: { added: 2043.5, plan2037: 43.0 }, wind: { added: 1237.4, plan2037: 18.5, approved: 3481.2 } },
+  "Rheinland-Pfalz": { solar: { added: 847.6, plan2037: 17.5 }, wind: { added: 165.1, plan2037: 9.7, approved: 1072.9 } },
+  "Saarland": { solar: { added: 188.5, plan2037: 3.3 }, wind: { added: 37.3, plan2037: 1.2, approved: 96.5 } },
+  "Sachsen": { solar: { added: 582.0, plan2037: 17.9 }, wind: { added: 141.5, plan2037: 4.7, approved: 624.4 } },
+  "Sachsen-Anhalt": { solar: { added: 653.2, plan2037: 17.0 }, wind: { added: -4.7, plan2037: 11.5, approved: 749.4 } },
+  "Schleswig-Holstein": { solar: { added: 932.8, plan2037: 17.5 }, wind: { added: 589.5, plan2037: 15.5, approved: 1098.1 } },
+  "Thüringen": { solar: { added: 399.2, plan2037: 10.2 }, wind: { added: 117.4, plan2037: 7.5, approved: 264.2 } },
+};
+/** Totals that the sources print below the state values. */
+export const STATE_EXPANSION_TOTALS = {
+  solar: { added: 16160.5, plan2037: 345.4 },
+  wind: { added: 4395.8, plan2037: 158.0, approved: 18136.9 },
+};
+export const MONTHS_OF_ADDITIONS = 11;
+/** From the end of November 2026 to the end of 2037. */
+export const MONTHS_TO_2037 = 133;
+
 /** `generationCost`: new plants in 2024, real, cent per kWh, [low, high]. */
 export const GENERATION_COST = [
   { name: "Photovoltaik, Freifläche", group: "renewable", range: [4.1, 6.9] },

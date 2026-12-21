@@ -132,6 +132,28 @@ test("the distribution plans add up to the published totals for 2033 and 2045", 
   assert.ok(Math.abs(model.sumDistribution("km", ["high"]) - 38.6) < 0.2, "text: 38,6 Tsd. km high voltage");
 });
 
+for (const [technology, key, tolerance] of [
+  ["wind", "added", 0.2],
+  ["wind", "approved", 0.2],
+  ["wind", "plan2037", 0.3],
+  ["solar", "added", 0.5],
+  ["solar", "plan2037", 0.3],
+]) {
+  test(`the expansion of the states adds up to the published total: ${technology}-${key}`, () => {
+    assert.deepEqual(Object.keys(data.STATE_EXPANSION).sort(), data.STATES.map((state) => state.name).sort());
+    assertClose(sum(Object.values(data.STATE_EXPANSION).map((entry) => entry[technology][key])), data.STATE_EXPANSION_TOTALS[technology][key], tolerance);
+  });
+}
+
+test("the pace of a state is set against what it needs, the largest gap first", () => {
+  const rows = model.getStatePace("wind");
+  assert.equal(rows[0].name, "Brandenburg");
+  assertClose(rows[0].pace, (0.1329 * 12) / 11, 0.001);
+  assertClose(rows[0].needed, ((20.3 - 9.6756) * 12) / 133, 0.001);
+  assert.equal(rows.find((row) => row.name === "Nordrhein-Westfalen").gap, 0);
+  assert.equal(rows.find((row) => row.name === "Berlin").needed, 0);
+});
+
 const facts = model.getFacts();
 for (const [, key, text] of html.matchAll(/<data data-fact="([^"]+)">([^<]*)<\/data>/g)) {
   test(`a number in the text equals the data: ${key}`, () => assert.equal(text, facts[key]));

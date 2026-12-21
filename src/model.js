@@ -186,6 +186,24 @@ export function getExpansion() {
   });
 }
 
+/** In GW per year: what was built in 2026, projected to twelve months, and what scenario B 2037 needs. */
+function createPaceRow(name, currentMw, { added, plan2037, approved = null }) {
+  const pace = ((added / 1000) * 12) / data.MONTHS_OF_ADDITIONS;
+  const needed = Math.max(0, ((plan2037 - currentMw / 1000) * 12) / data.MONTHS_TO_2037);
+  return { name, current: currentMw / 1000, plan2037, approved: approved === null ? null : approved / 1000, pace, needed, gap: Math.max(0, needed - pace) };
+}
+
+/** Pace of expansion per state for "wind" (onshore) or "solar", the largest gap first. */
+export function getStatePace(technology) {
+  return data.STATES.map((state) => createPaceRow(state.name, state[technology], data.STATE_EXPANSION[state.name][technology])).sort((a, b) => b.gap - a.gap || a.needed - a.pace - (b.needed - b.pace));
+}
+
+/** The same comparison for all states together. */
+export const getTotalPace = (technology) => createPaceRow("Deutschland", sum(data.STATES.map((state) => state[technology])), data.STATE_EXPANSION_TOTALS[technology]);
+
+/** Below 0.05 GW a year the plan expects next to nothing, as for wind in the city states. */
+export const checkNeedsExpansion = (row) => row.needed >= 0.05;
+
 /** How far each car gets on 100 kWh, and how many litres that is. */
 export function getCarRanges() {
   const base = data.EFFICIENCY_BASE_KWH;
@@ -264,6 +282,10 @@ export function getFacts() {
     solarNeeded: formatNumber(solar.needed, 1),
     windPace: formatNumber(windOnshore.pace, 1),
     windNeeded: formatNumber(windOnshore.needed, 1),
+    stateWindPace: formatNumber(getTotalPace("wind").pace, 1),
+    stateWindNeeded: formatNumber(getTotalPace("wind").needed, 1),
+    stateSolarPace: formatNumber(getTotalPace("solar").pace, 1),
+    stateSolarNeeded: formatNumber(getTotalPace("solar").needed, 1),
     offshorePace: formatNumber(windOffshore.pace, 1),
     offshoreNeeded: formatNumber(windOffshore.needed, 1),
     minSolar: formatNumber(getRobustMinimum("solar")),

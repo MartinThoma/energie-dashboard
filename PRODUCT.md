@@ -33,6 +33,9 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Wie sich der gesamte Energiebedarf und der Strombedarf bis 2037 und 2045 ändern, je Szenario
      umschaltbar statt alle auf einmal.
    - Was dafür gebaut werden muss, je Szenario, und wie schnell der Ausbau heute vorankommt.
+   - Wo der Zubau fehlt: Zubau 2026 gegen nötigen Zubau je Bundesland, für Wind an Land und
+     Photovoltaik. Maßstab ist Szenario B 2037 des Netzentwicklungsplans, weil das EEG keine
+     Länderziele nennt; die App sagt, dass es kein Ziel der Länder ist.
    - Wie viel auf welcher Netzebene gebaut wird: Übertragungsnetz im Text, Verteilnetz je
      Netzebene in Mrd. Euro und in km, umschaltbar.
    - Was es kostet, mit klar benannten Systemgrenzen und Auftraggebern.
