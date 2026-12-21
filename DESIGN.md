@@ -52,8 +52,10 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
 ## Farben in Diagrammen
 
 - Eine Farbe gehört zu einer Sache und bleibt in allen Diagrammen gleich: Öl rot, Strom aqua, Gas
-  orange, Kohle violett, Erneuerbare grün, Fernwärme und Kernenergie magenta, Wind blau, Photovoltaik
-  gelb, Sonstiges grau. Die Klassen heißen `c-<schlüssel>`.
+  orange, Kohle violett, Erneuerbare und Biomasse grün, Fernwärme und Kernenergie magenta, Wind blau,
+  Photovoltaik gelb, Sonstiges grau. Wasserkraft ist aqua; sie steht nie in einem Diagramm mit Strom
+  als Energieträger. In der Stromerzeugung liegt Wind zwischen Kernenergie und Wasser, weil Aqua
+  neben Magenta (dunkel) und neben Grün nicht zu unterscheiden ist. Die Klassen heißen `c-<schlüssel>`.
 - Jede Farbfolge, die nebeneinander steht, ist mit dem Farbsehschwäche-Prüfer der dataviz-Regeln
   geprüft, hell gegen `#ffffff` und dunkel gegen `#17201f`. Wer eine Reihenfolge ändert, prüft neu.
 - Dunkel hat eigene Stufen derselben Farben, keine automatische Umkehrung.

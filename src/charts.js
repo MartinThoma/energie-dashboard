@@ -203,34 +203,64 @@ export function createSegmentedBar({ parts, series, title, formatValue }) {
 }
 
 /** Stacked columns over time: items of { label, total, parts }, with a value axis on the left. */
-export function createColumns({ items, series, ticks, formatValue, formatTick, labelEvery = 1 }) {
-  const max = Math.max(ticks.at(-1), ...items.map((item) => item.total));
-  const plot = createElement("div", { className: "columns-plot" });
+/**
+ * Stacked columns, one per item. With `split` ({ above, below, labels }), the parts in `above` stack up
+ * from a zero line in that order and the parts in `below` stack down from it; ticks may be negative
+ * and are labelled by their amount. `labels` name the two halves in the tooltip.
+ */
+export function createColumns({ items, series, ticks, formatValue, formatTick, labelEvery = 1, split = null }) {
+  const sumParts = (item, keys) => keys.reduce((total, key) => total + (item.parts[key] ?? 0), 0);
+  const max = Math.max(ticks.at(-1), ...items.map((item) => (split ? sumParts(item, split.above) : item.total)));
+  const min = split ? Math.min(ticks[0], ...items.map((item) => -sumParts(item, split.below))) : 0;
+  const toPercent = (value) => (100 * (value - min)) / (max - min);
+  const plot = createElement("div", { className: `columns-plot${split ? " split" : ""}` });
   for (const tick of ticks) {
-    const line = createElement("div", { className: "gridline" }, createElement("span", { text: formatTick(tick) }));
-    line.style.bottom = `${(100 * tick) / max}%`;
+    const line = createElement("div", { className: `gridline${split && tick === 0 ? " zero" : ""}` }, createElement("span", { text: formatTick(Math.abs(tick)) }));
+    line.style.bottom = `${toPercent(tick)}%`;
     plot.append(line);
   }
-  const columns = createElement("div", { className: "columns" });
-  const labels = createElement("div", { className: "column-labels", "aria-hidden": "true" });
-  const marks = [];
-  items.forEach((item, index) => {
-    const stack = createElement("span", { className: "stack" });
-    stack.style.height = `${(100 * item.total) / max}%`;
-    for (const [key, value] of Object.entries(item.parts)) {
+  const createStack = (parts, className) => {
+    const stack = createElement("span", { className });
+    for (const [key, value] of parts) {
       if (value <= 0) continue;
       const part = createElement("span", { className: `segment c-${key}` });
       part.style.flexGrow = String(value);
       stack.append(part);
     }
-    const column = createElement("div", { className: "column" }, stack);
+    return stack;
+  };
+  const columns = createElement("div", { className: "columns" });
+  const labels = createElement("div", { className: "column-labels", "aria-hidden": "true" });
+  const marks = [];
+  items.forEach((item, index) => {
+    const column = createElement("div", { className: "column" });
+    const note = item.note ? ` (${item.note})` : "";
+    let content;
+    if (split) {
+      const [up, down] = [split.above, split.below].map((keys) => sumParts(item, keys));
+      const above = createStack(split.above.map((key) => [key, item.parts[key]]), "stack above");
+      above.style.bottom = `${toPercent(0)}%`;
+      above.style.height = `${toPercent(up) - toPercent(0)}%`;
+      const below = createStack(split.below.map((key) => [key, item.parts[key]]), "stack below");
+      below.style.top = `${100 - toPercent(0)}%`;
+      below.style.height = `${toPercent(0) - toPercent(-down)}%`;
+      column.append(above, below);
+      // The tooltip lists the parts from the top down, as they appear.
+      const pick = (keys) => Object.fromEntries(keys.map((key) => [key, item.parts[key]]));
+      const rows = [...describeParts(pick(split.above), series, formatValue).reverse(), ...describeParts(pick(split.below), series, formatValue)];
+      content = { title: `${item.label}${note}: ${formatValue(up)} ${split.labels[0]}, ${formatValue(down)} ${split.labels[1]}`, rows };
+    } else {
+      const stack = createStack(Object.entries(item.parts), "stack");
+      stack.style.height = `${(100 * item.total) / max}%`;
+      column.append(stack);
+      // The last part is drawn on top, so the tooltip lists the parts in the order they appear.
+      content = { title: `${item.label}${note}, ${formatValue(item.total)}`, rows: describeParts(item.parts, series, formatValue).reverse() };
+    }
     columns.append(column);
     // Counted from the newest column, so that the latest year always has its label.
     const labelled = (items.length - 1 - index) % labelEvery === 0;
     labels.append(createElement("span", { text: labelled ? item.label : "" }));
-    // The last part is drawn on top, so the tooltip lists the parts in the order they appear.
-    const rows = describeParts(item.parts, series, formatValue).reverse();
-    marks.push([column, { title: `${item.label}${item.note ? ` (${item.note})` : ""}, ${formatValue(item.total)}`, rows }]);
+    marks.push([column, content]);
   });
   plot.append(columns);
   connectMarks(columns, marks);

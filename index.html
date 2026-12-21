@@ -96,7 +96,13 @@
         <p>2026 deckten erneuerbare Energien nach vorläufigen Zahlen <data data-fact="renewables2026">58,6</data>% des Bruttostromverbrauchs (<a data-source="bdew2026">BDEW</a>). Das Gesetz verlangt mindestens 80% bis 2030. Kohle liefert weit weniger als vor zehn Jahren, Erdgas hält sich. Von 2023 bis 2025 führte Deutschland im Saldo Strom ein; für 2026 meldet der BDEW wieder einen kleinen Ausfuhrüberschuss.</p>
       </div>
       <figure class="figure">
-        <figcaption><h3 id="stromerzeugung"><a class="anchor" href="#stromerzeugung">Bruttostromerzeugung 2005 bis 2025 in TWh</a></h3><p>2025 vorläufig</p></figcaption>
+        <figcaption><h3 id="stromerzeugung"><a class="anchor" href="#stromerzeugung">Bruttostromerzeugung 2005 bis 2025 in TWh</a></h3>
+          <fieldset class="picker" id="power-picker">
+            <legend>Darstellung</legend>
+            <label><input type="radio" name="power" value="stack" checked><span>Gestapelt</span></label>
+            <label><input type="radio" name="power" value="co2"><span>Nach CO₂</span></label>
+          </fieldset>
+          <p>2025 vorläufig</p></figcaption>
         <div id="power-chart"></div>
       </figure>
     </section>

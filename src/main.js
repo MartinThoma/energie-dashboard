@@ -99,14 +99,34 @@ function renderEnergyUse() {
   );
 }
 
-function renderPowerMix() {
+function renderPowerMix(view) {
   const items = model.getPowerMix();
   items.at(-1).note = "vorläufig";
-  const order = Object.keys(model.POWER_SOURCES).reverse(); // the legend reads like the stack, from the top
+  const series = model.POWER_SOURCES;
+  const options = { items, series, formatValue: formatTwh, formatTick: String, labelEvery: 5 };
+  const parts =
+    view === "co2"
+      ? [
+          createElement(
+            "div",
+            { className: "legend-groups" },
+            // Each legend reads like its half of the chart, from the top.
+            createElement("div", {}, createElement("p", { text: "Über der Achse: kein CO₂ im Betrieb" }), createLegend(series, [...model.POWER_WITHOUT_CO2].reverse())),
+            createElement("div", {}, createElement("p", { text: "Unter der Achse: CO₂ aus dem Schornstein" }), createLegend(series, model.POWER_WITH_CO2)),
+          ),
+          charts.createColumns({ ...options, ticks: [-400, -200, 0, 200], split: { above: model.POWER_WITHOUT_CO2, below: model.POWER_WITH_CO2, labels: ["ohne CO₂", "mit CO₂"] } }),
+          createElement("p", {
+            className: "source",
+            text: "Biomasse und Abfall stoßen beim Verbrennen CO₂ aus. Beim biogenen Teil zählt die Klimabilanz es als neutral, weil die Pflanzen es vorher aus der Luft geholt haben. Bau der Anlagen und Brennstoffe sind nicht gezählt.",
+          }),
+        ]
+      : [
+          createLegend(series, Object.keys(series).reverse()), // the legend reads like the stack, from the top
+          charts.createColumns({ ...options, ticks: [0, 200, 400, 600] }),
+        ];
   getElement("power-chart").replaceChildren(
-    createLegend(model.POWER_SOURCES, order),
-    charts.createColumns({ items, series: model.POWER_SOURCES, ticks: [0, 200, 400, 600], formatValue: formatTwh, formatTick: String, labelEvery: 5 }),
-    createPartsTable("Bruttostromerzeugung in TWh", items, model.POWER_SOURCES, (value) => formatNumber(value, 1), "Jahr"),
+    ...parts,
+    createPartsTable("Bruttostromerzeugung in TWh", items, series, (value) => formatNumber(value, 1), "Jahr"),
     createSourceLine("bdew"),
   );
 }
@@ -588,7 +608,7 @@ install = startInstallButton({ button: getElement("install"), dialog: getElement
 renderIntroduction();
 startPicker("year-picker", renderFinalEnergy);
 renderEnergyUse();
-renderPowerMix();
+startPicker("power-picker", renderPowerMix);
 renderGrid();
 renderRegions();
 startPicker("capacity-picker", renderCapacityMap);

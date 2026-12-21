@@ -36,15 +36,24 @@ export const PURPOSES = {
   computing: "Information und Kommunikation",
   light: "Beleuchtung",
 };
+/** In stacking order, from the bottom. The order passes the palette validator in both views. */
 export const POWER_SOURCES = {
   nuclear: "Kernenergie",
   coal: "Kohle",
   gas: "Erdgas",
   other: "Öl und sonstige fossile",
-  renewables: "Wasser, Biomasse, Abfall, Geothermie",
+  biomass: "Biomasse, biogener Abfall",
   wind: "Wind",
+  hydro: "Wasser, Geothermie",
   solar: "Photovoltaik",
 };
+/**
+ * The split view: sources without CO₂ from the stack above the axis (from the axis up), sources
+ * that burn fuel below it (from the axis down). Biomass emits CO₂ that the climate balance counts as
+ * neutral; it sits next to the axis.
+ */
+export const POWER_WITHOUT_CO2 = ["nuclear", "wind", "hydro", "solar"];
+export const POWER_WITH_CO2 = ["biomass", "other", "gas", "coal"];
 export const DEMAND_SECTORS = {
   industry: "Industrie",
   services: "Gewerbe, Handel, Rechenzentren",
@@ -102,8 +111,9 @@ export function getPowerMix() {
       coal: table.lignite[i] + table.hardCoal[i],
       gas: table.gas[i],
       other: table.oil[i] + table.otherFossil[i],
-      renewables: table.hydro[i] + table.biomass[i] + table.waste[i] + table.geothermal[i],
+      biomass: table.biomass[i] + table.waste[i],
       wind: table.windOnshore[i] + table.windOffshore[i],
+      hydro: table.hydro[i] + table.geothermal[i],
       solar: table.solar[i],
     },
   }));

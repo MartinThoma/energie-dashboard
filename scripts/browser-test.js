@@ -91,6 +91,10 @@ try {
   await saveScreenshot("screenshot.png");
 
   logStep("feature: the year, the map and the scenario can be switched");
+  await page.click('#power-picker label:has([value="co2"])');
+  assert.equal(await page.locator("#power-chart .stack.below").count(), 21);
+  assert.match(await page.textContent("#power-chart .legend-groups"), /Kernenergie.*Schornstein.*Kohle/s);
+  await page.click('#power-picker label:has([value="stack"])');
   await page.click('#year-picker label:has([value="1990"])');
   assert.match(await readTableRow("sector-chart", "Verkehr"), /66[0-9]/);
   await page.click('#capacity-picker label:has([value="solar"])');

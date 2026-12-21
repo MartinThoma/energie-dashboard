@@ -47,6 +47,12 @@ data.POWER_YEARS.forEach((year, index) => {
   });
 });
 
+test("the CO₂ view puts every power source on exactly one side of the axis", () => {
+  const sides = [...model.POWER_WITHOUT_CO2, ...model.POWER_WITH_CO2];
+  assert.deepEqual([...sides].sort(), Object.keys(model.POWER_SOURCES).sort());
+  assert.ok(model.POWER_WITHOUT_CO2.includes("nuclear"));
+});
+
 test("the voltage levels add up to the length of the power grid", () => {
   assertClose(sum(data.GRID_LEVELS.map((level) => level.length)), data.GRID_FACTS.totalLength, 0.15);
 });

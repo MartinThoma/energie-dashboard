@@ -16,7 +16,8 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
 1. **Aktuelle Lage**
    - Energieverbrauch nach Sektor (Industrie, Haushalte, Gewerbe/Handel/Dienstleistungen, Verkehr),
      nach Energieträger und nach Zweck (Wärme, Bewegung, Kälte, Information, Licht).
-   - Stromerzeugung nach Energieträgern über die Zeit.
+   - Stromerzeugung nach Energieträgern über die Zeit, umschaltbar auf „Nach CO₂“: ohne CO₂ im Betrieb
+     (Kernenergie, Wind, Wasser, Sonne) über der Achse, Verbrennung darunter.
    - Stromnetze je Spannungsebene (Länge, Rolle) mit Kennzahlen zu Last, Ausfällen, Engpässen und
      Investitionen.
    - Die großen Strom- und Gasleitungen auf einer Karte, mit den Gleichstromleitungen im Bau. Eine
