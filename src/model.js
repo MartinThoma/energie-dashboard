@@ -38,22 +38,23 @@ export const PURPOSES = {
 };
 /** In stacking order, from the bottom. The order passes the palette validator in both views. */
 export const POWER_SOURCES = {
-  nuclear: "Kernenergie",
-  coal: "Kohle",
+  hydro: "Wasser, Geothermie",
   gas: "Erdgas",
+  coal: "Kohle",
   other: "Öl und sonstige fossile",
   biomass: "Biomasse, biogener Abfall",
   wind: "Wind",
-  hydro: "Wasser, Geothermie",
   solar: "Photovoltaik",
+  nuclear: "Kernenergie",
 };
 /**
  * The split view: sources without CO₂ from the stack above the axis (from the axis up), sources
- * that burn fuel below it (from the axis down). Biomass emits CO₂ that the climate balance counts as
- * neutral; it sits next to the axis.
+ * that burn fuel below it (from the axis down). Hydro power and gas change little, so next to the
+ * axis they give wind and coal an almost level base. Biomass emits CO₂ that the climate balance counts as neutral; it
+ * sits at the far end, away from the green-like colour of hydro power.
  */
-export const POWER_WITHOUT_CO2 = ["nuclear", "wind", "hydro", "solar"];
-export const POWER_WITH_CO2 = ["biomass", "other", "gas", "coal"];
+export const POWER_WITHOUT_CO2 = ["hydro", "wind", "solar", "nuclear"];
+export const POWER_WITH_CO2 = ["gas", "coal", "other", "biomass"];
 export const DEMAND_SECTORS = {
   industry: "Industrie",
   services: "Gewerbe, Handel, Rechenzentren",
@@ -103,10 +104,8 @@ export function getEnergyUse() {
 
 export function getPowerMix() {
   const table = data.POWER_GENERATION_TWH;
-  return data.POWER_YEARS.map((year, i) => ({
-    label: String(year),
-    total: table.total[i],
-    parts: {
+  return data.POWER_YEARS.map((year, i) => {
+    const amounts = {
       nuclear: table.nuclear[i],
       coal: table.lignite[i] + table.hardCoal[i],
       gas: table.gas[i],
@@ -115,8 +114,11 @@ export function getPowerMix() {
       wind: table.windOnshore[i] + table.windOffshore[i],
       hydro: table.hydro[i] + table.geothermal[i],
       solar: table.solar[i],
-    },
-  }));
+    };
+    // The columns stack in the order of the parts, so it has to be the order of the legend.
+    const parts = Object.fromEntries(Object.keys(POWER_SOURCES).map((key) => [key, amounts[key]]));
+    return { label: String(year), total: table.total[i], parts };
+  });
 }
 
 /** Withdrawals from the public grid in TWh: distribution plus transmission level. */

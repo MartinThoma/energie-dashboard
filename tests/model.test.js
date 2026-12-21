@@ -47,6 +47,14 @@ data.POWER_YEARS.forEach((year, index) => {
   });
 });
 
+test("hydro power and gas sit next to the axis in both views of the power generation", () => {
+  const parts = Object.keys(model.getPowerMix()[0].parts);
+  assert.deepEqual(parts, Object.keys(model.POWER_SOURCES));
+  assert.deepEqual(parts.slice(0, 2), ["hydro", "gas"]);
+  assert.equal(model.POWER_WITHOUT_CO2[0], "hydro");
+  assert.equal(model.POWER_WITH_CO2[0], "gas");
+});
+
 test("the CO₂ view puts every power source on exactly one side of the axis", () => {
   const sides = [...model.POWER_WITHOUT_CO2, ...model.POWER_WITH_CO2];
   assert.deepEqual([...sides].sort(), Object.keys(model.POWER_SOURCES).sort());
