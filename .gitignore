@@ -1,2 +1,5 @@
 node_modules/
 test-output/
+
+# Kommunale Wärmepläne: nur die Quellen sind im Repo, siehe research/waermeplaene/README.md
+research/waermeplaene/*.pdf

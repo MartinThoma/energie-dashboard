@@ -2,7 +2,7 @@
 self.ASSET_MANIFEST = {
   "name": "energie-kompass",
   "app": "0.1.0",
-  "version": "9a613e0ea3fe",
+  "version": "4011cc009be9",
   "urls": [
     "./",
     "./index.html",

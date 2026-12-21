@@ -65,6 +65,33 @@ export const DEMAND_SECTORS = {
   conversion: "Umwandlungssektor",
 };
 
+/** Groups of the heat plans, in stacking order. The order passes the palette validator in both views. */
+export const HEAT_GROUPS = {
+  fossilHeating: "Gas-, Öl- und Kohleheizungen",
+  heatPumps: "Wärmepumpen, Stromheizungen",
+  heatNetworks: "Wärmenetze",
+  otherHeating: "Andere",
+};
+const HEAT_GROUP_OF_CARRIER = {
+  gas: "fossilHeating",
+  oil: "fossilHeating",
+  coal: "fossilHeating",
+  fossil: "fossilHeating",
+  ambientHeat: "heatPumps",
+  heatPumpPower: "heatPumps",
+  directPower: "heatPumps",
+  power: "heatPumps",
+  decentral: "heatPumps",
+  heatNetworks: "heatNetworks",
+  newHeatNetworks: "heatNetworks",
+  biomass: "otherHeating",
+  solarThermal: "otherHeating",
+  hydrogen: "otherHeating",
+  climateNeutralGas: "otherHeating",
+  other: "otherHeating",
+  undecided: "otherHeating",
+};
+
 function groupCarriers(source, year) {
   const pick = (key) => convertPjToTwh(source[key][year]);
   return {
@@ -170,6 +197,22 @@ export function getBuildingBlocks(scenario) {
   }));
 }
 
+/** One heat plan: per year the energy in TWh and the share of each group in percent. */
+export function getHeatPlan(id) {
+  const plan = data.HEAT_PLANS.find((candidate) => candidate.id === id);
+  const rows = plan.years.map((label, year) => {
+    const parts = Object.fromEntries(Object.keys(HEAT_GROUPS).map((group) => [group, 0]));
+    for (const [carrier, values] of Object.entries(plan.carriers)) parts[HEAT_GROUP_OF_CARRIER[carrier]] += values[year];
+    const whole = sum(Object.values(parts));
+    for (const group of Object.keys(parts)) parts[group] *= 100 / whole;
+    return { label, total: 100, parts, energy: plan.unit === "GWh" ? plan.total[year] / 1000 : plan.total[year] };
+  });
+  return { ...plan, rows, saving: 100 * (1 - rows.at(-1).energy / rows[0].energy) };
+}
+
+/** The share of fossil heating in percent that a plan leaves in a year. */
+export const getFossilHeating = (id, year) => getHeatPlan(id).rows.find((row) => row.label === year).parts.fossilHeating;
+
 /** The smallest value any scenario has for 2045: what is needed whichever path is taken. */
 export function getRobustMinimum(id) {
   const block = data.BUILDING_BLOCKS.find((candidate) => candidate.id === id);
@@ -200,6 +243,14 @@ export function getStatePace(technology) {
 
 /** The same comparison for all states together. */
 export const getTotalPace = (technology) => createPaceRow("Deutschland", sum(data.STATES.map((state) => state[technology])), data.STATE_EXPANSION_TOTALS[technology]);
+
+/** Large batteries per state in GW, the largest gap to the plan first. */
+export function getStateBatteries() {
+  return data.STATES.map(({ name }) => {
+    const { now, plan2037 } = data.STATE_BATTERIES[name];
+    return { name, now, plan2037, gap: Math.max(0, plan2037 - now) };
+  }).sort((a, b) => b.gap - a.gap);
+}
 
 /** Below 0.05 GW a year the plan expects next to nothing, as for wind in the city states. */
 export const checkNeedsExpansion = (row) => row.needed >= 0.05;
@@ -293,6 +344,26 @@ export function getFacts() {
     minWindOffshore: formatNumber(getRobustMinimum("windOffshore")),
     minBatteries: formatNumber(getRobustMinimum("smallBatteries") + getRobustMinimum("largeBatteries")),
     minThermal: formatNumber(getRobustMinimum("thermal")),
+    batteriesNow: formatNumber(data.BATTERY_TOTALS.now, 1),
+    batteriesAdded: formatNumber(data.BATTERY_TOTALS.now - data.BATTERY_TOTALS.endOf2025, 1),
+    batteriesPlan: formatNumber(data.BATTERY_TOTALS.plan2037),
+    batteriesPerYear: formatNumber((data.BATTERY_TOTALS.plan2037 - data.BATTERY_TOTALS.now) / data.BATTERY_YEARS_TO_2037, 1),
+    heatPlansFinished: formatNumber(data.HEAT_PLAN_STATUS.finished),
+    heatPlanPeople: percent(data.HEAT_PLAN_STATUS.peopleFinished, data.HEAT_PLAN_STATUS.people),
+    heatPlansLarge: formatNumber(data.HEAT_PLAN_STATUS.large),
+    heatPlansLargeFinished: formatNumber(data.HEAT_PLAN_STATUS.largeFinished),
+    fossilHeatingNow: formatNumber(getFossilHeating("all", "heute")),
+    fossilHeating2030: formatNumber(getFossilHeating("all", "2030")),
+    fossilHeating2040: formatNumber(getFossilHeating("all", "2040")),
+    fossilHeatingBerlin2040: formatNumber(getFossilHeating("berlin", "2040")),
+    fossilHeatingMunich2040: formatNumber(getFossilHeating("munich", "2040")),
+    heatPumpShareNow: formatNumber(getHeatPlan("all").rows[0].parts.heatPumps),
+    heatPumpShare2045: formatNumber(getHeatPlan("all").rows.at(-1).parts.heatPumps),
+    renovationAbove: percent(data.RENOVATION_ABOVE_HISTORY.municipalities, data.RENOVATION_ABOVE_HISTORY.all),
+    hamburgHeatPumps: formatNumber(data.HAMBURG_PACE.heatPumpsNow),
+    hamburgDecentral: formatNumber(data.HAMBURG_PACE.decentralNeeded),
+    hamburgConnections: formatNumber(data.HAMBURG_PACE.connectionsNow),
+    hamburgConnectionsNeeded: formatNumber(data.HAMBURG_PACE.connectionsNeeded),
     minHeatPumps: formatNumber(getRobustMinimum("heatPumps")),
     minVehicles: formatNumber(getRobustMinimum("electricVehicles")),
   };

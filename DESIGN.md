@@ -57,6 +57,10 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   als Energieträger. In der Stromerzeugung liegen Wasser und Erdgas an der Achse, weil sie sich
   wenig ändern. Wasser berührt weder Kernenergie noch Biomasse: Aqua ist neben Magenta und neben
   Grün schlecht zu unterscheiden. Die Klassen heißen `c-<schlüssel>`.
+- Bei den Wärmeplänen stehen Gruppen statt Energieträger: fossile Heizungen orange, Wärmepumpen und
+  Stromheizungen blau, Wärmenetze magenta, Andere grün. Blau statt Aqua für Strom, weil Aqua neben
+  Magenta schlecht zu unterscheiden ist. Die Balken zeigen Anteile, damit Pläne mit sehr
+  verschiedenen Energiemengen dieselbe Skala haben; die Energiemenge steht rechts am Balken.
 - Jede Farbfolge, die nebeneinander steht, ist mit dem Farbsehschwäche-Prüfer der dataviz-Regeln
   geprüft, hell gegen `#ffffff` und dunkel gegen `#17201f`. Wer eine Reihenfolge ändert, prüft neu.
 - Dunkel hat eigene Stufen derselben Farben, keine automatische Umkehrung.

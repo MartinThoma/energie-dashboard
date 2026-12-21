@@ -173,6 +173,36 @@ export const SOURCES = {
     asOf: "abgerufen im Dezember 2026",
     url: "https://www.gesetze-im-internet.de/enefg/__4.html",
   },
+  heatPlansAll: {
+    publisher: "Öko-Institut, Fraunhofer ISE",
+    title: "Auswertung der Kommunalen Wärmeplanung im Projekt KOMpare, 2. Ausgabe",
+    asOf: "24.08.2026",
+    url: "https://www.oeko.de/fileadmin/oekodoc/Komm-Waermeplanung-DE.pdf",
+  },
+  heatPlanBerlin: {
+    publisher: "Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt Berlin",
+    title: "Berliner Wärmeplan 2026",
+    asOf: "Juni 2026",
+    url: "https://www.berlin.de/sen/uvk/_assets/klimaschutz/waermewende/waermeplan/berliner-waermeplan-2026.pdf",
+  },
+  heatPlanHamburg: {
+    publisher: "Behörde für Umwelt, Klima, Energie und Agrarwirtschaft Hamburg",
+    title: "Bericht zum Wärmeplan für Hamburg",
+    asOf: "Juni 2026",
+    url: "https://www.hamburg.de/resource/blob/1177442/ab152a7d2cdaefc84d41abf2a8a8e6af/d-bericht-zum-waermeplan-final-data.pdf",
+  },
+  heatPlanMunich: {
+    publisher: "FfE, Stadtwerke München, Landeshauptstadt München",
+    title: "Wärmestrategie München",
+    asOf: "März 2024",
+    url: "https://datenraum-waermeplanung.de/public/v1/waermeplan/091620000000/8b92fd20-f54d-4e2b-86d5-2bff9537e50c",
+  },
+  heatPlanStatus: {
+    publisher: "Deutsche Energie-Agentur (dena)",
+    title: "Datensatz zum Status quo der Kommunalen Wärmeplanung",
+    asOf: "08.12.2026",
+    url: "https://api.kww-halle.de/fileadmin/user_upload/KWW-Datensatz_Status-quo-KWP_Dezember-2026.xlsx",
+  },
   map: {
     publisher: "Bundesamt für Kartographie und Geodäsie",
     title: "Verwaltungsgebiete 1:5 000 000 (VG5000), Datenquellen",
@@ -548,6 +578,128 @@ export const STATE_EXPANSION_TOTALS = {
 export const MONTHS_OF_ADDITIONS = 11;
 /** From the end of November 2026 to the end of 2037. */
 export const MONTHS_TO_2037 = 133;
+
+/**
+ * Large batteries per state in GW: `now` from the regional sheet of `plants` (net, without plants shut
+ * down for good), `plan2037` from scenario B in figure 14 of `gridPlan`. The plan counts projects
+ * reported to the grid operators; it is neither a target nor a calculated need.
+ */
+export const STATE_BATTERIES = {
+  "Baden-Württemberg": { now: 0.225207, plan2037: 3.9 },
+  "Bayern": { now: 1.001077, plan2037: 5.9 },
+  "Berlin": { now: 0.00525, plan2037: 0.3 },
+  "Brandenburg": { now: 0.343252, plan2037: 7.2 },
+  "Bremen": { now: 0.02019, plan2037: 0 },
+  "Hamburg": { now: 0.01149, plan2037: 0.1 },
+  "Hessen": { now: 0.13461, plan2037: 2.1 },
+  "Mecklenburg-Vorpommern": { now: 0.11822, plan2037: 4.8 },
+  "Niedersachsen": { now: 0.542016, plan2037: 11.0 },
+  "Nordrhein-Westfalen": { now: 0.710126, plan2037: 14.4 },
+  "Rheinland-Pfalz": { now: 0.13115, plan2037: 2.2 },
+  "Saarland": { now: 0.06781, plan2037: 0.1 },
+  "Sachsen": { now: 0.415916, plan2037: 4.9 },
+  "Sachsen-Anhalt": { now: 0.538908, plan2037: 6.0 },
+  "Schleswig-Holstein": { now: 0.330094, plan2037: 3.6 },
+  "Thüringen": { now: 0.1689, plan2037: 1.0 },
+};
+/** Totals of the same sources; `endOf2025` counts the commissioning dates in `plants`. */
+export const BATTERY_TOTALS = { now: 4.764216, plan2037: 67.6, endOf2025: 2.7892 };
+/** From the date of `plants`, 05.11.2026, to the end of 2037. */
+export const BATTERY_YEARS_TO_2037 = 11.15;
+
+// ---------- Ausblick: Wärmepläne ----------
+
+/**
+ * Final energy for heat by carrier, today and in the target scenario of each plan. The carriers
+ * follow Anlage 2 of the Wärmeplanungsgesetz, so another city is one more entry. `total` is what the
+ * source prints for each year in TWh.
+ * - all: figure 3 (shares in percent) and figure 2 (total), read from the vector drawing.
+ * - berlin: table 34. - hamburg: figure 22, GWh. - munich: figure 1-2, GWh, read from the vector drawing.
+ */
+export const HEAT_PLANS = [
+  {
+    id: "all",
+    name: "Alle ausgewerteten Pläne",
+    source: "heatPlansAll",
+    unit: "percent",
+    years: ["heute", "2030", "2035", "2040", "2045"],
+    total: [171.0, 146.3, 132.6, 124.7, 121.2],
+    carriers: {
+      gas: [61.54, 41.37, 23.84, 7.29, 0.06],
+      oil: [14.87, 8.73, 4.4, 1.02, 0.06],
+      coal: [0.24, 0, 0, 0, 0],
+      ambientHeat: [0.84, 9.75, 17.34, 24.45, 27.4],
+      heatPumpPower: [0.42, 4.64, 8.37, 11.74, 13.07],
+      directPower: [1.51, 1.32, 1.56, 1.93, 2.05],
+      heatNetworks: [13.25, 21.68, 28.72, 33.9, 35.65],
+      biomass: [3.85, 5.72, 7.17, 8.25, 8.97],
+      solarThermal: [0.18, 0.66, 0.84, 1.14, 1.2],
+      hydrogen: [0, 0.96, 2.47, 4.64, 5.78],
+      other: [3.31, 5.12, 5.3, 5.66, 5.84],
+    },
+    scope: "377 Pläne für 938 Kommunen, ohne Berlin und Hamburg. Baden-Württemberg ist überrepräsentiert, Prozesswärme teils enthalten. Anteile aus dem Diagramm der Studie abgelesen.",
+  },
+  {
+    id: "berlin",
+    name: "Berlin",
+    source: "heatPlanBerlin",
+    unit: "TWh",
+    years: ["2025", "2030", "2035", "2040", "2045"],
+    total: [33.8, 30.7, 29.7, 28.1, 26.8],
+    carriers: {
+      gas: [17.1, 12.1, 7.6, 3.2, 0],
+      oil: [4.7, 3.4, 2.0, 0.8, 0],
+      coal: [0.2, 0, 0, 0, 0],
+      ambientHeat: [0.2, 2.6, 4.7, 6.2, 7.3],
+      power: [1.3, 1.4, 2.6, 3.4, 4.2],
+      heatNetworks: [10.0, 10.5, 11.1, 11.7, 11.9],
+      newHeatNetworks: [0.1, 0.4, 1.2, 2.1, 2.6],
+      biomass: [0.1, 0.2, 0.3, 0.5, 0.6],
+      solarThermal: [0.1, 0.1, 0.2, 0.2, 0.2],
+    },
+    scope: "Zieljahr 2045, mit Prozesswärme.",
+  },
+  {
+    id: "hamburg",
+    name: "Hamburg",
+    source: "heatPlanHamburg",
+    unit: "GWh",
+    years: ["2025", "2030", "2035", "2040"],
+    total: [16818, 16337, 15867, 15400],
+    carriers: {
+      fossil: [10253, 6616, 3427, 0],
+      decentral: [179, 2455, 4433, 6556],
+      heatNetworks: [6386, 7251, 7992, 8663],
+      undecided: [0, 15, 15, 181],
+    },
+    scope: "Zieljahr 2040, nur Gebäudewärme. Der Plan nennt statt Wärmepumpen „dezentrale Lösungen“, das sind vor allem Wärmepumpen. „Andere“ sind Gebiete, über die noch nicht entschieden ist.",
+  },
+  {
+    id: "munich",
+    name: "München",
+    source: "heatPlanMunich",
+    unit: "GWh",
+    years: ["2025", "2030", "2035", "2040", "2045"],
+    total: [10920, 10620, 9990, 9330, 8730],
+    carriers: {
+      gas: [5190, 4110, 2670, 1500, 0],
+      oil: [930, 180, 30, 30, 0],
+      ambientHeat: [270, 900, 1350, 1620, 1980],
+      power: [180, 450, 660, 750, 870],
+      heatNetworks: [4290, 4770, 5010, 5130, 5430],
+      biomass: [60, 150, 210, 270, 390],
+      climateNeutralGas: [0, 60, 60, 30, 60],
+    },
+    scope: "Zieljahr 2045, Fassung von 2024. Werte auf 30 GWh genau aus dem Diagramm des Plans abgelesen; 2025 ist dort ein Modellwert.",
+  },
+];
+
+/** `heatPlanStatus`: municipalities and people in millions; large means more than 100,000 people. */
+export const HEAT_PLAN_STATUS = { finished: 3986, municipalities: 10754, peopleFinished: 53.5, people: 83.6, large: 80, largeFinished: 79 };
+/** `heatPlansAll`, page 48: municipalities that assume more renovation than the historical 1% a year. */
+export const RENOVATION_ABOVE_HISTORY = { municipalities: 628, all: 938 };
+/** `heatPlanHamburg`, table 3 and page 53: per year, today and in the chosen scenario until 2040. */
+export const HAMBURG_PACE = { heatPumpsNow: 1500, decentralNeeded: 13400, connectionsNow: 550, connectionsNeeded: 1200 };
 
 /** `generationCost`: new plants in 2024, real, cent per kWh, [low, high]. */
 export const GENERATION_COST = [

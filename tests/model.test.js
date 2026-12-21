@@ -154,6 +154,40 @@ test("the pace of a state is set against what it needs, the largest gap first", 
   assert.equal(rows.find((row) => row.name === "Berlin").needed, 0);
 });
 
+for (const plan of data.HEAT_PLANS) {
+  test(`the carriers of a heat plan add up to its total in every year: ${plan.id}`, () => {
+    plan.years.forEach((year, i) => {
+      const carriers = sum(Object.values(plan.carriers).map((values) => values[i]));
+      assertClose(carriers, plan.unit === "percent" ? 100 : plan.total[i], plan.unit === "GWh" ? 15 : 0.15);
+    });
+  });
+
+  test(`every carrier of a heat plan belongs to a group of the chart: ${plan.id}`, () => {
+    for (const row of model.getHeatPlan(plan.id).rows) {
+      assert.deepEqual(Object.keys(row.parts), Object.keys(model.HEAT_GROUPS));
+      assertClose(sum(Object.values(row.parts)), 100, 0.001);
+    }
+  });
+}
+
+// What the plans say in their own words about the values in their charts and tables.
+for (const [id, group, expected] of [
+  ["berlin", "heatNetworks", 54],
+  ["hamburg", "heatNetworks", 56],
+  ["munich", "heatNetworks", 62],
+  ["munich", "heatPumps", 33],
+]) {
+  test(`the target of a heat plan equals the share its text states: ${id}-${group}`, () => assertClose(model.getHeatPlan(id).rows.at(-1).parts[group], expected, 0.6));
+}
+
+for (const [key, tolerance] of [["now", 0.001], ["plan2037", 0.15]]) {
+  test(`the large batteries of the states add up to the total: ${key}`, () => {
+    const rows = model.getStateBatteries();
+    assert.equal(rows.length, 16);
+    assertClose(sum(rows.map((row) => row[key])), data.BATTERY_TOTALS[key], tolerance);
+  });
+}
+
 const facts = model.getFacts();
 for (const [, key, text] of html.matchAll(/<data data-fact="([^"]+)">([^<]*)<\/data>/g)) {
   test(`a number in the text equals the data: ${key}`, () => assert.equal(text, facts[key]));

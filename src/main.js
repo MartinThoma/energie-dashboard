@@ -505,6 +505,30 @@ function renderExpansion() {
   );
 }
 
+function renderHeatPlan(id) {
+  const plan = model.getHeatPlan(id);
+  const [first, last] = [plan.rows[0], plan.rows.at(-1)];
+  const formatPercent = (value) => `${formatNumber(value)}%`;
+  const fossil = (year) => formatPercent(model.getFossilHeating(id, year));
+  const remaining = last.label === "2040" ? `2030 noch ${fossil("2030")} und 2040 keine` : `2030 noch ${fossil("2030")} und 2040 noch ${fossil("2040")}`;
+  getElement("heat-plan-summary").replaceChildren(
+    createElement("b", { text: `${plan.name}: ` }),
+    `Gas, Öl und Kohle in Heizungen liefern ${remaining} der Energie für Wärme. Wärmenetze wachsen von ${formatPercent(first.parts.heatNetworks)} auf ${formatPercent(last.parts.heatNetworks)}. Der Energiebedarf sinkt bis ${last.label} um ${formatPercent(plan.saving)}.`,
+  );
+  getElement("heat-plan-chart").replaceChildren(
+    createLegend(model.HEAT_GROUPS),
+    // The bars show shares, so every plan has the same scale; the energy stands beside them.
+    charts.createStackedBars({ rows: plan.rows, series: model.HEAT_GROUPS, formatValue: formatPercent, formatTotal: (_, row) => formatTwh(row.energy) }),
+    createElement("p", { className: "source", text: `${plan.scope} Wärmenetze sind heute noch nicht klimaneutral. Die Pläne grenzen verschieden ab, ihre Energiemengen sind nicht direkt vergleichbar.` }),
+    createTable({
+      caption: `Endenergie für Wärme, ${plan.name}`,
+      head: ["Jahr", ...Object.values(model.HEAT_GROUPS), "Energie in TWh"],
+      rows: plan.rows.map((row) => [row.label, ...Object.values(row.parts).map(formatPercent), formatNumber(row.energy, 1)]),
+    }),
+    createSourceLine(plan.source),
+  );
+}
+
 const joinNames = (names) => new Intl.ListFormat("de-DE").format(names);
 
 function renderStatePace(technology) {
@@ -545,6 +569,36 @@ function renderStatePace(technology) {
       rows: [...all, model.getTotalPace(technology)].map((row) => [row.name, formatPace(row.pace), formatPace(row.needed), formatNumber(row.current, 1), formatNumber(row.plan2037, 1), ...(isWind ? [formatNumber(row.approved, 1)] : [])]),
     }),
     createSourceLine("renewables", "gridPlan"),
+  );
+}
+
+function renderStateBatteries() {
+  const all = model.getStateBatteries();
+  // Up to 0.1 GW the plan is no more than a single project.
+  const rows = all.filter((row) => row.plan2037 > 0.1);
+  const omitted = all.filter((row) => row.plan2037 <= 0.1).map((row) => row.name);
+  const formatBattery = (value) => formatNumber(value, 1);
+  const describeRow = (row) => [
+    { value: `${formatNumber(row.now, 2)} GW`, label: "in Betrieb, November 2026" },
+    { value: `${formatBattery(row.plan2037)} GW`, label: "Szenario B 2037" },
+  ];
+  getElement("battery-chart").replaceChildren(
+    createElement(
+      "ul",
+      { className: "legend" },
+      ...[["built", "in Betrieb"], ["gap", "noch nicht gebaut"], ["need", "Plan 2037"]].map(([key, text]) => createElement("li", {}, createElement("i", { className: `swatch ${key}` }), text)),
+    ),
+    charts.createPaceBars({ rows: rows.map((row) => ({ name: row.name, pace: row.now, needed: row.plan2037, details: describeRow(row) })), formatValue: formatBattery, unit: "GW" }),
+    createElement("p", {
+      className: "source",
+      text: `Der Plan stützt sich auf Projekte, die den Netzbetreibern gemeldet sind. Er ist kein Ziel der Länder und kein berechneter Bedarf. Heimspeicher sind nicht enthalten. ${joinNames(omitted)} haben im Plan höchstens 0,1 GW und sind nur in der Tabelle.`,
+    }),
+    createTable({
+      caption: "Großbatterien je Bundesland in GW",
+      head: ["Bundesland", "in Betrieb, Nov. 2026", "Szenario B 2037"],
+      rows: [...all, { name: "Deutschland", ...data.BATTERY_TOTALS }].map((row) => [row.name, formatNumber(row.now, 2), formatBattery(row.plan2037)]),
+    }),
+    createSourceLine("plants", "gridPlan"),
   );
 }
 
@@ -662,7 +716,9 @@ startPicker("demand-picker", renderDemand);
 startPicker("distribution-picker", renderDistributionPlans);
 startPicker("scenario-picker", renderBuildingBlocks);
 renderExpansion();
+startPicker("heat-plan-picker", renderHeatPlan);
 startPicker("pace-picker", renderStatePace);
+renderStateBatteries();
 renderCosts();
 renderSources();
 linkSources();

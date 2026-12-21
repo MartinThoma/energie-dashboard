@@ -36,6 +36,13 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Wo der Zubau fehlt: Zubau 2026 gegen nötigen Zubau je Bundesland, für Wind an Land und
      Photovoltaik. Maßstab ist Szenario B 2037 des Netzentwicklungsplans, weil das EEG keine
      Länderziele nennt; die App sagt, dass es kein Ziel der Länder ist.
+   - Großbatterien je Bundesland: in Betrieb und in Szenario B 2037. Der Planwert beruht auf gemeldeten
+     Projekten, deshalb nennt die App ihn nicht „nötig“.
+   - Womit die Kommunen künftig heizen wollen: Anteile von Gas/Öl/Kohle, Wärmepumpen, Wärmenetzen und
+     Anderem heute bis 2045, umschaltbar zwischen allen ausgewerteten Plänen und einzelnen Städten.
+     Dazu, ob das Tempo reicht und was das für das Stromnetz heißt. Der Strom für Wärmepumpen steckt
+     schon in den Szenarien des Netzentwicklungsplans und wird nie dazugezählt. Städte werden mit den
+     Angaben ihrer eigenen Pläne gezeigt; die App bildet keine eigene Rangliste.
    - Wie viel auf welcher Netzebene gebaut wird: Übertragungsnetz im Text, Verteilnetz je
      Netzebene in Mrd. Euro und in km, umschaltbar.
    - Was es kostet, mit klar benannten Systemgrenzen und Auftraggebern.

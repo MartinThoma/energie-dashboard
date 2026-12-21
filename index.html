@@ -42,6 +42,7 @@
     <a href="#regionen">Regionen</a>
     <a href="#bedarf">Bedarf</a>
     <a href="#bausteine">Bausteine</a>
+    <a href="#waermeplaene">Wärmepläne</a>
     <a href="#ausbau">Ausbau</a>
     <a href="#kosten">Kosten</a>
     <a href="#weg">Der Weg</a>
@@ -242,6 +243,34 @@
       </figure>
     </section>
 
+    <section id="waermeplaene" tabindex="-1" aria-labelledby="waermeplaene-title">
+      <div class="text">
+        <h2 id="waermeplaene-title"><a class="anchor" href="#waermeplaene">Fast jede Großstadt hat einen Wärmeplan, jetzt zählt das Tempo</a></h2>
+        <p>Jede Kommune muss festlegen, wo künftig Wärmenetze liegen und wo Wärmepumpen heizen. <data data-fact="heatPlansLargeFinished">79</data> der <data data-fact="heatPlansLarge">80</data> Großstädte sind damit fertig, nur Dortmund arbeitet noch daran; die Frist war der 30. Juni 2026. Kleinere Kommunen haben bis Mitte 2028 Zeit. <data data-fact="heatPlanPeople">64</data>% der Menschen leben schon an einem Ort mit fertigem Plan (<a data-source="heatPlanStatus">dena, Dezember 2026</a>).</p>
+      </div>
+      <figure class="figure">
+        <figcaption>
+          <h3 id="waerme-mix"><a class="anchor" href="#waerme-mix">Womit die Kommunen heizen wollen: Anteile an der Endenergie für Wärme</a></h3>
+          <fieldset class="picker" id="heat-plan-picker">
+            <legend>Wärmeplan</legend>
+            <label><input type="radio" name="heat-plan" value="all" checked><span>Alle Pläne</span></label>
+            <label><input type="radio" name="heat-plan" value="berlin"><span>Berlin</span></label>
+            <label><input type="radio" name="heat-plan" value="hamburg"><span>Hamburg</span></label>
+            <label><input type="radio" name="heat-plan" value="munich"><span>München</span></label>
+          </fieldset>
+        </figcaption>
+        <p id="heat-plan-summary" class="scenario-note" aria-live="polite"></p>
+        <div id="heat-plan-chart"></div>
+      </figure>
+      <div class="text">
+        <h3 id="waerme-tempo"><a class="anchor" href="#waerme-tempo">Reicht das Tempo?</a></h3>
+        <p>Auf dem Papier ja: Zusammen kommen die ausgewerteten Pläne 2045 fast ohne Gas- und Ölheizungen aus. Der Weg dorthin ist unterschiedlich schnell. 2040 stammen in diesen Plänen noch <data data-fact="fossilHeating2040">8</data>% der Wärmeenergie aus Gas- und Ölheizungen, in Berlin <data data-fact="fossilHeatingBerlin2040">14</data>% und in München <data data-fact="fossilHeatingMunich2040">16</data>%. Hamburg will dann schon fertig sein.</p>
+        <p>In der Praxis geht es langsamer. Hamburg müsste jedes Jahr <data data-fact="hamburgDecentral">13.400</data> Gebäude auf eigene klimaneutrale Heizungen umstellen, meist Wärmepumpen; zuletzt kamen rund <data data-fact="hamburgHeatPumps">1.500</data> Wärmepumpen im Jahr dazu. Neue Anschlüsse ans Wärmenetz: <data data-fact="hamburgConnections">550</data> statt <data data-fact="hamburgConnectionsNeeded">1.200</data> (<a data-source="heatPlanHamburg">Wärmeplan Hamburg</a>). Außerdem rechnen <data data-fact="renovationAbove">67</data>% der ausgewerteten Kommunen mit mehr Sanierungen als den bisher üblichen 1% der Gebäude im Jahr (<a data-source="heatPlansAll">Öko-Institut und Fraunhofer ISE</a>).</p>
+        <h3 id="waerme-stromnetz"><a class="anchor" href="#waerme-stromnetz">Was das für das Stromnetz heißt</a></h3>
+        <p>Der Anteil von Wärmepumpen und Stromheizungen steigt in den Plänen von <data data-fact="heatPumpShareNow">3</data>% auf <data data-fact="heatPumpShare2045">42</data>%. Dieser Strom kommt nicht zum <a href="#bausteine">Bedarf der Szenarien</a> hinzu, denn dort sind Wärmepumpen schon eingerechnet. Wird weniger saniert als geplant, brauchen Stromnetze, Wärmenetze und Kraftwerke mehr Leistung. In Hamburg wurde auch ein Weg geprüft, bei dem fast überall Wärmepumpen heizen; den dafür nötigen Ausbau des Stromnetzes hält der Netzbetreiber für nicht umsetzbar. Wie viel Leistung an kalten Tagen nötig ist, müssen die Pläne nicht angeben.</p>
+      </div>
+    </section>
+
     <section id="ausbau" tabindex="-1" aria-labelledby="ausbau-title">
       <div class="text">
         <h2 id="ausbau-title"><a class="anchor" href="#ausbau">Solar ist fast auf Kurs, Wind ist halb so schnell wie nötig</a></h2>
@@ -272,6 +301,14 @@
           <p>Januar bis November 2026, auf zwölf Monate hochgerechnet</p></figcaption>
         <p id="pace-summary" class="scenario-note" aria-live="polite"></p>
         <div id="pace-chart"></div>
+      </figure>
+      <div class="text">
+        <h3 id="grossbatterien"><a class="anchor" href="#grossbatterien">Großbatterien wachsen schnell, von kleiner Basis</a></h3>
+        <p>Anfang November 2026 waren <data data-fact="batteriesNow">4,8</data> GW am Netz, <data data-fact="batteriesAdded">2,0</data> GW davon kamen seit Jahresbeginn dazu. Szenario B rechnet für 2037 mit <data data-fact="batteriesPlan">68</data> GW. Dafür müssten im Schnitt <data data-fact="batteriesPerYear">5,6</data> GW im Jahr dazukommen.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3 id="batterien-je-land"><a class="anchor" href="#batterien-je-land">Großbatterien je Bundesland in GW: heute und im Plan 2037</a></h3></figcaption>
+        <div id="battery-chart"></div>
       </figure>
       <div class="text">
         <h3 id="netzplan"><a class="anchor" href="#netzplan">Die Netze: Plan bestätigt, aber nicht vollständig</a></h3>

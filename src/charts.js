@@ -176,11 +176,11 @@ export function createStackedBars({ rows, series, formatValue, formatTotal = for
     const line = createElement(
       "div",
       { className: "bar-row" },
-      createElement("div", { className: "bar-head" }, createElement("span", { text: row.label }), createElement("b", { text: formatTotal(row.total) })),
+      createElement("div", { className: "bar-head" }, createElement("span", { text: row.label }), createElement("b", { text: formatTotal(row.total, row) })),
       createElement("div", { className: "bar-track" }, bar),
     );
     chart.append(line);
-    marks.push([line, { title: `${row.label}, ${formatTotal(row.total)}`, rows: describeParts(row.parts, series, formatValue) }]);
+    marks.push([line, { title: `${row.label}, ${formatTotal(row.total, row)}`, rows: describeParts(row.parts, series, formatValue) }]);
   }
   connectMarks(chart, marks);
   return chart;

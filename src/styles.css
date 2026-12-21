@@ -253,6 +253,10 @@ main section[id] { padding-top: clamp(2.5rem, 7vw, 4.5rem); outline: none; }
 .c-investment { --fill: var(--accent); }
 .c-renewable { --fill: var(--blue); }
 .c-dispatchable { --fill: var(--orange); }
+.c-fossilHeating { --fill: var(--orange); }
+.c-heatPumps { --fill: var(--blue); }
+.c-heatNetworks { --fill: var(--magenta); }
+.c-otherHeating { --fill: var(--green); --on: var(--on-green); }
 
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0 0 1rem; padding: 0; color: var(--muted); font-size: 0.9rem; }
 .legend li { display: flex; align-items: baseline; gap: 0.45rem; }
