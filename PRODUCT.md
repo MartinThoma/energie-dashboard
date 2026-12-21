@@ -19,12 +19,21 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Stromerzeugung nach Energieträgern über die Zeit.
    - Stromnetze je Spannungsebene (Länge, Rolle) mit Kennzahlen zu Last, Ausfällen, Engpässen und
      Investitionen.
+   - Die großen Strom- und Gasleitungen auf einer Karte, mit den Gleichstromleitungen im Bau. Eine
+     gewählte Gleichstromleitung zeigt Leistung, Baufortschritt, Bauphase, geplante Fertigstellung,
+     Kosten (nur wo die Netzbetreiber oder die Bundesregierung sie nennen), Betreiber und die übliche
+     Fließrichtung. Ein gewählter Gasspeicher zeigt Arbeitsgas und Ausspeicherleistung und verlinkt
+     auf den aktuellen Füllstand. Flüsse je Leitung gibt es nicht als offene Daten; die App erfindet
+     keine.
    - Wo Strom erzeugt (Leistung je Bundesland und Energieträger) und wo er verbraucht wird
      (Entnahme je Bundesland).
 2. **Ausblick**
+   - Warum Strom mehr leistet: Reichweite, Wärme und Licht aus 100 kWh im Vergleich, in einer Karte mit Umschalter Verkehr / Wärme / Licht.
    - Wie sich der gesamte Energiebedarf und der Strombedarf bis 2037 und 2045 ändern, je Szenario
      umschaltbar statt alle auf einmal.
    - Was dafür gebaut werden muss, je Szenario, und wie schnell der Ausbau heute vorankommt.
+   - Wie viel auf welcher Netzebene gebaut wird: Übertragungsnetz im Text, Verteilnetz je
+     Netzebene in Mrd. Euro und in km, umschaltbar.
    - Was es kostet, mit klar benannten Systemgrenzen und Auftraggebern.
    - Was in allen Szenarien nötig ist und welche Entscheidungen noch offen sind.
 3. **Glaubwürdigkeit**: Jede Zahl hat eine Quelle mit Datum. Vorläufige Werte, Vorschläge und

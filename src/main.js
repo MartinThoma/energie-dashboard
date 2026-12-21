@@ -5,7 +5,11 @@
 import * as charts from "./charts.js";
 import * as data from "./data.js";
 import { startInstallButton } from "./install.js";
-import { MAP_SIZE, STATE_SHAPES } from "./map-data.js";
+import { projectToMap } from "./geo.js";
+import { addIcons, createIcon } from "./icons.js";
+import { GAS_PIPELINES, GAS_STORAGES } from "./grid-gas.js";
+import { POWER_LINES } from "./grid-power.js";
+import { MAP_ORIGIN, MAP_SIZE, STATE_SHAPES } from "./map-data.js";
 import * as model from "./model.js";
 import { showToast } from "./toast.js";
 import { describeVersion, startUpdates } from "./update.js";
@@ -138,6 +142,155 @@ function renderGrid() {
   );
 }
 
+/** A legend of lines: `items` are [class, text], `kind` "line", "dashed" or "dot". */
+function createLineLegend(items) {
+  return createElement(
+    "ul",
+    { className: "legend" },
+    ...items.map(([key, text, kind = "line"]) => createElement("li", {}, createElement("i", { className: `swatch ${kind} c-${key}` }), text)),
+  );
+}
+
+const formatKm = (km) => `${formatNumber(km)} km`;
+
+/** A list of facts in the detail panel under the grid map. */
+function createFactList(rows) {
+  return createElement("dl", { className: "fact-list" }, ...rows.filter(Boolean).map(([term, ...values]) => createElement("div", {}, createElement("dt", { text: term }), createElement("dd", {}, ...values))));
+}
+
+function createProgress(part, whole) {
+  const progress = createElement("progress", { max: whole, value: part, "aria-hidden": "true" }); // the text beside it says the same
+  progress.textContent = `${formatNumber((100 * part) / whole)}%`;
+  return progress;
+}
+
+function describeDcCost(line) {
+  if (line.cost) return line.cost.text;
+  const { planned, spent } = data.DC_COSTS_BN;
+  return `keine Angabe je Leitung. DC3, DC4 und SuedOstLink mit SuedOstLink+ zusammen: ursprünglich ${formatNumber(planned, 1)} Mrd. Euro geplant, rund ${formatNumber(spent, 1)} Mrd. Euro bis November 2025 ausgegeben`;
+}
+
+function createDcLineDetail(line) {
+  const [from, to] = [line.from[0], line.to[0]];
+  return [
+    createElement("p", { className: "detail-title" }, createElement("strong", { text: `${line.name} (${line.code})` }), ` ${from} → ${to}`),
+    createFactList([
+      ["Leistung", `${formatNumber(line.gw)} GW Gleichstrom`],
+      ["Baufortschritt", `${formatKm(line.doneKm)} von ${formatKm(line.km)} fertig`, createProgress(line.doneKm, line.km)],
+      ["Bauphase", line.phase],
+      ["Fertigstellung", `geplant ${line.commissioning}, noch nicht in Betrieb`],
+      ["Kosten", describeDcCost(line)],
+      ["Bauweise", line.build],
+      ["Netzbetreiber", line.operators],
+      ["Energiefluss", `meist von Nord nach Süd, von ${from} nach ${to}. Gleichstrom kann auch umgekehrt fließen.`],
+    ]),
+    createSourceLine(line.source, line.cost?.source ?? "dcCosts"),
+  ];
+}
+
+function createStorageDetail(storage) {
+  const gasLink = (id, text) => createElement("a", { href: data.SOURCES[id].url, rel: "noopener", text });
+  return [
+    createElement("p", { className: "detail-title" }, createElement("strong", { text: storage.name }), " Untertagespeicher für Erdgas"),
+    createFactList([
+      ["Arbeitsgas", storage.workingGas === null ? "im Datensatz nur geschätzt" : `${formatNumber(storage.workingGas)} Mio. m³`],
+      storage.withdrawal === null ? null : ["Ausspeichern", `bis zu ${formatNumber(storage.withdrawal)} Mio. m³ am Tag`],
+      storage.startYear === null ? null : ["In Betrieb seit", String(storage.startYear)],
+      ["Füllstand heute", gasLink("gasSupply", "alle deutschen Speicher bei der Bundesnetzagentur"), ", Zeitreihen für ", gasLink("agsi", "Deutschland bei AGSI+ (englisch)")],
+    ]),
+    createSourceLine("scigridGas"),
+  ];
+}
+
+/** The panel under the grid map: a hint, then the details of the route or site the reader picked. */
+function createDetailPanel(hint) {
+  return createElement("div", { className: "network-detail", "aria-live": "polite" }, createElement("p", { className: "detail-hint", text: hint }));
+}
+
+function renderPowerNetwork() {
+  const lines = data.PLANNED_DC_LINES;
+  const routes = lines.map((line) => {
+    const [a, b] = [line.from, line.to].map(([, lon, lat]) => projectToMap(lon, lat, MAP_ORIGIN).map(Math.round));
+    return {
+      key: "dc",
+      path: `M${a.join(" ")}L${b.join(" ")}`,
+      content: { title: `${line.name} (${line.code})`, rows: [{ series: "dc", value: `${formatNumber(line.gw)} GW`, label: `Gleichstrom, ${line.from[0]} → ${line.to[0]}` }] },
+    };
+  });
+  const layers = ["kv220", "kv380", "dc"].map((key) => ({ key, path: POWER_LINES[key].path }));
+  const levels = [
+    ["kv380", "380 kV"],
+    ["kv220", "220 kV"],
+    ["dc", "Gleichstrom, in Betrieb"],
+  ];
+  const panel = createDetailPanel("Eine gestrichelte Leitung antippen, anklicken oder mit der Tab-Taste wählen: Hier erscheinen Leistung, Baufortschritt, Kosten und Fließrichtung.");
+  const showLine = (index) => panel.replaceChildren(...createDcLineDetail(lines[index]));
+  getElement("network-map").replaceChildren(
+    createLineLegend([...levels, ["dc", "Gleichstrom, im Bau (Verlauf schematisch)", "dashed"]]),
+    charts.createNetworkMap({ size: MAP_SIZE, shapes: STATE_SHAPES, layers, routes, className: "power", title: "Höchstspannungsnetz und große Gleichstromleitungen im Bau", onSelect: showLine }),
+    panel,
+    createElement("p", {
+      className: "source",
+      text: "Länge der Trassen an Land; die Stromkreislänge ist größer, weil viele Masten zwei oder mehr Stromkreise tragen. Anbindungen der Windparks auf See sind nicht eingezeichnet. Die Leitungen im Bau sind als gerade Linie zwischen ihren Endpunkten gezeichnet; die Trassen verlaufen anders. Wie viel Strom gerade durch eine Leitung fließt, veröffentlichen die Netzbetreiber nicht als offene Daten.",
+    }),
+    createTable({
+      caption: "Höchstspannungsnetz in Deutschland",
+      head: ["Leitung", "Länge", "Leistung", "Fertigstellung", "Kosten"],
+      rows: [
+        ...levels.map(([key, text]) => [text, formatKm(POWER_LINES[key].km), "", "in Betrieb", ""]),
+        ...lines.map((line) => [
+          `${line.name} (${line.code}), ${line.from[0]} → ${line.to[0]}`,
+          `${formatKm(line.km)}, davon ${formatKm(line.doneKm)} fertig`,
+          `${formatNumber(line.gw)} GW`,
+          `geplant ${line.commissioning}`,
+          line.cost ? line.cost.text : "nur gemeinsam angegeben",
+        ]),
+      ],
+    }),
+    createSourceLine("osmGrid", "gridExpansion", "map"),
+  );
+}
+
+function renderGasNetwork() {
+  const layers = ["small", "large"].map((key) => ({ key: `gas-${key}`, path: GAS_PIPELINES[key].path }));
+  const sites = GAS_STORAGES.map((storage) => ({
+    center: storage.center,
+    content: { title: storage.name, rows: [{ value: storage.workingGas === null ? "geschätzt" : `${formatNumber(storage.workingGas)} Mio. m³`, label: "Arbeitsgas" }] },
+  }));
+  const total = GAS_PIPELINES.large.km + GAS_PIPELINES.small.km;
+  const panel = createDetailPanel("Einen Speicher antippen, anklicken oder mit der Tab-Taste wählen: Hier erscheinen seine Größe und Links zum aktuellen Füllstand.");
+  const showStorage = (index) => panel.replaceChildren(...createStorageDetail(GAS_STORAGES[index]));
+  getElement("network-map").replaceChildren(
+    createLineLegend([
+      ["gas-large", "Fernleitung ab 1.000 mm Durchmesser"],
+      ["gas-small", "kleinere Fernleitung"],
+      ["storage", "Untertagespeicher", "dot"],
+    ]),
+    charts.createNetworkMap({ size: MAP_SIZE, shapes: STATE_SHAPES, layers, sites, className: "gas", title: "Ferngasnetz und Gasspeicher", onSelect: showStorage }),
+    panel,
+    createElement("p", {
+      className: "source",
+      text: `Datenstand 2021, Leitungen gerade zwischen ihren Knotenpunkten. Der Datensatz enthält rund ${formatKm(total)} der ${formatKm(data.GAS_TRANSMISSION_KM)} Fernleitungen (Monitoringbericht 2025). Die seit Ende 2022 gebauten LNG-Terminals an Nord- und Ostsee fehlen. Gasflüsse je Leitung gibt es nicht als offene Daten.`,
+    }),
+    createTable({
+      caption: "Ferngasnetz und Gasspeicher im Datensatz",
+      head: ["Teil", "Länge bzw. Arbeitsgas"],
+      rows: [
+        ["Fernleitungen ab 1.000 mm Durchmesser", formatKm(GAS_PIPELINES.large.km)],
+        ["kleinere Fernleitungen", formatKm(GAS_PIPELINES.small.km)],
+        ["Untertagespeicher", `${GAS_STORAGES.length} Speicher`],
+        ...GAS_STORAGES.map((storage) => [`Speicher ${storage.name}`, storage.workingGas === null ? "geschätzt" : `${formatNumber(storage.workingGas)} Mio. m³`]),
+      ],
+    }),
+    createSourceLine("scigridGas", "monitoring", "gasSupply", "map"),
+  );
+}
+
+function renderNetworkMap(kind) {
+  if (kind === "gas") renderGasNetwork();
+  else renderPowerNetwork();
+}
+
 function createRegionMap(metric, className) {
   const { label, unit } = model.REGION_METRICS[metric];
   const formatValue = (value) => `${formatAmount(value)} ${unit}`;
@@ -151,13 +304,12 @@ function createRegionMap(metric, className) {
 }
 
 function renderCapacityMap(metric) {
-  const { label, source } = model.REGION_METRICS[metric];
+  const { source } = model.REGION_METRICS[metric];
   const abroad = data.PLANTS_ABROAD_MW[metric];
   const note = abroad
     ? createElement("p", { className: "source", text: `Dazu kommen ${formatNumber(abroad / 1000, 1)} GW in ${metric === "pumpedStorage" ? "Österreich und Luxemburg" : "Österreich und der Schweiz"}, die direkt in das deutsche Netz einspeisen.` })
     : "";
   getElement("capacity-map").replaceChildren(createRegionMap(metric, "supply"), note);
-  getElement("karte-leistung").firstElementChild.textContent = `${label}: installierte Leistung in GW`;
   getElement("capacity-map-source").replaceChildren(createSourceLine(source, "map"));
 }
 
@@ -183,6 +335,99 @@ function renderRegions() {
 }
 
 // ---------- Ausblick ----------
+
+const CAR_ICONS = { Strom: "bolt", Benzin: "fuel", Diesel: "fuel" };
+const HEATER_ICONS = ["heatPump", "heatPump", "radiator", "flame", "drop"];
+const LAMP_ICONS = ["led", "compactLamp", "halogen", "bulb"];
+
+function createCarRanges() {
+  const cars = model.getCarRanges();
+  return [
+    charts.createSimpleBars({
+      rows: cars.map((car) => ({ label: car.name, icon: createIcon(CAR_ICONS[car.carrier]), hint: car.litres ? `(${formatNumber(car.litres, 1)} Liter ${car.carrier})` : "(Strom)", value: car.km })),
+      formatValue: (km) => `${formatNumber(km)} km`,
+    }),
+    createElement("p", { className: "source", text: "Annahmen: Kompaktwagen; Elektroauto 18 kWh je 100 km mit Ladeverlusten, Benziner 6,5 Liter, Diesel 5,5 Liter je 100 km." }),
+    createTable({
+      caption: "Reichweite mit 100 kWh",
+      head: ["Auto", "Verbrauch je 100 km", "100 kWh sind", "Reichweite"],
+      rows: cars.map((car) => [
+        car.name,
+        car.litres ? `${formatNumber(car.litresPer100Km, 1)} Liter` : `${formatNumber(car.kwhPer100Km)} kWh`,
+        car.litres ? `${formatNumber(car.litres, 1)} Liter` : "100 kWh",
+        `${formatNumber(car.km)} km`,
+      ]),
+    }),
+    createSourceLine("adacEv", "heatingValues"),
+  ];
+}
+
+function createHeat() {
+  const heaters = model.getHeat();
+  return [
+    charts.createSimpleBars({
+      rows: heaters.map((heater, index) => ({ label: heater.name, icon: createIcon(HEATER_ICONS[index]), hint: `(100 kWh ${heater.carrier})`, value: heater.heat, detail: heater.note })),
+      formatValue: (kwh) => `${formatNumber(kwh)} kWh`,
+    }),
+    createElement("p", { className: "source", text: "Wärmepumpen: Jahresarbeitszahl, im Feldtest gemessen 3,4 (Luft) und 4,3 (Erdreich) im Altbau. Kessel: gerundete Annahmen für den Jahresnutzungsgrad." }),
+    createTable({
+      caption: "Nutzbare Wärme aus 100 kWh",
+      head: ["Heizung", "Energie", "Wärme"],
+      rows: heaters.map((heater) => [heater.name, `100 kWh ${heater.carrier}`, `${formatNumber(heater.heat)} kWh`]),
+    }),
+    createSourceLine("heatPumpField"),
+  ];
+}
+
+function createLightHours() {
+  const lamps = model.getLightHours();
+  return [
+    charts.createSimpleBars({
+      rows: lamps.map((lamp, index) => ({ label: lamp.name, icon: createIcon(LAMP_ICONS[index]), hint: `(${lamp.watts} W)`, value: lamp.hours })),
+      formatValue: (hours) => `${formatNumber(hours)} Stunden`,
+    }),
+    createTable({
+      caption: "Stunden Licht mit 800 Lumen aus 100 kWh",
+      head: ["Lampe", "Leistung", "Stunden"],
+      rows: lamps.map((lamp) => [lamp.name, `${lamp.watts} W`, formatNumber(lamp.hours)]),
+    }),
+    createSourceLine("lightbulbs"),
+  ];
+}
+
+const EFFICIENCY_VIEWS = {
+  car: { summary: "So weit fährt ein Kompaktwagen mit 100 kWh.", create: createCarRanges },
+  heat: { summary: "So viel nutzbare Wärme bringen 100 kWh ins Haus.", create: createHeat },
+  light: { summary: "So viele Stunden leuchten 800 Lumen mit 100 kWh, so hell wie eine alte 60‑Watt-Glühlampe.", create: createLightHours },
+};
+
+function renderEfficiency(kind) {
+  const view = EFFICIENCY_VIEWS[kind];
+  getElement("efficiency-summary").textContent = view.summary;
+  getElement("efficiency-chart").replaceChildren(...view.create());
+}
+
+const DISTRIBUTION_VIEWS = {
+  bn: { summary: "Investitionen in Mrd. Euro, ohne reinen Ersatz alter Anlagen", unit: "Mrd. Euro", format: (value) => `${formatNumber(value, 1)} Mrd. Euro` },
+  km: { summary: "Leitungen in km, gebaut oder verstärkt; die Umspannwerke zählen hier zur unteren Ebene", unit: "km", format: (value) => formatKm(Math.round(value * 10) * 100) },
+};
+
+function renderDistributionPlans(unit) {
+  const view = DISTRIBUTION_VIEWS[unit];
+  const rows = model.getDistributionPlans(unit);
+  const { high, mediumLow } = data.DISTRIBUTION_COVERAGE_PERCENT;
+  getElement("distribution-summary").textContent = `${view.summary}.`;
+  getElement("distribution-chart").replaceChildren(
+    charts.createSimpleBars({ rows: rows.map((row) => ({ ...row, detail: `davon bis 2033: ${view.format(row.until2033)}` })), formatValue: view.format }),
+    createElement("p", { className: "source", text: `Die Pläne decken ${high}% der Hochspannung und rund ${mediumLow}% der Mittel- und Niederspannung ab. Nicht gezeigt: ${view.format(model.sumDistribution(unit, ["other"]))} für das Gesamtnetz und Sonstiges.` }),
+    createTable({
+      caption: `Ausbau der Verteilnetze in ${view.unit}`,
+      head: ["Netzebene", "2024 bis 2033", "2034 bis 2045", "zusammen"],
+      rows: rows.map((row) => [row.label, view.format(row.until2033), view.format(row.value - row.until2033), view.format(row.value)]),
+    }),
+    createSourceLine("distributionPlans", "monitoring"),
+  );
+}
 
 function renderDemand(scenario) {
   const rows = model.getDemand();
@@ -347,7 +592,11 @@ renderPowerMix();
 renderGrid();
 renderRegions();
 startPicker("capacity-picker", renderCapacityMap);
+startPicker("network-picker", renderNetworkMap);
+addIcons();
+startPicker("efficiency-picker", renderEfficiency);
 startPicker("demand-picker", renderDemand);
+startPicker("distribution-picker", renderDistributionPlans);
 startPicker("scenario-picker", renderBuildingBlocks);
 renderExpansion();
 renderCosts();

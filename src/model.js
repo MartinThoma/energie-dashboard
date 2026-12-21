@@ -174,7 +174,37 @@ export function getExpansion() {
   });
 }
 
+/** How far each car gets on 100 kWh, and how many litres that is. */
+export function getCarRanges() {
+  const base = data.EFFICIENCY_BASE_KWH;
+  return data.CARS.map((car) => {
+    const litres = car.kwhPerLitre ? base / car.kwhPerLitre : null;
+    const km = car.kwhPerLitre ? (100 * litres) / car.litresPer100Km : (100 * base) / car.kwhPer100Km;
+    return { ...car, litres, km };
+  });
+}
+
+/** Useful heat in the house from 100 kWh of electricity, gas or oil. */
+export const getHeat = () => data.HEATERS.map((heater) => ({ ...heater, heat: heater.factor * data.EFFICIENCY_BASE_KWH }));
+
+/** Hours of light at 800 lumen from 100 kWh. */
+export const getLightHours = () => data.LAMPS_800_LM.map((lamp) => ({ ...lamp, hours: (1000 * data.EFFICIENCY_BASE_KWH) / lamp.watts }));
+
 /** Every computed number the text of index.html mentions, formatted the way it appears there. */
+/** Sum of the distribution plans in both periods, in billion € ("bn") or thousand km ("km"). */
+export function sumDistribution(unit, ids = data.DISTRIBUTION_PLANS.map((level) => level.id)) {
+  return data.DISTRIBUTION_PLANS.filter((level) => ids.includes(level.id) && level[unit]).reduce((sum, level) => sum + level[unit][0] + level[unit][1], 0);
+}
+
+/** Bars of the distribution plans to 2045, in billion € or thousand km, with the part until 2033. */
+export function getDistributionPlans(unit) {
+  return data.DISTRIBUTION_PLANS.filter((level) => level[unit] && level.id !== "other").map((level) => ({
+    label: level.name,
+    value: level[unit][0] + level[unit][1],
+    until2033: level[unit][0],
+  }));
+}
+
 export function getFacts() {
   const final2024 = data.FINAL_ENERGY_YEARS.indexOf(2024);
   const all = data.FINAL_ENERGY_PJ.all;
@@ -192,6 +222,7 @@ export function getFacts() {
     finalEnergyCut: formatNumber(100 * (1 - all.total[final2024] / all.total[0])),
     finalEnergyTarget: formatNumber(data.FINAL_ENERGY_TARGET_2030_TWH),
     finalEnergyAim: formatNumber(data.FINAL_ENERGY_AIM_2045_PERCENT),
+    lampRatio: formatNumber(data.LAMPS_800_LM.at(-1).watts / data.LAMPS_800_LM[0].watts),
     electricityShare: percent(all.electricity[final2024], all.total[final2024]),
     fossilPrimaryShare: percent(primary.hardCoal + primary.lignite + primary.oil + primary.gas, primary.total),
     heatShare: percent(use.heat, use.total),
@@ -200,6 +231,17 @@ export function getFacts() {
     renewables2026: formatNumber(data.POWER_2026.renewablesShareOfConsumption, 1),
     lowMediumShare: percent(levels[2].length + levels[3].length, data.GRID_FACTS.totalLength),
     investmentFactor: formatNumber(investment[2024] / investment[2014]),
+    lawKm: formatNumber(Math.round(data.EXPANSION_LAW_KM.total / 100) * 100),
+    lawKmOperating: formatNumber(Math.round(data.EXPANSION_LAW_KM.operating / 100) * 100),
+    dcCostPerKm: formatNumber(data.COST_PER_KM_MIO.dcCable, 1),
+    acCostPerKm: formatNumber(data.COST_PER_KM_MIO.ac380, 1),
+    distributionKm: formatNumber(Math.round(sumDistribution("km", ["high", "medium", "low"])) * 1000),
+    distributionInvestment: formatNumber(data.DISTRIBUTION_INVESTMENT_BN[2045]),
+    highVoltageShare: percent(sumDistribution("bn", ["high"]), sumDistribution("bn")),
+    highVoltageInvestment: formatNumber(sumDistribution("bn", ["high"])),
+    mediumVoltageInvestment: formatNumber(sumDistribution("bn", ["medium"])),
+    lowVoltageInvestment: formatNumber(sumDistribution("bn", ["low"])),
+    substationInvestment: formatNumber(sumDistribution("bn", ["highMedium", "mediumLow"])),
     northWindShare: formatNumber(computeStateShare(NORTHERN_WIND_STATES, (state) => state.wind)),
     northWithdrawalShare: formatNumber(computeStateShare(NORTHERN_WIND_STATES, getWithdrawal)),
     southWindShare: formatNumber(computeStateShare(LARGE_CONSUMER_STATES, (state) => state.wind)),

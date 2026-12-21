@@ -113,6 +113,60 @@ export const SOURCES = {
     asOf: "April 2025",
     url: "https://auroraer.com/wp-content/uploads/2025/04/Aurora_EnBW_Systemkostenstudie_Apr-25_public.pdf",
   },
+  osmGrid: {
+    publisher: "© OpenStreetMap-Mitwirkende (ODbL), aufbereitet von PyPSA-Eur",
+    title: "Prebuilt Electricity Network for PyPSA-Eur based on OpenStreetMap Data, Version 0.7",
+    asOf: "12.02.2026",
+    url: "https://zenodo.org/records/18619025",
+  },
+  scigridGas: {
+    publisher: "DLR, SciGRID_gas (CC BY 4.0), verändert",
+    title: "SciGRID_gas IGGIELGNC-1, Version 0.2",
+    asOf: "Datenstand 2021",
+    url: "https://zenodo.org/records/5509988",
+  },
+  gridMonitoring: { publisher: "Bundesnetzagentur", title: "Monitoring des Netzausbaus, Stand nach dem zweiten Quartal 2026", asOf: "30.06.2026", url: "https://www.netzausbau.de/Daten/monitoring/de.html" },
+  bbplg1: { publisher: "Bundesnetzagentur", title: "Vorhaben 1: Emden/Ost – Osterath (A-Nord)", asOf: "02.12.2026", url: "https://www.netzausbau.de/Vorhaben/ansicht/de.html?nummer=1&gruppe=bbplg" },
+  bbplg2: { publisher: "Bundesnetzagentur", title: "Vorhaben 2: Osterath – Philippsburg (Ultranet)", asOf: "03.12.2026", url: "https://www.netzausbau.de/Vorhaben/ansicht/de.html?nummer=2&gruppe=bbplg" },
+  bbplg3: { publisher: "Bundesnetzagentur", title: "Vorhaben 3: Brunsbüttel – Großgartach (SuedLink)", asOf: "25.11.2026", url: "https://www.netzausbau.de/Vorhaben/ansicht/de.html?nummer=3&gruppe=bbplg" },
+  bbplg4: { publisher: "Bundesnetzagentur", title: "Vorhaben 4: Wilster – Bergrheinfeld/West (SuedLink)", asOf: "25.11.2026", url: "https://www.netzausbau.de/Vorhaben/ansicht/de.html?nummer=4&gruppe=bbplg" },
+  bbplg5: { publisher: "Bundesnetzagentur", title: "Vorhaben 5: Wolmirstedt – Isar (SuedOstLink)", asOf: "04.12.2026", url: "https://www.netzausbau.de/Vorhaben/ansicht/de.html?nummer=5&gruppe=bbplg" },
+  aNordCost: { publisher: "Amprion", title: "Baustart für A-Nord in Nordrhein-Westfalen", asOf: "11.04.2025", url: "https://www.amprion.net/Presse/Presse-Detailseite_80640.html" },
+  ultranetCost: { publisher: "TransnetBW", title: "Erster Gleichstromfluss bei ULTRANET", asOf: "04.12.2026", url: "https://www.transnetbw.de/de/newsroom/news/erster-Gleichstromfluss-bei-ULTRANET" },
+  dcCosts: { publisher: "Deutscher Bundestag", title: "Antwort der Bundesregierung, Drucksache 21/2519: Kosten und Leistungsfähigkeit der Nord-Süd-Stromtrasse", asOf: "03.11.2025", url: "https://dserver.bundestag.de/btd/21/025/2102519.pdf" },
+  distributionPlans: { publisher: "Bundesnetzagentur, SMARD", title: "Update: Verteilernetze bis 2045", asOf: "27.03.2025", url: "https://www.smard.de/page/home/topic-article/444/215544" },
+  gasSupply: { publisher: "Bundesnetzagentur", title: "Aktuelle Lage Gasversorgung: Speicherfüllstände", asOf: "täglich aktualisiert", url: "https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/start.html" },
+  agsi: { publisher: "Gas Infrastructure Europe", title: "AGSI+: Gasspeicher in Deutschland (englisch)", asOf: "täglich aktualisiert", url: "https://agsi.gie.eu/data-overview/DE" },
+  gridExpansion: {
+    publisher: "Bundesnetzagentur",
+    title: "Netzausbau: Vorhaben nach Bundesbedarfsplangesetz",
+    asOf: "abgerufen im Dezember 2026",
+    url: "https://www.netzausbau.de/",
+  },
+  heatingValues: {
+    publisher: "AG Energiebilanzen",
+    title: "Heizwerte der Energieträger 2005 bis 2021",
+    asOf: "April 2022",
+    url: "https://ag-energiebilanzen.de/wp-content/uploads/2022/04/Heizwerte_2005-2021.pdf",
+  },
+  adacEv: {
+    publisher: "ADAC",
+    title: "Test E-Autos: So hoch sind Reichweite und Verbrauch wirklich",
+    asOf: "2026",
+    url: "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/elektroauto/stromverbrauch-elektroautos-adac-test/",
+  },
+  heatPumpField: {
+    publisher: "Fraunhofer ISE",
+    title: "Wärmepumpen heizen auch im Altbau klimafreundlich (Feldtest WP-QS im Bestand)",
+    asOf: "03.11.2025",
+    url: "https://www.ise.fraunhofer.de/content/dam/ise/de/documents/presseinformationen/2025/3025_ISE_PI_Waermepumpen-heizen-auch-im-Altbau-klimafreundlich.pdf",
+  },
+  lightbulbs: {
+    publisher: "Martin Thoma",
+    title: "Is it worth changing the Lightbulb?",
+    asOf: "18.09.2021",
+    url: "https://martin-thoma.com/is-it-worth-changing-the-lightbulb/",
+  },
   efficiencyAct: {
     publisher: "Bundesrecht",
     title: "Energieeffizienzgesetz, § 4",
@@ -263,6 +317,68 @@ export const GRID_FACTS = {
   congestionCost: 2.9, // bn €
 };
 
+/**
+ * The large direct-current lines under construction, from their project pages (`bbplg1` to `bbplg5`),
+ * drawn as a straight line between their converter sites: longitude and latitude of the nearby town.
+ * The lines run from north to south, the direction in which they mostly carry power.
+ * km: route length; doneKm: "fertiggestellt" on the project page at `asOf`; none is in operation.
+ * DC3 and DC4 share most of their route in one trench: never add their kilometres.
+ * cost: the developers' figure; for SuedLink and SuedOstLink only the sum `dcCosts` exists.
+ */
+export const PLANNED_DC_LINES = [
+  {
+    name: "A-Nord", code: "DC1", from: ["Emden", 7.25, 53.37], to: ["Osterath", 6.62, 51.27],
+    km: 304, doneKm: 64, gw: 2, build: "Erdkabel, Freileitung", operators: "Amprion", commissioning: 2027,
+    phase: "im Bau", asOf: "02.12.2026", source: "bbplg1", cost: { text: "rund 3 Mrd. Euro", source: "aNordCost" },
+  },
+  {
+    name: "Ultranet", code: "DC2", from: ["Osterath", 6.62, 51.27], to: ["Philippsburg", 8.44, 49.25],
+    km: 342, doneKm: 202, gw: 2, build: "Freileitung, meist auf vorhandenen Masten", operators: "Amprion, TransnetBW", commissioning: 2026,
+    phase: "im Bau; am 4. Dezember 2026 floss der erste Gleichstrom", asOf: "03.12.2026", source: "bbplg2", cost: { text: "rund 2,4 Mrd. Euro", source: "ultranetCost" },
+  },
+  {
+    name: "SuedLink", code: "DC3", from: ["Brunsbüttel", 9.14, 53.9], to: ["Großgartach", 9.12, 49.14],
+    km: 693, doneKm: 72, gw: 2, build: "Erdkabel", operators: "TenneT, TransnetBW", commissioning: 2028,
+    phase: "im Bau", asOf: "25.11.2026", source: "bbplg3", cost: null,
+  },
+  {
+    name: "SuedLink", code: "DC4", from: ["Wilster", 9.37, 53.92], to: ["Bergrheinfeld", 10.18, 50.0],
+    km: 539, doneKm: 45, gw: 2, build: "Erdkabel, Freileitung", operators: "TenneT, TransnetBW", commissioning: 2028,
+    phase: "im Bau", asOf: "25.11.2026", source: "bbplg4", cost: null,
+  },
+  {
+    name: "SuedOstLink", code: "DC5", from: ["Wolmirstedt", 11.63, 52.25], to: ["Isar bei Landshut", 12.29, 48.6],
+    km: 543, doneKm: 96, gw: 2, build: "Erdkabel, Freileitung", operators: "50Hertz, TenneT", commissioning: 2027,
+    phase: "im Bau", asOf: "04.12.2026", source: "bbplg5", cost: null,
+  },
+];
+/** `dcCosts`: planned and spent cost of BBPlG projects 3, 4, 5 and 5a together, in billion €. */
+export const DC_COSTS_BN = { planned: 13.6, spent: 6.4 };
+/** `dcCosts`: cost rates of the grid development plan 2023 in million € per km of new route. */
+export const COST_PER_KM_MIO = { dcCable: 6.6, ac380: 4.5 };
+/** `gridMonitoring`, as of 30.06.2026: lines in the grid expansion laws (BBPlG and EnLAG) in km. */
+export const EXPANSION_LAW_KM = { total: 15071 + 1808, operating: 2983 };
+/**
+ * Tables of `distributionPlans`: grid expansion that the 82 largest distribution operators planned
+ * (Netzausbaupläne 2024, as of 31.12.2023), without pure replacement. bn: billion € in 2024–2033 and
+ * 2034–2045; km: thousand km of lines built or reinforced in the same periods. In km, each
+ * transformer level counts with the lower voltage level; `null`: no separate value.
+ */
+export const DISTRIBUTION_PLANS = [
+  { id: "high", name: "Hochspannung", bn: [36.3, 24.1], km: [22.7, 15.8] },
+  { id: "highMedium", name: "Umspannung Hoch- auf Mittelspannung", bn: [17.4, 18.9], km: null },
+  { id: "medium", name: "Mittelspannung", bn: [23.2, 21.4], km: [119.1, 99.3] },
+  { id: "mediumLow", name: "Umspannung Mittel- auf Niederspannung", bn: [12, 10.9], km: null },
+  { id: "low", name: "Niederspannung", bn: [18.7, 20.4], km: [127.9, 117.3] },
+  { id: "other", name: "Gesamtnetz und Sonstiges", bn: [1.8, 1], km: [0.7, 1.7] },
+];
+/** `distributionPlans`, text: the plans add up to about 110 billion € by 2033 and 207 billion € by 2045. */
+export const DISTRIBUTION_INVESTMENT_BN = { 2033: 110, 2045: 207 };
+/** `monitoring`: share of each voltage level that the plans cover, in percent. */
+export const DISTRIBUTION_COVERAGE_PERCENT = { high: 100, mediumLow: 80 };
+/** Gas transmission network length at the end of 2024 in km, `monitoring`. */
+export const GAS_TRANSMISSION_KM = 43500;
+
 /** Figure 43 of `monitoring`: investments of the transmission system operators in million €. */
 export const TRANSMISSION_INVESTMENT = [
   [2014, 1525], [2015, 2060], [2016, 2072], [2017, 2707], [2018, 2954], [2019, 2727],
@@ -325,6 +441,41 @@ export const DEMAND_TWH = {
   gross: [522.5, 865.9, 1041.3, 1086.6, 989.5, 1198.4, 1294.3],
 };
 /** `demand2030`: corridor for 2030 in TWh. */
+// ---------- Ausblick: was 100 kWh leisten ----------
+
+/** Energy that each chart starts from. */
+export const EFFICIENCY_BASE_KWH = 100;
+/**
+ * A typical compact car. Consumption: rounded assumptions; the electric car includes charging
+ * losses, as in the ADAC test (`adacEv`: 13.4 to 29.7 kWh/100 km). kWh per litre: heating value
+ * from `heatingValues` (petrol 42,281, diesel 42,648 kJ/kg) times a typical density (0.745 and
+ * 0.832 kg/l).
+ */
+export const CARS = [
+  { name: "Elektroauto", carrier: "Strom", kwhPer100Km: 18 },
+  { name: "Benziner", carrier: "Benzin", litresPer100Km: 6.5, kwhPerLitre: (42281 * 0.745) / 3600 },
+  { name: "Diesel", carrier: "Diesel", litresPer100Km: 5.5, kwhPerLitre: (42648 * 0.832) / 3600 },
+];
+/**
+ * Useful heat from 100 kWh of final energy. Heat pumps: annual performance factor (JAZ); the field
+ * test `heatPumpField` measured 3.4 for air and 4.3 for ground source heat pumps in existing houses.
+ * Boilers: rounded assumptions for the annual efficiency of a condensing boiler.
+ */
+export const HEATERS = [
+  { name: "Wärmepumpe im Neubau", carrier: "Strom", factor: 4, note: "Jahresarbeitszahl 4" },
+  { name: "Wärmepumpe im Altbau", carrier: "Strom", factor: 3, note: "Jahresarbeitszahl 3" },
+  { name: "Stromdirektheizung", carrier: "Strom", factor: 1, note: "Heizstab, Nachtspeicher" },
+  { name: "Gasheizung", carrier: "Erdgas", factor: 0.9, note: "Brennwertkessel, etwa 90%" },
+  { name: "Ölheizung", carrier: "Heizöl", factor: 0.85, note: "Brennwertkessel, etwa 85%" },
+];
+/** Power for 800 lumen, as bright as an old 60 W bulb (`lightbulbs`). */
+export const LAMPS_800_LM = [
+  { name: "LED", watts: 7 },
+  { name: "Energiesparlampe", watts: 13 },
+  { name: "Halogenlampe", watts: 43 },
+  { name: "Glühlampe", watts: 60 },
+];
+
 /** `efficiencyAct`: final energy target for 2030 in TWh, and the aim for 2045 as a cut against 2008. */
 export const FINAL_ENERGY_TARGET_2030_TWH = 1867;
 export const FINAL_ENERGY_AIM_2045_PERCENT = 45;

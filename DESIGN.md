@@ -13,7 +13,11 @@ Folgt den PWA-Standards 1.0.0 ohne Abweichungen. Keine Bibliotheken, keine Build
   Ziele, Blasenkarte), jeweils mit Tooltip, Tastaturbedienung und Tabellenansicht.
 - `src/main.js`: zeichnet die Abbildungen und verbindet Auswahlfelder, Teilen und Navigation.
   Die Seite hat keine ungespeicherte Arbeit; `isBusy()` ist immer false.
-- `src/map-data.js` wird von `scripts/build-map.mjs` erzeugt (BKG VG5000, UTM 32N, 1 Einheit = 1 km).
+- `src/map-data.js` wird von `scripts/build-map.mjs` erzeugt (BKG VG5000, UTM 32N, 1 Einheit = 1 km),
+  `src/grid-power.js` und `src/grid-gas.js` von `scripts/build-grid.mjs` (auf Deutschland
+  zugeschnitten, Douglas-Peucker mit 0,8 km). `src/geo.js` projiziert Längen- und Breitengrade
+  in dieselben Kilometer; die geplanten Gleichstromleitungen stehen so nur als Endpunkte in
+  `data.js`. Die Netzdaten haben eigene Lizenzen (ODbL, CC BY 4.0), deshalb eigene Dateien.
 - Der Text steht statisch in `index.html`, damit er ohne JavaScript lesbar bleibt (Diagramme,
   Tabellen und Quellenlinks brauchen JavaScript; ein `<noscript>`-Hinweis sagt das) und
   Suchmaschinen ihn finden. Zahlen darin stehen in `<data data-fact>`, und ein Test vergleicht sie mit
@@ -37,6 +41,10 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   jede h2/h3 einen Link hat und alle Kennungen eindeutig sind.
 - Umschalter (Jahr, Energieträger, Szenario) sind Radiobuttons im Stil eines Segment-Schalters; sie
   brechen auf schmalen Bildschirmen um. Szenarien werden einzeln gezeigt, auf einer gemeinsamen Skala.
+  Vergleiche mit verschiedenen Einheiten (km, kWh Wärme, Stunden Licht) teilen sich eine Karte mit
+  Umschalter statt nebeneinander zu stehen; der Titel bleibt, ein Satz darunter wechselt.
+- Kleine Strich-Icons (`src/icons.js`, 24 × 24, Textfarbe bzw. Akzent) schmücken Umschalter und
+  Balkenzeilen. Sie stehen immer neben einem Text und sind für Screenreader verborgen.
 - Navigationsleiste klebt oben, markiert den gelesenen Abschnitt und scrollt auf dem Handy mit.
 - Berührflächen mindestens 44 px; keine seitliche Scrollleiste ab 320 px Breite (der Browsertest
   prüft 320, 360 und 768 px).
@@ -56,5 +64,9 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
 ## Bewegung
 
 Die Balken der Bausteine-Tabelle gleiten beim Szenariowechsel (250 ms), Knöpfe geben beim Drücken
-kurz nach, Meldungen blenden ein. Bei
-`prefers-reduced-motion` ist alle Bewegung aus.
+kurz nach, Meldungen blenden ein. Eine gewählte Gleichstromleitung zeigt ihre Fließrichtung mit
+einem Pfeil und vier Sekunden lang mit wandernden Strichen; danach steht sie still, damit keine
+Bewegung länger als fünf Sekunden ohne Pausenknopf läuft (WCAG 2.2.2). Bei
+`prefers-reduced-motion` ist alle Bewegung aus; der Pfeil bleibt.
+- Details zu einer Leitung oder einem Speicher stehen in einem Feld unter der Karte, nicht im
+  Tooltip, weil sie Links enthalten. Das Feld folgt Klick und Tastaturfokus und ist `aria-live`.

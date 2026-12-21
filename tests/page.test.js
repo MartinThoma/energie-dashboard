@@ -23,3 +23,8 @@ for (const [heading, , inner] of headings) {
     assert.ok(own === target || own === `${target}-title`, `${heading} links elsewhere`);
   });
 }
+
+test("percentages are written as 65%, so that a line never breaks between number and sign", () => {
+  const text = main.replace(/<[^>]+>/g, "");
+  assert.deepEqual(text.match(/\d\s+(%|Prozent\b(?!-))/g) ?? [], []);
+});

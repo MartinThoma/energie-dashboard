@@ -192,7 +192,7 @@ export function createSegmentedBar({ parts, series, title, formatValue }) {
   const bar = createElement("div", { className: "segmented" });
   const marks = [];
   for (const [key, value] of Object.entries(parts)) {
-    const share = `${Math.round((100 * value) / total)} %`;
+    const share = `${Math.round((100 * value) / total)}%`;
     const segment = createSegment(key, value, share);
     bar.append(segment);
     marks.push([segment, { title: series[key], rows: [{ series: key, value: formatValue(value), label: `${share} von allem` }] }]);
@@ -317,7 +317,7 @@ export function createSimpleBars({ rows, formatValue, className = "" }) {
     const line = createElement(
       "div",
       { className: "bar-row" },
-      createElement("div", { className: "bar-head" }, createElement("span", {}, createElement("strong", { text: row.label }), row.hint ? ` ${row.hint.replaceAll(" ", "\u00a0")}` : ""), createElement("b", { text: formatValue(row.value) })),
+      createElement("div", { className: "bar-head" }, createElement("span", {}, row.icon ?? null, createElement("strong", { text: row.label }), row.hint ? ` ${row.hint.replaceAll(" ", "\u00a0")}` : ""), createElement("b", { text: formatValue(row.value) })),
       createElement("div", { className: "bar-track" }, bar),
       row.detail ? createElement("p", { className: "bar-detail", text: row.detail }) : null,
     );
@@ -351,6 +351,63 @@ export function createBubbleMap({ size, shapes, points, max, className, title, f
     marks.push([group, { title: point.name, rows: [{ value: formatValue(point.value), label: point.note ?? "" }] }]);
   }
   connectMarks(svg, marks);
+  svg.setAttribute("aria-label", title);
+  return svg;
+}
+
+/**
+ * Lines on the map of the states: `layers` are { key, path } drawn as they are; `routes` are
+ * { path, content } and `sites` are { center, content }, both reachable with the keyboard.
+ */
+/**
+ * Network layers as lines, with selectable routes and sites on top. A route is drawn from its start to
+ * its end; when selected, it shows its direction of flow with an arrow (and moving dashes, unless the
+ * reader asked for reduced motion). `onSelect(index)` runs when a route or site (routes first) is
+ * clicked or gets the keyboard focus.
+ */
+export function createNetworkMap({ size, shapes, layers, routes = [], sites = [], className, title, onSelect }) {
+  const svg = createSvgElement("svg", { viewBox: `-10 -10 ${size.width + 20} ${size.height + 20}`, class: `map network ${className}` });
+  if (routes.length) {
+    const marker = createSvgElement("marker", { id: "flow-arrow", viewBox: "0 0 10 10", refX: 2, refY: 5, markerWidth: 20, markerHeight: 20, markerUnits: "userSpaceOnUse", orient: "auto" });
+    marker.append(createSvgElement("path", { d: "M0 0L10 5L0 10z", class: "flow-head" }));
+    const defs = createSvgElement("defs");
+    defs.append(marker);
+    svg.append(defs);
+  }
+  for (const { path } of Object.values(shapes)) svg.append(createSvgElement("path", { d: path, class: "state" }));
+  for (const { key, path } of layers) svg.append(createSvgElement("path", { d: path, class: `net-line c-${key}` }));
+  const marks = [];
+  for (const { path, key, content } of routes) {
+    const group = createSvgElement("g", { class: "route" });
+    group.append(
+      createSvgElement("path", { d: path, class: "hit-line" }),
+      createSvgElement("path", { d: path, class: `net-line planned c-${key}` }),
+      createSvgElement("path", { d: path, class: "flow", "marker-end": "url(#flow-arrow)" }),
+    );
+    svg.append(group);
+    marks.push([group, content]);
+  }
+  for (const { center, content } of sites) {
+    const [cx, cy] = center;
+    const group = createSvgElement("g", { class: "site" });
+    group.append(createSvgElement("circle", { cx, cy, r: 12, class: "hit" }), createSvgElement("circle", { cx, cy, r: 5, class: "site-dot" }));
+    svg.append(group);
+    marks.push([group, content]);
+  }
+  if (marks.length) connectMarks(svg, marks);
+  if (onSelect) {
+    marks.forEach(([element], index) => {
+      const select = () => {
+        if (element.classList.contains("selected")) return;
+        svg.querySelector(".selected")?.classList.remove("selected");
+        element.classList.add("selected");
+        onSelect(index);
+      };
+      element.addEventListener("click", select);
+      element.addEventListener("focus", select);
+    });
+  }
+  if (!marks.length) svg.setAttribute("role", "img"); // with marks, connectMarks made it a group of them
   svg.setAttribute("aria-label", title);
   return svg;
 }

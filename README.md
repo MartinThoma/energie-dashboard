@@ -15,16 +15,21 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
 - **Netze**: Stromkreislänge je Spannungsebene, Höchstlast, Ausfallzeit, Engpasskosten und
   Investitionen der Übertragungsnetzbetreiber, Monitoringbericht von Bundesnetzagentur und
   Bundeskartellamt.
+- **Die großen Leitungen**: Karte des Höchstspannungsnetzes (220 und 380 kV) mit den
+  Gleichstromleitungen im Bau und ihren Projektdaten, umschaltbar auf das Ferngasnetz mit den
+  Gasspeichern und Links zum aktuellen Füllstand.
 - **Regionen**: Karten mit der Leistung von Wind, Photovoltaik, Wasserkraft, Biomasse,
   Pumpspeichern sowie Kohle und Gas je Bundesland neben der Stromentnahme je Bundesland.
 
 **Ausblick**
-- **Bedarf**: Endenergie gesamt und Ziele; Stromverbrauch 2037 und 2045 im gewählten Szenario des
+- **Bedarf**: Endenergie gesamt und Ziele; was 100 kWh im Auto, in der Heizung und als Licht
+  leisten; Stromverbrauch 2037 und 2045 im gewählten Szenario des
   Netzentwicklungsplans.
 - **Bausteine**: Photovoltaik, Wind, Batterien, regelbare Kraftwerke, Elektrolyse, Wärmepumpen und
   Elektroautos heute, 2037 und 2045, je Szenario.
 - **Ausbau**: Leistung heute gegen die gesetzlichen Ziele, Zubau der letzten zwölf Monate gegen den
-  nötigen Zubau bis 2030; der am 10.12.2026 bestätigte Netzentwicklungsplan.
+  nötigen Zubau bis 2030; der am 10.12.2026 bestätigte Netzentwicklungsplan; wie viel je
+  Netzebene gebaut wird.
 - **Kosten**: Stromgestehungskosten neuer Anlagen und die großen Kostenposten bis 2045.
 - **Der Weg**: was in allen Szenarien nötig ist, und welche Fragen noch offen sind.
 
@@ -39,6 +44,13 @@ Alle Zahlen stehen in [src/data.js](src/data.js), jede mit ihrer Quelle in `SOUR
 die Summen zu den veröffentlichten Gesamtwerten passen und dass jede Zahl im Text zu den Daten
 passt. Nach einer Änderung also: Werte in `data.js` ändern, `make test`, und den Text dort
 anpassen, wo der Test es verlangt.
+
+Die Leitungen der Netzkarte erzeugt `node scripts/build-grid.mjs <lines.csv> <links.csv>
+<PipeSegments.geojson> <Storages.geojson>` aus dem [Stromnetz von PyPSA-Eur auf Basis von
+OpenStreetMap](https://zenodo.org/records/18619025) und [SciGRID_gas IGGIELGNC-1](https://zenodo.org/records/5509988).
+Der Baufortschritt der Gleichstromleitungen (`PLANNED_DC_LINES` in `data.js`) kommt von den
+Vorhabenseiten auf [netzausbau.de](https://www.netzausbau.de/Vorhaben/de.html); beim Aktualisieren
+auch das Datum in `SOURCES` (`bbplg1` bis `bbplg5`) anpassen.
 
 Die Umrisse der Bundesländer erzeugt `node scripts/build-map.mjs` aus den Verwaltungsgebieten
 VG5000 des Bundesamts für Kartographie und Geodäsie (© BKG (2026) dl-de/by-2-0, Datenquellen:
@@ -67,5 +79,10 @@ GitHub Pages für den Hauptzweig einschalten. Eine Serverkonfiguration ist nicht
 
 ## Lizenz
 
-Code: MIT. Die Daten gehören ihren Herausgebern, siehe Quellen auf der Seite; die Kartengrundlage
-steht unter dl-de/by-2-0 (© BKG (2026), Daten vereinfacht).
+Code: MIT. Die Daten gehören ihren Herausgebern, siehe Quellen auf der Seite. Ausnahmen:
+
+- Kartengrundlage: dl-de/by-2-0, © BKG (2026), Daten vereinfacht.
+- [src/grid-power.js](src/grid-power.js): © OpenStreetMap-Mitwirkende; die Datei ist eine abgeleitete
+  Datenbank unter der [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- [src/grid-gas.js](src/grid-gas.js): © DLR, SciGRID_gas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+  verändert (auf Deutschland zugeschnitten, vereinfacht).

@@ -65,7 +65,7 @@
     <section id="verbrauch" tabindex="-1" aria-labelledby="verbrauch-title">
       <div class="text">
         <h2 id="verbrauch-title"><a class="anchor" href="#verbrauch">Verkehr fährt mit Öl, Gebäude heizen mit Gas</a></h2>
-        <p>Der Verkehr hängt zu <data data-fact="transportOilShare">92</data> Prozent am Mineralöl. In Haushalten gehen <data data-fact="householdHeatShare">89</data> Prozent der Energie in Wärme. Nimmt man die Verluste bei der Umwandlung hinzu, stammen <data data-fact="fossilPrimaryShare">77</data> Prozent der gesamten Primärenergie aus Kohle, Öl und Gas.</p>
+        <p>Der Verkehr hängt zu <data data-fact="transportOilShare">92</data>% am Mineralöl. In Haushalten gehen <data data-fact="householdHeatShare">89</data>% der Energie in Wärme. Nimmt man die Verluste bei der Umwandlung hinzu, stammen <data data-fact="fossilPrimaryShare">77</data>% der gesamten Primärenergie aus Kohle, Öl und Gas.</p>
       </div>
       <figure class="figure">
         <figcaption>
@@ -82,7 +82,7 @@
       </figure>
       <div class="text">
         <h3 id="waerme"><a class="anchor" href="#waerme">Mehr als die Hälfte ist Wärme</a></h3>
-        <p><data data-fact="heatShare">53</data> Prozent der Endenergie werden als Wärme gebraucht: für Räume, warmes Wasser und Industrieprozesse. Wer die Energieversorgung umbauen will, muss deshalb vor allem Heizungen, Öfen und Motoren ersetzen, nicht nur Kraftwerke.</p>
+        <p><data data-fact="heatShare">53</data>% der Endenergie werden als Wärme gebraucht: für Räume, warmes Wasser und Industrieprozesse. Wer die Energieversorgung umbauen will, muss deshalb vor allem Heizungen, Öfen und Motoren ersetzen, nicht nur Kraftwerke.</p>
       </div>
       <figure class="figure">
         <figcaption><h3 id="zwecke"><a class="anchor" href="#zwecke">Endenergieverbrauch 2024 nach Zweck</a></h3></figcaption>
@@ -93,7 +93,7 @@
     <section id="strom" tabindex="-1" aria-labelledby="strom-title">
       <div class="text">
         <h2 id="strom-title"><a class="anchor" href="#strom">Beim Strom ist mehr als die Hälfte geschafft</a></h2>
-        <p>2026 deckten erneuerbare Energien nach vorläufigen Zahlen <data data-fact="renewables2026">58,6</data> Prozent des Bruttostromverbrauchs (<a data-source="bdew2026">BDEW</a>). Das Gesetz verlangt mindestens 80 Prozent bis 2030. Kohle liefert weit weniger als vor zehn Jahren, Erdgas hält sich. Von 2023 bis 2025 führte Deutschland im Saldo Strom ein; für 2026 meldet der BDEW wieder einen kleinen Ausfuhrüberschuss.</p>
+        <p>2026 deckten erneuerbare Energien nach vorläufigen Zahlen <data data-fact="renewables2026">58,6</data>% des Bruttostromverbrauchs (<a data-source="bdew2026">BDEW</a>). Das Gesetz verlangt mindestens 80% bis 2030. Kohle liefert weit weniger als vor zehn Jahren, Erdgas hält sich. Von 2023 bis 2025 führte Deutschland im Saldo Strom ein; für 2026 meldet der BDEW wieder einen kleinen Ausfuhrüberschuss.</p>
       </div>
       <figure class="figure">
         <figcaption><h3 id="stromerzeugung"><a class="anchor" href="#stromerzeugung">Bruttostromerzeugung 2005 bis 2025 in TWh</a></h3><p>2025 vorläufig</p></figcaption>
@@ -104,11 +104,26 @@
     <section id="netze" tabindex="-1" aria-labelledby="netze-title">
       <div class="text">
         <h2 id="netze-title"><a class="anchor" href="#netze">Das Stromnetz ist vor allem ein Verteilnetz</a></h2>
-        <p><data data-fact="lowMediumShare">93</data> Prozent der Leitungslänge liegen in Mittel- und Niederspannung. Dort werden Wärmepumpen, Ladepunkte, Dachsolaranlagen und viele Windräder angeschlossen. Die großen Trassen, über die am meisten gestritten wird, sind nur ein kleiner Teil.</p>
+        <p><data data-fact="lowMediumShare">93</data>% der Leitungslänge liegen in Mittel- und Niederspannung. Dort werden Wärmepumpen, Ladepunkte, Dachsolaranlagen und viele Windräder angeschlossen. Die großen Trassen, über die am meisten gestritten wird, sind nur ein kleiner Teil.</p>
       </div>
       <figure class="figure">
         <figcaption><h3 id="netzebenen"><a class="anchor" href="#netzebenen">Stromkreislänge je Netzebene 2024</a></h3></figcaption>
         <div id="grid-chart"></div>
+      </figure>
+      <div class="text">
+        <h3 id="grosse-leitungen"><a class="anchor" href="#grosse-leitungen">Die großen Leitungen</a></h3>
+        <p>Das Höchstspannungsnetz mit 220 und 380 kV verbindet die Kraftwerke und Windparks mit den Regionen. Was fehlt, sind starke Verbindungen vom windreichen Norden in den Süden und Westen. Diese Lücke sollen vor allem die großen Gleichstromleitungen schließen. Das Gas kommt über ein eigenes Fernleitungsnetz; unterirdische Speicher gleichen den Bedarf zwischen Sommer und Winter aus.</p>
+      </div>
+      <figure class="figure">
+        <figcaption>
+          <h3 id="karte-netze"><a class="anchor" href="#karte-netze">Höchstspannungs- und Ferngasnetz</a></h3>
+          <fieldset class="picker" id="network-picker">
+            <legend>Netz</legend>
+            <label><input type="radio" name="network" value="power" checked><span>Strom</span></label>
+            <label><input type="radio" name="network" value="gas"><span>Gas</span></label>
+          </fieldset>
+        </figcaption>
+        <div id="network-map"></div>
       </figure>
       <dl class="stats">
         <div><dt>Höchste Last 2024</dt><dd>75,8 GW</dd><dd class="hint">am 15. Januar, 11:30 bis 11:45 Uhr</dd></div>
@@ -129,12 +144,12 @@
     <section id="regionen" tabindex="-1" aria-labelledby="regionen-title">
       <div class="text">
         <h2 id="regionen-title"><a class="anchor" href="#regionen">Der Wind weht im Norden, der Strom wird im Süden und Westen gebraucht</a></h2>
-        <p>In Niedersachsen, Schleswig-Holstein, Brandenburg, Mecklenburg-Vorpommern und Sachsen-Anhalt stehen <data data-fact="northWindShare">62</data> Prozent der Windleistung an Land. Dort werden aber nur <data data-fact="northWithdrawalShare">19</data> Prozent des Stroms entnommen. In Nordrhein-Westfalen, Bayern, Baden-Württemberg und Hessen ist es umgekehrt: <data data-fact="southWindShare">26</data> Prozent der Windleistung, <data data-fact="southWithdrawalShare">60</data> Prozent der Entnahme.</p>
+        <p>In Niedersachsen, Schleswig-Holstein, Brandenburg, Mecklenburg-Vorpommern und Sachsen-Anhalt stehen <data data-fact="northWindShare">62</data>% der Windleistung an Land. Dort werden aber nur <data data-fact="northWithdrawalShare">19</data>% des Stroms entnommen. In Nordrhein-Westfalen, Bayern, Baden-Württemberg und Hessen ist es umgekehrt: <data data-fact="southWindShare">26</data>% der Windleistung, <data data-fact="southWithdrawalShare">60</data>% der Entnahme.</p>
       </div>
       <div class="maps">
         <figure class="figure">
           <figcaption>
-            <h3 id="karte-leistung"><a class="anchor" href="#karte-leistung">Wind: installierte Leistung in GW</a></h3>
+            <h3 id="karte-leistung"><a class="anchor" href="#karte-leistung">Installierte Leistung in GW</a></h3>
             <fieldset class="picker" id="capacity-picker">
               <legend>Erzeugung</legend>
               <label><input type="radio" name="capacity" value="wind" checked><span>Wind</span></label>
@@ -163,10 +178,23 @@
     <section id="bedarf" tabindex="-1" aria-labelledby="bedarf-title">
       <div class="text">
         <h2 id="bedarf-title"><a class="anchor" href="#bedarf">Weniger Energie, aber etwa doppelt so viel Strom</a></h2>
-        <p>Seit 1990 ist der Endenergieverbrauch um <data data-fact="finalEnergyCut">14</data> Prozent gesunken, von <data data-fact="finalEnergy1990">2.631</data> auf <data data-fact="finalEnergy">2.261</data> TWh. Er soll weiter sinken: Das <a data-source="efficiencyAct">Energieeffizienzgesetz</a> verlangt bis 2030 höchstens <data data-fact="finalEnergyTarget">1.867</data> TWh und strebt bis 2045 <data data-fact="finalEnergyAim">45</data> Prozent weniger als 2008 an. Das Gesetz zählt nach den Regeln der EU; seine Werte sind mit der Energiebilanz oben nur ungefähr vergleichbar.</p>
-        <p>Der Grund: Ein Elektromotor braucht für dieselbe Strecke deutlich weniger Energie als ein Verbrenner, eine Wärmepumpe holt den größten Teil ihrer Wärme aus Luft oder Boden. Strom ersetzt also mehr Öl und Gas, als er selbst an Energie braucht. Deshalb wächst der Strombedarf, während der gesamte Bedarf sinkt.</p>
+        <p>Seit 1990 ist der Endenergieverbrauch um <data data-fact="finalEnergyCut">14</data>% gesunken, von <data data-fact="finalEnergy1990">2.631</data> auf <data data-fact="finalEnergy">2.261</data> TWh. Er soll weiter sinken: Das <a data-source="efficiencyAct">Energieeffizienzgesetz</a> verlangt bis 2030 höchstens <data data-fact="finalEnergyTarget">1.867</data> TWh und strebt bis 2045 <data data-fact="finalEnergyAim">45</data>% weniger als 2008 an. Das Gesetz zählt nach den Regeln der EU; seine Werte sind mit der Energiebilanz oben nur ungefähr vergleichbar.</p>
+        <p>Der Grund: Ein Elektromotor braucht für dieselbe Strecke deutlich weniger Energie als ein Verbrenner, eine Wärmepumpe holt den größten Teil ihrer Wärme aus Luft oder Boden. Strom ersetzt also mehr Öl und Gas, als er selbst an Energie braucht. Deshalb wächst der Strombedarf, während der gesamte Bedarf sinkt. Beim Licht ist es dasselbe: Eine LED braucht für dieselbe Helligkeit nur ein <data data-fact="lampRatio">9</data>.&nbsp;Teil der Energie einer Glühlampe.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3 id="was-100-kwh-leisten"><a class="anchor" href="#was-100-kwh-leisten">Was 100 kWh leisten</a></h3>
+          <fieldset class="picker" id="efficiency-picker">
+            <legend>Anwendung</legend>
+            <label><input type="radio" name="efficiency" value="car" checked><span data-icon="car">Verkehr</span></label>
+            <label><input type="radio" name="efficiency" value="heat"><span data-icon="house">Wärme</span></label>
+            <label><input type="radio" name="efficiency" value="light"><span data-icon="lamp">Licht</span></label>
+          </fieldset></figcaption>
+        <p id="efficiency-summary" class="scenario-note" aria-live="polite"></p>
+        <div id="efficiency-chart"></div>
+      </figure>
+      <div class="text">
         <h3 id="strombedarf"><a class="anchor" href="#strombedarf">Der Strombedarf</a></h3>
-        <p>Bis 2045 soll Deutschland klimaneutral sein, bis 2030 sollen die Emissionen um mindestens 65 Prozent und bis 2040 um mindestens 88 Prozent gegenüber 1990 sinken (<a data-source="climateAct">§ 3 Klimaschutzgesetz</a>). Dafür ersetzt Strom Öl und Gas im Verkehr, in Heizungen und in der Industrie. Der Bruttostromverbrauch steigt je nach Szenario auf das <data data-fact="demandFactorLow">1,9</data>- bis <data data-fact="demandFactorHigh">2,5</data>-Fache.</p>
+        <p>Bis 2045 soll Deutschland klimaneutral sein, bis 2030 sollen die Emissionen um mindestens 65% und bis 2040 um mindestens 88% gegenüber 1990 sinken (<a data-source="climateAct">§ 3 Klimaschutzgesetz</a>). Dafür ersetzt Strom Öl und Gas im Verkehr, in Heizungen und in der Industrie. Der Bruttostromverbrauch steigt je nach Szenario auf das <data data-fact="demandFactorLow">1,9</data>- bis <data data-fact="demandFactorHigh">2,5</data>-Fache.</p>
         <p>Für 2030 rechnet das Monitoring der Bundesregierung mit 600 bis 700 TWh, weniger als früher angenommen (<a data-source="demand2030">BDEW</a>). Heute sind es rund 524 TWh.</p>
       </div>
       <figure class="figure">
@@ -234,6 +262,22 @@
         </ul>
         <p>Für die übrigen großen Projekte verlangt die Behörde bessere Vorschläge. Den Ausbau selbst stellt sie nicht infrage: Er sei auch unter konservativen Annahmen nötig.</p>
       </div>
+      <div class="text">
+        <h3 id="ausbau-je-ebene"><a class="anchor" href="#ausbau-je-ebene">Wie viel auf welcher Netzebene gebaut wird</a></h3>
+        <p><strong>Übertragungsnetz.</strong> Die Ausbaugesetze enthalten rund <data data-fact="lawKm">16.900</data> km Höchstspannungsleitungen; Mitte 2026 waren davon rund <data data-fact="lawKmOperating">3.000</data> km in Betrieb (<a data-source="gridMonitoring">Bundesnetzagentur</a>). Dazu kommen die Vorhaben des neuen Netzentwicklungsplans. Ein Kilometer neues Gleichstrom-Erdkabel für 2&nbsp;GW kostet dort <data data-fact="dcCostPerKm">6,6</data> Mio. Euro, ein Kilometer neue 380-kV-Freileitung <data data-fact="acCostPerKm">4,5</data> Mio. Euro (<a data-source="dcCosts">Bundesregierung</a>).</p>
+        <p><strong>Verteilnetze.</strong> Die 82 größten Verteilnetzbetreiber wollen bis 2045 rund <data data-fact="distributionKm">502.000</data> km Leitungen bauen oder verstärken, fast alle in der Mittel- und Niederspannung. Das meiste Geld braucht trotzdem die Hochspannung: rund <data data-fact="highVoltageInvestment">60</data> Mrd. Euro oder <data data-fact="highVoltageShare">29</data>% der <data data-fact="distributionInvestment">207</data> Mrd. Euro. Die Mittelspannung braucht rund <data data-fact="mediumVoltageInvestment">45</data>, die Niederspannung rund <data data-fact="lowVoltageInvestment">39</data> und die Umspannwerke zwischen den Ebenen zusammen rund <data data-fact="substationInvestment">59</data> Mrd. Euro (<a data-source="distributionPlans">Bundesnetzagentur</a>).</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3 id="verteilnetz-ausbau"><a class="anchor" href="#verteilnetz-ausbau">Ausbau der Verteilnetze bis 2045 je Netzebene</a></h3>
+          <fieldset class="picker" id="distribution-picker">
+            <legend>Einheit</legend>
+            <label><input type="radio" name="distribution" value="bn" checked><span>Kosten</span></label>
+            <label><input type="radio" name="distribution" value="km"><span>Leitungen</span></label>
+          </fieldset>
+          <p>Netzausbaupläne der 82 größten Verteilnetzbetreiber</p></figcaption>
+        <p id="distribution-summary" class="scenario-note" aria-live="polite"></p>
+        <div id="distribution-chart"></div>
+      </figure>
     </section>
 
     <section id="kosten" tabindex="-1" aria-labelledby="kosten-title">

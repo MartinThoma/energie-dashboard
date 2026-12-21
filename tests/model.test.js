@@ -111,6 +111,13 @@ test("source links in the text point to known sources", () => {
   assert.deepEqual(keys.filter((key) => !data.SOURCES[key]), []);
 });
 
+test("the distribution plans add up to the published totals for 2033 and 2045", () => {
+  const until2033 = data.DISTRIBUTION_PLANS.reduce((sum, level) => sum + level.bn[0], 0);
+  assert.ok(Math.abs(until2033 - data.DISTRIBUTION_INVESTMENT_BN[2033]) < 1.5, `${until2033}`);
+  assert.ok(Math.abs(model.sumDistribution("bn") - data.DISTRIBUTION_INVESTMENT_BN[2045]) < 1.5);
+  assert.ok(Math.abs(model.sumDistribution("km", ["high"]) - 38.6) < 0.2, "text: 38,6 Tsd. km high voltage");
+});
+
 const facts = model.getFacts();
 for (const [, key, text] of html.matchAll(/<data data-fact="([^"]+)">([^<]*)<\/data>/g)) {
   test(`a number in the text equals the data: ${key}`, () => assert.equal(text, facts[key]));
@@ -123,3 +130,29 @@ for (const [id, value, digits, expected] of [
 ]) {
   test(`numbers are written the German way: ${id}`, () => assert.equal(model.formatNumber(value, digits), expected));
 }
+
+for (const [id, km] of [
+  ["electric", 556],
+  ["petrol", 176],
+  ["diesel", 184],
+]) {
+  test(`the range on 100 kWh follows from consumption and heating value: ${id}`, () => {
+    const car = model.getCarRanges()[["electric", "petrol", "diesel"].indexOf(id)];
+    assert.equal(Math.round(car.km), km);
+  });
+}
+
+test("a litre of petrol and diesel holds the energy the statistics give", () => {
+  const [, petrol, diesel] = data.CARS;
+  assertClose(petrol.kwhPerLitre, 8.75, 0.05);
+  assertClose(diesel.kwhPerLitre, 9.86, 0.05);
+});
+
+test("heaters turn 100 kWh into heat by their performance factor", () => {
+  assert.deepEqual(model.getHeat().map((heater) => heater.heat), [400, 300, 100, 90, 85]);
+});
+
+test("lamps of 800 lumen shine longer the fewer watts they need", () => {
+  const hours = model.getLightHours().map((lamp) => Math.round(lamp.hours));
+  assert.deepEqual(hours, [14286, 7692, 2326, 1667]);
+});
