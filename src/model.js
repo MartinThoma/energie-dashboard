@@ -425,5 +425,15 @@ export function getFacts() {
     hamburgConnectionsNeeded: formatNumber(data.HAMBURG_PACE.connectionsNeeded),
     minHeatPumps: formatNumber(getRobustMinimum("heatPumps")),
     minVehicles: formatNumber(getRobustMinimum("electricVehicles")),
+    fossilImports2025: formatNumber(data.FOSSIL_IMPORTS_BN[2025]),
+    fossilImportsAverage: formatNumber(data.FOSSIL_IMPORTS_BN.average2008To2025),
+    fossilImports2022: formatNumber(data.FOSSIL_IMPORTS_BN[2022]),
+    fossilImports2026Low: formatNumber(data.FOSSIL_IMPORTS_BN.scenarios2026[0]),
+    fossilImports2026High: formatNumber(data.FOSSIL_IMPORTS_BN.scenarios2026[1]),
+    lifetimeSolar: formatNumber(data.PLANT_LIFETIME_YEARS.solar),
+    lifetimeWind: formatNumber(data.PLANT_LIFETIME_YEARS.windOnshore),
+    lifetimeBattery: formatNumber(data.PLANT_LIFETIME_YEARS.battery),
+    lifetimeLinesLow: formatNumber(data.LINE_LIFETIME_YEARS[0]),
+    lifetimeLinesHigh: formatNumber(data.LINE_LIFETIME_YEARS[1]),
   };
 }

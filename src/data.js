@@ -101,6 +101,18 @@ export const SOURCES = {
     asOf: "Juli 2024",
     url: "https://www.ise.fraunhofer.de/content/dam/ise/de/documents/publications/studies/DE2024_ISE_Studie_Stromgestehungskosten_Erneuerbare_Energien.pdf",
   },
+  fossilImports: {
+    publisher: "KfW Research (Johannes Rode), nach Statistischem Bundesamt",
+    title: "Die Importrechnung für Öl, Gas und Kohle dürfte 2026 deutlich steigen",
+    asOf: "15.10.2026",
+    url: "https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Auf-einen-Blick/2026_10_15_fossile_Importe.pdf",
+  },
+  gridLifetimes: {
+    publisher: "Bundesrecht",
+    title: "Stromnetzentgeltverordnung, Anlage 1: Betriebsgewöhnliche Nutzungsdauern",
+    asOf: "abgerufen im Dezember 2026",
+    url: "https://www.gesetze-im-internet.de/stromnev/anlage_1.html",
+  },
   ariadne: {
     publisher: "Kopernikus-Projekt Ariadne",
     title: "Eine kosteneffiziente Energiewende: Wo liegen die entscheidenden Hebel?",
@@ -708,6 +720,16 @@ export const BAVARIA_HEAT_PLANS = { towns: 317, large: 8, public: 166 };
 export const RENOVATION_ABOVE_HISTORY = { municipalities: 628, all: 938 };
 /** `heatPlanHamburg`, table 3 and page 53: per year, today and in the chosen scenario until 2040. */
 export const HAMBURG_PACE = { heatPumpsNow: 1500, decentralNeeded: 13400, connectionsNow: 550, connectionsNeeded: 1200 };
+
+/**
+ * `fossilImports`, figure and text: net imports (imports minus exports) of crude oil, natural gas and
+ * hard coal in billion €, nominal. 2025 is provisional; 2026 is the range of KfW's two scenarios.
+ */
+export const FOSSIL_IMPORTS_BN = { 2022: 143, 2025: 72, average2008To2025: 78, scenarios2026: [83, 96] };
+/** `generationCost`, tables 2 and 3: lifetimes assumed for new plants in years. */
+export const PLANT_LIFETIME_YEARS = { solar: 30, windOnshore: 25, battery: 15 };
+/** `gridLifetimes`, III.1.1: overhead lines and cables of 110 to 380 kV, in years. */
+export const LINE_LIFETIME_YEARS = [40, 50];
 
 /** `generationCost`: new plants in 2024, real, cent per kWh, [low, high]. */
 export const GENERATION_COST = [

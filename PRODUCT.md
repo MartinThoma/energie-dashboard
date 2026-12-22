@@ -52,6 +52,9 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Wie viel auf welcher Netzebene gebaut wird: Übertragungsnetz im Text, Verteilnetz je
      Netzebene in Mrd. Euro und in km, umschaltbar.
    - Was es kostet, mit klar benannten Systemgrenzen und Auftraggebern.
+   - Dass Investitionen bleiben und Brennstoff verbraucht wird: Lebensdauer der Anlagen und Leitungen
+     neben der jährlichen Importrechnung für Öl, Gas und Steinkohle. Beides wird nicht verrechnet;
+     die Netto-Rechnung kommt aus einer Studie, die beide Seiten modelliert.
    - Was in allen Szenarien nötig ist und welche Entscheidungen noch offen sind.
 3. **Glaubwürdigkeit**: Jede Zahl hat eine Quelle mit Datum. Vorläufige Werte, Vorschläge und
    Interessen von Auftraggebern werden genannt. Nichts wird addiert oder verglichen, was nicht
