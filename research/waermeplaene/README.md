@@ -1,21 +1,24 @@
 # Kommunale Wärmepläne
 
-Ausgewertet sind die Pläne aller 79 Städte mit mehr als 100.000 Einwohnern, die einen haben, und 22 Pläne
-aus Niederbayern. Dortmund arbeitet noch daran. Abgerufen am 21.12.2026, meist aus dem Datenraum
+Ausgewertet sind die Pläne aller 79 Städte mit mehr als 100.000 Einwohnern, die einen haben, und 154 Pläne
+kleinerer Städte in Bayern; vier weitere sind nur verlinkt. Dortmund arbeitet noch daran. Abgerufen am
+21. und 22.12.2026, meist aus dem Datenraum
 Wärmeplanung des Bundes, sonst von den Seiten der Städte und ihrer Versorger.
 
 | Datei | Inhalt | im Repository |
 | --- | --- | --- |
 | `STAEDTE.md` | das Wichtigste je Stadt zum Lesen, mit PDF-Seite und Link | ja, erzeugt |
 | `staedte.json` | dieselben Angaben als Daten, hier wird geändert | ja |
-| `SHA256SUMS` | Prüfsummen aller 101 PDFs | ja |
+| `ohne-plan.json` | Städte ohne auswertbaren Plan, mit Stand und Link | ja |
+| `SHA256SUMS` | Prüfsummen aller 233 PDFs | ja |
 | `*.pdf` | die Pläne der zehn größten Städte mit Plan | nein, nur lokal |
-| `texte/*.txt.xz` | Volltext von 99 Plänen, lesen mit `xz -dc` | nein, nur lokal |
+| `texte/*.txt.xz` | Volltext von 230 Plänen, lesen mit `xz -dc` | nein, nur lokal |
 
-Nach einer Änderung an `staedte.json`: `node scripts/build-heat-plan-notes.mjs`. Das schreibt auch
-`src/heat-plan-links.js` für die Städtesuche der App. Ein neu geladenes PDF prüft
+Nach einer Änderung an den JSON-Dateien: `node scripts/build-heat-plan-notes.mjs`. Das schreibt auch
+`src/heat-plan-links.js` für die Städtesuche und `src/heat-plan-series.js` für das Diagramm der App. Ein neu geladenes PDF prüft
 `sha256sum --ignore-missing -c SHA256SUMS`. Im Volltext trennt ein Seitenvorschub die PDF-Seiten.
-Leipzig und Regensburg haben keine Textebene; ihre Werte sind von den Seitenbildern abgelesen.
+Leipzig und Regensburg haben keine Textebene, bei Wemding ist sie unlesbar; ihre Werte sind von den
+Seitenbildern abgelesen.
 
 ## Was in `staedte.json` steht
 
@@ -24,6 +27,7 @@ Leipzig und Regensburg haben keine Textebene; ihre Werte sind von den Seitenbild
   Oberhausen, Pforzheim und Rostock nennen keine vollständige für die ganze Stadt.
 - `art`: nur wenn der Link kein gewöhnliches PDF des Plans ist (Entwurf, gemeinsamer Plan, Internetseite).
 - `zieljahr`: Jahr, in dem das Zielszenario ohne Gas, Öl und Kohle auskommt.
+- `hinweis` in `zeitreihe`: was die Zahlen einschränkt, etwa „ohne Industrie“. Die App zeigt ihn an.
 - `spitzenlast`: zusätzliche Last im Stromnetz durch Wärme, wo der Plan sie nennt.
 - `fakten`: Tempo, Stromnetz, Wärmenetze, Gebäude, Kosten, Besonderheiten, je mit PDF-Seite.
 
@@ -79,22 +83,42 @@ Die Werte je Einwohner sind selbst gerechnet. Sie unterscheiden sich um mehr als
 Pläne verschieden annehmen, wie viele Wärmepumpen gleichzeitig laufen, und Moers einen viel kleineren
 Bedarf ansetzt. Für eine Hochrechnung auf Deutschland taugen sie deshalb nicht.
 
-## Niederbayern
+## Bayern
 
-Von den 30 Städten haben 23 einen öffentlichen Plan. Die Auswertung ist knapper als bei den Großstädten.
-13 Städte haben eine Zeitreihe; in sechs davon (Vilshofen, Pocking, Mainburg, Pfarrkirchen, Bogen, Freyung)
-fehlen Teile, weil der Plan sie nicht als Zahl nennt.
+Von den 317 Städten haben 166 einen öffentlichen Plan, darunter alle acht Großstädte. Bei den kleineren
+ist die Auswertung knapper als bei den Großstädten.
 
-| Ohne öffentlichen Plan | Stand laut dena (08.12.2026) und eigener Suche |
-| --- | --- |
-| Landshut | in Arbeit |
-| Straubing | abgeschlossen, aber kein Dokument gefunden; der Entwurf lag im November 2025 einem Ausschuss des Stadtrats vor |
-| Landau an der Isar | nichts gefunden |
-| Regen | in Arbeit |
-| Simbach am Inn | in Arbeit |
-| Bad Griesbach im Rottal | in Arbeit |
-| Rottenburg an der Laaber | Start im Oktober 2026, zusammen mit sieben Nachbarn |
+| Regierungsbezirk | Städte | mit öffentlichem Plan |
+| --- | ---: | ---: |
+| Oberfranken | 53 | 20 |
+| Oberpfalz | 48 | 24 |
+| Niederbayern | 30 | 23 |
+| Unterfranken | 47 | 21 |
+| Mittelfranken | 45 | 22 |
+| Schwaben | 44 | 26 |
+| Oberbayern | 50 | 30 |
 
+Von den 158 kleineren Städten haben 139 eine Zeitreihe, in 17 davon fehlt der Anteil der Wärmenetze oder
+der Wärmepumpen. Den Stand der 151 Städte ohne auswertbaren Plan zeigt `ohne-plan.json`; er folgt dem
+Datensatz der dena vom 08.12.2026, ergänzt um eine eigene Suche.
+
+- **Bei der dena „im Prozess“, der Plan ist aber schon öffentlich:** Eibelstadt, Gersthofen, Langenzenn,
+  Leutershausen, Lindenberg, Roth, Schwandorf, Senden; Marktoberdorf steht dort mit unbekanntem Stand.
+- **Laut dena fertig, aber kein Dokument gefunden:** 14 Städte, zum Beispiel Kulmbach, Germering und
+  Rothenburg ob der Tauber. Bei Geisenfeld ist die PDF im Datenraum beschädigt.
+- **Nur verlinkt:** Vilsbiburg, Roding und Wolframs-Eschenbach (die Seiten lehnen automatische Abrufe
+  ab) und Zirndorf (interaktive Seite mit 145 MB).
+- **Zwischenstände und Entwürfe:** Lohr am Main ist nur ein Zwischenergebnis, Berching nur eine
+  Präsentation. Leutershausen, Lindenberg, Marktoberdorf und Roth sind Entwürfe.
+- **Gemeinsamer Plan:** Bobingen, Königsbrunn und Schwabmünchen haben eine Bilanz für 17 Kommunen.
+- **Wasserstoff als Hauptenergie im Zieljahr:** Burgau, Weißenhorn und Wasserburg am Inn (dort Industrie).
+- **Nicht ganz ohne Gas und Öl im Zieljahr:** Hilpoltstein (28%), Selb (20%, laut Text Biomethan),
+  Memmingen (7%, konventionelles Szenario), Landsberg am Lech (5%).
+
+### Niederbayern im Einzelnen
+
+- **Straubing:** Der Entwurf lag im November 2025 einem Ausschuss des Stadtrats vor.
+- **Rottenburg an der Laaber:** Start im Oktober 2026, zusammen mit sieben Nachbarn.
 - **Vilsbiburg** hat einen Abschlussbericht, die Seite lehnt aber automatische Abrufe ab. Die App verlinkt
   sie, Werte fehlen.
 - **Entwürfe:** Kelheim und Plattling. Vor einer Nutzung prüfen, ob es eine beschlossene Fassung gibt.

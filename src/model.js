@@ -3,7 +3,8 @@
 // <data data-fact="…"> elements; getFacts() is where each of those numbers is computed.
 
 import * as data from "./data.js";
-import { HEAT_PLAN_LINKS } from "./heat-plan-links.js";
+import { CITIES_WITHOUT_HEAT_PLAN, HEAT_PLAN_LINKS } from "./heat-plan-links.js";
+import { HEAT_PLAN_SERIES } from "./heat-plan-series.js";
 
 const PJ_PER_TWH = 3.6;
 const NORTHERN_WIND_STATES = ["Niedersachsen", "Schleswig-Holstein", "Brandenburg", "Mecklenburg-Vorpommern", "Sachsen-Anhalt"];
@@ -211,7 +212,36 @@ export function getHeatPlan(id) {
   return { ...plan, rows, saving: 100 * (1 - rows.at(-1).energy / rows[0].energy) };
 }
 
-/** The share of fossil heating in percent that a plan leaves in a year. */
+/** What the shares of a city plan refer to; plans with different bases cannot be compared. */
+export const HEAT_BASES = {
+  umwelt: "Der Plan rechnet mit Endenergie und zählt die Umweltwärme der Wärmepumpen mit.",
+  strom: "Der Plan rechnet mit Endenergie und zählt bei Wärmepumpen nur den Strom, ihr Anteil sieht dadurch klein aus.",
+  waerme: "Der Plan rechnet mit dem Wärmebedarf statt mit der Endenergie.",
+  unklar: "Der Plan rechnet mit Endenergie; ob er die Umweltwärme der Wärmepumpen mitzählt, ist unklar.",
+};
+
+/** The heat plan of a city that has a series, in the shape of getHeatPlan(); undefined for all others. */
+export function getCityHeatPlan(name) {
+  const plan = HEAT_PLAN_SERIES.find((candidate) => candidate.name === name);
+  if (!plan) return undefined;
+  const rows = plan.years.map((label, year) => {
+    const [fossilHeating, heatPumps, heatNetworks] = [plan.fossil[year], plan.heatPumps[year], plan.heatNetworks[year]];
+    const named = fossilHeating + heatPumps + heatNetworks;
+    const parts = { fossilHeating, heatPumps, heatNetworks, otherHeating: Math.max(0, 100 - named) };
+    // The shares are rounded, so three of them can add up to 101.
+    if (named > 100) for (const group of Object.keys(parts)) parts[group] *= 100 / named;
+    return { label, total: 100, parts, energy: plan.total[year] / 1000 };
+  });
+  return { ...plan, link: HEAT_PLAN_LINKS.find((link) => link.name === name), rows, saving: 100 * (1 - rows.at(-1).energy / rows[0].energy) };
+}
+
+/** The cities of the chart by region, both in alphabetical order. */
+export function getHeatPlanRegions() {
+  const { compare } = new Intl.Collator("de-DE");
+  const regions = [...new Set(HEAT_PLAN_SERIES.map((plan) => plan.region))].sort(compare);
+  return regions.map((region) => ({ region, cities: HEAT_PLAN_SERIES.filter((plan) => plan.region === region).map((plan) => plan.name).sort(compare) }));
+}
+
 const UMLAUTS = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
 /** "Mülheim an der Ruhr" and "muelheim-an" have to meet: lower case, no umlauts, words apart by one space. */
 const simplifyName = (name) => name.toLowerCase().normalize("NFC").replace(/[äöüß]/g, (letter) => UMLAUTS[letter]).replace(/[^a-z0-9]+/g, " ").trim();
@@ -222,13 +252,14 @@ const dropUmlauts = (name) => simplifyName(name.normalize("NFD").replace(/\p{Mn}
 export function findHeatPlans(query) {
   const words = simplifyName(query).split(" ").filter(Boolean);
   if (!words.length) return [];
-  const cities = [...HEAT_PLAN_LINKS, ...data.CITIES_WITHOUT_HEAT_PLAN];
+  const cities = [...HEAT_PLAN_LINKS, ...CITIES_WITHOUT_HEAT_PLAN];
   const isMatch = (name) => words.every((word) => name.includes(word));
   const isStart = ({ name }) => [simplifyName(name), dropUmlauts(name)].some((variant) => variant.startsWith(words[0]));
   const matches = cities.filter(({ name }) => isMatch(simplifyName(name)) || isMatch(dropUmlauts(name)));
   return [...matches.filter(isStart), ...matches.filter((city) => !isStart(city))];
 }
 
+/** The share of fossil heating in percent that a plan leaves in a year. */
 export const getFossilHeating = (id, year) => getHeatPlan(id).rows.find((row) => row.label === year).parts.fossilHeating;
 
 /** The smallest value any scenario has for 2045: what is needed whichever path is taken. */
@@ -369,7 +400,8 @@ export function getFacts() {
     heatPlansFinished: formatNumber(data.HEAT_PLAN_STATUS.finished),
     heatPlanPeople: percent(data.HEAT_PLAN_STATUS.peopleFinished, data.HEAT_PLAN_STATUS.people),
     heatPlansLarge: formatNumber(data.HEAT_PLAN_STATUS.large),
-    heatPlansLowerBavaria: formatNumber(data.LOWER_BAVARIA_HEAT_PLANS.towns),
+    heatPlansBavaria: formatNumber(data.BAVARIA_HEAT_PLANS.towns),
+    heatPlansBavariaPublic: formatNumber(data.BAVARIA_HEAT_PLANS.public),
     heatPlansLargeFinished: formatNumber(data.HEAT_PLAN_STATUS.largeFinished),
     fossilHeatingNow: formatNumber(getFossilHeating("all", "heute")),
     fossilHeating2030: formatNumber(getFossilHeating("all", "2030")),

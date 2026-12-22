@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as data from "../src/data.js";
-import { HEAT_PLAN_LINKS } from "../src/heat-plan-links.js";
+import { CITIES_WITHOUT_HEAT_PLAN, HEAT_PLAN_LINKS } from "../src/heat-plan-links.js";
+import { HEAT_PLAN_SERIES } from "../src/heat-plan-series.js";
 import { STATE_SHAPES } from "../src/map-data.js";
 import * as model from "../src/model.js";
 
@@ -155,18 +156,19 @@ test("the pace of a state is set against what it needs, the largest gap first", 
   assert.equal(rows.find((row) => row.name === "Berlin").needed, 0);
 });
 
-test("the city search knows every large city and every town in Niederbayern once", () => {
+test("the city search knows every large city and every town in Bavaria once", () => {
   const { large, largeFinished } = data.HEAT_PLAN_STATUS;
-  const { towns, public: publicPlans } = data.LOWER_BAVARIA_HEAT_PLANS;
-  assert.equal(HEAT_PLAN_LINKS.length, largeFinished + publicPlans);
-  assert.equal(HEAT_PLAN_LINKS.length + data.CITIES_WITHOUT_HEAT_PLAN.length, large + towns);
-  assert.equal(new Set([...HEAT_PLAN_LINKS, ...data.CITIES_WITHOUT_HEAT_PLAN].map(({ name }) => name)).size, large + towns);
-  assert.ok(data.CITIES_WITHOUT_HEAT_PLAN.every(({ status }) => status));
+  const { towns, large: largeInBavaria, public: publicPlans } = data.BAVARIA_HEAT_PLANS;
+  const all = large + towns - largeInBavaria;
+  assert.equal(HEAT_PLAN_LINKS.length, largeFinished + publicPlans - largeInBavaria);
+  assert.equal(HEAT_PLAN_LINKS.length + CITIES_WITHOUT_HEAT_PLAN.length, all);
+  assert.equal(new Set([...HEAT_PLAN_LINKS, ...CITIES_WITHOUT_HEAT_PLAN].map(({ name }) => name)).size, all);
+  assert.ok(CITIES_WITHOUT_HEAT_PLAN.every(({ status }) => status));
 });
 
 test("every link of the city search leads to the data room or, for a small town, to an encrypted page", () => {
   for (const [i, { name, year, url }] of HEAT_PLAN_LINKS.entries()) {
-    assert.ok(year >= 2021 && year <= 2026, name);
+    if (year) assert.ok(year >= 2021 && year <= 2026, name);
     if (i >= data.HEAT_PLAN_STATUS.largeFinished) assert.match(url, /^https:\/\/[^\s"<>]+$/, name);
     else assert.match(url, /^https:\/\/datenraum-waermeplanung\.de\/public\/v1\/waermeplan\/\d{12}\/[0-9a-f-]{36}$/, name);
   }
@@ -184,6 +186,8 @@ for (const [id, query, expected] of [
   ["town-in-niederbayern", "vilshofen", ["Vilshofen an der Donau"]],
   ["town-with-umlaut-written-out", "geiselhoering", ["Geiselhöring"]],
   ["town-without-plan", "straubing", ["Straubing"]],
+  ["town-in-oberfranken", "kupferberg", ["Kupferberg"]],
+  ["town-with-abbreviated-name", "weiden", ["Weiden in der Oberpfalz"]],
   ["unknown-place", "Buxtehude", []],
   ["only-spaces", "  ", []],
 ]) {
@@ -209,6 +213,39 @@ for (const plan of data.HEAT_PLANS) {
       assertClose(sum(Object.values(row.parts)), 100, 0.001);
     }
   });
+}
+
+test("every city of the chart has shares, a basis and a link to its plan", () => {
+  assert.ok(HEAT_PLAN_SERIES.length > 150);
+  for (const { name, basis, years, total, fossil, heatPumps, heatNetworks } of HEAT_PLAN_SERIES) {
+    assert.ok(model.HEAT_BASES[basis], name);
+    for (const values of [total, fossil, heatPumps, heatNetworks]) assert.equal(values.length, years.length, name);
+    const plan = model.getCityHeatPlan(name);
+    assert.match(plan.link.url, /^https:/, name);
+    for (const { label, parts, energy } of plan.rows) {
+      assertClose(sum(Object.values(parts)), 100, 0.001);
+      assert.ok(Object.values(parts).every((value) => value >= 0) && energy > 0, `${name} ${label}`);
+    }
+  }
+});
+
+test("the city list of the chart holds every city once and groups Bavaria by district", () => {
+  const regions = model.getHeatPlanRegions();
+  assert.deepEqual(regions.flatMap(({ cities }) => cities).sort(), HEAT_PLAN_SERIES.map(({ name }) => name).sort());
+  assert.equal(regions.filter(({ region }) => region.startsWith("Bayern: ")).length, 7);
+});
+
+for (const [id, name, year, expected] of [
+  ["energy-by-carrier", "Kitzingen", "2030", { fossilHeating: 67, heatPumps: 20, heatNetworks: 10, otherHeating: 3 }],
+  ["small-town", "Teuschnitz", "2045", { fossilHeating: 0, heatPumps: 26, heatNetworks: 0, otherHeating: 74 }],
+]) {
+  test(`a city plan splits the energy for heat into the groups of the chart: ${id}`, () => {
+    assert.deepEqual(model.getCityHeatPlan(name).rows.find((row) => row.label === year).parts, expected);
+  });
+}
+
+for (const [id, name] of [["incomplete-series", "Hof"], ["overlapping-shares", "Regensburg"], ["city-without-plan", "Dortmund"]]) {
+  test(`a city without usable shares has no chart: ${id}`, () => assert.equal(model.getCityHeatPlan(name), undefined));
 }
 
 // What the plans say in their own words about the values in their charts and tables.

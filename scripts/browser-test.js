@@ -139,6 +139,15 @@ try {
   assert.match(await page.textContent("#city-results a"), /Stand in Rottenburg an der Laaber/);
   await page.fill("#city-query", "kelheim");
   assert.match(await page.textContent("#city-results"), /Wärmeplan Kelheim.*Entwurf, PDF von 2026/);
+  await page.click('#city-results button');
+  assert.match(await page.textContent("#heat-plan-summary"), /^Kelheim: /);
+  assert.equal(await page.inputValue("#heat-plan-city"), "Kelheim");
+  assert.equal(await page.locator("#heat-plan-picker input:checked").count(), 0);
+  await page.selectOption("#heat-plan-city", "Bayreuth");
+  assert.equal(await page.locator("#heat-plan-chart .bar-row").count(), 5);
+  assert.match(await page.textContent("#heat-plan-chart"), /GWh/);
+  await page.click('#heat-plan-picker label:has([value="munich"])');
+  assert.equal(await page.inputValue("#heat-plan-city"), "");
   await page.fill("#city-query", "Buxtehude");
   assert.match(await page.textContent("#city-status"), /Keine Stadt mit „Buxtehude“/);
   await page.fill("#city-query", "");

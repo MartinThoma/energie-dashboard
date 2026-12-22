@@ -254,7 +254,7 @@
           <p id="city-status" role="status"></p>
           <ul id="city-results"></ul>
         </search>
-        <p>Die Suche kennt alle <data data-fact="heatPlansLarge">80</data> Städte mit mehr als 100.000 Einwohnern und alle <data data-fact="heatPlansLowerBavaria">30</data> Städte in Niederbayern. Pläne anderer Orte zeigt der <a data-source="heatPlanAtlas">Wärmewendeatlas der dena</a>.</p>
+        <p>Die Suche kennt alle <data data-fact="heatPlansLarge">80</data> Städte mit mehr als 100.000 Einwohnern und alle <data data-fact="heatPlansBavaria">317</data> Städte in Bayern; <data data-fact="heatPlansBavariaPublic">166</data> davon haben schon einen öffentlichen Plan. Pläne anderer Orte zeigt der <a data-source="heatPlanAtlas">Wärmewendeatlas der dena</a>.</p>
       </div>
       <figure class="figure">
         <figcaption>
@@ -266,6 +266,12 @@
             <label><input type="radio" name="heat-plan" value="hamburg"><span>Hamburg</span></label>
             <label><input type="radio" name="heat-plan" value="munich"><span>München</span></label>
           </fieldset>
+          <div class="city-select">
+            <label for="heat-plan-city">Andere Stadt</label>
+            <select id="heat-plan-city" autocomplete="off">
+              <option value="">Stadt wählen</option>
+            </select>
+          </div>
         </figcaption>
         <p id="heat-plan-summary" class="scenario-note" aria-live="polite"></p>
         <div id="heat-plan-chart"></div>

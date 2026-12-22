@@ -702,19 +702,8 @@ export const HEAT_PLANS = [
 
 /** `heatPlanStatus`: municipalities and people in millions; large means more than 100,000 people. */
 export const HEAT_PLAN_STATUS = { finished: 3986, municipalities: 10754, peopleFinished: 53.5, people: 83.6, large: 80, largeFinished: 79 };
-/** Towns ("Städte") in Niederbayern, and those with a public heat plan; the plans were looked up one by one in December 2026. */
-export const LOWER_BAVARIA_HEAT_PLANS = { towns: 30, public: 23 };
-/** `heatPlanStatus`: cities of the search without a public plan; the others are in heat-plan-links.js. `url`: news from the town. */
-export const CITIES_WITHOUT_HEAT_PLAN = [
-  { name: "Dortmund", status: "Der Plan ist noch in Arbeit" },
-  { name: "Landshut", status: "Der Plan ist noch in Arbeit", url: "https://landshut.de/umwelt/klimaschutzmanagement/klimaschutz" },
-  { name: "Straubing", status: "Laut dena fertig, Dokument nicht gefunden" },
-  { name: "Landau an der Isar", status: "Keinen Plan gefunden" },
-  { name: "Regen", status: "Der Plan ist noch in Arbeit" },
-  { name: "Simbach am Inn", status: "Der Plan ist noch in Arbeit" },
-  { name: "Bad Griesbach im Rottal", status: "Der Plan ist noch in Arbeit", url: "https://www.bad-griesbach.de/buerger-rathaus/stadtinformation/energiewende/kommunale-waermeplanung" },
-  { name: "Rottenburg an der Laaber", status: "Der Plan ist noch in Arbeit", url: "https://www.rottenburg-laaber.de/artikel/acht-kommunen-starten-gemeinsam-in-die-waermewende" },
-];
+/** Towns ("Städte") in Bavaria with the large cities among them, and those with a public heat plan; looked up one by one in December 2026. */
+export const BAVARIA_HEAT_PLANS = { towns: 317, large: 8, public: 166 };
 /** `heatPlansAll`, page 48: municipalities that assume more renovation than the historical 1% a year. */
 export const RENOVATION_ABOVE_HISTORY = { municipalities: 628, all: 938 };
 /** `heatPlanHamburg`, table 3 and page 53: per year, today and in the chosen scenario until 2040. */

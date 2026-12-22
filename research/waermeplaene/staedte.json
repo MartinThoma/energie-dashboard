@@ -4000,6 +4000,173 @@
   ]
  },
  {
+  "name": "Aschaffenburg",
+  "ars": "096610000000",
+  "land": "BY",
+  "einwohner": 73091,
+  "planjahr": 2026,
+  "datei": "aschaffenburg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096610000000/1378e4af-e58d-4c73-a07f-6d19e437e1a3",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "110",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 821,
+    "2030": 770,
+    "2035": 742,
+    "2040": 712,
+    "2045": 694
+   },
+   "fossil": {
+    "heute": 78,
+    "2030": 51,
+    "2035": 35,
+    "2040": 18,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 4,
+    "2035": 4,
+    "2040": 4,
+    "2045": 4
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 27,
+    "2035": 44,
+    "2040": 59,
+    "2045": 76
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Bayreuth",
+  "ars": "094620000000",
+  "land": "BY",
+  "einwohner": 72940,
+  "planjahr": 2026,
+  "datei": "bayreuth-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094620000000/671b4bbc-da6c-45ed-8cb3-e0e07230f7fd",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "165, 167",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 860,
+    "2030": 652,
+    "2035": 627,
+    "2040": 603,
+    "2045": 603
+   },
+   "fossil": {
+    "heute": 84,
+    "2030": 50,
+    "2035": 14,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 11,
+    "2030": 16,
+    "2035": 21,
+    "2040": 35,
+    "2045": 38
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 19,
+    "2035": 38,
+    "2040": 41,
+    "2045": 36
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Kempten (Allgäu)",
+  "ars": "097630000000",
+  "land": "BY",
+  "einwohner": 67645,
+  "planjahr": 2025,
+  "datei": "kempten-allgaeu-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097630000000/4577b3e4-f5f6-4cce-98e6-c679d4bb02e6",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "90",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 840,
+    "2030": 570,
+    "2035": 474
+   },
+   "fossil": {
+    "heute": 68,
+    "2030": 26,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 25,
+    "2030": 51,
+    "2035": 63
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 7,
+    "2035": 12
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Neu-Ulm",
+  "ars": "097750135135",
+  "land": "BY",
+  "einwohner": 62641,
+  "planjahr": 2025,
+  "datei": "neu-ulm-waermeplan-2025.pdf",
+  "quelle": "https://nu.neu-ulm.de/buerger-service/leben-in-neu-ulm/umwelt-natur/energie-klimaschutz/kommunaler-waermeplan",
+  "art": "Seite der Stadt mit PDF",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "47",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1269,
+    "2030": 1185,
+    "2035": 1109,
+    "2040": 996
+   },
+   "fossil": {
+    "heute": 79,
+    "2030": 51,
+    "2035": 27,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 7,
+    "2030": 13,
+    "2035": 20,
+    "2040": 28
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 20,
+    "2035": 32,
+    "2040": 41
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "172 GWh Abwärme im Jahr wären nutzbar.",
+    "seite": 57
+   }
+  ]
+ },
+ {
   "name": "Passau",
   "ars": "092620000000",
   "land": "BY",
@@ -4030,6 +4197,277 @@
     "seite": 89
    }
   ]
+ },
+ {
+  "name": "Freising",
+  "ars": "091780124124",
+  "land": "BY",
+  "einwohner": 48928,
+  "planjahr": 2025,
+  "datei": "freising-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091780124124/fcd72fdc-cf13-40ba-8d9d-f4923c7ebba7",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "54",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 526,
+    "2030": 425,
+    "2035": 332
+   },
+   "fossil": {
+    "heute": 68,
+    "2030": 34,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 27,
+    "2030": 35,
+    "2035": 47
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 23,
+    "2035": 40
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Die Industrie hat rund 58 GWh Abwärme im Jahr, das meiste davon Texas Instruments.",
+    "seite": 31
+   }
+  ]
+ },
+ {
+  "name": "Dachau",
+  "ars": "091740115115",
+  "land": "BY",
+  "einwohner": 47138,
+  "planjahr": 2025,
+  "datei": "dachau-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091740115115/d41dbc69-d549-4195-a2fb-2d23c0f656dc",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "57",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 550,
+    "2030": 364,
+    "2040": 220
+   },
+   "fossil": {
+    "heute": 92,
+    "2030": 62,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 19,
+    "2040": 47
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 9,
+    "2040": 34
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Hof",
+  "ars": "094640000000",
+  "land": "BY",
+  "einwohner": 46778,
+  "planjahr": 2025,
+  "datei": "hof-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094640000000/4d183247-b608-4368-a3b1-f4b5bb13cac3",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "89",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 701,
+    "2030": 562,
+    "2040": 518
+   },
+   "fossil": {
+    "heute": 77,
+    "2030": 49,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2040": 50
+   }
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Der Ausbau der Wärmenetze kostet 3,7 Mio. € pro Jahr für 3,5 km neue Leitungen.",
+    "seite": 90
+   }
+  ]
+ },
+ {
+  "name": "Memmingen",
+  "ars": "097640000000",
+  "land": "BY",
+  "einwohner": 44192,
+  "planjahr": 2026,
+  "datei": "memmingen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097640000000/ac1ab4a7-4127-4e65-9560-d75bf6516336",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "62",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 550,
+    "2040": 540
+   },
+   "fossil": {
+    "heute": 82,
+    "2040": 7
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2040": 46
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2040": 46
+   },
+   "hinweis": "konventionelles Szenario; 2040 bleiben Gasheizungen"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Weiden in der Oberpfalz",
+  "ars": "093630000000",
+  "land": "BY",
+  "einwohner": 42444,
+  "planjahr": 2025,
+  "datei": "weiden-i-d-opf-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093630000000/6bf76b6b-1a64-45b8-8f1f-3365b6b81845",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "92",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 666,
+    "2030": 600,
+    "2035": 551,
+    "2040": 504
+   },
+   "fossil": {
+    "heute": 92,
+    "2030": 54,
+    "2035": 27,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 18,
+    "2035": 30,
+    "2040": 44
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 21,
+    "2035": 34,
+    "2040": 47
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Nutzbar wären 12,4 GWh aus Abwasser und 7,7 GWh aus der Industrie.",
+    "seite": 12
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Angenommen sind 2,1% sanierte Wohngebäude pro Jahr, rund 196 Gebäude.",
+    "seite": 12
+   }
+  ]
+ },
+ {
+  "name": "Coburg",
+  "ars": "094630000000",
+  "land": "BY",
+  "einwohner": 41064,
+  "planjahr": 2025,
+  "datei": "coburg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094630000000/b36ce63d-08c6-4e22-a866-1b07ca971391",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "87",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 606,
+    "2030": 447,
+    "2035": 363,
+    "2040": 300
+   },
+   "fossil": {
+    "heute": 82,
+    "2030": 48,
+    "2035": 23,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 13,
+    "2030": 42,
+    "2035": 62,
+    "2040": 77
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 6,
+    "2035": 9,
+    "2040": 13
+   }
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Im Stromnetz hängen schon rund 276 MW Photovoltaik und 14 MW Windkraft.",
+    "seite": 98
+   }
+  ]
+ },
+ {
+  "name": "Schwabach",
+  "ars": "095650000000",
+  "land": "BY",
+  "einwohner": 40835,
+  "planjahr": 2025,
+  "datei": "schwabach-waermeplan-2025.pdf",
+  "quelle": "https://www.schwabach.de/images/referate/referat_5/Klimaschutz/Downloads/Abschlussbericht_KWP_webreduziert.pdf",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "88, 89",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 412,
+    "2030": 331,
+    "2035": 273,
+    "2040": 224
+   },
+   "fossil": {
+    "heute": 88,
+    "2030": 60,
+    "2035": 32,
+    "2040": 0
+   },
+   "waermenetze": {
+    "2040": 43
+   },
+   "waermepumpen": {
+    "2040": 20
+   }
+  },
+  "fakten": []
  },
  {
   "name": "Deggendorf",
@@ -4091,6 +4529,813 @@
   ]
  },
  {
+  "name": "Friedberg",
+  "ars": "097710130130",
+  "land": "BY",
+  "einwohner": 29953,
+  "planjahr": 2024,
+  "datei": "friedberg-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097710130130/a2d0d5cc-10b3-4413-9da2-4b2dbb3b7b08",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "61",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 415,
+    "2030": 287,
+    "2035": 226,
+    "2040": 178
+   },
+   "fossil": {
+    "heute": 87,
+    "2030": 58,
+    "2035": 34,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 23,
+    "2035": 39,
+    "2040": 62
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 13,
+    "2035": 18,
+    "2040": 25
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Schwandorf",
+  "ars": "093760161161",
+  "land": "BY",
+  "einwohner": 29877,
+  "planjahr": 2026,
+  "datei": "schwandorf-waermeplan-2026.pdf",
+  "quelle": "https://www.schwandorf.de/media/custom/3655_5991_1.PDF?1787745264",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "99",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 293,
+    "2030": 279,
+    "2035": 265,
+    "2040": 259
+   },
+   "fossil": {
+    "heute": 66,
+    "2030": 42,
+    "2035": 16,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 14,
+    "2030": 19,
+    "2035": 28,
+    "2040": 31
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 19,
+    "2035": 30,
+    "2040": 38
+   },
+   "hinweis": "nur Wohnen und Kleinverbraucher, ohne Industrie"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Landsberg am Lech",
+  "ars": "091810130130",
+  "land": "BY",
+  "einwohner": 29257,
+  "planjahr": 2025,
+  "datei": "landsberg-am-lech-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091810130130/d74b999d-d3f4-4067-8d85-9a0940fd2085",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "36",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 370,
+    "2030": 350,
+    "2035": 337,
+    "2040": 326,
+    "2045": 305
+   },
+   "fossil": {
+    "heute": 74,
+    "2030": 65,
+    "2035": 49,
+    "2040": 28,
+    "2045": 5
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 5,
+    "2035": 7,
+    "2040": 10,
+    "2045": 15
+   },
+   "waermepumpen": {
+    "heute": 19,
+    "2030": 27,
+    "2035": 38,
+    "2040": 54,
+    "2045": 69
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Tiefe Geothermie könnte 168 GWh im Jahr liefern, oberflächennahe 65 GWh.",
+    "seite": 7
+   }
+  ]
+ },
+ {
+  "name": "Königsbrunn",
+  "ars": "097720163163",
+  "land": "BY",
+  "einwohner": 27879,
+  "planjahr": 2025,
+  "datei": "koenigsbrunn-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097720163163/77a74387-2a62-4ed6-8f95-d182d8cc898d",
+  "art": "Gemeinsamer Plan mehrerer Kommunen, PDF",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "68",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1413,
+    "2030": 1258,
+    "2040": 1086
+   },
+   "fossil": {
+    "heute": 86,
+    "2030": 39,
+    "2040": 0
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 43,
+    "2040": 56
+   },
+   "hinweis": "gemeinsame Bilanz aller 17 Kommunen des Plans"
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Gemeinsamer Plan von 17 Kommunen; Investitionen rund 325 Mio. €.",
+    "seite": 65
+   }
+  ]
+ },
+ {
+  "name": "Pfaffenhofen an der Ilm",
+  "ars": "091860143143",
+  "land": "BY",
+  "einwohner": 26996,
+  "planjahr": 2024,
+  "datei": "pfaffenhofen-a-d-ilm-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091860143143/85367648-22ef-42a2-beb8-aa2cc83ff42a",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "87",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 305,
+    "2030": 265,
+    "2035": 257
+   },
+   "fossil": {
+    "heute": 67,
+    "2030": 39,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 23,
+    "2030": 29,
+    "2035": 33
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 14,
+    "2035": 34
+   },
+   "hinweis": "Szenario 1 des Plans (Netze verdichten, sonst dezentral)"
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Wärmepumpen kosten im gewählten Szenario 95 Mio. €.",
+    "seite": 87
+   }
+  ]
+ },
+ {
+  "name": "Zirndorf",
+  "ars": "095730134134",
+  "land": "BY",
+  "einwohner": 26243,
+  "planjahr": 2024,
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095730134134/480d8095-3aed-4f9b-b182-fd2c178b0624",
+  "art": "PDF mit Link zur interaktiven Seite",
+  "zieljahr": 2045,
+  "anmerkung": "Der Plan selbst ist eine interaktive Internetseite mit 145 MB, die PDF verweist nur darauf. Die Werte stehen auf dieser Seite, ohne Seitenzahl.",
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Wärme braucht 242 GWh im Jahr (2021), 41% der gesamten Energie."
+   },
+   {
+    "thema": "gebaeude",
+    "text": "Der Wärmebedarf sinkt bis 2045 um 19%."
+   },
+   {
+    "thema": "netze",
+    "text": "Wo sich ein Wärmenetz lohnt, sollen 80% der Gebäude angeschlossen sein."
+   }
+  ]
+ },
+ {
+  "name": "Lauf an der Pegnitz",
+  "ars": "095740138138",
+  "land": "BY",
+  "einwohner": 26106,
+  "planjahr": 2025,
+  "datei": "lauf-a-d-pegnitz-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095740138138/d1648fd5-3fc1-4a86-864b-7b2c877212bd",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "77",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 297,
+    "2030": 271,
+    "2035": 255,
+    "2040": 227,
+    "2045": 207
+   },
+   "fossil": {
+    "heute": 88,
+    "2030": 66,
+    "2035": 53,
+    "2040": 15,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 4,
+    "2035": 6,
+    "2040": 9,
+    "2045": 11
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 22,
+    "2035": 29,
+    "2040": 53,
+    "2045": 63
+   },
+   "hinweis": "Klimaschutz-Szenario des Plans"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Waldkraiburg",
+  "ars": "091830148148",
+  "land": "BY",
+  "einwohner": 25737,
+  "planjahr": 2026,
+  "datei": "waldkraiburg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091830148148/8f7f1580-62d4-4595-bee8-b5de5cea6e60",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "74",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 261,
+    "2030": 241,
+    "2035": 229,
+    "2040": 218,
+    "2045": 207
+   },
+   "fossil": {
+    "heute": 81,
+    "2030": 54,
+    "2035": 44,
+    "2040": 23,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 13,
+    "2030": 31,
+    "2035": 40,
+    "2040": 46,
+    "2045": 52
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 11,
+    "2035": 13,
+    "2040": 24,
+    "2045": 31
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Tiefengeothermie liefert 2045 rund 108.305 MWh.",
+    "seite": 74
+   },
+   {
+    "thema": "heute",
+    "text": "Die Geothermieanlage lieferte 2022 schon 38.172 MWh.",
+    "seite": 53
+   }
+  ]
+ },
+ {
+  "name": "Roth",
+  "ars": "095760143143",
+  "land": "BY",
+  "einwohner": 25458,
+  "planjahr": 2026,
+  "datei": "roth-waermeplan-2026.pdf",
+  "quelle": "https://www.stadt-roth.de/fileadmin/Website_2024/Bilder/Umwelt_Mobilit%C3%A4t/Energie/entwurf_abschlussbericht_kwp_roth_091226.pdf",
+  "art": "Entwurf, PDF",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "95",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 300,
+    "2030": 282,
+    "2035": 229,
+    "2040": 185,
+    "2045": 105
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 62,
+    "2035": 48,
+    "2040": 32,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 6,
+    "2035": 13,
+    "2040": 19,
+    "2045": 35
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 9,
+    "2035": 16,
+    "2040": 26,
+    "2045": 56
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Rund 9 GWh Abwärme im Jahr an sechs Standorten.",
+    "seite": 60
+   }
+  ]
+ },
+ {
+  "name": "Herzogenaurach",
+  "ars": "095720132132",
+  "land": "BY",
+  "einwohner": 24237,
+  "planjahr": 2026,
+  "datei": "herzogenaurach-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095720132132/9d95c124-4d5e-40c9-8eac-0913ed9bf954",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "137",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 345,
+    "2030": 323,
+    "2035": 300,
+    "2040": 284
+   },
+   "fossil": {
+    "heute": 79,
+    "2030": 50,
+    "2035": 1,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 9,
+    "2030": 23,
+    "2035": 34,
+    "2040": 37
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 11,
+    "2035": 13,
+    "2040": 12
+   },
+   "hinweis": "Szenario 1 des Plans, ohne öffentliche Einrichtungen"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Senden",
+  "ars": "097750152152",
+  "land": "BY",
+  "einwohner": 23641,
+  "planjahr": 2026,
+  "datei": "senden-waermeplan-2026.pdf",
+  "quelle": "https://www.stadt-senden.de/fileadmin/Dateien/Cross7/Startseite/Wirtschaft_&_Bau/Energie_&_Umwelt/Kommunale_Warmeplanung/AQ2026_10_01_Kommunaler_Warmeplan_Stadt_Senden.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "38",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 282,
+    "2030": 266,
+    "2035": 250,
+    "2040": 237,
+    "2045": 223
+   },
+   "fossil": {
+    "heute": 90,
+    "2030": 67,
+    "2035": 42,
+    "2040": 17,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 9,
+    "2035": 12,
+    "2040": 15,
+    "2045": 22
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 15,
+    "2035": 34,
+    "2040": 50,
+    "2045": 55
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Gersthofen",
+  "ars": "097720147147",
+  "land": "BY",
+  "einwohner": 23427,
+  "planjahr": 2026,
+  "datei": "gersthofen-waermeplan-2026.pdf",
+  "quelle": "https://gersthofen.de/wp-content/uploads/2026/02/Abschlussbericht-KWP-Gersthofen-FINAL.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "90",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 610,
+    "2030": 580,
+    "2035": 550,
+    "2040": 520,
+    "2045": 520
+   },
+   "fossil": {
+    "heute": 47,
+    "2030": 40,
+    "2035": 17,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 52,
+    "2030": 56,
+    "2035": 62,
+    "2040": 68,
+    "2045": 68
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 3,
+    "2035": 5,
+    "2040": 7,
+    "2045": 7
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Drei Kläranlagen könnten etwa 20, 10 und 30 GWh Wärme im Jahr liefern.",
+    "seite": 62
+   }
+  ]
+ },
+ {
+  "name": "Weilheim in Oberbayern",
+  "ars": "091900157157",
+  "land": "BY",
+  "einwohner": 23279,
+  "planjahr": 2026,
+  "datei": "weilheim-i-ob-waermeplan-2026.pdf",
+  "quelle": "https://www.weilheim.de/attachments/article/17036/W%C3%A4rmeplan%20Weilheim%202026.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "98",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 247,
+    "2030": 208,
+    "2035": 162,
+    "2040": 140,
+    "2045": 118
+   },
+   "fossil": {
+    "heute": 79,
+    "2030": 70,
+    "2035": 51,
+    "2040": 29,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 4,
+    "2035": 9,
+    "2040": 18,
+    "2045": 29
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 7,
+    "2035": 14,
+    "2040": 20,
+    "2045": 27
+   },
+   "hinweis": "Sanierungsquote 1,5% pro Jahr"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Bad Kissingen",
+  "ars": "096720114114",
+  "land": "BY",
+  "einwohner": 23223,
+  "planjahr": 2025,
+  "datei": "bad-kissingen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096720114114/ebe67c29-9a5e-4ed4-8763-1e27129ba828",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "53",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 309,
+    "2030": 291,
+    "2040": 280,
+    "2045": 262
+   },
+   "fossil": {
+    "heute": 93,
+    "2030": 59,
+    "2040": 31,
+    "2045": 0
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 25,
+    "2040": 42,
+    "2045": 59
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Kitzingen",
+  "ars": "096750141141",
+  "land": "BY",
+  "einwohner": 22936,
+  "planjahr": 2026,
+  "datei": "kitzingen-waermeplan-2026.pdf",
+  "quelle": "https://www.stadt-kitzingen.de/die-stadt/kommunale-waermeplanung/2026-03-25-kwp-kitzingen-abschlussbericht.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "83",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 460,
+    "2030": 383,
+    "2035": 340,
+    "2040": 305,
+    "2045": 269
+   },
+   "fossil": {
+    "heute": 89,
+    "2030": 67,
+    "2035": 45,
+    "2040": 25,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 10,
+    "2035": 22,
+    "2040": 29,
+    "2045": 38
+   },
+   "waermepumpen": {
+    "heute": 6,
+    "2030": 20,
+    "2035": 30,
+    "2040": 42,
+    "2045": 58
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Sonthofen",
+  "ars": "097800139139",
+  "land": "BY",
+  "einwohner": 21734,
+  "planjahr": 2026,
+  "datei": "sonthofen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097800139139/6caa4861-5307-47b5-90f7-356bcd46db37",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "80",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 195,
+    "2030": 184,
+    "2035": 176,
+    "2040": 169
+   },
+   "fossil": {
+    "heute": 79,
+    "2030": 67,
+    "2035": 41,
+    "2040": 1
+   },
+   "waermenetze": {
+    "heute": 9,
+    "2030": 13,
+    "2035": 19,
+    "2040": 30
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 11,
+    "2035": 27,
+    "2040": 51
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Günzburg",
+  "ars": "097740135135",
+  "land": "BY",
+  "einwohner": 21423,
+  "planjahr": 2024,
+  "datei": "guenzburg-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097740135135/d602090c-2ec9-4835-927a-78b22bee2f51",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "84",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 377,
+    "2030": 347,
+    "2035": 337,
+    "2040": 327,
+    "2045": 317
+   },
+   "fossil": {
+    "heute": 86,
+    "2030": 64,
+    "2035": 41,
+    "2040": 20,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 8,
+    "2030": 12,
+    "2035": 14,
+    "2040": 19,
+    "2045": 22
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 19,
+    "2035": 33,
+    "2040": 45,
+    "2045": 56
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Traunstein",
+  "ars": "091890155155",
+  "land": "BY",
+  "einwohner": 20877,
+  "planjahr": 2025,
+  "datei": "traunstein-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091890155155/ae29acab-d959-4a63-9dc7-893c31cdc65e",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "157, 160",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 236,
+    "2030": 208,
+    "2035": 201,
+    "2040": 192,
+    "2045": 185
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 39,
+    "2035": 22,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 12,
+    "2035": 20,
+    "2040": 30,
+    "2045": 30
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 24,
+    "2035": 24,
+    "2040": 21,
+    "2045": 21
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Ein Betrieb hat rund 15 bis 24 GWh Abwärme im Jahr.",
+    "seite": 119
+   }
+  ]
+ },
+ {
+  "name": "Puchheim",
+  "ars": "091790145145",
+  "land": "BY",
+  "einwohner": 20858,
+  "planjahr": 2026,
+  "datei": "puchheim-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091790145145/2481bc30-00d5-4fc2-b49d-6cfa1aea231b",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "80",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 213,
+    "2030": 186,
+    "2035": 169,
+    "2040": 152,
+    "2045": 135
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 62,
+    "2035": 46,
+    "2040": 25,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 13,
+    "2030": 25,
+    "2035": 34,
+    "2040": 46,
+    "2045": 61
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 4,
+    "2035": 8,
+    "2040": 12,
+    "2045": 17
+   }
+  },
+  "fakten": []
+ },
+ {
   "name": "Dingolfing",
   "ars": "092790112112",
   "land": "BY",
@@ -4128,6 +5373,522 @@
   ]
  },
  {
+  "name": "Lichtenfels",
+  "ars": "094780139139",
+  "land": "BY",
+  "einwohner": 20488,
+  "planjahr": 2026,
+  "datei": "lichtenfels-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094780139139/372d614c-7efd-4055-9d79-c1d80d0b0b8b",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "149, 151",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 251,
+    "2030": 241,
+    "2035": 240,
+    "2040": 234,
+    "2045": 231
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 61,
+    "2035": 20,
+    "2040": 5,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 4,
+    "2035": 24,
+    "2040": 28,
+    "2045": 38
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 24,
+    "2035": 40,
+    "2040": 47,
+    "2045": 42
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Nördlingen",
+  "ars": "097790194194",
+  "land": "BY",
+  "einwohner": 20352,
+  "planjahr": 2026,
+  "datei": "noerdlingen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097790194194/332d6bc0-a5fc-425f-bd09-2c719e37ed77",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "101",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 320,
+    "2030": 349,
+    "2035": 314,
+    "2040": 290,
+    "2045": 270
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 76,
+    "2035": 63,
+    "2040": 46,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 7,
+    "2035": 9,
+    "2040": 17,
+    "2045": 23
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 7,
+    "2035": 15,
+    "2040": 21,
+    "2045": 28
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Moosburg an der Isar",
+  "ars": "091780143143",
+  "land": "BY",
+  "einwohner": 20012,
+  "planjahr": 2025,
+  "datei": "moosburg-a-d-isar-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091780143143/8969c698-6bba-43c1-8a39-ec7af3be7e22",
+  "zieljahr": 2035,
+  "zeitreihe": {
+   "seite": "77",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 343,
+    "2030": 313,
+    "2035": 275
+   },
+   "fossil": {
+    "heute": 91,
+    "2030": 86,
+    "2035": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 6,
+    "2035": 22
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 5,
+    "2035": 9
+   },
+   "hinweis": "Szenario „Wärmenetz“ des Plans, Sektoren zusammengerechnet"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Donauwörth",
+  "ars": "097790131131",
+  "land": "BY",
+  "einwohner": 19990,
+  "planjahr": 2025,
+  "datei": "donauwoerth-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097790131131/d308849c-49cc-4ff7-9993-6307cf4db183",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "48",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 327,
+    "2030": 224,
+    "2035": 178,
+    "2040": 140
+   },
+   "fossil": {
+    "heute": 92,
+    "2030": 54,
+    "2035": 27,
+    "2040": 0
+   },
+   "waermenetze": {
+    "2040": 65
+   },
+   "waermepumpen": {
+    "2030": 10,
+    "2035": 18,
+    "2040": 28
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Wolfratshausen",
+  "ars": "091730147147",
+  "land": "BY",
+  "einwohner": 19658,
+  "planjahr": 2026,
+  "datei": "wolfratshausen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091730147147/74bdc63f-a499-4826-b7f6-136d5aea96e6",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "89",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 160,
+    "2030": 150,
+    "2035": 144,
+    "2040": 138,
+    "2045": 131
+   },
+   "fossil": {
+    "heute": 95,
+    "2030": 55,
+    "2035": 25,
+    "2040": 14,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 28,
+    "2035": 44,
+    "2040": 46,
+    "2045": 51
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 11,
+    "2035": 21,
+    "2040": 27,
+    "2045": 34
+   },
+   "hinweis": "Szenario mit Fernwärme und Sanierungsrate 1,7%"
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Die Industrie meldet nur 5.712 MWh Abwärme im Jahr.",
+    "seite": 71
+   }
+  ]
+ },
+ {
+  "name": "Burghausen",
+  "ars": "091710112112",
+  "land": "BY",
+  "einwohner": 19558,
+  "planjahr": 2025,
+  "datei": "burghausen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091710112112/5eca1eaa-3950-4ef1-8c91-03be0378c076",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "75",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 192,
+    "2030": 162,
+    "2035": 144,
+    "2040": 125
+   },
+   "fossil": {
+    "heute": 77,
+    "2030": 47,
+    "2035": 24,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 15,
+    "2030": 37,
+    "2035": 55,
+    "2040": 78
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 6,
+    "2035": 9,
+    "2040": 13
+   },
+   "hinweis": "ohne Industrie, Szenario 1 des Plans"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Sulzbach-Rosenberg",
+  "ars": "093710151151",
+  "land": "BY",
+  "einwohner": 19379,
+  "planjahr": 2024,
+  "datei": "sulzbach-rosenberg-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093710151151/87d88240-d1f6-4bf2-9cc9-ba391e7f0771",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "117",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 203,
+    "2030": 188,
+    "2040": 170
+   },
+   "fossil": {
+    "heute": 76,
+    "2030": 59,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 8,
+    "2040": 25
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 13,
+    "2040": 49
+   },
+   "hinweis": "nur private Haushalte und Kleingewerbe"
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Ein Industriegebiet hat rund 22 GWh nutzbare Abwärme im Jahr.",
+    "seite": 104
+   }
+  ]
+ },
+ {
+  "name": "Kolbermoor",
+  "ars": "091870150150",
+  "land": "BY",
+  "einwohner": 19094,
+  "planjahr": 2026,
+  "datei": "kolbermoor-waermeplan-2026.pdf",
+  "quelle": "https://www.kolbermoor.de/fileadmin/Stadt_Kolbermoor/Dateien/Abschlussbericht_kWP_Kolbermoor.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "7",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 142,
+    "2030": 134,
+    "2035": 127,
+    "2040": 120,
+    "2045": 115
+   },
+   "fossil": {
+    "heute": 82,
+    "2030": 31,
+    "2035": 9,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 22,
+    "2035": 32,
+    "2040": 35,
+    "2045": 34
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 32,
+    "2035": 42,
+    "2040": 42,
+    "2045": 42
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Marktoberdorf",
+  "ars": "097770151151",
+  "land": "BY",
+  "einwohner": 18617,
+  "planjahr": 2025,
+  "datei": "marktoberdorf-waermeplan-2025.pdf",
+  "quelle": "https://www.marktoberdorf.de/allgemein/Anlage-Kommunale-Waermeplanung.pdf",
+  "art": "Entwurf, PDF",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "86",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 474,
+    "2030": 439,
+    "2035": 416,
+    "2040": 394,
+    "2045": 372
+   },
+   "fossil": {
+    "heute": 96,
+    "2030": 78,
+    "2035": 49,
+    "2040": 25,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 5,
+    "2035": 8,
+    "2040": 10,
+    "2045": 10
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 9,
+    "2035": 25,
+    "2040": 38,
+    "2045": 53
+   }
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Die Wärmewende kostet bis 2045 rund 799 Mio. €.",
+    "seite": 10
+   }
+  ]
+ },
+ {
+  "name": "Bad Aibling",
+  "ars": "091870117117",
+  "land": "BY",
+  "einwohner": 18497,
+  "planjahr": 2026,
+  "datei": "bad-aibling-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091870117117/ef9c1963-7b97-46ef-8752-c48bc8e3462f",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "61",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 200,
+    "2030": 160,
+    "2035": 136,
+    "2040": 111
+   },
+   "fossil": {
+    "heute": 82,
+    "2030": 51,
+    "2035": 27,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 23,
+    "2035": 40,
+    "2040": 65
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 6,
+    "2035": 10,
+    "2040": 16
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Illertissen",
+  "ars": "097750129129",
+  "land": "BY",
+  "einwohner": 18433,
+  "planjahr": 2026,
+  "datei": "illertissen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097750129129/d842e658-c88f-4800-8422-9a9c4bd99e9b",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "204",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 157,
+    "2030": 153,
+    "2035": 150,
+    "2040": 148
+   },
+   "fossil": {
+    "heute": 79,
+    "2030": 66,
+    "2035": 25,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 1,
+    "2035": 1,
+    "2040": 1
+   },
+   "waermepumpen": {
+    "heute": 15,
+    "2030": 24,
+    "2035": 42,
+    "2040": 71
+   },
+   "hinweis": "Szenario A des Plans"
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Gemeldet sind 17.325 MWh Abwärme.",
+    "seite": 155
+   }
+  ]
+ },
+ {
+  "name": "Weißenburg in Bayern",
+  "ars": "095770177177",
+  "land": "BY",
+  "einwohner": 18345,
+  "planjahr": 2025,
+  "datei": "weissenburg-i-bay-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095770177177/66017e8d-b752-4273-9ad6-7151d60f3acb",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "146, 147",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 260,
+    "2030": 241,
+    "2035": 233,
+    "2040": 224,
+    "2045": 214
+   },
+   "fossil": {
+    "heute": 86,
+    "2030": 52,
+    "2035": 15,
+    "2040": 6,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 24,
+    "2035": 32,
+    "2040": 35,
+    "2045": 35
+   },
+   "waermepumpen": {
+    "heute": 6,
+    "2030": 18,
+    "2035": 33,
+    "2040": 33,
+    "2045": 34
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Die Kläranlage könnte rund 9 GWh Wärme im Jahr liefern.",
+    "seite": 131
+   }
+  ]
+ },
+ {
   "name": "Vilshofen an der Donau",
   "ars": "092750154154",
   "land": "BY",
@@ -4161,6 +5922,233 @@
     "thema": "netze",
     "text": "Ab 2030 entsteht das Netz Jahnallee und Stadtplatz; bis 2035 sollen dort 60% der Gebäude angeschlossen sein.",
     "seite": 94
+   }
+  ]
+ },
+ {
+  "name": "Bobingen",
+  "ars": "097720125125",
+  "land": "BY",
+  "einwohner": 17905,
+  "planjahr": 2025,
+  "datei": "bobingen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097720125125/39c5c0d8-b462-4ca0-9fd7-e8f7296a815c",
+  "art": "Gemeinsamer Plan mehrerer Kommunen, PDF",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "66",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1413,
+    "2030": 1258,
+    "2040": 1086
+   },
+   "fossil": {
+    "heute": 86,
+    "2030": 39,
+    "2040": 0
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 43,
+    "2040": 56
+   },
+   "hinweis": "gemeinsame Bilanz aller 17 Kommunen des Plans"
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Gemeinsamer Plan von 17 Kommunen; Investitionen rund 325 Mio. €.",
+    "seite": 63
+   }
+  ]
+ },
+ {
+  "name": "Schrobenhausen",
+  "ars": "091850158158",
+  "land": "BY",
+  "einwohner": 17815,
+  "planjahr": 2026,
+  "datei": "schrobenhausen-waermeplan-2026.pdf",
+  "quelle": "https://www.schrobenhausen.de/ceasy/resource/?id=5480&download=1",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "81",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 364,
+    "2030": 355,
+    "2035": 333,
+    "2040": 302,
+    "2045": 292
+   },
+   "fossil": {
+    "heute": 85,
+    "2030": 80,
+    "2035": 62,
+    "2040": 16,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 1,
+    "2035": 5,
+    "2040": 7,
+    "2045": 15
+   },
+   "waermepumpen": {
+    "heute": 7,
+    "2030": 11,
+    "2035": 26,
+    "2040": 34,
+    "2045": 40
+   },
+   "hinweis": "nichtindustrielle und industrielle Wärme (S. 84) zusammengerechnet, Wärmepumpen mit Solarthermie"
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Etwa 89 GWh Abwärme im Jahr, aber mit niedriger Temperatur.",
+    "seite": 54
+   }
+  ]
+ },
+ {
+  "name": "Garching bei München",
+  "ars": "091840119119",
+  "land": "BY",
+  "einwohner": 17656,
+  "planjahr": 2025,
+  "datei": "garching-b-muenchen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091840119119/b010b0bc-d05b-4362-9695-b1835ca072a2",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "58",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 258,
+    "2030": 241,
+    "2035": 229,
+    "2040": 209,
+    "2045": 207
+   },
+   "fossil": {
+    "heute": 46,
+    "2030": 27,
+    "2035": 15,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 52,
+    "2030": 65,
+    "2035": 74,
+    "2040": 87,
+    "2045": 88
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 4,
+    "2035": 7,
+    "2040": 10,
+    "2045": 10
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Die Industrie hat rund 23 GWh Abwärme im Jahr.",
+    "seite": 33
+   }
+  ]
+ },
+ {
+  "name": "Freilassing",
+  "ars": "091720118118",
+  "land": "BY",
+  "einwohner": 17619,
+  "planjahr": 2025,
+  "datei": "freilassing-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091720118118/e5732fac-f95a-48b2-affb-6fb6eb9c6305",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "83",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 170,
+    "2030": 167,
+    "2035": 161,
+    "2040": 156,
+    "2045": 150
+   },
+   "fossil": {
+    "heute": 81,
+    "2030": 51,
+    "2035": 37,
+    "2040": 15,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 13,
+    "2035": 13,
+    "2040": 20,
+    "2045": 23
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 11,
+    "2035": 22,
+    "2040": 34,
+    "2045": 45
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Marktredwitz",
+  "ars": "094790136136",
+  "land": "BY",
+  "einwohner": 17121,
+  "planjahr": 2025,
+  "datei": "marktredwitz-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094790136136/e1742653-db05-4733-8dca-f6b7dcfa0c72",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "66",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 368,
+    "2030": 338,
+    "2040": 302
+   },
+   "fossil": {
+    "heute": 87,
+    "2030": 66,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 16,
+    "2040": 30
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 13,
+    "2040": 31
+   },
+   "hinweis": "„Andere“ enthält 2040 86 GWh Wasserstoff"
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Der Plan setzt 2040 auf 86 GWh Wasserstoff.",
+    "seite": 66
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Nutzbar wären 16 GWh Abwärme der Industrie und 4 GWh aus Abwasser.",
+    "seite": 10
    }
   ]
  },
@@ -4268,6 +6256,194 @@
   ]
  },
  {
+  "name": "Stadtbergen",
+  "ars": "097720202202",
+  "land": "BY",
+  "einwohner": 15649,
+  "planjahr": 2024,
+  "datei": "stadtbergen-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097720202202/8f91f5e6-fd3d-4a26-ac7d-b0d3089a459c",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "69",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 141,
+    "2030": 95,
+    "2035": 71,
+    "2040": 55
+   },
+   "fossil": {
+    "heute": 90,
+    "2030": 63,
+    "2035": 30,
+    "2040": 0
+   },
+   "waermepumpen": {
+    "heute": 2
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Altdorf bei Nürnberg",
+  "ars": "095740112112",
+  "land": "BY",
+  "einwohner": 15478,
+  "planjahr": 2025,
+  "datei": "altdorf-b-nuernberg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095740112112/2b6cf786-d685-4a6d-91f0-727da6230a26",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "82",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 177,
+    "2030": 161,
+    "2035": 153,
+    "2040": 149,
+    "2045": 148
+   },
+   "fossil": {
+    "heute": 70,
+    "2030": 49,
+    "2035": 30,
+    "2040": 6,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 12,
+    "2035": 20,
+    "2040": 35,
+    "2045": 35
+   },
+   "waermepumpen": {
+    "heute": 12,
+    "2030": 25,
+    "2035": 33,
+    "2040": 40,
+    "2045": 45
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Bad Neustadt an der Saale",
+  "ars": "096730114114",
+  "land": "BY",
+  "einwohner": 15434,
+  "planjahr": 2025,
+  "datei": "bad-neustadt-a-d-saale-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096730114114/926b6f42-c917-46b0-8b3f-237cf3253d31",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "117",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 316,
+    "2030": 286,
+    "2035": 261,
+    "2040": 242
+   },
+   "fossil": {
+    "heute": 92,
+    "2030": 72,
+    "2035": 39,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 3,
+    "2035": 7,
+    "2040": 12
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 19,
+    "2035": 41,
+    "2040": 67
+   },
+   "hinweis": "ohne öffentliche Einrichtungen"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Füssen",
+  "ars": "097770129129",
+  "land": "BY",
+  "einwohner": 15287,
+  "planjahr": 2025,
+  "datei": "fuessen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097770129129/668100e5-d1d1-4a07-a033-0fda8db71309",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "84, 85",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 185,
+    "2030": 175,
+    "2035": 168,
+    "2040": 162,
+    "2045": 162
+   },
+   "fossil": {
+    "heute": 88,
+    "2030": 63,
+    "2035": 44,
+    "2040": 23,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 0,
+    "2035": 8,
+    "2040": 11,
+    "2045": 13
+   },
+   "hinweis": "Wärmenetze sind nicht nach Energieträgern getrennt"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Schwabmünchen",
+  "ars": "097720200200",
+  "land": "BY",
+  "einwohner": 15277,
+  "planjahr": 2025,
+  "datei": "schwabmuenchen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097720200200/db751d43-a58b-4c23-8f2a-1f242be7d2b3",
+  "art": "Gemeinsamer Plan mehrerer Kommunen, PDF",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "69",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 1413,
+    "2030": 1258,
+    "2040": 1086
+   },
+   "fossil": {
+    "heute": 86,
+    "2030": 39,
+    "2040": 0
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 43,
+    "2040": 56
+   },
+   "hinweis": "gemeinsame Bilanz aller 17 Kommunen des Plans"
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Gemeinsamer Plan von 17 Kommunen; Investitionen rund 325 Mio. €.",
+    "seite": 66
+   }
+  ]
+ },
+ {
   "name": "Mainburg",
   "ars": "092730147147",
   "land": "BY",
@@ -4371,6 +6547,96 @@
   ]
  },
  {
+  "name": "Lohr am Main",
+  "ars": "096770155155",
+  "land": "BY",
+  "einwohner": 14996,
+  "planjahr": 2026,
+  "datei": "lohr-a-main-waermeplan-2026.pdf",
+  "quelle": "https://www.lohr.de/api/media/file/_Projektdoumentation_Zielszenario.pdf",
+  "art": "Zwischenergebnis, PDF",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "22",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 275,
+    "2030": 205,
+    "2035": 140,
+    "2040": 85
+   },
+   "fossil": {
+    "heute": 76,
+    "2030": 69,
+    "2035": 49,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 4,
+    "2035": 11,
+    "2040": 27
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 11,
+    "2035": 30,
+    "2040": 73
+   },
+   "hinweis": "Zwischenergebnis, Szenario Wärmenetz"
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Öffentlich ist nur ein Zwischenergebnis, noch nicht der ganze Plan.",
+    "seite": 22
+   }
+  ]
+ },
+ {
+  "name": "Stein",
+  "ars": "095730127127",
+  "land": "BY",
+  "einwohner": 14866,
+  "planjahr": 2025,
+  "datei": "stein-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095730127127/38738d4f-2ccd-46dc-a338-d9bf1aeca25a",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "121, 123",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 160,
+    "2030": 145,
+    "2035": 141,
+    "2040": 141,
+    "2045": 134
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 40,
+    "2035": 8,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 11,
+    "2030": 13,
+    "2035": 21,
+    "2040": 35,
+    "2045": 36
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 19,
+    "2035": 32,
+    "2040": 31,
+    "2045": 30
+   }
+  },
+  "fakten": []
+ },
+ {
   "name": "Neustadt an der Donau",
   "ars": "092730152152",
   "land": "BY",
@@ -4421,6 +6687,184 @@
     "thema": "abwaerme",
     "text": "2045 kommen 96% der Netzwärme aus Abwärme von Bayernoil und der Kläranlage.",
     "seite": 82
+   }
+  ]
+ },
+ {
+  "name": "Selb",
+  "ars": "094790152152",
+  "land": "BY",
+  "einwohner": 14743,
+  "planjahr": 2025,
+  "datei": "selb-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094790152152/d9a7d48d-8390-43f8-994b-3c50c22ee117",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "41",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 274,
+    "2045": 265
+   },
+   "fossil": {
+    "heute": 84,
+    "2045": 20
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2045": 26
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2045": 37
+   },
+   "hinweis": "Der fossile Rest 2045 ist Gas, laut Text soll es Biomethan sein"
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Im Zieljahr stehen noch rund 53 GWh „Erdgas“ in der Bilanz; laut Text soll es Biomethan sein.",
+    "seite": 42
+   }
+  ]
+ },
+ {
+  "name": "Karlstadt",
+  "ars": "096770148148",
+  "land": "BY",
+  "einwohner": 14739,
+  "planjahr": 2026,
+  "datei": "karlstadt-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096770148148/749ef3e7-1e64-4f91-82ba-efa1d1c72822",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "78",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 151,
+    "2030": 143,
+    "2035": 135,
+    "2040": 126
+   },
+   "fossil": {
+    "heute": 85,
+    "2030": 72,
+    "2035": 44,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 4,
+    "2035": 10,
+    "2040": 19
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 12,
+    "2035": 30,
+    "2040": 59
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Aus der Industrie sind 36.828 MWh Abwärme im Jahr gemeldet.",
+    "seite": 62
+   }
+  ]
+ },
+ {
+  "name": "Burglengenfeld",
+  "ars": "093760119119",
+  "land": "BY",
+  "einwohner": 14569,
+  "planjahr": 2026,
+  "datei": "burglengenfeld-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093760119119/6ebf04e8-48f5-442e-b021-c2b1bee17774",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "121",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 141,
+    "2030": 136,
+    "2035": 131,
+    "2040": 127,
+    "2045": 123
+   },
+   "fossil": {
+    "heute": 68,
+    "2030": 55,
+    "2035": 34,
+    "2040": 13,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 7,
+    "2035": 13,
+    "2040": 19,
+    "2045": 19
+   },
+   "waermepumpen": {
+    "heute": 10,
+    "2030": 18,
+    "2035": 28,
+    "2040": 37,
+    "2045": 45
+   },
+   "hinweis": "ohne Industrie"
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Rund 119 GWh Abwärme im Jahr stehen zur Verfügung, mit 4 bis 6 Wochen Pause für Revisionen.",
+    "seite": 70
+   }
+  ]
+ },
+ {
+  "name": "Immenstadt im Allgäu",
+  "ars": "097800124124",
+  "land": "BY",
+  "einwohner": 14391,
+  "planjahr": 2026,
+  "datei": "immenstadt-i-allgaeu-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097800124124/a85efca4-2ad7-43eb-8f70-3ace59f6c639",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "85",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 166,
+    "2030": 158,
+    "2035": 152,
+    "2040": 147
+   },
+   "fossil": {
+    "heute": 78,
+    "2030": 66,
+    "2035": 40,
+    "2040": 1
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 8,
+    "2035": 14,
+    "2040": 23
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 11,
+    "2035": 28,
+    "2040": 54
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Insgesamt 14,6 GWh Abwärme, davon rund 5,4 GWh aus der größten Quelle.",
+    "seite": 64
    }
   ]
  },
@@ -4480,6 +6924,359 @@
   ]
  },
  {
+  "name": "Neutraubling",
+  "ars": "093750174174",
+  "land": "BY",
+  "einwohner": 14224,
+  "planjahr": 2025,
+  "datei": "neutraubling-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093750174174/074e43e2-e54b-49eb-8e31-4567b7e28792",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "54",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 177,
+    "2030": 140,
+    "2035": 116,
+    "2040": 93
+   },
+   "fossil": {
+    "heute": 93,
+    "2030": 58,
+    "2035": 30,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 23,
+    "2035": 41,
+    "2040": 67
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 9,
+    "2035": 18,
+    "2040": 30
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Weißenhorn",
+  "ars": "097750164164",
+  "land": "BY",
+  "einwohner": 14186,
+  "planjahr": 2026,
+  "datei": "weissenhorn-waermeplan-2026.pdf",
+  "quelle": "https://www.weissenhorn.de/fileadmin/Dateien/Bauen/W%C3%A4rmeplanung/2026-03-10_KWP_Weissenhorn_Endbericht.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "68",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 367,
+    "2030": 349,
+    "2035": 331,
+    "2040": 312,
+    "2045": 294
+   },
+   "fossil": {
+    "heute": 68,
+    "2030": 55,
+    "2035": 33,
+    "2040": 12,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 12,
+    "2030": 16,
+    "2035": 21,
+    "2040": 27,
+    "2045": 33
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 1,
+    "2035": 2,
+    "2040": 2,
+    "2045": 3
+   },
+   "hinweis": "Szenario mit Zieljahr 2045. „Andere“ ist 2045 vor allem Wasserstoff, 127 von 294 GWh"
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "2045 heizt die Stadt vor allem mit 127,4 GWh Wasserstoff.",
+    "seite": 68
+   }
+  ]
+ },
+ {
+  "name": "Grafing bei München",
+  "ars": "091750122122",
+  "land": "BY",
+  "einwohner": 13942,
+  "planjahr": 2026,
+  "datei": "grafing-b-muenchen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091750122122/3b0a5618-033f-42aa-b96a-c87c0ee1c6d2",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "77",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 158,
+    "2030": 131,
+    "2035": 112,
+    "2040": 96,
+    "2045": 80
+   },
+   "fossil": {
+    "heute": 74,
+    "2030": 58,
+    "2035": 41,
+    "2040": 22,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 14,
+    "2030": 22,
+    "2035": 31,
+    "2040": 42,
+    "2045": 52
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 7,
+    "2035": 13,
+    "2040": 20,
+    "2045": 29
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Eichstätt",
+  "ars": "091760123123",
+  "land": "BY",
+  "einwohner": 13891,
+  "planjahr": 2026,
+  "datei": "eichstaett-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091760123123/78c16b98-6690-4b77-83d8-102d6e0bd7c6",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "126, 127",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 171,
+    "2030": 163,
+    "2035": 161,
+    "2040": 151,
+    "2045": 146
+   },
+   "fossil": {
+    "heute": 80,
+    "2030": 52,
+    "2035": 34,
+    "2040": 17,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 16,
+    "2030": 24,
+    "2035": 26,
+    "2040": 25,
+    "2045": 26
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 17,
+    "2035": 29,
+    "2040": 41,
+    "2045": 52
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Haßfurt",
+  "ars": "096740147147",
+  "land": "BY",
+  "einwohner": 13867,
+  "planjahr": 2025,
+  "datei": "hassfurt-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096740147147/c0d569fb-680f-47bc-ab98-376712089f03",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "160, 162",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 162,
+    "2030": 151,
+    "2035": 148,
+    "2040": 142,
+    "2045": 140
+   },
+   "fossil": {
+    "heute": 76,
+    "2030": 39,
+    "2035": 4,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 11,
+    "2030": 11,
+    "2035": 24,
+    "2040": 24,
+    "2045": 24
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 21,
+    "2035": 29,
+    "2040": 33,
+    "2045": 33
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Pegnitz",
+  "ars": "094720175175",
+  "land": "BY",
+  "einwohner": 13665,
+  "planjahr": 2025,
+  "datei": "pegnitz-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094720175175/f027dc55-627e-454a-a3f2-5bc6a9384670",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "120, 122",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 175,
+    "2030": 169,
+    "2035": 162,
+    "2040": 155,
+    "2045": 149
+   },
+   "fossil": {
+    "heute": 80,
+    "2030": 32,
+    "2035": 8,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 32,
+    "2035": 34,
+    "2040": 34,
+    "2045": 34
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 28,
+    "2035": 42,
+    "2040": 48,
+    "2045": 48
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Hilpoltstein",
+  "ars": "095760127127",
+  "land": "BY",
+  "einwohner": 13654,
+  "planjahr": 2025,
+  "datei": "hilpoltstein-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095760127127/34436e30-8e13-477f-a2be-23a50402bf24",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "84",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 181,
+    "2030": 170,
+    "2035": 160,
+    "2040": 150,
+    "2045": 142
+   },
+   "fossil": {
+    "heute": 74,
+    "2030": 64,
+    "2035": 52,
+    "2040": 39,
+    "2045": 28
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 5,
+    "2035": 9,
+    "2040": 10,
+    "2045": 12
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 12,
+    "2035": 19,
+    "2040": 28,
+    "2045": 36
+   }
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Das Diagramm zeigt auch für 2045 noch Gas und Öl.",
+    "seite": 84
+   }
+  ]
+ },
+ {
+  "name": "Neustadt an der Aisch",
+  "ars": "095750153153",
+  "land": "BY",
+  "einwohner": 13294,
+  "planjahr": 2025,
+  "datei": "neustadt-a-d-aisch-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095750153153/1c19d35a-5c39-4c85-b9c1-4f12e930230e",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "57",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 163,
+    "2030": 162,
+    "2035": 167,
+    "2040": 170,
+    "2045": 184
+   },
+   "fossil": {
+    "heute": 82,
+    "2030": 74,
+    "2035": 50,
+    "2040": 28,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 3,
+    "2035": 15,
+    "2040": 20,
+    "2045": 27
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 9,
+    "2035": 21,
+    "2040": 35,
+    "2045": 53
+   }
+  },
+  "fakten": []
+ },
+ {
   "name": "Plattling",
   "ars": "092710146146",
   "land": "BY",
@@ -4516,6 +7313,90 @@
     "seite": 1
    }
   ]
+ },
+ {
+  "name": "Treuchtlingen",
+  "ars": "095770173173",
+  "land": "BY",
+  "einwohner": 13159,
+  "planjahr": 2025,
+  "datei": "treuchtlingen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095770173173/540b1b27-44e8-4d4b-826b-98c811e35457",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "74",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 208,
+    "2030": 177,
+    "2040": 135
+   },
+   "fossil": {
+    "heute": 63,
+    "2030": 55,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 21,
+    "2040": 45
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 2,
+    "2040": 5
+   },
+   "hinweis": "Gas im Jahr 2040 laut Plan Biomethan"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Roding",
+  "ars": "093720153153",
+  "land": "BY",
+  "einwohner": 13157,
+  "quelle": "https://www.roding.de/fileadmin/Dateien/stadt/umwelt/waermeplanung/waermeplanung-roding.pdf",
+  "art": "PDF, nicht ausgewertet",
+  "fakten": []
+ },
+ {
+  "name": "Altötting",
+  "ars": "091710111111",
+  "land": "BY",
+  "einwohner": 13138,
+  "planjahr": 2025,
+  "datei": "altoetting-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091710111111/f33ee025-f502-4915-8e8f-09fd99baa5de",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "64",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 166,
+    "2030": 143,
+    "2035": 128,
+    "2040": 114
+   },
+   "fossil": {
+    "heute": 52,
+    "2030": 30,
+    "2035": 15,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 42,
+    "2030": 55,
+    "2035": 66,
+    "2040": 79
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 5,
+    "2035": 9,
+    "2040": 13
+   }
+  },
+  "fakten": []
  },
  {
   "name": "Pfarrkirchen",
@@ -4561,6 +7442,188 @@
   ]
  },
  {
+  "name": "Röthenbach an der Pegnitz",
+  "ars": "095740152152",
+  "land": "BY",
+  "einwohner": 12529,
+  "planjahr": 2025,
+  "datei": "roethenbach-a-d-pegnitz-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095740152152/0c91760a-5987-4e0c-89a6-0e35301cc047",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "89",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 166,
+    "2030": 154,
+    "2035": 142,
+    "2040": 133
+   },
+   "fossil": {
+    "heute": 93,
+    "2030": 67,
+    "2035": 36,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 11,
+    "2035": 13,
+    "2040": 19
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 14,
+    "2035": 37,
+    "2040": 59
+   },
+   "hinweis": "ohne öffentliche Einrichtungen"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Ebersberg",
+  "ars": "091750115115",
+  "land": "BY",
+  "einwohner": 12408,
+  "planjahr": 2026,
+  "datei": "ebersberg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091750115115/5f9b822f-bb5d-4406-859c-314deb02cf7a",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "127, 130",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 120,
+    "2030": 114,
+    "2035": 111,
+    "2040": 110,
+    "2045": 107
+   },
+   "fossil": {
+    "heute": 71,
+    "2030": 41,
+    "2035": 12,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 11,
+    "2030": 19,
+    "2035": 19,
+    "2040": 29,
+    "2045": 29
+   },
+   "waermepumpen": {
+    "heute": 6,
+    "2030": 28,
+    "2035": 48,
+    "2040": 51,
+    "2045": 50
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Wasserburg am Inn",
+  "ars": "091870182182",
+  "land": "BY",
+  "einwohner": 12375,
+  "planjahr": 2026,
+  "datei": "wasserburg-a-inn-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091870182182/d465dc6a-b850-463a-ad1e-93923de15b42",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "88",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 604,
+    "2030": 585,
+    "2035": 563,
+    "2040": 541,
+    "2045": 519
+   },
+   "fossil": {
+    "heute": 94,
+    "2030": 79,
+    "2035": 42,
+    "2040": 28,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 6,
+    "2035": 10,
+    "2040": 14,
+    "2045": 18
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 1,
+    "2035": 7,
+    "2040": 14,
+    "2045": 21
+   },
+   "hinweis": "„Andere“ ist 2045 vor allem Wasserstoff für die Industrie, 240 von 519 GWh"
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "2045 stehen 239,8 GWh Wasserstoff in der Bilanz, vor allem für die Industrie.",
+    "seite": 88
+   }
+  ]
+ },
+ {
+  "name": "Hersbruck",
+  "ars": "095740132132",
+  "land": "BY",
+  "einwohner": 12346,
+  "planjahr": 2025,
+  "datei": "hersbruck-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095740132132/40b7a5a7-07d3-41b9-be33-b635aca73933",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "141, 143",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 142,
+    "2030": 132,
+    "2035": 131,
+    "2040": 127,
+    "2045": 124
+   },
+   "fossil": {
+    "heute": 87,
+    "2030": 49,
+    "2035": 11,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 9,
+    "2030": 18,
+    "2035": 34,
+    "2040": 36,
+    "2045": 36
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 18,
+    "2035": 31,
+    "2040": 37,
+    "2045": 37
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Die Kläranlage könnte 14,8 GWh Wärme liefern, 10,5% des Verbrauchs.",
+    "seite": 111
+   }
+  ]
+ },
+ {
   "name": "Osterhofen",
   "ars": "092710141141",
   "land": "BY",
@@ -4598,6 +7661,45 @@
   "fakten": []
  },
  {
+  "name": "Maxhütte-Haidhof",
+  "ars": "093760141141",
+  "land": "BY",
+  "einwohner": 12053,
+  "planjahr": 2026,
+  "datei": "maxhuette-haidhof-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093760141141/26c8b87f-5d85-4961-815b-701aa31c33af",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "58",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 145,
+    "2030": 137,
+    "2035": 123,
+    "2040": 101
+   },
+   "fossil": {
+    "heute": 61,
+    "2030": 41,
+    "2035": 24,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 1,
+    "2035": 6,
+    "2040": 20
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 7,
+    "2035": 11,
+    "2040": 19
+   }
+  },
+  "fakten": []
+ },
+ {
   "name": "Hauzenberg",
   "ars": "092750126126",
   "land": "BY",
@@ -4621,6 +7723,56 @@
   ]
  },
  {
+  "name": "Lindenberg im Allgäu",
+  "ars": "097760117117",
+  "land": "BY",
+  "einwohner": 11587,
+  "planjahr": 2026,
+  "datei": "lindenberg-i-allgaeu-waermeplan-2026.pdf",
+  "quelle": "https://www.lindenberg.de/fileadmin/Dokumente/Klimaschutz/Kommunale_W%C3%A4rmeplanung/2026-11-23_Entwurf_KWP_Lindenberg.pdf",
+  "art": "Entwurf, PDF",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "34",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 158,
+    "2030": 149,
+    "2035": 141,
+    "2040": 134,
+    "2045": 129
+   },
+   "fossil": {
+    "heute": 88,
+    "2030": 69,
+    "2035": 28,
+    "2040": 10,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 11,
+    "2035": 16,
+    "2040": 21,
+    "2045": 23
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 9,
+    "2035": 44,
+    "2040": 56,
+    "2045": 62
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Zwei Abwärmequellen liefern bald rund 8,3 GWh im Jahr, mit Wärmepumpen 10,9 GWh.",
+    "seite": 23
+   }
+  ]
+ },
+ {
   "name": "Waldkirchen",
   "ars": "092720151151",
   "land": "BY",
@@ -4639,6 +7791,164 @@
     "thema": "netze",
     "text": "Zuerst geplant sind Netze im Ortskern, in Karoli und an der Schulstraße.",
     "seite": 105
+   }
+  ]
+ },
+ {
+  "name": "Trostberg",
+  "ars": "091890157157",
+  "land": "BY",
+  "einwohner": 11337,
+  "planjahr": 2025,
+  "datei": "trostberg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091890157157/4a1f35db-a772-446e-b599-811c46d8a62c",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "136 GWh für Raumwärme und Warmwasser, 339,3 GWh für Prozesswärme.",
+    "seite": 15
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Der Fluss könnte über 350 GWh Wärme im Jahr liefern, je nach Abfluss.",
+    "seite": 36
+   }
+  ]
+ },
+ {
+  "name": "Ochsenfurt",
+  "ars": "096790170170",
+  "land": "BY",
+  "einwohner": 11219,
+  "planjahr": 2026,
+  "datei": "ochsenfurt-waermeplan-2026.pdf",
+  "quelle": "https://www.ochsenfurt.de/fileadmin/Dateien/Bauplatzverwaltung/Dokumente/Wirtschaft_und_Stadtentwicklung/Bauverw/Kommunale_W%C3%A4rmeplanung/260603_Abschlussbericht_verkleinert.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "154, 156",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 160,
+    "2030": 151,
+    "2035": 150,
+    "2040": 148,
+    "2045": 144
+   },
+   "fossil": {
+    "heute": 71,
+    "2030": 42,
+    "2035": 10,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 17,
+    "2030": 17,
+    "2035": 24,
+    "2040": 25,
+    "2045": 26
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 25,
+    "2035": 39,
+    "2040": 41,
+    "2045": 37
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Hammelburg",
+  "ars": "096720127127",
+  "land": "BY",
+  "einwohner": 10694,
+  "planjahr": 2026,
+  "datei": "hammelburg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096720127127/cfca79cb-760d-4e8a-ba54-9c712725b0c7",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "81",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 141,
+    "2030": 141,
+    "2035": 141,
+    "2040": 146,
+    "2045": 147
+   },
+   "fossil": {
+    "heute": 86,
+    "2030": 79,
+    "2035": 55,
+    "2040": 26,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 0,
+    "2035": 11,
+    "2040": 22,
+    "2045": 21
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 6,
+    "2035": 18,
+    "2040": 34,
+    "2045": 56
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Burgau",
+  "ars": "097740121121",
+  "land": "BY",
+  "einwohner": 10670,
+  "planjahr": 2025,
+  "datei": "burgau-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097740121121/113ab99d-b606-4136-9b6d-cc9c1f118f04",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "74",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 210,
+    "2030": 199,
+    "2035": 180,
+    "2040": 162,
+    "2045": 154
+   },
+   "fossil": {
+    "heute": 87,
+    "2030": 82,
+    "2035": 47,
+    "2040": 9,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 0,
+    "2035": 0,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 4,
+    "2035": 4,
+    "2040": 5,
+    "2045": 7
+   },
+   "hinweis": "„Andere“ ist 2045 vor allem Wasserstoff, 112 von 154 GWh"
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Der Plan sieht kein Wärmenetz vor; 2045 liefert Wasserstoff 112 GWh.",
+    "seite": 76
    }
   ]
  },
@@ -4688,6 +7998,332 @@
     "thema": "abwaerme",
     "text": "Ein Ziegelwerk hat 10 bis 25 GWh Abwärme im Jahr.",
     "seite": 50
+   }
+  ]
+ },
+ {
+  "name": "Langenzenn",
+  "ars": "095730120120",
+  "land": "BY",
+  "einwohner": 10438,
+  "planjahr": 2025,
+  "datei": "langenzenn-waermeplan-2025.pdf",
+  "quelle": "https://www.langenzenn.de/fileadmin/Dateien/Dateien/3_Leben_Wohnen/Bauen/Kommunale_W%C3%A4rmeplanung/Gesamtbericht_kWP.pdf",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "148",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 151,
+    "2030": 143,
+    "2035": 137,
+    "2040": 132
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 66,
+    "2035": 45,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 3,
+    "2035": 7,
+    "2040": 13
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 13,
+    "2035": 27,
+    "2040": 42
+   },
+   "hinweis": "aus den Teilwerten der Verbrauchergruppen zusammengerechnet"
+  },
+  "fakten": [
+   {
+    "thema": "strom",
+    "text": "Der Plan weist auf Engpässe im Stromnetz hin.",
+    "seite": 109
+   }
+  ]
+ },
+ {
+  "name": "Beilngries",
+  "ars": "091760114114",
+  "land": "BY",
+  "einwohner": 10218,
+  "planjahr": 2025,
+  "datei": "beilngries-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091760114114/b8b1a4c6-7de9-4dfa-9745-6139b1050804",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "146, 150",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 115,
+    "2030": 106,
+    "2035": 101,
+    "2040": 97,
+    "2045": 94
+   },
+   "fossil": {
+    "heute": 66,
+    "2030": 34,
+    "2035": 8,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 10,
+    "2035": 16,
+    "2040": 22,
+    "2045": 33
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 36,
+    "2035": 51,
+    "2040": 52,
+    "2045": 45
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Münchberg",
+  "ars": "094750154154",
+  "land": "BY",
+  "einwohner": 9969,
+  "planjahr": 2025,
+  "datei": "muenchberg-waermeplan-2025.pdf",
+  "quelle": "https://www.muenchberg.de/aktuelles/kommunale-waermeplanung-veroeffentlichung-waermeplan/kommunaler-waermeplan-stadt-muenchberg.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "70",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 156,
+    "2030": 155,
+    "2035": 160,
+    "2040": 165,
+    "2045": 175
+   },
+   "fossil": {
+    "heute": 82,
+    "2030": 76,
+    "2035": 51,
+    "2040": 24,
+    "2045": 1
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 3,
+    "2035": 15,
+    "2040": 28,
+    "2045": 35
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 7,
+    "2035": 16,
+    "2040": 29,
+    "2045": 41
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Erlenbach am Main",
+  "ars": "096760122122",
+  "land": "BY",
+  "einwohner": 9717,
+  "planjahr": 2026,
+  "datei": "erlenbach-a-main-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096760122122/b60c526e-e450-4d87-9147-3eb74b070a33",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "94",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 82,
+    "2030": 80,
+    "2035": 79,
+    "2040": 78
+   },
+   "fossil": {
+    "heute": 95,
+    "2030": 95,
+    "2035": 8,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 1,
+    "2035": 4,
+    "2040": 13
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 4,
+    "2035": 12,
+    "2040": 33
+   },
+   "hinweis": "Szenario A des Plans. „Andere“ enthält 2040 36 GWh Wasserstoff"
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Szenario A setzt 2035 auf 58,73 GWh Wasserstoff.",
+    "seite": 94
+   }
+  ]
+ },
+ {
+  "name": "Hemau",
+  "ars": "093750148148",
+  "land": "BY",
+  "einwohner": 9408,
+  "planjahr": 2024,
+  "datei": "hemau-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093750148148/4fb68f5b-9a2b-4880-a8d4-224590ba571d",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "63",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 136,
+    "2030": 113,
+    "2035": 101,
+    "2040": 86,
+    "2045": 86
+   },
+   "fossil": {
+    "heute": 63,
+    "2030": 32,
+    "2035": 12,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 7,
+    "2035": 9,
+    "2040": 15,
+    "2045": 15
+   },
+   "waermepumpen": {
+    "heute": 9,
+    "2030": 33,
+    "2035": 55,
+    "2040": 70,
+    "2045": 70
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Miltenberg",
+  "ars": "096760139139",
+  "land": "BY",
+  "einwohner": 9351,
+  "planjahr": 2025,
+  "datei": "miltenberg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096760139139/ed2e03e7-1089-45c1-89ee-3a655df3f95d",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "100",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 121,
+    "2030": 113,
+    "2035": 105,
+    "2040": 97,
+    "2045": 91
+   },
+   "fossil": {
+    "heute": 77,
+    "2030": 63,
+    "2035": 41,
+    "2040": 16,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 6,
+    "2035": 14,
+    "2040": 20,
+    "2045": 21
+   },
+   "waermepumpen": {
+    "heute": 7,
+    "2030": 15,
+    "2035": 24,
+    "2040": 35,
+    "2045": 45
+   },
+   "hinweis": "ohne Industrie"
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Eine Quelle liefert ganzjährig rund 86.000 MWh Abwärme mit 70 °C oder mehr.",
+    "seite": 89
+   },
+   {
+    "thema": "strom",
+    "text": "Das Stromnetz kann laut Plan für mehr Wärmepumpen ausgebaut werden.",
+    "seite": 66
+   }
+  ]
+ },
+ {
+  "name": "Rain",
+  "ars": "097790201201",
+  "land": "BY",
+  "einwohner": 9127,
+  "planjahr": 2026,
+  "datei": "rain-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097790201201/4d458fcc-e076-4e46-88ec-d71d1dfbe11b",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "41",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 533,
+    "2030": 527,
+    "2035": 509,
+    "2040": 487,
+    "2045": 480
+   },
+   "fossil": {
+    "heute": 98,
+    "2030": 27,
+    "2035": 21,
+    "2040": 7,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 1,
+    "2035": 2,
+    "2040": 3,
+    "2045": 5
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 3,
+    "2035": 4,
+    "2040": 13,
+    "2045": 18
+   },
+   "hinweis": "„Andere“ sind vor allem grüne Gase für die Industrie"
+  },
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "533 GWh Endenergie, über 97% davon fossil; der größte Teil ist Prozesswärme.",
+    "seite": 18
    }
   ]
  },
@@ -4746,6 +8382,332 @@
   ]
  },
  {
+  "name": "Rehau",
+  "ars": "094750162162",
+  "land": "BY",
+  "einwohner": 9045,
+  "planjahr": 2024,
+  "datei": "rehau-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094750162162/18e80295-2125-4b03-af21-db82e52f7af9",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "106, 107",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 110,
+    "2030": 110,
+    "2035": 108,
+    "2040": 106,
+    "2045": 103
+   },
+   "fossil": {
+    "heute": 86,
+    "2030": 40,
+    "2035": 9,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 16,
+    "2035": 33,
+    "2040": 50,
+    "2045": 50
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 22,
+    "2035": 29,
+    "2040": 25,
+    "2045": 25
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Eine Abwärmequelle könnte rund 15 GWh im Jahr liefern.",
+    "seite": 87
+   }
+  ]
+ },
+ {
+  "name": "Berching",
+  "ars": "093730112112",
+  "land": "BY",
+  "einwohner": 9008,
+  "planjahr": 2026,
+  "datei": "berching-waermeplan-2026.pdf",
+  "quelle": "https://www.berching.de/pdf/energie/260224_abschlusspraesentation_kommunale-waermeplanung_berching.pdf",
+  "art": "Abschlusspräsentation, PDF",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Wärme aus neuen Netzen kostet 13 bis 21 ct/kWh.",
+    "seite": 29
+   }
+  ]
+ },
+ {
+  "name": "Neuötting",
+  "ars": "091710125125",
+  "land": "BY",
+  "einwohner": 8991,
+  "planjahr": 2025,
+  "datei": "neuoetting-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091710125125/0174bc7d-2760-4e0d-a2dd-466a1d9ffae2",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "63",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 98,
+    "2030": 78,
+    "2035": 65,
+    "2040": 52
+   },
+   "fossil": {
+    "heute": 75,
+    "2030": 48,
+    "2035": 26,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 14,
+    "2035": 24,
+    "2040": 39
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 8,
+    "2035": 14,
+    "2040": 23
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Wunsiedel",
+  "ars": "094790169169",
+  "land": "BY",
+  "einwohner": 8970,
+  "planjahr": 2026,
+  "datei": "wunsiedel-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094790169169/b96d506c-fe2f-4ab2-a58a-2e2e7336159c",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "86",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 326,
+    "2030": 315,
+    "2035": 307,
+    "2040": 299
+   },
+   "fossil": {
+    "heute": 79,
+    "2030": 46,
+    "2035": 23,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 10,
+    "2035": 16,
+    "2040": 22
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 15,
+    "2035": 21,
+    "2040": 27
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Der Plan will 12 GWh Abwärme im Jahr nutzen.",
+    "seite": 11
+   }
+  ]
+ },
+ {
+  "name": "Vohburg an der Donau",
+  "ars": "091860158158",
+  "land": "BY",
+  "einwohner": 8891,
+  "planjahr": 2025,
+  "datei": "vohburg-a-d-donau-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091860158158/a70ac5e4-e6d6-43c9-b086-d579e4c213f8",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "145, 147",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 91,
+    "2030": 86,
+    "2035": 71,
+    "2040": 75,
+    "2045": 75
+   },
+   "fossil": {
+    "heute": 76,
+    "2030": 34,
+    "2035": 7,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 21,
+    "2035": 34,
+    "2040": 63,
+    "2045": 76
+   },
+   "waermepumpen": {
+    "heute": 10,
+    "2030": 32,
+    "2035": 40,
+    "2040": 26,
+    "2045": 17
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Auerbach in der Oberpfalz",
+  "ars": "093710113113",
+  "land": "BY",
+  "einwohner": 8846,
+  "planjahr": 2025,
+  "datei": "auerbach-i-d-opf-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093710113113/df213da3-4c88-49bc-a2f1-139a72414c59",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "138, 140",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 102,
+    "2030": 96,
+    "2035": 94,
+    "2040": 91,
+    "2045": 88
+   },
+   "fossil": {
+    "heute": 77,
+    "2030": 36,
+    "2035": 8,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 16,
+    "2035": 23,
+    "2040": 36,
+    "2045": 36
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 31,
+    "2035": 45,
+    "2040": 42,
+    "2045": 42
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Hallstadt",
+  "ars": "094710140140",
+  "land": "BY",
+  "einwohner": 8781,
+  "planjahr": 2026,
+  "datei": "hallstadt-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094710140140/809ca0fb-5b11-4475-803d-5ea03f60ba0d",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "133, 135",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 92,
+    "2030": 85,
+    "2035": 84,
+    "2040": 83,
+    "2045": 81
+   },
+   "fossil": {
+    "heute": 87,
+    "2030": 53,
+    "2035": 13,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 8,
+    "2035": 19,
+    "2040": 27,
+    "2045": 31
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 28,
+    "2035": 47,
+    "2040": 52,
+    "2045": 49
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Obernburg am Main",
+  "ars": "096760145145",
+  "land": "BY",
+  "einwohner": 8575,
+  "planjahr": 2026,
+  "datei": "obernburg-a-main-waermeplan-2026.pdf",
+  "quelle": "https://www.obernburg.de/media/101515/endbericht_kwp_stadt-obernburg-am-main_final.pdf",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "98",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 93,
+    "2030": 90,
+    "2035": 89,
+    "2040": 88
+   },
+   "fossil": {
+    "heute": 92,
+    "2030": 91,
+    "2035": 6,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 1,
+    "2035": 4,
+    "2040": 7
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 5,
+    "2035": 13,
+    "2040": 36
+   },
+   "hinweis": "Szenario A des Plans. „Andere“ enthält 2040 46 GWh Wasserstoff"
+  },
+  "fakten": [
+   {
+    "thema": "besonderes",
+    "text": "Szenario A setzt 2035 auf 66,40 GWh Wasserstoff.",
+    "seite": 98
+   }
+  ]
+ },
+ {
   "name": "Viechtach",
   "ars": "092760144144",
   "land": "BY",
@@ -4777,6 +8739,49 @@
   ]
  },
  {
+  "name": "Herrieden",
+  "ars": "095710166166",
+  "land": "BY",
+  "einwohner": 8295,
+  "planjahr": 2026,
+  "datei": "herrieden-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095710166166/9a430751-9e37-4cea-a82e-53c26a0e2b35",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "105",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 178,
+    "2030": 163,
+    "2035": 151,
+    "2040": 131,
+    "2045": 110
+   },
+   "fossil": {
+    "heute": 55,
+    "2030": 45,
+    "2035": 36,
+    "2040": 23,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 10,
+    "2030": 15,
+    "2035": 19,
+    "2040": 22,
+    "2045": 25
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 1,
+    "2035": 2,
+    "2040": 5,
+    "2045": 10
+   }
+  },
+  "fakten": []
+ },
+ {
   "name": "Grafenau",
   "ars": "092720120120",
   "land": "BY",
@@ -4803,6 +8808,282 @@
     "seite": 119
    }
   ]
+ },
+ {
+  "name": "Neunburg vorm Wald",
+  "ars": "093760147147",
+  "land": "BY",
+  "einwohner": 8093,
+  "planjahr": 2025,
+  "datei": "neunburg-vorm-wald-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093760147147/4b494318-2798-44c7-b57c-6fed2c213ff5",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "135, 136",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 103,
+    "2030": 97,
+    "2035": 94,
+    "2040": 91,
+    "2045": 89
+   },
+   "fossil": {
+    "heute": 68,
+    "2030": 33,
+    "2035": 9,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 16,
+    "2035": 20,
+    "2040": 20,
+    "2045": 20
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 30,
+    "2035": 43,
+    "2040": 48,
+    "2045": 48
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Gundelfingen an der Donau",
+  "ars": "097735713136",
+  "land": "BY",
+  "einwohner": 7783,
+  "planjahr": 2025,
+  "datei": "gundelfingen-a-d-donau-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097735713136/91085aa1-2752-445b-9d16-a65a58b79c80",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "58",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 171,
+    "2030": 127,
+    "2035": 100,
+    "2040": 73
+   },
+   "fossil": {
+    "heute": 94,
+    "2030": 62,
+    "2035": 34,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 4,
+    "2035": 9,
+    "2040": 15
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 19,
+    "2035": 39,
+    "2040": 74
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Münnerstadt",
+  "ars": "096720135135",
+  "land": "BY",
+  "einwohner": 7577,
+  "planjahr": 2026,
+  "datei": "muennerstadt-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096720135135/60574593-c80a-40f3-8540-b21aa3de07b3",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "136, 138",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 101,
+    "2030": 94,
+    "2035": 90,
+    "2040": 90,
+    "2045": 87
+   },
+   "fossil": {
+    "heute": 83,
+    "2030": 41,
+    "2035": 8,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 11,
+    "2035": 23,
+    "2040": 32,
+    "2045": 32
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 24,
+    "2035": 34,
+    "2040": 34,
+    "2045": 34
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Vohenstrauß",
+  "ars": "093740162162",
+  "land": "BY",
+  "einwohner": 7576,
+  "planjahr": 2025,
+  "datei": "vohenstrauss-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093740162162/5004aff4-fbb2-40d8-a414-88835ed5d7b1",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "78",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 90,
+    "2030": 85,
+    "2035": 80,
+    "2040": 75,
+    "2045": 71
+   },
+   "fossil": {
+    "heute": 47,
+    "2030": 34,
+    "2035": 18,
+    "2040": 7,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 7,
+    "2030": 10,
+    "2035": 18,
+    "2040": 18,
+    "2045": 19
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 8,
+    "2035": 15,
+    "2040": 22,
+    "2045": 28
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Bad Kötzting",
+  "ars": "093720137137",
+  "land": "BY",
+  "einwohner": 7494,
+  "planjahr": 2026,
+  "datei": "bad-koetzting-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093720137137/d6393e8a-a2ad-4e87-8a0f-60ff9fe99333",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "82",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 107,
+    "2030": 102,
+    "2035": 97,
+    "2040": 91,
+    "2045": 87
+   },
+   "fossil": {
+    "heute": 60,
+    "2030": 47,
+    "2035": 31,
+    "2040": 14,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 7,
+    "2035": 8,
+    "2040": 10,
+    "2045": 10
+   },
+   "waermepumpen": {
+    "heute": 8,
+    "2030": 17,
+    "2035": 27,
+    "2040": 38,
+    "2045": 48
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Laufen",
+  "ars": "091720122122",
+  "land": "BY",
+  "einwohner": 7336,
+  "planjahr": 2025,
+  "datei": "laufen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091720122122/0e3ba63e-ef51-40f5-b0c7-5a913d0ce97a",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Der Wärmebedarf liegt bei 114 GWh.",
+    "seite": 18
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Ein Betrieb hat 9.636 MWh nutzbare Abwärme im Jahr.",
+    "seite": 66
+   }
+  ]
+ },
+ {
+  "name": "Greding",
+  "ars": "095760122122",
+  "land": "BY",
+  "einwohner": 7154,
+  "planjahr": 2025,
+  "datei": "greding-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095760122122/6197588b-1515-401c-ab19-c3cc1eca7178",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "133, 134",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 66,
+    "2030": 61,
+    "2035": 60,
+    "2040": 57,
+    "2045": 55
+   },
+   "fossil": {
+    "heute": 88,
+    "2030": 43,
+    "2035": 10,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 13,
+    "2035": 26,
+    "2040": 30,
+    "2045": 30
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 26,
+    "2035": 38,
+    "2040": 42,
+    "2045": 42
+   }
+  },
+  "fakten": []
  },
  {
   "name": "Freyung",
@@ -4872,6 +9153,229 @@
   ]
  },
  {
+  "name": "Dettelbach",
+  "ars": "096750117117",
+  "land": "BY",
+  "einwohner": 6866,
+  "planjahr": 2025,
+  "datei": "dettelbach-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096750117117/dbc2c5d3-1127-471e-8791-355bcb699722",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "131, 133",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 101,
+    "2030": 92,
+    "2035": 90,
+    "2040": 88,
+    "2045": 84
+   },
+   "fossil": {
+    "heute": 78,
+    "2030": 39,
+    "2035": 7,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 12,
+    "2035": 28,
+    "2040": 41,
+    "2045": 41
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 26,
+    "2035": 40,
+    "2040": 45,
+    "2045": 45
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Vilseck",
+  "ars": "093710156156",
+  "land": "BY",
+  "einwohner": 6382,
+  "planjahr": 2024,
+  "datei": "vilseck-waermeplan-2024.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093710156156/3bca14f6-7112-4390-8b9c-068d9c2a31c4",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "109, 111",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 73,
+    "2030": 66,
+    "2035": 63,
+    "2040": 61,
+    "2045": 60
+   },
+   "fossil": {
+    "heute": 64,
+    "2030": 28,
+    "2035": 5,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 24,
+    "2035": 38,
+    "2040": 55,
+    "2045": 55
+   },
+   "waermepumpen": {
+    "heute": 9,
+    "2030": 31,
+    "2035": 28,
+    "2040": 23,
+    "2045": 23
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Grafenwöhr",
+  "ars": "093740124124",
+  "land": "BY",
+  "einwohner": 6360,
+  "planjahr": 2025,
+  "datei": "grafenwoehr-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093740124124/8c80c81b-b7ba-4ec6-aabf-99547c20e8c0",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "137, 139",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 78,
+    "2030": 72,
+    "2035": 71,
+    "2040": 70,
+    "2045": 67
+   },
+   "fossil": {
+    "heute": 82,
+    "2030": 47,
+    "2035": 10,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 2,
+    "2035": 22,
+    "2040": 32,
+    "2045": 32
+   },
+   "waermepumpen": {
+    "heute": 5,
+    "2030": 34,
+    "2035": 45,
+    "2040": 45,
+    "2045": 45
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Neumarkt-Sankt Veit",
+  "ars": "091835149129",
+  "land": "BY",
+  "einwohner": 6334,
+  "planjahr": 2025,
+  "datei": "neumarkt-sankt-veit-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091835149129/c50110d4-81f7-42ea-a98a-39224780d932",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "67",
+   "bilanz": "strom",
+   "gesamtGWh": {
+    "heute": 70,
+    "2030": 63,
+    "2035": 59,
+    "2040": 54,
+    "2045": 49
+   },
+   "fossil": {
+    "heute": 64,
+    "2030": 46,
+    "2035": 33,
+    "2040": 18,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 10,
+    "2035": 15,
+    "2040": 21,
+    "2045": 27
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 5,
+    "2035": 8,
+    "2040": 11,
+    "2045": 14
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Die Kläranlage könnte 6 bis 8 GWh Wärme im Jahr liefern.",
+    "seite": 42
+   }
+  ]
+ },
+ {
+  "name": "Bad Rodach",
+  "ars": "094730158158",
+  "land": "BY",
+  "einwohner": 6179,
+  "planjahr": 2025,
+  "datei": "bad-rodach-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094730158158/ccf66b29-6ec8-4cf8-ae85-1dd80fc0a60a",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "79",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 167,
+    "2030": 154,
+    "2035": 151,
+    "2040": 149
+   },
+   "fossil": {
+    "heute": 49,
+    "2030": 24,
+    "2035": 9,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 7,
+    "2030": 25,
+    "2035": 30,
+    "2040": 30
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 9,
+    "2035": 15,
+    "2040": 21
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "0,7% Sanierungen pro Jahr senken den Wärmebedarf um 10,6%.",
+    "seite": 45
+   }
+  ]
+ },
+ {
   "name": "Riedenburg",
   "ars": "092730164164",
   "land": "BY",
@@ -4929,5 +9433,1075 @@
     "seite": 12
    }
   ]
+ },
+ {
+  "name": "Schlüsselfeld",
+  "ars": "094710220220",
+  "land": "BY",
+  "einwohner": 5932,
+  "planjahr": 2025,
+  "datei": "schluesselfeld-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094710220220/ae80a632-e285-43c5-b960-20b20aaa92e4",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "97, 99",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 74,
+    "2030": 71,
+    "2035": 70,
+    "2040": 67,
+    "2045": 65
+   },
+   "fossil": {
+    "heute": 75,
+    "2030": 28,
+    "2035": 6,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 34,
+    "2035": 48,
+    "2040": 48,
+    "2045": 48
+   },
+   "waermepumpen": {
+    "heute": 6,
+    "2030": 18,
+    "2035": 22,
+    "2040": 25,
+    "2045": 26
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Tittmoning",
+  "ars": "091890152152",
+  "land": "BY",
+  "einwohner": 5826,
+  "planjahr": 2025,
+  "datei": "tittmoning-waermeplan-2025.pdf",
+  "quelle": "https://www.tittmoning.de/medien/pdf/sonstiges/KWP_Endbericht_Tittmoning.pdf?m=1762941499&m=1762941499",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "heute",
+    "text": "Der Verbrauch für Wärme liegt bei 108,8 GWh.",
+    "seite": 45
+   },
+   {
+    "thema": "gebaeude",
+    "text": "1,5% Sanierungen pro Jahr senken ihn auf 78,2 GWh.",
+    "seite": 77
+   }
+  ]
+ },
+ {
+  "name": "Wemding",
+  "ars": "097795723228",
+  "land": "BY",
+  "einwohner": 5757,
+  "planjahr": 2024,
+  "datei": "wemding-waermeplan-2024.pdf",
+  "quelle": "https://www.wemding.de/pdf/planverfahren/bericht_kommunale-waermeplanung_stadt-wemding.pdf",
+  "zieljahr": 2040,
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Der Wärmebedarf sinkt von 90,15 GWh (2023) auf 50,49 GWh (2040).",
+    "seite": 36
+   }
+  ]
+ },
+ {
+  "name": "Hirschau",
+  "ars": "093710127127",
+  "land": "BY",
+  "einwohner": 5726,
+  "planjahr": 2025,
+  "datei": "hirschau-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093710127127/ea267c6c-9987-4124-bc81-747d8f5fd2e5",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "129, 131",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 84,
+    "2030": 78,
+    "2035": 77,
+    "2040": 75,
+    "2045": 74
+   },
+   "fossil": {
+    "heute": 63,
+    "2030": 18,
+    "2035": 4,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 9,
+    "2030": 51,
+    "2035": 59,
+    "2040": 59,
+    "2045": 59
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 15,
+    "2035": 18,
+    "2040": 21,
+    "2045": 21
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Harburg (Schwaben)",
+  "ars": "097790155155",
+  "land": "BY",
+  "einwohner": 5598,
+  "planjahr": 2026,
+  "datei": "harburg-schwaben-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/097790155155/0b330843-9c09-4301-85c7-7962e4b7ef1e",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "182",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 55,
+    "2030": 54,
+    "2035": 53,
+    "2040": 51
+   },
+   "fossil": {
+    "heute": 39,
+    "2030": 30,
+    "2035": 17,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 19,
+    "2030": 22,
+    "2035": 27,
+    "2040": 35
+   },
+   "waermepumpen": {
+    "heute": 9,
+    "2030": 13,
+    "2035": 22,
+    "2040": 36
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Leutershausen",
+  "ars": "095710174174",
+  "land": "BY",
+  "einwohner": 5570,
+  "planjahr": 2025,
+  "datei": "leutershausen-waermeplan-2025.pdf",
+  "quelle": "https://www.leutershausen.de/wirtschaft-bauen-klima-umweltschutz/klima-umweltschutz/energiewende/kommunale-waermeplanung-kwp/entwurf-waermeplan-leutershausen-v1.pdf",
+  "art": "Entwurf, PDF",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "148",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 91,
+    "2030": 86,
+    "2035": 82,
+    "2040": 79,
+    "2045": 77
+   },
+   "fossil": {
+    "heute": 50,
+    "2030": 39,
+    "2035": 23,
+    "2040": 8,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 16,
+    "2030": 23,
+    "2035": 23,
+    "2040": 31,
+    "2045": 31
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 7,
+    "2035": 26,
+    "2040": 35,
+    "2045": 50
+   },
+   "hinweis": "aus den Teilwerten der Verbrauchergruppen zusammengerechnet"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Zeil am Main",
+  "ars": "096740221221",
+  "land": "BY",
+  "einwohner": 5540,
+  "planjahr": 2025,
+  "datei": "zeil-a-main-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096740221221/ea91ac0d-db80-4480-91cb-2e9e89d0da4b",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "92, 94",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 67,
+    "2030": 62,
+    "2035": 60,
+    "2040": 58,
+    "2045": 56
+   },
+   "fossil": {
+    "heute": 75,
+    "2030": 54,
+    "2035": 38,
+    "2040": 24,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 9,
+    "2035": 17,
+    "2040": 21,
+    "2045": 40
+   },
+   "hinweis": "Wärmenetze sind nicht nach Energieträgern getrennt"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Eltmann",
+  "ars": "096740133133",
+  "land": "BY",
+  "einwohner": 5311,
+  "planjahr": 2026,
+  "datei": "eltmann-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096740133133/009a91fb-7c85-42da-a232-2e03f6644be5",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "132, 134",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 71,
+    "2030": 69,
+    "2035": 68,
+    "2040": 67,
+    "2045": 66
+   },
+   "fossil": {
+    "heute": 77,
+    "2030": 43,
+    "2035": 16,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 13,
+    "2035": 20,
+    "2040": 28,
+    "2045": 35
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 22,
+    "2035": 26,
+    "2040": 31,
+    "2045": 27
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Spalt",
+  "ars": "095760147147",
+  "land": "BY",
+  "einwohner": 5196,
+  "planjahr": 2025,
+  "datei": "spalt-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/095760147147/2a374e20-f51b-4128-9608-681c7d80e3f5",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "111, 113",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 64,
+    "2030": 61,
+    "2035": 59,
+    "2040": 57,
+    "2045": 55
+   },
+   "fossil": {
+    "heute": 75,
+    "2030": 33,
+    "2035": 9,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 25,
+    "2035": 25,
+    "2040": 41,
+    "2045": 41
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 29,
+    "2035": 46,
+    "2040": 42,
+    "2045": 41
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Hofheim in Unterfranken",
+  "ars": "096745612149",
+  "land": "BY",
+  "einwohner": 5125,
+  "planjahr": 2025,
+  "datei": "hofheim-i-ufr-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096745612149/c4d6b4af-bbc7-44fc-a057-84dd7072c763",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "128, 130",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 66,
+    "2030": 62,
+    "2035": 60,
+    "2040": 58,
+    "2045": 56
+   },
+   "fossil": {
+    "heute": 77,
+    "2030": 34,
+    "2035": 8,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 5,
+    "2030": 20,
+    "2035": 29,
+    "2040": 29,
+    "2045": 29
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 21,
+    "2035": 30,
+    "2040": 34,
+    "2045": 33
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Erbendorf",
+  "ars": "093770116116",
+  "land": "BY",
+  "einwohner": 5095,
+  "planjahr": 2026,
+  "datei": "erbendorf-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093770116116/ddf90e98-e7db-4569-8025-21fcff6ca020",
+  "zieljahr": 2045,
+  "fakten": [
+   {
+    "thema": "netze",
+    "text": "Die Fernwärme wächst von 5.800 MWh (2023) auf 8.100 MWh (2045).",
+    "seite": 26
+   }
+  ]
+ },
+ {
+  "name": "Pfreimd",
+  "ars": "093765343153",
+  "land": "BY",
+  "einwohner": 4943,
+  "planjahr": 2026,
+  "datei": "pfreimd-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093765343153/d0f07b37-4da4-4b87-bd2c-80bed8df42a1",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "111, 113",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 66,
+    "2030": 62,
+    "2035": 62,
+    "2040": 62,
+    "2045": 60
+   },
+   "fossil": {
+    "heute": 74,
+    "2030": 46,
+    "2035": 12,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 0,
+    "2035": 20,
+    "2040": 46,
+    "2045": 46
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 27,
+    "2035": 34,
+    "2040": 28,
+    "2045": 28
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Arzberg",
+  "ars": "094790112112",
+  "land": "BY",
+  "einwohner": 4908,
+  "planjahr": 2025,
+  "datei": "arzberg-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094790112112/27917b34-9ab4-4c48-b77c-a675a4c65d5b",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "85",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 93,
+    "2030": 85,
+    "2035": 79,
+    "2040": 73
+   },
+   "fossil": {
+    "heute": 56,
+    "2030": 44,
+    "2035": 24,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 7,
+    "2035": 15,
+    "2040": 25
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 32,
+    "2035": 38,
+    "2040": 52
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Angenommen sind 2% sanierte Wohngebäude pro Jahr, rund 37 Gebäude.",
+    "seite": 11
+   }
+  ]
+ },
+ {
+  "name": "Oberviechtach",
+  "ars": "093760151151",
+  "land": "BY",
+  "einwohner": 4905,
+  "planjahr": 2025,
+  "datei": "oberviechtach-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093760151151/ff728376-198f-419e-95bd-2e12958c0c23",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "91, 92",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 70,
+    "2030": 66,
+    "2035": 63,
+    "2040": 61,
+    "2045": 60
+   },
+   "fossil": {
+    "heute": 61,
+    "2030": 45,
+    "2035": 31,
+    "2040": 16,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 8,
+    "2035": 13,
+    "2040": 16,
+    "2045": 17
+   },
+   "hinweis": "Wärmenetze sind nicht nach Energieträgern getrennt"
+  },
+  "fakten": []
+ },
+ {
+  "name": "Iphofen",
+  "ars": "096755616139",
+  "land": "BY",
+  "einwohner": 4768,
+  "planjahr": 2026,
+  "datei": "iphofen-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096755616139/27a2b5ca-77dd-4f43-ab1f-4c52aa4d065f",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "126, 128",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 71,
+    "2030": 67,
+    "2035": 65,
+    "2040": 62,
+    "2045": 60
+   },
+   "fossil": {
+    "heute": 75,
+    "2030": 45,
+    "2035": 20,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 6,
+    "2030": 9,
+    "2035": 18,
+    "2040": 25,
+    "2045": 25
+   },
+   "waermepumpen": {
+    "heute": 2,
+    "2030": 25,
+    "2035": 40,
+    "2040": 52,
+    "2045": 52
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Waldershof",
+  "ars": "093770157157",
+  "land": "BY",
+  "einwohner": 4315,
+  "planjahr": 2025,
+  "datei": "waldershof-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/093770157157/73e0202b-7b9b-491e-8887-81f2cbf1290e",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "85",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 40,
+    "2030": 38,
+    "2035": 36,
+    "2040": 34,
+    "2045": 32
+   },
+   "fossil": {
+    "heute": 54,
+    "2030": 43,
+    "2035": 26,
+    "2040": 8,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 3,
+    "2030": 10,
+    "2035": 21,
+    "2040": 35,
+    "2045": 36
+   },
+   "waermepumpen": {
+    "heute": 6,
+    "2030": 8,
+    "2035": 13,
+    "2040": 15,
+    "2045": 19
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Eschenbach in der Oberpfalz",
+  "ars": "093745327117",
+  "land": "BY",
+  "einwohner": 4308,
+  "planjahr": 2025,
+  "datei": "eschenbach-i-d-opf-waermeplan-2025.pdf",
+  "quelle": "https://www.eschenbach-opf.de/media/pages/aktuelles/kommunale-waermeplanung-der-stadt-eschenbach-i-d-opf/fdb3f0809a-1791958695/kwp_stadt_eschenbach_abschlussbericht_endfassung.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "163, 166",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 78,
+    "2030": 70,
+    "2035": 68,
+    "2040": 65,
+    "2045": 64
+   },
+   "fossil": {
+    "heute": 88,
+    "2030": 58,
+    "2035": 37,
+    "2040": 21,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 2,
+    "2030": 2,
+    "2035": 2,
+    "2040": 2,
+    "2045": 2
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 18,
+    "2035": 30,
+    "2040": 39,
+    "2045": 48
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Pressath",
+  "ars": "093745324149",
+  "land": "BY",
+  "einwohner": 4217,
+  "planjahr": 2026,
+  "datei": "pressath-waermeplan-2026.pdf",
+  "quelle": "https://www.pressath.de/media/pages/wirtschaft-bauen/kommunale-warmeplanung/b63d3a0ff8-1770737779/auslegung-abschlussbericht-entwurf.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "83",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 57,
+    "2030": 53,
+    "2035": 50,
+    "2040": 46,
+    "2045": 44
+   },
+   "fossil": {
+    "heute": 63,
+    "2030": 51,
+    "2035": 32,
+    "2040": 13,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 1,
+    "2035": 8,
+    "2040": 14,
+    "2045": 15
+   },
+   "waermepumpen": {
+    "heute": 10,
+    "2030": 18,
+    "2035": 28,
+    "2040": 37,
+    "2045": 47
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Gräfenberg",
+  "ars": "094745427132",
+  "land": "BY",
+  "einwohner": 4160,
+  "planjahr": 2026,
+  "datei": "graefenberg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094745427132/7e5d9429-4610-4d27-9cc4-41c4db9c4d13",
+  "art": "Gemeinsamer Plan mehrerer Kommunen, PDF",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "90",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 173,
+    "2030": 172,
+    "2035": 173,
+    "2040": 176,
+    "2045": 189
+   },
+   "fossil": {
+    "heute": 64,
+    "2030": 57,
+    "2035": 43,
+    "2040": 24,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 4,
+    "2035": 4,
+    "2040": 4,
+    "2045": 4
+   },
+   "waermepumpen": {
+    "heute": 7,
+    "2030": 13,
+    "2035": 25,
+    "2040": 43,
+    "2045": 65
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Wolframs-Eschenbach",
+  "ars": "095715538229",
+  "land": "BY",
+  "einwohner": 3282,
+  "quelle": "https://www.wolframs-eschenbach.de/download.php?file=BerichtKWPWolframsEschenbach.pdf",
+  "art": "PDF, nicht ausgewertet",
+  "fakten": []
+ },
+ {
+  "name": "Rötz",
+  "ars": "093720154154",
+  "land": "BY",
+  "einwohner": 3256,
+  "planjahr": 2025,
+  "datei": "roetz-waermeplan-2025.pdf",
+  "quelle": "https://www.roetz.de/files/roetz/upload/bekanntmachungen/bekanntmachungen-2026/25-056-kommunaler-waermeplan-roetz.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "57",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 43,
+    "2030": 40,
+    "2035": 38,
+    "2040": 36,
+    "2045": 34
+   },
+   "fossil": {
+    "heute": 57,
+    "2030": 34,
+    "2035": 21,
+    "2040": 7,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 4,
+    "2030": 15,
+    "2035": 17,
+    "2040": 18,
+    "2045": 20
+   },
+   "waermepumpen": {
+    "heute": 6,
+    "2030": 10,
+    "2035": 14,
+    "2040": 18,
+    "2045": 20
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Kirchenlamitz",
+  "ars": "094790129129",
+  "land": "BY",
+  "einwohner": 3122,
+  "planjahr": 2025,
+  "datei": "kirchenlamitz-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094790129129/4b0804b3-ca34-4454-904d-23c50a5f3abc",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "72",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 53,
+    "2030": 50,
+    "2040": 45
+   },
+   "fossil": {
+    "heute": 45,
+    "2030": 26,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 16,
+    "2040": 31
+   },
+   "waermepumpen": {
+    "heute": 4,
+    "2030": 40,
+    "2040": 49
+   }
+  },
+  "fakten": [
+   {
+    "thema": "gebaeude",
+    "text": "Angenommen sind 2,1% sanierte Wohngebäude pro Jahr, rund 27 Gebäude.",
+    "seite": 11
+   }
+  ]
+ },
+ {
+  "name": "Eibelstadt",
+  "ars": "096795646124",
+  "land": "BY",
+  "einwohner": 3091,
+  "planjahr": 2026,
+  "datei": "eibelstadt-waermeplan-2026.pdf",
+  "quelle": "https://www.eibelstadt.de/_Resources/Persistent/b/d/0/8/bd08c0ac523a66e1659d4bf5be43dca02a04765c/261030%20KWP%20Eibelstadt%20Bericht%20E25013.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "99",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 33,
+    "2030": 29,
+    "2035": 28,
+    "2040": 27,
+    "2045": 26
+   },
+   "fossil": {
+    "heute": 69,
+    "2030": 52,
+    "2035": 36,
+    "2040": 28,
+    "2045": 0
+   }
+  },
+  "fakten": [
+   {
+    "thema": "geld",
+    "text": "Der Ausbau der Wärmenetze kostet 0,2 Mio. € pro Jahr für 0,1 km neue Leitungen.",
+    "seite": 102
+   },
+   {
+    "thema": "abwaerme",
+    "text": "Der Main könnte rund 6.874 MWh Wärme im Jahr liefern.",
+    "seite": 47
+   }
+  ]
+ },
+ {
+  "name": "Weißenstadt",
+  "ars": "094790166166",
+  "land": "BY",
+  "einwohner": 2880,
+  "planjahr": 2025,
+  "datei": "weissenstadt-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094790166166/f03e7fd3-ae0c-4e3f-8270-7b50e4b8b96c",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "74",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 107,
+    "2030": 93,
+    "2040": 75
+   },
+   "fossil": {
+    "heute": 39,
+    "2030": 25,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 7,
+    "2030": 20,
+    "2040": 36
+   },
+   "waermepumpen": {
+    "heute": 1,
+    "2030": 13,
+    "2040": 17
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Die Therme könnte 0,2 GWh Abwärme im Jahr liefern.",
+    "seite": 11
+   }
+  ]
+ },
+ {
+  "name": "Marktleuthen",
+  "ars": "094790135135",
+  "land": "BY",
+  "einwohner": 2820,
+  "planjahr": 2025,
+  "datei": "marktleuthen-waermeplan-2025.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094790135135/b71d4797-2cd7-4d8a-bf57-6e737626b737",
+  "zieljahr": 2040,
+  "zeitreihe": {
+   "seite": "80",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 44,
+    "2030": 41,
+    "2040": 36
+   },
+   "fossil": {
+    "heute": 59,
+    "2030": 34,
+    "2040": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 7,
+    "2040": 17
+   },
+   "waermepumpen": {
+    "heute": 3,
+    "2030": 34,
+    "2040": 58
+   }
+  },
+  "fakten": [
+   {
+    "thema": "abwaerme",
+    "text": "Aus dem gereinigten Abwasser wären 0,9 GWh Wärme im Jahr nutzbar.",
+    "seite": 45
+   }
+  ]
+ },
+ {
+  "name": "Rieneck",
+  "ars": "096770177177",
+  "land": "BY",
+  "einwohner": 1868,
+  "planjahr": 2026,
+  "datei": "rieneck-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/096770177177/e0caaf2d-05e9-46d9-bef9-4c1cd8103658",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "79, 81",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 27,
+    "2030": 26,
+    "2035": 25,
+    "2040": 24,
+    "2045": 23
+   },
+   "fossil": {
+    "heute": 62,
+    "2030": 56,
+    "2035": 17,
+    "2040": 8,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 0,
+    "2035": 33,
+    "2040": 34,
+    "2045": 36
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Teuschnitz",
+  "ars": "094765433180",
+  "land": "BY",
+  "einwohner": 1847,
+  "planjahr": 2025,
+  "datei": "teuschnitz-waermeplan-2025.pdf",
+  "quelle": "https://daten2.verwaltungsportal.de/dateien/seitengenerator/ff715552b7335eef65b5c85c3674c42d259859/25_001_-_Kommunaler_Waermeplan_Teuschnitz.pdf",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "60",
+   "bilanz": "waerme",
+   "gesamtGWh": {
+    "heute": 35,
+    "2030": 32,
+    "2035": 31,
+    "2040": 29,
+    "2045": 26
+   },
+   "fossil": {
+    "heute": 73,
+    "2030": 53,
+    "2035": 38,
+    "2040": 23,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 0,
+    "2035": 0,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 8,
+    "2035": 13,
+    "2040": 19,
+    "2045": 26
+   }
+  },
+  "fakten": []
+ },
+ {
+  "name": "Kupferberg",
+  "ars": "094775437129",
+  "land": "BY",
+  "einwohner": 1049,
+  "planjahr": 2026,
+  "datei": "kupferberg-waermeplan-2026.pdf",
+  "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/094775437129/b1fb9505-b94d-4ae9-8724-5bb19f2e8a45",
+  "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "107, 108",
+   "bilanz": "umwelt",
+   "gesamtGWh": {
+    "heute": 12,
+    "2030": 12,
+    "2035": 11,
+    "2040": 11,
+    "2045": 10
+   },
+   "fossil": {
+    "heute": 63,
+    "2030": 37,
+    "2035": 6,
+    "2040": 0,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 0,
+    "2030": 0,
+    "2035": 40,
+    "2040": 40,
+    "2045": 40
+   },
+   "waermepumpen": {
+    "heute": 11,
+    "2030": 32,
+    "2035": 27,
+    "2040": 30,
+    "2045": 30
+   }
+  },
+  "fakten": []
  }
 ]

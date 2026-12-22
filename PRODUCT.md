@@ -39,13 +39,14 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Großbatterien je Bundesland: in Betrieb und in Szenario B 2037. Der Planwert beruht auf gemeldeten
      Projekten, deshalb nennt die App ihn nicht „nötig“.
    - Womit die Kommunen künftig heizen wollen: Anteile von Gas/Öl/Kohle, Wärmepumpen, Wärmenetzen und
-     Anderem heute bis 2045, umschaltbar zwischen allen ausgewerteten Plänen und einzelnen Städten.
+     Anderem heute bis 2045, umschaltbar zwischen allen ausgewerteten Plänen und jeder Stadt der Suche,
+     deren Plan die Anteile für heute und mindestens ein späteres Jahr nennt.
      Dazu, ob das Tempo reicht und was das für das Stromnetz heißt. Der Strom für Wärmepumpen steckt
      schon in den Szenarien des Netzentwicklungsplans und wird nie dazugezählt. Städte werden mit den
      Angaben ihrer eigenen Pläne gezeigt; die App bildet keine eigene Rangliste.
    - Zum eigenen Wärmeplan kommen: Man sucht nach dem Namen der Stadt und bekommt den Link zum Plan. Die
-     Suche kennt alle Städte mit mehr als 100.000 Einwohnern und alle Städte in Niederbayern. Ohne
-     öffentlichen Plan zeigt sie den Stand; Entwürfe und gemeinsame Pläne sind als solche benannt. Für
+     Suche kennt alle Städte mit mehr als 100.000 Einwohnern und alle Städte in Bayern. Ein Treffer
+     lässt sich direkt im Diagramm zeigen. Ohne öffentlichen Plan zeigt sie den Stand; Entwürfe und gemeinsame Pläne sind als solche benannt. Für
      andere Orte verweist sie auf den Wärmewendeatlas der dena.
    - Wie viel auf welcher Netzebene gebaut wird: Übertragungsnetz im Text, Verteilnetz je
      Netzebene in Mrd. Euro und in km, umschaltbar.

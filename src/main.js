@@ -505,37 +505,103 @@ function renderExpansion() {
   );
 }
 
-function renderHeatPlan(id) {
-  const plan = model.getHeatPlan(id);
+/** The sentences above the chart: how fast fossil heating ends, and what happens to networks and demand. */
+function describeHeatPlan(plan) {
   const [first, last] = [plan.rows[0], plan.rows.at(-1)];
   const formatPercent = (value) => `${formatNumber(value)}%`;
-  const fossil = (year) => formatPercent(model.getFossilHeating(id, year));
-  const remaining = last.label === "2040" ? `2030 noch ${fossil("2030")} und 2040 keine` : `2030 noch ${fossil("2030")} und 2040 noch ${fossil("2040")}`;
-  getElement("heat-plan-summary").replaceChildren(
-    createElement("b", { text: `${plan.name}: ` }),
-    `Gas, Öl und Kohle in Heizungen liefern ${remaining} der Energie für Wärme. Wärmenetze wachsen von ${formatPercent(first.parts.heatNetworks)} auf ${formatPercent(last.parts.heatNetworks)}. Der Energiebedarf sinkt bis ${last.label} um ${formatPercent(plan.saving)}.`,
-  );
+  const milestones = plan.rows.filter((row) => ["2030", "2040"].includes(row.label));
+  if (!milestones.some((row) => row.label > "2030") && !milestones.includes(last)) milestones.push(last);
+  const formatFossil = ({ label, parts }) => (parts.fossilHeating < 0.5 ? `${label} keine` : `${label} noch ${formatPercent(parts.fossilHeating)}`);
+  const [networksNow, networksThen] = [first, last].map((row) => Math.round(row.parts.heatNetworks));
+  const networks = networksNow === networksThen
+    ? (networksNow ? `Der Anteil der Wärmenetze bleibt bei ${formatPercent(networksNow)}.` : "Wärmenetze spielen keine Rolle.")
+    : `Wärmenetze ${networksThen > networksNow ? "wachsen" : "schrumpfen"} von ${formatPercent(networksNow)} auf ${formatPercent(networksThen)}.`;
+  const saving = Math.round(plan.saving);
+  const demand = saving ? `${saving > 0 ? "sinkt" : "steigt"} bis ${last.label} um ${formatPercent(Math.abs(saving))}` : `bleibt bis ${last.label} gleich`;
+  return `Gas, Öl und Kohle in Heizungen liefern ${milestones.map(formatFossil).join(" und ")} der Energie für Wärme. ${networks} Der Energiebedarf ${demand}.`;
+}
+
+/** Draws one heat plan. `energy` formats the energy beside a bar and in the table, `scope` says what the plan counts. */
+function drawHeatPlan(plan, { energy, scope, sourceLine }) {
+  const formatPercent = (value) => `${formatNumber(value)}%`;
+  getElement("heat-plan-summary").replaceChildren(createElement("b", { text: `${plan.name}: ` }), describeHeatPlan(plan));
   getElement("heat-plan-chart").replaceChildren(
     createLegend(model.HEAT_GROUPS),
     // The bars show shares, so every plan has the same scale; the energy stands beside them.
-    charts.createStackedBars({ rows: plan.rows, series: model.HEAT_GROUPS, formatValue: formatPercent, formatTotal: (_, row) => formatTwh(row.energy) }),
-    createElement("p", { className: "source", text: `${plan.scope} Wärmenetze sind heute noch nicht klimaneutral. Die Pläne grenzen verschieden ab, ihre Energiemengen sind nicht direkt vergleichbar.` }),
+    charts.createStackedBars({ rows: plan.rows, series: model.HEAT_GROUPS, formatValue: formatPercent, formatTotal: (_, row) => `${energy.format(row.energy)} ${energy.unit}` }),
+    createElement("p", { className: "source", text: `${scope} Wärmenetze sind heute noch nicht klimaneutral. Die Pläne grenzen verschieden ab, ihre Energiemengen sind nicht direkt vergleichbar.` }),
     createTable({
-      caption: `Endenergie für Wärme, ${plan.name}`,
-      head: ["Jahr", ...Object.values(model.HEAT_GROUPS), "Energie in TWh"],
-      rows: plan.rows.map((row) => [row.label, ...Object.values(row.parts).map(formatPercent), formatNumber(row.energy, 1)]),
+      caption: `Energie für Wärme, ${plan.name}`,
+      head: ["Jahr", ...Object.values(model.HEAT_GROUPS), `Energie in ${energy.unit}`],
+      rows: plan.rows.map((row) => [row.label, ...Object.values(row.parts).map(formatPercent), energy.format(row.energy)]),
     }),
-    createSourceLine(plan.source),
+    sourceLine,
   );
+}
+
+function renderHeatPlan(id) {
+  const plan = model.getHeatPlan(id);
+  getElement("heat-plan-city").value = "";
+  drawHeatPlan(plan, { energy: { unit: "TWh", format: formatAmount }, scope: plan.scope, sourceLine: createSourceLine(plan.source) });
+}
+
+function renderCityHeatPlan(name) {
+  const plan = model.getCityHeatPlan(name);
+  for (const input of getElement("heat-plan-picker").querySelectorAll("input")) input.checked = false;
+  const page = /^\d/.test(plan.page) ? `PDF-Seite ${plan.page}` : plan.page;
+  const scope = [
+    `Zieljahr ${plan.target}.`,
+    model.HEAT_BASES[plan.basis],
+    plan.note ? `${plan.note}.` : "",
+    "„Andere“ sind vor allem Biomasse, Solarwärme und grüne Gase, dazu alles, was der Plan nicht zuordnet. Anteile auf etwa 2 Prozentpunkte genau.",
+  ].filter(Boolean).join(" ");
+  const sourceLine = createElement("p", { className: "source" }, "Quelle: ", createElement("a", { href: plan.link.url, rel: "noopener", text: `Wärmeplan ${name}` }), ` (${plan.link.year}), ${page}`);
+  // A town needs a thousandth of a large city, so all cities are in GWh.
+  drawHeatPlan(plan, { energy: { unit: "GWh", format: (value) => formatNumber(value * 1000) }, scope, sourceLine });
+}
+
+/** Fills the list of cities and connects it with the radio buttons: one of the two is always chosen. */
+function startHeatPlanPicker() {
+  const select = getElement("heat-plan-city");
+  select.append(...model.getHeatPlanRegions().map(({ region, cities }) =>
+    createElement("optgroup", { label: region }, ...cities.map((name) => createElement("option", { value: name, text: name })))));
+  select.addEventListener("change", () => (select.value ? renderCityHeatPlan(select.value) : showHeatPlan("all")));
+  const picker = getElement("heat-plan-picker");
+  // A browser that restores the form after a reload may bring back that no button was chosen.
+  if (!picker.querySelector("input:checked")) picker.querySelector("input").checked = true;
+  startPicker("heat-plan-picker", renderHeatPlan);
+}
+
+function showHeatPlan(id) {
+  getElement("heat-plan-picker").querySelector(`[value="${id}"]`).checked = true;
+  renderHeatPlan(id);
+}
+
+/** Shows a city from the search in the chart and takes the reader there. */
+function showCityInChart(name) {
+  const detailed = data.HEAT_PLANS.find((plan) => plan.name === name);
+  if (detailed) showHeatPlan(detailed.id);
+  else {
+    getElement("heat-plan-city").value = name;
+    renderCityHeatPlan(name);
+  }
+  getElement("waerme-mix").scrollIntoView();
+  getElement("heat-plan-city").focus({ preventScroll: true });
 }
 
 const MAX_CITIES = 6;
 
-/** One hit of the city search: the link to the plan, or what is known about a missing one. */
+/** One hit of the city search: the link to the plan and a way to its chart, or what is known about a missing one. */
 function createCityItem({ name, year, url, kind = "PDF", status }) {
   const label = status ? `Stand in ${name}` : `Wärmeplan ${name}`;
   const title = url ? createElement("a", { href: url, rel: "noopener", text: label }) : createElement("b", { text: name });
-  return createElement("li", {}, title, createElement("span", { text: status ?? `${kind} von ${year}` }));
+  const item = createElement("li", {}, title, createElement("span", { text: status ?? (year ? `${kind} von ${year}` : kind) }));
+  if (data.HEAT_PLANS.some((plan) => plan.name === name) || model.getCityHeatPlan(name)) {
+    const button = createElement("button", { type: "button", text: "Im Diagramm zeigen", "aria-label": `Im Diagramm zeigen: ${name}` });
+    button.addEventListener("click", () => showCityInChart(name));
+    item.append(button);
+  }
+  return item;
 }
 
 /** Lists the cities that match the query, each linked to its heat plan. */
@@ -743,7 +809,7 @@ startPicker("scenario-picker", renderBuildingBlocks);
 renderExpansion();
 getElement("city-query").addEventListener("input", renderCitySearch);
 renderCitySearch(); // The browser may keep the text of the field over a reload.
-startPicker("heat-plan-picker", renderHeatPlan);
+startHeatPlanPicker();
 startPicker("pace-picker", renderStatePace);
 renderStateBatteries();
 renderCosts();

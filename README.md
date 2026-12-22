@@ -27,9 +27,9 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
   Netzentwicklungsplans.
 - **Bausteine**: Photovoltaik, Wind, Batterien, regelbare Kraftwerke, Elektrolyse, Wärmepumpen und
   Elektroautos heute, 2037 und 2045, je Szenario.
-- **Wärmepläne**: womit die Kommunen bis 2045 heizen wollen (377 ausgewertete Pläne, Berlin, Hamburg,
-  München), ob das Tempo reicht und was das für das Stromnetz heißt; dazu eine Suche, die zum
-  Wärmeplan jeder Großstadt und jeder Stadt in Niederbayern führt.
+- **Wärmepläne**: womit die Kommunen bis 2045 heizen wollen (377 ausgewertete Pläne, gut 180 einzelne
+  Städte zur Auswahl), ob das Tempo reicht und was das für das Stromnetz heißt; dazu eine Suche, die zum
+  Wärmeplan jeder Großstadt und jeder Stadt in Bayern führt.
 - **Ausbau**: Leistung heute gegen die gesetzlichen Ziele, Zubau der letzten zwölf Monate gegen den
   nötigen Zubau bis 2030, dazu Wind, Photovoltaik und Großbatterien je Bundesland; der am 10.12.2026 bestätigte Netzentwicklungsplan; wie viel je
   Netzebene gebaut wird.
