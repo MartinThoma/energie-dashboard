@@ -247,14 +247,7 @@
       <div class="text">
         <h2 id="waermeplaene-title"><a class="anchor" href="#waermeplaene">Fast jede Großstadt hat einen Wärmeplan, jetzt zählt das Tempo</a></h2>
         <p>Jede Kommune muss festlegen, wo künftig Wärmenetze liegen und wo Wärmepumpen heizen. <data data-fact="heatPlansLargeFinished">79</data> der <data data-fact="heatPlansLarge">80</data> Großstädte sind damit fertig, nur Dortmund arbeitet noch daran; die Frist war der 30. Juni 2026. Kleinere Kommunen haben bis Mitte 2028 Zeit. <data data-fact="heatPlanPeople">64</data>% der Menschen leben schon an einem Ort mit fertigem Plan (<a data-source="heatPlanStatus">dena, Dezember 2026</a>).</p>
-        <h3 id="waermeplan-suche"><a class="anchor" href="#waermeplan-suche">Den Wärmeplan einer Stadt finden</a></h3>
-        <search class="city-search">
-          <label for="city-query">Name der Stadt</label>
-          <input type="search" id="city-query" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
-          <p id="city-status" role="status"></p>
-          <ul id="city-results"></ul>
-        </search>
-        <p>Die Suche kennt alle <data data-fact="heatPlansLarge">80</data> Städte mit mehr als 100.000 Einwohnern und alle <data data-fact="heatPlansBavaria">317</data> Städte in Bayern; <data data-fact="heatPlansBavariaPublic">166</data> davon haben schon einen öffentlichen Plan. Pläne anderer Orte zeigt der <a data-source="heatPlanAtlas">Wärmewendeatlas der dena</a>.</p>
+        <p>Im Diagramm lässt sich der Plan jeder Stadt mit mehr als 100.000 Einwohnern und jeder der <data data-fact="heatPlansBavaria">317</data> Städte in Bayern suchen. In Bayern haben <data data-fact="heatPlansBavariaPublic">166</data> Städte schon einen öffentlichen Plan. Pläne anderer Orte zeigt der <a data-source="heatPlanAtlas">Wärmewendeatlas der dena</a>.</p>
       </div>
       <figure class="figure">
         <figcaption>
@@ -266,14 +259,17 @@
             <label><input type="radio" name="heat-plan" value="hamburg"><span>Hamburg</span></label>
             <label><input type="radio" name="heat-plan" value="munich"><span>München</span></label>
           </fieldset>
-          <div class="city-select">
-            <label for="heat-plan-city">Andere Stadt</label>
-            <select id="heat-plan-city" autocomplete="off">
-              <option value="">Stadt wählen</option>
-            </select>
-          </div>
+          <search class="city-search" id="waermeplan-suche">
+            <label for="heat-plan-city">Stadt suchen</label>
+            <div class="city-field">
+              <input type="text" id="heat-plan-city" role="combobox" aria-expanded="false" aria-controls="city-list" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="z. B. Plattling">
+              <ul id="city-list" role="listbox" aria-label="Städte" hidden></ul>
+            </div>
+            <p id="city-status" class="visually-hidden" role="status"></p>
+          </search>
         </figcaption>
         <p id="heat-plan-summary" class="scenario-note" aria-live="polite"></p>
+        <p id="heat-plan-link" class="plan-link"></p>
         <div id="heat-plan-chart"></div>
       </figure>
       <div class="text">

@@ -211,22 +211,21 @@ main section[id] { padding-top: clamp(2.5rem, 7vw, 4.5rem); outline: none; }
 .icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.25em; }
 .picker span .icon { margin-right: 0.4rem; }
 .bar-head .icon { width: 1.6em; height: 1.6em; margin-right: 0.5rem; vertical-align: -0.45em; stroke-width: 1.5; color: var(--accent); }
-.city-search { display: block; margin-top: 0.75rem; }
-.city-search label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
-.city-search input { width: 100%; max-width: 26rem; min-height: 44px; padding: 0 0.85rem; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--surface); color: inherit; font: inherit; font-size: max(1rem, 1em); }
-.city-search input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.city-search p { margin: 0.5rem 0 0; color: var(--muted); }
-.city-search p:empty { display: none; }
-.city-search ul { list-style: none; margin: 0.25rem 0 1rem; padding: 0; max-width: 26rem; }
-.city-search li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1rem; min-height: 44px; border-bottom: 1px solid var(--line); }
-.city-search li a { display: inline-flex; align-items: center; min-height: 44px; }
-.city-search li span { color: var(--muted); font-size: 0.93rem; }
-.city-search li button { min-height: 44px; margin-left: auto; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.93rem; font-weight: 600; cursor: pointer; }
-.city-search li button:hover { text-decoration: underline; }
-.city-search li button:focus-visible, .city-select select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.city-select { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; min-width: 0; max-width: 100%; }
-.city-select label { font-size: 0.93rem; font-weight: 600; }
-.city-select select { min-height: 48px; min-width: 0; max-width: 100%; padding: 0 0.85rem; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--surface); color: inherit; font: inherit; font-size: max(1rem, 1em); }
+.city-search { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; min-width: 0; max-width: 100%; }
+.city-search label { font-size: 0.93rem; font-weight: 600; }
+.city-field { position: relative; flex: 1 1 16rem; min-width: 0; }
+.city-field input { width: 100%; min-height: 48px; padding: 0 0.85rem; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--surface); color: inherit; font: inherit; font-size: max(1rem, 1em); }
+.city-field input::placeholder { color: var(--muted); opacity: 1; }
+.city-field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.city-field ul { position: absolute; z-index: 5; inset: calc(100% + 6px) 0 auto; max-height: min(20rem, 45vh); margin: 0; padding: 0.25rem; overflow-y: auto; overscroll-behavior: contain; list-style: none; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); }
+.city-field li { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 0.35rem 0.6rem; border-radius: calc(var(--radius) / 2); line-height: 1.3; cursor: pointer; }
+.city-field li:hover { background: var(--line); }
+.city-field li[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+.city-field small { color: var(--muted); font-size: 0.84rem; }
+.city-field li[aria-selected="true"] small { color: inherit; }
+.plan-link { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4rem; margin: -0.5rem 0 1rem; color: var(--muted); }
+.plan-link:empty { display: none; }
+.plan-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .scenario-note { margin: -0.25rem 0 1rem; }
 .maps .figure { margin: 0; display: grid; grid-template-rows: auto 1fr auto; }
 

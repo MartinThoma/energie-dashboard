@@ -61,15 +61,16 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   Stromheizungen blau, Wärmenetze magenta, Andere grün. Blau statt Aqua für Strom, weil Aqua neben
   Magenta schlecht zu unterscheiden ist. Die Balken zeigen Anteile, damit Pläne mit sehr
   verschiedenen Energiemengen dieselbe Skala haben; die Energiemenge steht rechts am Balken.
-- Die Städtesuche zeigt Treffer beim Tippen als Liste mit Links statt als Vorschlagsliste (`datalist`):
-  Ein Tipp öffnet den Plan, und „Koeln“ oder „Koln“ findet Köln. Die Links stehen in
-  `src/heat-plan-links.js`, erzeugt aus `research/waermeplaene/staedte.json`; Städte ohne öffentlichen
-  Plan kommen mit ihrem Stand aus `ohne-plan.json` im selben Ordner.
-- Das Diagramm der Wärmepläne hat vier Knöpfe und daneben ein natives `<select>` „Andere Stadt“, nach
-  Bundesland und in Bayern nach Regierungsbezirk gruppiert; bei gut 180 Städten wären Knöpfe
-  unlesbar. Immer ist genau eines von beiden gewählt. Die Reihen stehen in `src/heat-plan-series.js`
-  (erzeugt): nur Jahre, in denen der Plan alle drei Anteile nennt, und nur ohne Überschneidung.
-  Städte stehen in GWh, weil kleine in TWh bei null lägen. Unter dem Diagramm steht die Bilanz des Plans.
+- Das Diagramm der Wärmepläne hat vier Knöpfe und daneben das Suchfeld „Stadt suchen“
+  (`src/city-search.js`), ein Textfeld mit Liste nach dem Combobox-Muster der ARIA Authoring Practices.
+  Ein Klick zeigt alle Städte, Tippen grenzt sie ein. Kein `datalist`: „Koeln“ oder „Koln“ soll Köln
+  finden, und die Liste sagt bei jeder Stadt ohne Diagramm, woran es liegt. Knöpfe und Suchfeld zeigen
+  immer dieselbe Stadt.
+- Links und Stand der Pläne stehen in `src/heat-plan-links.js`, erzeugt aus
+  `research/waermeplaene/staedte.json` und `ohne-plan.json`; `noChart` nennt dort den Grund, warum es kein
+  Diagramm gibt. Die Reihen stehen in `src/heat-plan-series.js` (erzeugt): nur Jahre, in denen der Plan
+  alle drei Anteile nennt, und nur ohne Überschneidung. Städte stehen in GWh, weil kleine in TWh bei null
+  lägen. Unter dem Diagramm steht die Bilanz des Plans.
 - Jede Farbfolge, die nebeneinander steht, ist mit dem Farbsehschwäche-Prüfer der dataviz-Regeln
   geprüft, hell gegen `#ffffff` und dunkel gegen `#17201f`. Wer eine Reihenfolge ändert, prüft neu.
 - Dunkel hat eigene Stufen derselben Farben, keine automatische Umkehrung.

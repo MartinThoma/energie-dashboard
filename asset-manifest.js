@@ -2,7 +2,7 @@
 self.ASSET_MANIFEST = {
   "name": "energie-kompass",
   "app": "0.1.0",
-  "version": "803191155bc2",
+  "version": "579a71e098b4",
   "urls": [
     "./",
     "./index.html",
@@ -13,6 +13,7 @@ self.ASSET_MANIFEST = {
     "./icons/icon-maskable-512.png",
     "./icons/icon.svg",
     "./src/charts.js",
+    "./src/city-search.js",
     "./src/data.js",
     "./src/geo.js",
     "./src/grid-gas.js",

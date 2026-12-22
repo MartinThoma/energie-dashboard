@@ -3,6 +3,7 @@
 // data and no unsaved work.
 
 import * as charts from "./charts.js";
+import { startCitySearch } from "./city-search.js";
 import * as data from "./data.js";
 import { startInstallButton } from "./install.js";
 import { projectToMap } from "./geo.js";
@@ -539,15 +540,13 @@ function drawHeatPlan(plan, { energy, scope, sourceLine }) {
   );
 }
 
-function renderHeatPlan(id) {
+/** Draws a plan whose energy carriers are all known: the sum of all plans, Berlin, Hamburg or Munich. */
+function drawDetailedPlan(id) {
   const plan = model.getHeatPlan(id);
-  getElement("heat-plan-city").value = "";
   drawHeatPlan(plan, { energy: { unit: "TWh", format: formatAmount }, scope: plan.scope, sourceLine: createSourceLine(plan.source) });
 }
 
-function renderCityHeatPlan(name) {
-  const plan = model.getCityHeatPlan(name);
-  for (const input of getElement("heat-plan-picker").querySelectorAll("input")) input.checked = false;
+function drawCityPlan(plan) {
   const page = /^\d/.test(plan.page) ? `PDF-Seite ${plan.page}` : plan.page;
   const scope = [
     `Zieljahr ${plan.target}.`,
@@ -555,69 +554,53 @@ function renderCityHeatPlan(name) {
     plan.note ? `${plan.note}.` : "",
     "„Andere“ sind vor allem Biomasse, Solarwärme und grüne Gase, dazu alles, was der Plan nicht zuordnet. Anteile auf etwa 2 Prozentpunkte genau.",
   ].filter(Boolean).join(" ");
-  const sourceLine = createElement("p", { className: "source" }, "Quelle: ", createElement("a", { href: plan.link.url, rel: "noopener", text: `Wärmeplan ${name}` }), ` (${plan.link.year}), ${page}`);
+  const sourceLine = createElement("p", { className: "source" }, "Quelle: ", createElement("a", { href: plan.link.url, rel: "noopener", text: `Wärmeplan ${plan.name}` }), ` (${plan.link.year}), ${page}`);
   // A town needs a thousandth of a large city, so all cities are in GWh.
   drawHeatPlan(plan, { energy: { unit: "GWh", format: (value) => formatNumber(value * 1000) }, scope, sourceLine });
 }
 
-/** Fills the list of cities and connects it with the radio buttons: one of the two is always chosen. */
+/** The link to the plan of a city, or to what the city says about a plan that is not public yet. */
+function createPlanLink({ name, year, url, kind = "PDF", status }) {
+  if (!url) return [];
+  const link = createElement("a", { href: url, rel: "noopener", text: status ? `Stand in ${name}` : `Wärmeplan ${name}` });
+  return status ? [link] : [link, ` (${year ? `${kind} von ${year}` : kind})`];
+}
+
+/** Shows a city everywhere in the figure: buttons, field, link and chart, or why there is no chart. */
+function showCity(name) {
+  const city = model.getCity(name);
+  const detailed = data.HEAT_PLANS.find((plan) => plan.name === name);
+  const plan = model.getCityHeatPlan(name);
+  for (const input of getElement("heat-plan-picker").querySelectorAll("input")) input.checked = input.value === detailed?.id;
+  setSearchedCity(name);
+  getElement("heat-plan-link").replaceChildren(...createPlanLink(city));
+  if (detailed) drawDetailedPlan(detailed.id);
+  else if (plan) drawCityPlan(plan);
+  else {
+    getElement("heat-plan-summary").replaceChildren(createElement("b", { text: `${name}: ` }), city.status ? `${city.status}.` : model.MISSING_CHART_REASONS[city.noChart]);
+    getElement("heat-plan-chart").replaceChildren();
+  }
+}
+
+function renderHeatPlan(id) {
+  if (id !== "all") return showCity(model.getHeatPlan(id).name);
+  setSearchedCity("");
+  getElement("heat-plan-link").replaceChildren();
+  drawDetailedPlan(id);
+}
+
+const setSearchedCity = startCitySearch({
+  input: getElement("heat-plan-city"),
+  list: getElement("city-list"),
+  status: getElement("city-status"),
+  onChoose: showCity,
+});
+
 function startHeatPlanPicker() {
-  const select = getElement("heat-plan-city");
-  select.append(...model.getHeatPlanRegions().map(({ region, cities }) =>
-    createElement("optgroup", { label: region }, ...cities.map((name) => createElement("option", { value: name, text: name })))));
-  select.addEventListener("change", () => (select.value ? renderCityHeatPlan(select.value) : showHeatPlan("all")));
   const picker = getElement("heat-plan-picker");
   // A browser that restores the form after a reload may bring back that no button was chosen.
   if (!picker.querySelector("input:checked")) picker.querySelector("input").checked = true;
   startPicker("heat-plan-picker", renderHeatPlan);
-}
-
-function showHeatPlan(id) {
-  getElement("heat-plan-picker").querySelector(`[value="${id}"]`).checked = true;
-  renderHeatPlan(id);
-}
-
-/** Shows a city from the search in the chart and takes the reader there. */
-function showCityInChart(name) {
-  const detailed = data.HEAT_PLANS.find((plan) => plan.name === name);
-  if (detailed) showHeatPlan(detailed.id);
-  else {
-    getElement("heat-plan-city").value = name;
-    renderCityHeatPlan(name);
-  }
-  getElement("waerme-mix").scrollIntoView();
-  getElement("heat-plan-city").focus({ preventScroll: true });
-}
-
-const MAX_CITIES = 6;
-
-/** One hit of the city search: the link to the plan and a way to its chart, or what is known about a missing one. */
-function createCityItem({ name, year, url, kind = "PDF", status }) {
-  const label = status ? `Stand in ${name}` : `Wärmeplan ${name}`;
-  const title = url ? createElement("a", { href: url, rel: "noopener", text: label }) : createElement("b", { text: name });
-  const item = createElement("li", {}, title, createElement("span", { text: status ?? (year ? `${kind} von ${year}` : kind) }));
-  if (data.HEAT_PLANS.some((plan) => plan.name === name) || model.getCityHeatPlan(name)) {
-    const button = createElement("button", { type: "button", text: "Im Diagramm zeigen", "aria-label": `Im Diagramm zeigen: ${name}` });
-    button.addEventListener("click", () => showCityInChart(name));
-    item.append(button);
-  }
-  return item;
-}
-
-/** Lists the cities that match the query, each linked to its heat plan. */
-function renderCitySearch() {
-  const query = getElement("city-query").value.trim();
-  const cities = model.findHeatPlans(query);
-  const shown = cities.slice(0, MAX_CITIES);
-  const hidden = cities.length - shown.length;
-  let status = "";
-  if (query && !cities.length) status = `Keine Stadt mit „${query}“ gefunden.`;
-  else if (hidden) status = `${cities.length} Städte gefunden, hier die ersten ${MAX_CITIES}.`;
-  else if (query) status = cities.length === 1 ? "1 Stadt gefunden." : `${cities.length} Städte gefunden.`;
-  getElement("city-status").textContent = status;
-  getElement("city-results").replaceChildren(
-    ...shown.map(createCityItem),
-  );
 }
 
 const joinNames = (names) => new Intl.ListFormat("de-DE").format(names);
@@ -807,8 +790,6 @@ startPicker("demand-picker", renderDemand);
 startPicker("distribution-picker", renderDistributionPlans);
 startPicker("scenario-picker", renderBuildingBlocks);
 renderExpansion();
-getElement("city-query").addEventListener("input", renderCitySearch);
-renderCitySearch(); // The browser may keep the text of the field over a reload.
 startHeatPlanPicker();
 startPicker("pace-picker", renderStatePace);
 renderStateBatteries();

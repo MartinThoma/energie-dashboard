@@ -232,15 +232,24 @@ export function getCityHeatPlan(name) {
     if (named > 100) for (const group of Object.keys(parts)) parts[group] *= 100 / named;
     return { label, total: 100, parts, energy: plan.total[year] / 1000 };
   });
-  return { ...plan, link: HEAT_PLAN_LINKS.find((link) => link.name === name), rows, saving: 100 * (1 - rows.at(-1).energy / rows[0].energy) };
+  return { ...plan, link: getCity(name), rows, saving: 100 * (1 - rows.at(-1).energy / rows[0].energy) };
 }
 
-/** The cities of the chart by region, both in alphabetical order. */
-export function getHeatPlanRegions() {
-  const { compare } = new Intl.Collator("de-DE");
-  const regions = [...new Set(HEAT_PLAN_SERIES.map((plan) => plan.region))].sort(compare);
-  return regions.map((region) => ({ region, cities: HEAT_PLAN_SERIES.filter((plan) => plan.region === region).map((plan) => plan.name).sort(compare) }));
-}
+/** Why a city with a plan has no chart; `noChart` in heat-plan-links.js. */
+export const MISSING_CHART_REASONS = {
+  unread: "Dieser Plan ist nicht ausgewertet, deshalb gibt es hier kein Diagramm.",
+  noSeries: "Der Plan nennt keine Entwicklung für die ganze Stadt, deshalb gibt es hier kein Diagramm.",
+  incomplete: "Der Plan nennt die Anteile oder die Energiemenge nicht vollständig, deshalb gibt es hier kein Diagramm.",
+  overlap: "Die Anteile im Plan überschneiden sich, deshalb gibt es hier kein Diagramm.",
+};
+
+const ALL_CITIES = [...HEAT_PLAN_LINKS, ...CITIES_WITHOUT_HEAT_PLAN];
+
+/** What is known about the plan of a city: `url`, `year` and `kind`, or a `status` if there is no public plan. */
+export const getCity = (name) => ALL_CITIES.find((city) => city.name === name);
+
+/** What the city list says about a city that has no chart. */
+export const getCityNote = ({ status, noChart }) => status ?? (noChart ? "Plan ohne Diagramm" : "");
 
 const UMLAUTS = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
 /** "Mülheim an der Ruhr" and "muelheim-an" have to meet: lower case, no umlauts, words apart by one space. */
@@ -248,14 +257,13 @@ const simplifyName = (name) => name.toLowerCase().normalize("NFC").replace(/[ä�
 /** The same for people who leave out the dots: "Koln", "Munster". */
 const dropUmlauts = (name) => simplifyName(name.normalize("NFD").replace(/\p{Mn}/gu, ""));
 
-/** Cities whose name contains every word of the query, names that begin with it first; those without a public plan have a `status`. */
+/** Cities whose name contains every word of the query, names that begin with it first; without a query all cities by name. */
 export function findHeatPlans(query) {
   const words = simplifyName(query).split(" ").filter(Boolean);
-  if (!words.length) return [];
-  const cities = [...HEAT_PLAN_LINKS, ...CITIES_WITHOUT_HEAT_PLAN];
+  if (!words.length) return ALL_CITIES.toSorted((a, b) => a.name.localeCompare(b.name, "de-DE"));
   const isMatch = (name) => words.every((word) => name.includes(word));
   const isStart = ({ name }) => [simplifyName(name), dropUmlauts(name)].some((variant) => variant.startsWith(words[0]));
-  const matches = cities.filter(({ name }) => isMatch(simplifyName(name)) || isMatch(dropUmlauts(name)));
+  const matches = ALL_CITIES.filter(({ name }) => isMatch(simplifyName(name)) || isMatch(dropUmlauts(name)));
   return [...matches.filter(isStart), ...matches.filter((city) => !isStart(city))];
 }
 

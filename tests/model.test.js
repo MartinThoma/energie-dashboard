@@ -189,7 +189,9 @@ for (const [id, query, expected] of [
   ["town-in-oberfranken", "kupferberg", ["Kupferberg"]],
   ["town-with-abbreviated-name", "weiden", ["Weiden in der Oberpfalz"]],
   ["unknown-place", "Buxtehude", []],
-  ["only-spaces", "  ", []],
+  ["middle-of-the-name", "laaber", ["Rottenburg an der Laaber"]],
+  ["munich-before-its-neighbours", "munchen", ["München", "Garching bei München", "Schwabmünchen", "Grafing bei München", "Waldmünchen"]],
+  ["plan-without-chart", "platt", ["Plattling"]],
 ]) {
   test(`the city search finds the heat plan of a city by its name: ${id}`, () => assert.deepEqual(model.findHeatPlans(query).map((city) => city.name), expected));
 }
@@ -197,6 +199,25 @@ for (const [id, query, expected] of [
 test("the city search lists names that begin with the query first", () => {
   const names = model.findHeatPlans("ha").map((city) => city.name);
   assert.ok(names.indexOf("Halle (Saale)") < names.indexOf("Ludwigshafen am Rhein"), names.join());
+});
+
+for (const [id, query] of [["empty-query", ""], ["only-spaces", "  "]]) {
+  test(`the city search lists all cities by name before anything is typed: ${id}`, () => {
+    const names = model.findHeatPlans(query).map((city) => city.name);
+    assert.equal(names.length, HEAT_PLAN_LINKS.length + CITIES_WITHOUT_HEAT_PLAN.length);
+    assert.equal(names[0], "Aachen");
+    assert.ok(names.indexOf("Öhringen") === -1 && names.indexOf("Osnabrück") < names.indexOf("Paderborn"));
+  });
+}
+
+test("every city of the search has a chart, a reason why not, or the status of its plan", () => {
+  const detailed = data.HEAT_PLANS.map((plan) => plan.name);
+  for (const city of model.findHeatPlans("")) {
+    const hasChart = detailed.includes(city.name) || Boolean(model.getCityHeatPlan(city.name));
+    const explanation = city.status ?? model.MISSING_CHART_REASONS[city.noChart];
+    assert.equal(hasChart, !explanation, city.name);
+    assert.equal(model.getCity(city.name), city);
+  }
 });
 
 for (const plan of data.HEAT_PLANS) {
@@ -227,12 +248,6 @@ test("every city of the chart has shares, a basis and a link to its plan", () =>
       assert.ok(Object.values(parts).every((value) => value >= 0) && energy > 0, `${name} ${label}`);
     }
   }
-});
-
-test("the city list of the chart holds every city once and groups Bavaria by district", () => {
-  const regions = model.getHeatPlanRegions();
-  assert.deepEqual(regions.flatMap(({ cities }) => cities).sort(), HEAT_PLAN_SERIES.map(({ name }) => name).sort());
-  assert.equal(regions.filter(({ region }) => region.startsWith("Bayern: ")).length, 7);
 });
 
 for (const [id, name, year, expected] of [
