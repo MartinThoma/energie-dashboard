@@ -1766,12 +1766,21 @@ BY, 14.271 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 
 BY, 13.160 Einwohner · Plan von 2026 · Zieljahr 2045 · [Entwurf, PDF](https://www.esb.de/_Resources/Persistent/e/c/a/1/eca199fc9757124c855397e74907b697dfecbe35/20260319_Kommunale%20W%C3%A4rmeplanung%20Plattling_Abschlussbericht_final.pdf)
 
-Keine Zeitreihe für die ganze Stadt im Plan.
+| Endenergie, bei Wärmepumpen nur der Strom (S. 75) | heute | 2030 | 2035 | 2040 | 2045 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gesamt in GWh | 715 | 704 | 663 | 653 | 644 |
+| Gas, Öl, Kohle | 98% | 96% | 8% | 2% | 0% |
+| Wärmenetze | 1% | 1% | 5% | 5% | 4% |
+| Wärmepumpen und Strom | 0% | 1% | 1% | 1% | 1% |
+
+Schätzung: aus Abbildung 50 des Plans abgelesen.
+
+Hinweis: „Andere“ ist ab 2035 vor allem Wasserstoff, 2045 567 von 644 GWh; ob die Leitung dafür kommt, ist offen. „Heute“ beruht auf Verbräuchen von 2022.
 
 - **Heute:** 98% fossil; 78% des Verbrauchs entfallen auf die Industrie. (S. 43)
 - **Zu beachten:** 2045 sind 567 GWh Wasserstoff eingeplant. (S. 77)
 - **Stromnetz:** Der gesamte Stromverbrauch steigt von 95 auf 168 GWh, die Winterspitze auf rund 30 MW im Jahr 2045. (S. 92)
-- **Wärmenetze:** Der Anteil der Wärmenetze steigt von 1,5 auf 4%. (S. 81)
+- **Wärmenetze:** Der Anteil der Wärmenetze steigt von 1,5 auf 4%; das Diagramm auf S. 78 nennt für 2025 nur 0,9%. (S. 81)
 - **Zu beachten:** Der Plan ist ein Entwurf zur Auslegung vom März 2026. (S. 1)
 
 ### Pfarrkirchen

@@ -2,7 +2,7 @@
 self.ASSET_MANIFEST = {
   "name": "energie-kompass",
   "app": "0.1.0",
-  "version": "3abc604e6e15",
+  "version": "e1a86b482823",
   "urls": [
     "./",
     "./index.html",
@@ -28,6 +28,7 @@ self.ASSET_MANIFEST = {
     "./src/styles.css",
     "./src/toast.js",
     "./src/update.js",
-    "./src/version.js"
+    "./src/version.js",
+    "./vendor/schibsted-grotesk/schibsted-grotesk-latin-wght-normal.woff2"
   ]
 };

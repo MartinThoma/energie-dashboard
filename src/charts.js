@@ -1,5 +1,5 @@
-// The chart kit: stacked bars, columns, ranges, targets and a bubble map, built from HTML elements
-// (SVG only for the map) so that text never scales with the drawing and lines wrap on phones.
+// The chart kit: stacked bars, areas, columns, ranges, targets and a bubble map, built from HTML
+// elements (SVG only for the maps and the shapes of the areas) so that text never scales with the drawing and lines wrap on phones.
 // Sizes and positions are set through element.style, because the Content-Security-Policy forbids
 // style attributes in markup. Colours come from classes "c-<series>" in styles.css.
 //
@@ -138,19 +138,24 @@ export function createTable({ caption, head, rows }) {
   );
 }
 
-/** Puts a value inside a segment, and hides it again wherever the segment is too narrow for it. */
+/** Hides each text inside a segment wherever the segment is too narrow for it. */
 const fitObserver =
   typeof ResizeObserver === "undefined"
     ? null
     : new ResizeObserver((entries) => {
         for (const { target } of entries) {
-          const label = target.firstElementChild;
-          label.classList.toggle("hidden", label.scrollWidth + 10 > target.clientWidth);
+          for (const label of target.children) label.classList.toggle("hidden", label.scrollWidth + 5 > target.clientWidth);
         }
       });
 
-function createSegment(key, share, text) {
-  const segment = createElement("span", { className: `segment c-${key}` }, createElement("span", { className: "segment-label", text }));
+/** A part of a bar with its value inside, below its `name` if there is one. */
+function createSegment(key, share, text, name) {
+  const segment = createElement(
+    "span",
+    { className: `segment c-${key}` },
+    name ? createElement("span", { className: "segment-name", text: name }) : null,
+    createElement("span", { className: "segment-label", text }),
+  );
   segment.style.flexGrow = String(share);
   fitObserver?.observe(segment);
   return segment;
@@ -163,22 +168,32 @@ const describeParts = (parts, series, formatValue) =>
 
 // ---------- Charts ----------
 
+/**
+ * One row of a bar chart: the name, the bar and the value at the end of the bar (on phones: name and
+ * value above the bar). `share` is the length of the bar as a part of the longest one, 0 to 1.
+ */
+function createBarRow({ name, value, bar, share, detail }) {
+  const row = createElement(
+    "div",
+    { className: "bar-row" },
+    createElement("div", { className: "bar-name" }, name, detail ? createElement("p", { className: "bar-detail", text: detail }) : null),
+    createElement("div", { className: "bar-track" }, bar),
+    createElement("b", { className: "bar-value", text: value }),
+  );
+  row.style.setProperty("--share", share);
+  return row;
+}
+
 /** Horizontal stacked bars: rows of { label, total, parts, note }. All rows share one scale. */
 export function createStackedBars({ rows, series, formatValue, formatTotal = formatValue, max = Math.max(...rows.map((row) => row.total)) }) {
   const chart = createElement("div", { className: "bars" });
   const marks = [];
   for (const row of rows) {
     const bar = createElement("div", { className: "bar" });
-    bar.style.width = `${(100 * row.total) / max}%`;
     for (const [key, value] of Object.entries(row.parts)) {
       if (value > 0) bar.append(createSegment(key, value, formatValue(value).replace(/\s.*$/, "")));
     }
-    const line = createElement(
-      "div",
-      { className: "bar-row" },
-      createElement("div", { className: "bar-head" }, createElement("span", { text: row.label }), createElement("b", { text: formatTotal(row.total, row) })),
-      createElement("div", { className: "bar-track" }, bar),
-    );
+    const line = createBarRow({ name: createElement("span", { text: row.label }), value: formatTotal(row.total, row), bar, share: row.total / max });
     chart.append(line);
     marks.push([line, { title: `${row.label}, ${formatTotal(row.total, row)}`, rows: describeParts(row.parts, series, formatValue) }]);
   }
@@ -186,14 +201,21 @@ export function createStackedBars({ rows, series, formatValue, formatTotal = for
   return chart;
 }
 
-/** The one tall bar of the introduction: one whole, split into its parts with their share inside. */
-export function createSegmentedBar({ parts, series, title, formatValue }) {
+/** "Gase, vor allem Erdgas" and "Erneuerbare direkt (ohne Strom)" without what follows the name. */
+const shortenName = (name) => name.split(/[,(]/)[0].trim();
+
+/**
+ * The one tall bar of the introduction: one whole, split into its parts, each with its name and share
+ * inside. The part called `emphasis` has the largest figure.
+ */
+export function createSegmentedBar({ parts, series, title, formatValue, emphasis }) {
   const total = Object.values(parts).reduce((sum, value) => sum + value, 0);
   const bar = createElement("div", { className: "segmented" });
   const marks = [];
   for (const [key, value] of Object.entries(parts)) {
     const share = `${Math.round((100 * value) / total)}%`;
-    const segment = createSegment(key, value, share);
+    const segment = createSegment(key, value, share, shortenName(series[key]));
+    if (key === emphasis) segment.classList.add("emphasis");
     bar.append(segment);
     marks.push([segment, { title: series[key], rows: [{ series: key, value: formatValue(value), label: `${share} von allem` }] }]);
   }
@@ -202,74 +224,127 @@ export function createSegmentedBar({ parts, series, title, formatValue }) {
   return bar;
 }
 
-/** Stacked columns over time: items of { label, total, parts }, with a value axis on the left. */
-/**
- * Stacked columns, one per item. With `split` ({ above, below, labels }), the parts in `above` stack up
- * from a zero line in that order and the parts in `below` stack down from it; ticks may be negative
- * and are labelled by their amount. `labels` name the two halves in the tooltip.
- */
-export function createColumns({ items, series, ticks, formatValue, formatTick, labelEvery = 1, split = null }) {
-  const sumParts = (item, keys) => keys.reduce((total, key) => total + (item.parts[key] ?? 0), 0);
-  const max = Math.max(ticks.at(-1), ...items.map((item) => (split ? sumParts(item, split.above) : item.total)));
-  const min = split ? Math.min(ticks[0], ...items.map((item) => -sumParts(item, split.below))) : 0;
-  const toPercent = (value) => (100 * (value - min)) / (max - min);
-  const plot = createElement("div", { className: `columns-plot${split ? " split" : ""}` });
-  for (const tick of ticks) {
-    const line = createElement("div", { className: `gridline${split && tick === 0 ? " zero" : ""}` }, createElement("span", { text: formatTick(Math.abs(tick)) }));
+/** A value axis: one line per tick, placed by `toPercent`. */
+function createGridlines(ticks, toPercent, formatTick) {
+  return ticks.map((tick) => {
+    const line = createElement("div", { className: "gridline" }, createElement("span", { text: formatTick(tick) }));
     line.style.bottom = `${toPercent(tick)}%`;
-    plot.append(line);
-  }
-  const createStack = (parts, className) => {
-    const stack = createElement("span", { className });
-    for (const [key, value] of parts) {
-      if (value <= 0) continue;
-      const part = createElement("span", { className: `segment c-${key}` });
-      part.style.flexGrow = String(value);
-      stack.append(part);
-    }
-    return stack;
+    return line;
+  });
+}
+
+/**
+ * Stacked areas over time: items of { label, total, parts, note }, one per year. With `split`
+ * ({ above, below, labels }), the parts in `above` stack up from a zero line in that order and the
+ * parts in `below` stack down from it; ticks may be negative and are labelled by their amount.
+ * `labels` name the two halves in the tooltip. Parts that are thick enough in the last year have
+ * their name and value at the right edge.
+ */
+export function createAreas({ items, series, ticks, formatValue, formatTick, labelEvery = 1, split = null }) {
+  const { above, below } = split ?? { above: Object.keys(series), below: [] };
+  const sumParts = (item, keys) => keys.reduce((total, key) => total + item.parts[key], 0);
+  const max = Math.max(ticks.at(-1), ...items.map((item) => sumParts(item, above)));
+  const min = Math.min(ticks[0], ...items.map((item) => -sumParts(item, below)));
+  const toPercent = (value) => (100 * (value - min)) / (max - min);
+  const toX = (index) => (100 * index) / (items.length - 1);
+  const toPoint = (value, index) => `${toX(index).toFixed(3)} ${(100 - toPercent(value)).toFixed(3)}`;
+
+  // The drawing stretches to the size of the plot; the edges keep their width (non-scaling-stroke).
+  const drawing = createSvgElement("svg", { viewBox: "0 0 100 100", preserveAspectRatio: "none", class: "areas", "aria-hidden": "true" });
+  const edges = [];
+  const names = createElement("div", { className: "area-names", "aria-hidden": "true" });
+  const drawStack = (keys, sign) => {
+    let inner = items.map(() => 0);
+    keys.forEach((key, position) => {
+      const outer = items.map((item, index) => inner[index] + sign * item.parts[key]);
+      const points = [...outer.map(toPoint), ...inner.map(toPoint).reverse()];
+      drawing.append(createSvgElement("path", { d: `M${points.join("L")}Z`, class: `area c-${key}${sign < 0 ? " below" : ""}` }));
+      // A gap in the surface colour between two parts, but only where both of them exist.
+      if (position) {
+        const line = items.slice(1).map((item, index) => (item.parts[key] || items[index].parts[key] ? `M${toPoint(inner[index], index)}L${toPoint(inner[index + 1], index + 1)}` : ""));
+        edges.push(createSvgElement("path", { d: line.join(""), class: "area-edge" }));
+      }
+      const [from, to] = [toPercent(inner.at(-1)), toPercent(outer.at(-1))];
+      if (Math.abs(to - from) > 5) {
+        const name = createElement("span", {}, shortenName(series[key]), " ", createElement("b", { text: formatTick(Math.round(items.at(-1).parts[key])) }));
+        name.style.bottom = `${(from + to) / 2}%`;
+        names.append(name);
+      }
+      inner = outer;
+    });
   };
+  drawStack(above, 1);
+  drawStack(below, -1);
+  drawing.append(...edges);
+
+  const years = createElement("div", { className: "area-years" });
+  const labels = createElement("div", { className: "area-labels", "aria-hidden": "true" });
+  const marks = items.map((item, index) => {
+    const year = createElement("div", { className: "area-year" });
+    year.style.left = `${toX(index - 0.5)}%`;
+    year.style.width = `${toX(1)}%`;
+    years.append(year);
+    // Counted from the newest year, so that it always has its label.
+    if ((items.length - 1 - index) % labelEvery === 0) {
+      const label = createElement("span", { text: item.label });
+      label.style.left = `${toX(index)}%`;
+      labels.append(label);
+    }
+    const title = `${item.label}${item.note ? ` (${item.note})` : ""}`;
+    // The tooltip lists the parts from the top down, as they appear.
+    const pick = (keys) => describeParts(Object.fromEntries(keys.map((key) => [key, item.parts[key]])), series, formatValue);
+    const rows = [...pick(above).reverse(), ...pick(below)];
+    if (!split) return [year, { title: `${title}, ${formatValue(item.total)}`, rows }];
+    const [up, down] = [above, below].map((keys) => formatValue(sumParts(item, keys)));
+    return [year, { title: `${title}: ${up} ${split.labels[0]}, ${down} ${split.labels[1]}`, rows }];
+  });
+  connectMarks(years, marks);
+
+  const plot = createElement("div", { className: "area-plot" }, ...createGridlines(ticks, toPercent, (tick) => formatTick(Math.abs(tick))), drawing);
+  if (split) {
+    const zero = createElement("div", { className: "gridline zero" });
+    zero.style.bottom = `${toPercent(0)}%`;
+    plot.append(zero);
+  }
+  plot.append(names, years);
+  return createElement("div", { className: "area-chart" }, plot, labels);
+}
+
+/** Columns for one series: items of { label, value, note, isPlanned }. The first and the last show their value. */
+export function createColumns({ items, series, ticks, formatValue, formatTick, formatLabel, labelEvery = 1 }) {
+  const toPercent = (value) => (100 * value) / ticks.at(-1);
+  const plot = createElement("div", { className: "columns-plot" }, ...createGridlines(ticks, toPercent, formatTick));
   const columns = createElement("div", { className: "columns" });
   const labels = createElement("div", { className: "column-labels", "aria-hidden": "true" });
-  const marks = [];
-  items.forEach((item, index) => {
-    const column = createElement("div", { className: "column" });
-    const note = item.note ? ` (${item.note})` : "";
-    let content;
-    if (split) {
-      const [up, down] = [split.above, split.below].map((keys) => sumParts(item, keys));
-      const above = createStack(split.above.map((key) => [key, item.parts[key]]), "stack above");
-      above.style.bottom = `${toPercent(0)}%`;
-      above.style.height = `${toPercent(up) - toPercent(0)}%`;
-      const below = createStack(split.below.map((key) => [key, item.parts[key]]), "stack below");
-      below.style.top = `${100 - toPercent(0)}%`;
-      below.style.height = `${toPercent(0) - toPercent(-down)}%`;
-      column.append(above, below);
-      // The tooltip lists the parts from the top down, as they appear.
-      const pick = (keys) => Object.fromEntries(keys.map((key) => [key, item.parts[key]]));
-      const rows = [...describeParts(pick(split.above), series, formatValue).reverse(), ...describeParts(pick(split.below), series, formatValue)];
-      content = { title: `${item.label}${note}: ${formatValue(up)} ${split.labels[0]}, ${formatValue(down)} ${split.labels[1]}`, rows };
-    } else {
-      const stack = createStack(Object.entries(item.parts), "stack");
-      stack.style.height = `${(100 * item.total) / max}%`;
-      column.append(stack);
-      // The last part is drawn on top, so the tooltip lists the parts in the order they appear.
-      content = { title: `${item.label}${note}, ${formatValue(item.total)}`, rows: describeParts(item.parts, series, formatValue).reverse() };
-    }
+  const marks = items.map((item, index) => {
+    const bar = createElement("span", { className: `column-bar c-${series}${item.isPlanned ? " planned" : ""}` });
+    bar.style.height = `${toPercent(item.value)}%`;
+    const hasValue = index === 0 || index === items.length - 1;
+    const column = createElement("div", { className: "column" }, hasValue ? createElement("b", { text: formatLabel(item.value) }) : null, bar);
     columns.append(column);
     // Counted from the newest column, so that the latest year always has its label.
     const labelled = (items.length - 1 - index) % labelEvery === 0;
     labels.append(createElement("span", { text: labelled ? item.label : "" }));
-    marks.push([column, content]);
+    return [column, { title: item.label, rows: [{ series, value: formatValue(item.value), label: item.note }] }];
   });
   plot.append(columns);
   connectMarks(columns, marks);
   return createElement("div", { className: "columns-chart" }, plot, labels);
 }
 
-/** Floating bars from low to high on one axis: rows of { name, range, group }. */
+/** Floating bars from low to high on one axis, whose lines run through all rows: rows of { name, range, group }. */
 export function createRanges({ rows, ticks, groups, formatRange, formatTick }) {
   const max = ticks.at(-1);
+  const createAxis = (className, createTick) =>
+    createElement(
+      "div",
+      { className, "aria-hidden": "true" },
+      ...ticks.map((tick) => {
+        const element = createTick(tick);
+        element.style.left = `${(100 * tick) / max}%`;
+        return element;
+      }),
+    );
   const chart = createElement("div", { className: "ranges" });
   const marks = rows.map((row) => {
     const [low, high] = row.range;
@@ -278,21 +353,22 @@ export function createRanges({ rows, ticks, groups, formatRange, formatTick }) {
     bar.style.width = `${(100 * (high - low)) / max}%`;
     const line = createElement(
       "div",
-      { className: "bar-row" },
-      createElement("div", { className: "bar-head" }, createElement("span", { text: row.name }), createElement("b", { text: formatRange(row.range) })),
-      createElement("div", { className: "bar-track range-track" }, bar),
+      { className: "range-row" },
+      createElement("span", { className: "bar-name", text: row.name }),
+      createElement("div", { className: "range-track" }, bar),
+      createElement("b", { className: "range-value", text: formatRange(row.range) }),
     );
     chart.append(line);
     return [line, { title: row.name, rows: [{ series: row.group, value: formatRange(row.range), label: groups[row.group] }] }];
   });
   connectMarks(chart, marks);
-  const axis = createElement("div", { className: "axis", "aria-hidden": "true" });
-  for (const tick of ticks) {
-    const label = createElement("span", { text: formatTick(tick) });
-    label.style.left = `${(100 * tick) / max}%`;
-    axis.append(label);
-  }
-  return createElement("div", {}, chart, axis);
+  return createElement(
+    "div",
+    { className: "ranges-chart" },
+    createAxis("range-lines", () => createElement("i")),
+    chart,
+    createAxis("axis", (tick) => createElement("span", { text: formatTick(tick) })),
+  );
 }
 
 /** Capacity today against later targets, on a scale of its own per row: { name, current, targets }. */
@@ -319,10 +395,9 @@ export function createTargets({ rows, formatValue }) {
     });
     const line = createElement(
       "div",
-      { className: "bar-row" },
-      createElement("div", { className: "bar-head" }, createElement("span", { text: row.name }), createElement("b", { text: formatValue(row.current) })),
-      track,
-      labels,
+      { className: "target-row" },
+      createElement("div", { className: "target-name" }, createElement("span", { text: row.name }), createElement("b", { text: formatValue(row.current) })),
+      createElement("div", {}, track, labels),
     );
     chart.append(line);
     return [
@@ -363,38 +438,64 @@ export function createPaceBars({ rows, formatValue, unit }) {
   return chart;
 }
 
-/** Plain bars for one series: rows of { label, value, detail }. */
-export function createSimpleBars({ rows, formatValue, className = "" }) {
+/**
+ * Plain bars: rows of { label, value, hint, icon, detail, series, firstPart }. `series` gives a bar the
+ * colour of its energy carrier; `firstPart` is the part of the value that is drawn darker.
+ */
+export function createSimpleBars({ rows, formatValue }) {
   const max = Math.max(...rows.map((row) => row.value));
-  const chart = createElement("div", { className: `bars ${className}` });
+  const chart = createElement("div", { className: "bars" });
   const marks = rows.map((row) => {
-    const bar = createElement("div", { className: "bar single" });
-    bar.style.width = `${(100 * row.value) / max}%`;
-    const line = createElement(
-      "div",
-      { className: "bar-row" },
-      createElement("div", { className: "bar-head" }, createElement("span", {}, row.icon ?? null, createElement("strong", { text: row.label }), row.hint ? ` ${row.hint.replaceAll(" ", "\u00a0")}` : ""), createElement("b", { text: formatValue(row.value) })),
-      createElement("div", { className: "bar-track" }, bar),
-      row.detail ? createElement("p", { className: "bar-detail", text: row.detail }) : null,
-    );
+    const bar = createElement("div", { className: `bar single${row.series ? ` c-${row.series}` : ""}` });
+    if (row.firstPart !== undefined) {
+      const part = createElement("span", { className: "bar-part" });
+      part.style.width = `${(100 * row.firstPart) / row.value}%`;
+      bar.classList.add("parted");
+      bar.append(part);
+    }
+    const name = createElement("span", {}, row.icon ?? null, createElement("strong", { text: row.label }), row.hint ? " " : null, row.hint ? createElement("span", { className: "bar-hint", text: row.hint.replaceAll(" ", "\u00a0") }) : null);
+    const line = createBarRow({ name, value: formatValue(row.value), bar, share: row.value / max, detail: row.detail });
     chart.append(line);
-    return [line, { title: row.label, rows: [{ value: formatValue(row.value), label: row.hint ?? "" }] }];
+    return [line, { title: row.label, rows: [{ series: row.series, value: formatValue(row.value), label: row.hint ?? "" }] }];
   });
   connectMarks(chart, marks);
   return chart;
 }
 
+/** The largest of 1, 2, 5, 10, 20, 50 … up to `value`: a round number for the size legend. */
+function roundDown(value) {
+  const power = 10 ** Math.floor(Math.log10(value));
+  return [5, 2, 1].find((step) => step * power <= value) * power;
+}
+
+/** Circles inside each other that say which amount a bubble size stands for; `x` and `y` are the lowest point. */
+function createSizeLegend({ amounts, toRadius, x, y, formatValue }) {
+  const legend = createSvgElement("g", { class: "size-legend", "aria-hidden": "true" });
+  for (const amount of amounts) {
+    const radius = toRadius(amount);
+    const top = y - 2 * radius;
+    legend.append(createSvgElement("circle", { cx: x, cy: y - radius, r: radius }), createSvgElement("path", { d: `M${x} ${top}H${x + 88}` }));
+    const label = createSvgElement("text", { x: x + 94, y: top });
+    label.textContent = formatValue(amount);
+    legend.append(label);
+  }
+  return legend;
+}
+
 /** States as outlines, amounts as bubbles whose area is proportional to the value. */
-export function createBubbleMap({ size, shapes, points, max, className, title, formatValue }) {
+export function createBubbleMap({ size, shapes, points, max, series, title, formatValue }) {
   const LARGEST = 78; // radius in kilometres, the map's unit
-  const top = 130; // room for the offshore bubble north of the coast
-  const svg = createSvgElement("svg", { viewBox: `-40 ${-top} ${size.width + 80} ${size.height + top + 10}`, class: `map ${className}` });
+  const top = 150; // room for the offshore bubble and the size legend north of the coast
+  const svg = createSvgElement("svg", { viewBox: `-40 ${-top} ${size.width + 80} ${size.height + top + 10}`, class: `map c-${series}` });
   for (const { path } of Object.values(shapes)) svg.append(createSvgElement("path", { d: path, class: "state" }));
+  const toRadius = (value) => LARGEST * Math.sqrt(value / max);
+  const largest = roundDown(max);
+  svg.append(createSizeLegend({ amounts: [largest, largest / 5], toRadius, x: 490, y: 0, formatValue }));
   const marks = [];
   // Large bubbles first, so that a small neighbour (Bremen, Berlin) stays on top and reachable.
   for (const point of [...points].sort((a, b) => b.value - a.value)) {
     const [cx, cy] = point.center;
-    const radius = LARGEST * Math.sqrt(point.value / max);
+    const radius = toRadius(point.value);
     const group = createSvgElement("g", { class: "bubble" });
     group.append(createSvgElement("circle", { cx, cy, r: Math.max(radius, 24), class: "hit" }));
     group.append(createSvgElement("circle", { cx, cy, r: Math.max(radius, 2), class: "dot" }));
@@ -412,10 +513,6 @@ export function createBubbleMap({ size, shapes, points, max, className, title, f
 }
 
 /**
- * Lines on the map of the states: `layers` are { key, path } drawn as they are; `routes` are
- * { path, content } and `sites` are { center, content }, both reachable with the keyboard.
- */
-/**
  * Network layers as lines, with selectable routes and sites on top. A route is drawn from its start to
  * its end; when selected, it shows its direction of flow with an arrow (and moving dashes, unless the
  * reader asked for reduced motion). `onSelect(index)` runs when a route or site (routes first) is
@@ -423,7 +520,7 @@ export function createBubbleMap({ size, shapes, points, max, className, title, f
  */
 export function createNetworkMap({ size, shapes, layers, routes = [], sites = [], className, title, onSelect }) {
   const svg = createSvgElement("svg", { viewBox: `-10 -10 ${size.width + 20} ${size.height + 20}`, class: `map network ${className}` });
-  if (routes.length) {
+  if (routes.some(({ hasFlow = true }) => hasFlow)) {
     const marker = createSvgElement("marker", { id: "flow-arrow", viewBox: "0 0 10 10", refX: 2, refY: 5, markerWidth: 20, markerHeight: 20, markerUnits: "userSpaceOnUse", orient: "auto" });
     marker.append(createSvgElement("path", { d: "M0 0L10 5L0 10z", class: "flow-head" }));
     const defs = createSvgElement("defs");
@@ -433,19 +530,19 @@ export function createNetworkMap({ size, shapes, layers, routes = [], sites = []
   for (const { path } of Object.values(shapes)) svg.append(createSvgElement("path", { d: path, class: "state" }));
   for (const { key, path } of layers) svg.append(createSvgElement("path", { d: path, class: `net-line c-${key}` }));
   const marks = [];
-  for (const { path, key, content } of routes) {
+  for (const { path, key, content, status = "planned", hasFlow = true } of routes) {
     const group = createSvgElement("g", { class: "route" });
     group.append(
       createSvgElement("path", { d: path, class: "hit-line" }),
-      createSvgElement("path", { d: path, class: `net-line planned c-${key}` }),
-      createSvgElement("path", { d: path, class: "flow", "marker-end": "url(#flow-arrow)" }),
+      createSvgElement("path", { d: path, class: `net-line ${status} c-${key}` }),
     );
+    if (hasFlow) group.append(createSvgElement("path", { d: path, class: "flow", "marker-end": "url(#flow-arrow)" }));
     svg.append(group);
     marks.push([group, content]);
   }
-  for (const { center, content } of sites) {
+  for (const { center, content, isOpen = false } of sites) {
     const [cx, cy] = center;
-    const group = createSvgElement("g", { class: "site" });
+    const group = createSvgElement("g", { class: isOpen ? "site open" : "site" });
     group.append(createSvgElement("circle", { cx, cy, r: 12, class: "hit" }), createSvgElement("circle", { cx, cy, r: 5, class: "site-dot" }));
     svg.append(group);
     marks.push([group, content]);
@@ -466,4 +563,9 @@ export function createNetworkMap({ size, shapes, layers, routes = [], sites = []
   if (!marks.length) svg.setAttribute("role", "img"); // with marks, connectMarks made it a group of them
   svg.setAttribute("aria-label", title);
   return svg;
+}
+
+/** Leaves no route or site of a network map selected. */
+export function clearSelection(map) {
+  map.querySelector(".selected")?.classList.remove("selected");
 }

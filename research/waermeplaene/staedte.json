@@ -7286,6 +7286,40 @@
   "quelle": "https://www.esb.de/_Resources/Persistent/e/c/a/1/eca199fc9757124c855397e74907b697dfecbe35/20260319_Kommunale%20W%C3%A4rmeplanung%20Plattling_Abschlussbericht_final.pdf",
   "art": "Entwurf, PDF",
   "zieljahr": 2045,
+  "zeitreihe": {
+   "seite": "75",
+   "bilanz": "strom",
+   "geschaetzt": "aus Abbildung 50 des Plans abgelesen",
+   "gesamtGWh": {
+    "heute": 715,
+    "2030": 704,
+    "2035": 663,
+    "2040": 653,
+    "2045": 644
+   },
+   "fossil": {
+    "heute": 98,
+    "2030": 96,
+    "2035": 8,
+    "2040": 2,
+    "2045": 0
+   },
+   "waermenetze": {
+    "heute": 1,
+    "2030": 1,
+    "2035": 5,
+    "2040": 5,
+    "2045": 4
+   },
+   "waermepumpen": {
+    "heute": 0,
+    "2030": 1,
+    "2035": 1,
+    "2040": 1,
+    "2045": 1
+   },
+   "hinweis": "„Andere“ ist ab 2035 vor allem Wasserstoff, 2045 567 von 644 GWh; ob die Leitung dafür kommt, ist offen. „Heute“ beruht auf Verbräuchen von 2022"
+  },
   "fakten": [
    {
     "thema": "heute",
@@ -7304,7 +7338,7 @@
    },
    {
     "thema": "netze",
-    "text": "Der Anteil der Wärmenetze steigt von 1,5 auf 4%.",
+    "text": "Der Anteil der Wärmenetze steigt von 1,5 auf 4%; das Diagramm auf S. 78 nennt für 2025 nur 0,9%.",
     "seite": 81
    },
    {

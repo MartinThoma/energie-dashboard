@@ -64,12 +64,35 @@ function startPicker(id, onChange) {
   onChange(readValue());
 }
 
+/**
+ * A picker whose views have an address of their own: `ids` maps each value to the id in its link. The
+ * link of the heading and the address bar follow the choice, and opening a link chooses its view.
+ */
+function startLinkedPicker(id, headingId, ids, onChange) {
+  const picker = getElement(id);
+  const headingLink = getElement(headingId).querySelector("a.anchor");
+  const chooseLinkedView = () => {
+    const value = Object.keys(ids).find((key) => `#${ids[key]}` === location.hash);
+    if (value) picker.querySelector(`input[value="${value}"]`).checked = true;
+    return Boolean(value);
+  };
+  const showView = (value) => {
+    headingLink.hash = ids[value];
+    onChange(value);
+  };
+  chooseLinkedView();
+  startPicker(id, showView);
+  // Only a choice of the reader changes the address, not the first drawing of the page.
+  picker.addEventListener("change", () => history.replaceState(history.state, "", headingLink.hash));
+  addEventListener("hashchange", () => chooseLinkedView() && showView(picker.querySelector("input:checked").value));
+}
+
 // ---------- Heute ----------
 
 function renderIntroduction() {
   const parts = model.getFinalEnergyByCarrier(2024);
   getElement("intro-chart").replaceChildren(
-    charts.createSegmentedBar({ parts, series: model.CARRIERS, title: "Endenergie 2024 nach Energieträgern", formatValue: formatRoundTwh }),
+    charts.createSegmentedBar({ parts, series: model.CARRIERS, title: "Endenergie 2024 nach Energieträgern", formatValue: formatRoundTwh, emphasis: "electricity" }),
     createLegend(model.CARRIERS),
     createTable({
       caption: "Endenergieverbrauch 2024 nach Energieträgern in TWh",
@@ -115,7 +138,7 @@ function renderPowerMix(view) {
             createElement("div", {}, createElement("p", { text: "Über der Achse: kein CO₂ im Betrieb" }), createLegend(series, [...model.POWER_WITHOUT_CO2].reverse())),
             createElement("div", {}, createElement("p", { text: "Unter der Achse: CO₂ aus dem Schornstein" }), createLegend(series, model.POWER_WITH_CO2)),
           ),
-          charts.createColumns({ ...options, ticks: [-400, -200, 0, 200], split: { above: model.POWER_WITHOUT_CO2, below: model.POWER_WITH_CO2, labels: ["ohne CO₂", "mit CO₂"] } }),
+          charts.createAreas({ ...options, ticks: [-400, -200, 0, 200], split: { above: model.POWER_WITHOUT_CO2, below: model.POWER_WITH_CO2, labels: ["ohne CO₂", "mit CO₂"] } }),
           createElement("p", {
             className: "source",
             text: "Biomasse und Abfall stoßen beim Verbrennen CO₂ aus. Beim biogenen Teil zählt die Klimabilanz es als neutral, weil die Pflanzen es vorher aus der Luft geholt haben. Bau der Anlagen und Brennstoffe sind nicht gezählt.",
@@ -123,7 +146,7 @@ function renderPowerMix(view) {
         ]
       : [
           createLegend(series, Object.keys(series).reverse()), // the legend reads like the stack, from the top
-          charts.createColumns({ ...options, ticks: [0, 200, 400, 600] }),
+          charts.createAreas({ ...options, ticks: [0, 200, 400, 600] }),
         ];
   getElement("power-chart").replaceChildren(
     ...parts,
@@ -145,19 +168,26 @@ function renderGrid() {
     }),
     createSourceLine("monitoring"),
   );
-  const series = { investment: "Investitionen" };
   const items = data.TRANSMISSION_INVESTMENT.map(([year, million]) => ({
     label: String(year),
+    isPlanned: year === 2025,
     note: year === 2025 ? "Planwert" : "",
-    total: million / 1000,
-    parts: { investment: million / 1000 },
+    value: million / 1000,
   }));
   getElement("investment-chart").replaceChildren(
-    charts.createColumns({ items, series, ticks: [0, 5, 10, 15, 20, 25], formatValue: (value) => `${formatNumber(value, 1)} Mrd. €`, formatTick: String, labelEvery: 3 }),
+    charts.createColumns({
+      items,
+      series: "investment",
+      ticks: [0, 5, 10, 15, 20, 25],
+      formatValue: (value) => `${formatNumber(value, 1)} Mrd. €`,
+      formatTick: String,
+      formatLabel: (value) => formatNumber(value, 1),
+      labelEvery: 3,
+    }),
     createTable({
       caption: "Investitionen der Übertragungsnetzbetreiber in Mrd. Euro",
       head: ["Jahr", "Mrd. Euro"],
-      rows: items.map((item) => [item.label + (item.note ? ` (${item.note})` : ""), formatNumber(item.total, 1)]),
+      rows: items.map((item) => [item.label + (item.note ? ` (${item.note})` : ""), formatNumber(item.value, 1)]),
     }),
     createSourceLine("monitoring"),
   );
@@ -170,6 +200,11 @@ function createLineLegend(items) {
     { className: "legend" },
     ...items.map(([key, text, kind = "line"]) => createElement("li", {}, createElement("i", { className: `swatch ${kind} c-${key}` }), text)),
   );
+}
+
+/** A legend for the parts of one quantity, such as built and missing: `items` are [class, text]. */
+function createStateLegend(items) {
+  return createElement("ul", { className: "legend" }, ...items.map(([key, text]) => createElement("li", {}, createElement("i", { className: `swatch ${key}` }), text)));
 }
 
 const formatKm = (km) => `${formatNumber(km)} km`;
@@ -223,9 +258,94 @@ function createStorageDetail(storage) {
   ];
 }
 
-/** The panel under the grid map: a hint, then the details of the route or site the reader picked. */
-function createDetailPanel(hint) {
-  return createElement("div", { className: "network-detail", "aria-live": "polite" }, createElement("p", { className: "detail-hint", text: hint }));
+/**
+ * A network map and its panel, side by side on wide screens. The panel shows the `overview` of the whole
+ * network, and the details of the route or site the reader picks until they go back to the overview.
+ */
+function createNetworkView(mapOptions, overview, createDetail) {
+  const panel = createElement("div", { className: "network-detail", "aria-live": "polite", tabindex: "-1" }, ...overview);
+  const backButton = createElement("button", { className: "button small detail-back", type: "button", text: "Zurück zur Übersicht" });
+  const showDetail = (index) => panel.replaceChildren(...createDetail(index), backButton);
+  const map = charts.createNetworkMap({ size: MAP_SIZE, shapes: STATE_SHAPES, ...mapOptions, onSelect: showDetail });
+  const showOverview = () => {
+    charts.clearSelection(map);
+    panel.replaceChildren(...overview);
+  };
+  backButton.addEventListener("click", () => {
+    showOverview();
+    panel.focus({ preventScroll: true }); // the button is gone, and the map would select a mark again
+  });
+  map.addEventListener("click", (event) => event.target.closest(".mark") || showOverview());
+  return createElement("div", { className: "network-view" }, map, panel);
+}
+
+/** The panel's content while nothing is picked: facts about the whole network and what can be picked. */
+function createOverview(title, rows, hint, ...sources) {
+  return [
+    createElement("p", { className: "detail-title" }, createElement("strong", { text: title })),
+    createFactList(rows),
+    createElement("p", { className: "detail-hint", text: hint }),
+    createSourceLine(...sources),
+  ];
+}
+
+function createPowerOverview() {
+  const { total, operating } = data.EXPANSION_LAW_KM;
+  const lines = data.PLANNED_DC_LINES;
+  const extraHigh = data.GRID_LEVELS.find(({ id }) => id === "extraHigh");
+  return createOverview(
+    "Das Höchstspannungsnetz im Überblick",
+    [
+      ["Stromkreise 2024", formatKm(extraHigh.length * 1000)],
+      ["Aufgabe", "Strom über weite Strecken zwischen den Regionen und mit dem Ausland austauschen"],
+      ["Gesetzlich geplanter Ausbau", `${formatKm(operating)} von ${formatKm(total)} in Betrieb`, createProgress(operating, total)],
+      ["Große Gleichstromleitungen im Bau", `${lines.length} mit zusammen ${formatNumber(lines.reduce((sum, { gw }) => sum + gw, 0))} GW`],
+      ["Höchste Last 2024", `${formatNumber(data.GRID_FACTS.peakLoad, 1)} GW`],
+      ["Netzbetreiber", "50Hertz, Amprion, TenneT und TransnetBW"],
+    ],
+    "Eine gestrichelte Leitung antippen, anklicken oder mit der Tab-Taste wählen: Dann stehen hier Leistung, Baufortschritt, Kosten und Fließrichtung.",
+    "monitoring",
+    "gridMonitoring",
+    "gridExpansion",
+  );
+}
+
+function createGasOverview() {
+  const { gasStorages, gasStorageTwh, gasFillNovember2026, gasFillTarget, gasConsumption2025Twh, gasImportShares } = data.SECURITY;
+  return createOverview(
+    "Das Gasnetz im Überblick",
+    [
+      ["Fernleitungen Ende 2024", formatKm(data.GAS_TRANSMISSION_KM)],
+      ["Gasverbrauch 2025", `${formatNumber(gasConsumption2025Twh)} TWh`],
+      ["Einfuhr 2025", `Norwegen ${formatNumber(gasImportShares.norway)}%, Niederlande ${formatNumber(gasImportShares.netherlands)}%, Belgien ${formatNumber(gasImportShares.belgium)}%, LNG über deutsche Häfen ${formatNumber(gasImportShares.lng, 1)}%`],
+      ["Untertagespeicher", `${formatNumber(gasStorages)} mit zusammen ${formatNumber(gasStorageTwh, 1)} TWh`],
+      ["Füllstand am 1. November 2026", `${formatNumber(gasFillNovember2026)}%, Vorgabe ${formatNumber(gasFillTarget)}%`, createProgress(gasFillNovember2026, 100)],
+    ],
+    "Einen Speicher antippen, anklicken oder mit der Tab-Taste wählen: Dann stehen hier seine Größe und Links zum aktuellen Füllstand.",
+    "monitoring",
+    "gas2025",
+    "gasStorageBdew",
+    "gasScenarios",
+  );
+}
+
+function createHydrogenOverview() {
+  const { operatingKm, nextKm, coreKm, coreYear, electrolysisMw, electrolysisBuildingMw, industryKm } = data.HYDROGEN;
+  return createOverview(
+    "Das Wasserstoffnetz im Überblick",
+    [
+      ["Genehmigtes Kernnetz", `${formatKm(operatingKm)} von ${formatKm(coreKm)} in Betrieb`, createProgress(operatingKm, coreKm)],
+      ["Ausbau", `rund ${formatKm(nextKm)} mehr bis Ende 2027, das ganze Kernnetz bis ${coreYear}`],
+      ["Elektrolyseure in Betrieb", `${formatNumber(electrolysisMw)} MW Ende September 2026. Anlagen in der Inbetriebnahme wie Lingen zählen dort noch nicht mit.`],
+      ["Elektrolyseure im Bau oder beschlossen", `${formatNumber(electrolysisBuildingMw)} MW`],
+      ["Ältere Leitungen der Chemieindustrie, nicht eingezeichnet", `rund ${formatKm(industryKm.rhineRuhr)} an Rhein und Ruhr, ${formatKm(industryKm.centralGermany)} um Leuna und Bitterfeld, ${formatKm(industryKm.heide)} von Heide nach Brunsbüttel`],
+    ],
+    "Eine Leitung oder einen Elektrolyseur antippen, anklicken oder mit der Tab-Taste wählen: Dann stehen hier Stand, Länge oder Leistung und die Quelle.",
+    "hydrogenFnb",
+    "hydrogenCoreGrid",
+    "hydrogenMonitor",
+    "hydrogenIndustry",
+  );
 }
 
 function renderPowerNetwork() {
@@ -244,12 +364,9 @@ function renderPowerNetwork() {
     ["kv220", "220 kV"],
     ["dc", "Gleichstrom, in Betrieb"],
   ];
-  const panel = createDetailPanel("Eine gestrichelte Leitung antippen, anklicken oder mit der Tab-Taste wählen: Hier erscheinen Leistung, Baufortschritt, Kosten und Fließrichtung.");
-  const showLine = (index) => panel.replaceChildren(...createDcLineDetail(lines[index]));
   getElement("network-map").replaceChildren(
     createLineLegend([...levels, ["dc", "Gleichstrom, im Bau (Verlauf schematisch)", "dashed"]]),
-    charts.createNetworkMap({ size: MAP_SIZE, shapes: STATE_SHAPES, layers, routes, className: "power", title: "Höchstspannungsnetz und große Gleichstromleitungen im Bau", onSelect: showLine }),
-    panel,
+    createNetworkView({ layers, routes, className: "power", title: "Höchstspannungsnetz und große Gleichstromleitungen im Bau" }, createPowerOverview(), (index) => createDcLineDetail(lines[index])),
     createElement("p", {
       className: "source",
       text: "Länge der Trassen an Land; die Stromkreislänge ist größer, weil viele Masten zwei oder mehr Stromkreise tragen. Anbindungen der Windparks auf See sind nicht eingezeichnet. Die Leitungen im Bau sind als gerade Linie zwischen ihren Endpunkten gezeichnet; die Trassen verlaufen anders. Wie viel Strom gerade durch eine Leitung fließt, veröffentlichen die Netzbetreiber nicht als offene Daten.",
@@ -279,16 +396,13 @@ function renderGasNetwork() {
     content: { title: storage.name, rows: [{ value: storage.workingGas === null ? "geschätzt" : `${formatNumber(storage.workingGas)} Mio. m³`, label: "Arbeitsgas" }] },
   }));
   const total = GAS_PIPELINES.large.km + GAS_PIPELINES.small.km;
-  const panel = createDetailPanel("Einen Speicher antippen, anklicken oder mit der Tab-Taste wählen: Hier erscheinen seine Größe und Links zum aktuellen Füllstand.");
-  const showStorage = (index) => panel.replaceChildren(...createStorageDetail(GAS_STORAGES[index]));
   getElement("network-map").replaceChildren(
     createLineLegend([
       ["gas-large", "Fernleitung ab 1.000 mm Durchmesser"],
       ["gas-small", "kleinere Fernleitung"],
       ["storage", "Untertagespeicher", "dot"],
     ]),
-    charts.createNetworkMap({ size: MAP_SIZE, shapes: STATE_SHAPES, layers, sites, className: "gas", title: "Ferngasnetz und Gasspeicher", onSelect: showStorage }),
-    panel,
+    createNetworkView({ layers, sites, className: "gas", title: "Ferngasnetz und Gasspeicher" }, createGasOverview(), (index) => createStorageDetail(GAS_STORAGES[index])),
     createElement("p", {
       className: "source",
       text: `Datenstand 2021, Leitungen gerade zwischen ihren Knotenpunkten. Der Datensatz enthält rund ${formatKm(total)} der ${formatKm(data.GAS_TRANSMISSION_KM)} Fernleitungen (Monitoringbericht 2025). Die seit Ende 2022 gebauten LNG-Terminals an Nord- und Ostsee fehlen. Gasflüsse je Leitung gibt es nicht als offene Daten.`,
@@ -307,12 +421,100 @@ function renderGasNetwork() {
   );
 }
 
+const HYDROGEN_STATUS = { operating: "in Betrieb", building: "im Bau", planned: "konkret geplant", idea: "Idee oder in Prüfung" };
+
+function createHydrogenLineDetail(line) {
+  const isOperating = line.status === "operating";
+  return [
+    createElement("p", { className: "detail-title" }, createElement("strong", { text: line.name }), ` Wasserstoffleitung${line.status === "idea" ? "," : ""} ${HYDROGEN_STATUS[line.status]}`),
+    createFactList([
+      ["Verlauf (schematisch)", line.via.join(" → ")],
+      ["Länge", line.km === null ? "keine Angabe" : formatKm(line.km)],
+      line.stage && ["Planungsstand", line.stage],
+      ["Fertigstellung", isOperating ? line.date : `${line.status === "idea" ? "angestrebt" : "geplant"} ${line.date}`],
+      line.build && ["Bauweise", line.build],
+      line.operators && ["Betreiber", line.operators],
+      line.ids && ["Nummer im Netzentwicklungsplan", line.ids],
+    ]),
+    line.note ? createElement("p", { text: line.note }) : "",
+    createSourceLine(...new Set([line.source, ...(line.ids ? ["hydrogenStatus"] : []), ...(line.km === null ? [] : ["hydrogenCoreGrid"])])),
+  ];
+}
+
+function createElectrolyserDetail(plant) {
+  return [
+    createElement("p", { className: "detail-title" }, createElement("strong", { text: plant.name }), ` Elektrolyseur${plant.producing ? "" : " im Bau"}`),
+    createFactList([
+      ["Elektrische Leistung", `${formatNumber(plant.mw)} MW`],
+      ["Stand", plant.date],
+    ]),
+    plant.note ? createElement("p", { text: plant.note }) : "",
+    createSourceLine(plant.source),
+  ];
+}
+
+/** Length of a line through these points of the map. */
+const measurePath = (points) => points.slice(1).reduce((sum, [x, y], index) => sum + Math.hypot(x - points[index][0], y - points[index][1]), 0);
+
+function renderHydrogenNetwork() {
+  const lines = data.HYDROGEN_LINES;
+  const plants = data.ELECTROLYSERS;
+  const projectPlace = ([lon, lat]) => projectToMap(lon, lat, MAP_ORIGIN).map(Math.round);
+  // Ideas first, then the longest line first: what is further along or shorter lies on top and can still be picked.
+  const drawnLines = lines
+    .map((line) => ({ ...line, points: line.via.map((place) => projectPlace(data.HYDROGEN_PLACES[place])) }))
+    .sort((a, b) => (b.status === "idea") - (a.status === "idea") || measurePath(b.points) - measurePath(a.points));
+  const routes = drawnLines.map((line) => ({
+    key: "hydrogen",
+    status: line.status,
+    hasFlow: false,
+    path: `M${line.points.map((point) => point.join(" ")).join("L")}`,
+    content: { title: line.name, rows: [{ series: "hydrogen", value: line.km === null ? "Länge offen" : formatKm(line.km), label: HYDROGEN_STATUS[line.status] }] },
+  }));
+  const drawnPlants = [...plants].reverse(); // the largest one that produces hydrogen on top
+  const sites = drawnPlants.map((plant) => ({
+    center: projectPlace(plant.at),
+    isOpen: !plant.producing,
+    content: { title: `Elektrolyseur ${plant.name}`, rows: [{ value: `${formatNumber(plant.mw)} MW`, label: plant.producing ? "erzeugt Wasserstoff" : "im Bau" }] },
+  }));
+  const createDetail = (index) => (index < lines.length ? createHydrogenLineDetail(drawnLines[index]) : createElectrolyserDetail(drawnPlants[index - lines.length]));
+  getElement("network-map").replaceChildren(
+    createLineLegend([
+      ["hydrogen", "Leitung in Betrieb"],
+      ["hydrogen", "im Bau", "dashed"],
+      ["hydrogen", "konkret geplant", "dotted"],
+      ["hydrogen", "Idee oder in Prüfung (nur Süddeutschland)", "faint"],
+      ["storage", "Elektrolyseur ab 20 MW, erzeugt Wasserstoff", "dot"],
+      ["storage", "Elektrolyseur im Bau", "ring"],
+    ]),
+    createNetworkView({ layers: [], routes, sites, className: "hydrogen", title: "Wasserstoffleitungen und große Elektrolyseure" }, createHydrogenOverview(), createDetail),
+    createElement("p", {
+      className: "source",
+      text: "Leitungen gerade zwischen ihren Orten, die Trassen verlaufen anders. „Konkret geplant“ heißt: in der Entwurfsplanung oder weiter, oder ein Raumordnungs- oder Genehmigungsverfahren läuft oder wird vorbereitet. Der Umsetzungsstand ist vom September 2025, spätere Baubeginne und Inbetriebnahmen sind aus Meldungen ergänzt. „Idee oder in Prüfung“ heißt: Projektidee, Grundlagenermittlung oder Machbarkeitsprüfung. Die Linienart zeigt den Planungsstand, nicht die Genehmigung: Diese blassen Leitungen gehören zum genehmigten Kernnetz, nur Moosburg–Dingolfing–Plattling nicht. Solche frühen Planungen sind nur für Bayern und Baden-Württemberg eingezeichnet. Es fehlen auch Stichleitungen unter 10 km, außer dem Zubringer nach Moosburg, und Leitungen innerhalb von Berlin und Hamburg.",
+    }),
+    createElement("p", {
+      className: "source",
+      text: "Die Elektrolyseure sind eine Auswahl aus veröffentlichten Meldungen. Der Elektrolyseur in Leuna (24 MW) ist nach Auskunft des Landes vom Juli 2026 nicht im regulären Betrieb und deshalb nicht eingezeichnet.",
+    }),
+    createTable({
+      caption: "Wasserstoffleitungen und große Elektrolyseure",
+      head: ["Leitung oder Elektrolyseur", "Stand", "Länge bzw. Leistung", "Fertigstellung"],
+      rows: [
+        ...lines.map((line) => [line.name, HYDROGEN_STATUS[line.status], line.km === null ? "keine Angabe" : formatKm(line.km), line.date]),
+        ...plants.map((plant) => [`Elektrolyseur ${plant.name}`, plant.producing ? "erzeugt Wasserstoff" : "im Bau", `${formatNumber(plant.mw)} MW`, plant.date]),
+      ],
+    }),
+    createSourceLine("hydrogenStatus", "hydrogenCoreGrid", "plattlingHeatPlan", "electrolysisLeuna", "geonames", "map"),
+  );
+}
+
 function renderNetworkMap(kind) {
   if (kind === "gas") renderGasNetwork();
+  else if (kind === "hydrogen") renderHydrogenNetwork();
   else renderPowerNetwork();
 }
 
-function createRegionMap(metric, className) {
+function createRegionMap(metric, series) {
   const { label, unit } = model.REGION_METRICS[metric];
   const formatValue = (value) => `${formatAmount(value)} ${unit}`;
   const ranked = model.rankStates(metric);
@@ -321,8 +523,11 @@ function createRegionMap(metric, className) {
     points.push({ name: "Nord- und Ostsee", value: data.CAPACITY_TOTALS_MW.offshore / 1000, center: [150, -45], note: "Wind auf See" });
   }
   const max = Math.max(...points.map((point) => point.value));
-  return charts.createBubbleMap({ size: MAP_SIZE, shapes: STATE_SHAPES, points, max, className, title: `${label} je Bundesland in ${unit}`, formatValue });
+  return charts.createBubbleMap({ size: MAP_SIZE, shapes: STATE_SHAPES, points, max, series, title: `${label} je Bundesland in ${unit}`, formatValue });
 }
+
+/** Bubbles have the colour the energy source has in the other charts; coal and gas share the one of gas. */
+const CAPACITY_SERIES = { wind: "wind", solar: "solar", hydro: "hydro", biomass: "biomass", pumpedStorage: "hydro", fossil: "gas" };
 
 function renderCapacityMap(metric) {
   const { source } = model.REGION_METRICS[metric];
@@ -330,12 +535,12 @@ function renderCapacityMap(metric) {
   const note = abroad
     ? createElement("p", { className: "source", text: `Dazu kommen ${formatNumber(abroad / 1000, 1)} GW in ${metric === "pumpedStorage" ? "Österreich und Luxemburg" : "Österreich und der Schweiz"}, die direkt in das deutsche Netz einspeisen.` })
     : "";
-  getElement("capacity-map").replaceChildren(createRegionMap(metric, "supply"), note);
+  getElement("capacity-map").replaceChildren(createRegionMap(metric, CAPACITY_SERIES[metric]), note);
   getElement("capacity-map-source").replaceChildren(createSourceLine(source, "map"));
 }
 
 function renderRegions() {
-  getElement("withdrawal-map").replaceChildren(createRegionMap("withdrawal", "use"));
+  getElement("withdrawal-map").replaceChildren(createRegionMap("withdrawal", "withdrawal"));
   getElement("withdrawal-map-source").replaceChildren(createSourceLine("monitoring", "map"));
   getElement("region-table").replaceChildren(
     createTable({
@@ -358,6 +563,7 @@ function renderRegions() {
 // ---------- Ausblick ----------
 
 const CAR_ICONS = { Strom: "bolt", Benzin: "fuel", Diesel: "fuel" };
+const CARRIER_SERIES = { Strom: "electricity", Benzin: "oil", Diesel: "oil", Heizöl: "oil", Erdgas: "gas" };
 const HEATER_ICONS = ["heatPump", "heatPump", "radiator", "flame", "drop"];
 const LAMP_ICONS = ["led", "compactLamp", "halogen", "bulb"];
 
@@ -365,7 +571,7 @@ function createCarRanges() {
   const cars = model.getCarRanges();
   return [
     charts.createSimpleBars({
-      rows: cars.map((car) => ({ label: car.name, icon: createIcon(CAR_ICONS[car.carrier]), hint: car.litres ? `(${formatNumber(car.litres, 1)} Liter ${car.carrier})` : "(Strom)", value: car.km })),
+      rows: cars.map((car) => ({ label: car.name, series: CARRIER_SERIES[car.carrier], icon: createIcon(CAR_ICONS[car.carrier]), hint: car.litres ? `(${formatNumber(car.litres, 1)} Liter ${car.carrier})` : "(Strom)", value: car.km })),
       formatValue: (km) => `${formatNumber(km)} km`,
     }),
     createElement("p", { className: "source", text: "Annahmen: Kompaktwagen; Elektroauto 18 kWh je 100 km mit Ladeverlusten, Benziner 6,5 Liter, Diesel 5,5 Liter je 100 km." }),
@@ -387,7 +593,7 @@ function createHeat() {
   const heaters = model.getHeat();
   return [
     charts.createSimpleBars({
-      rows: heaters.map((heater, index) => ({ label: heater.name, icon: createIcon(HEATER_ICONS[index]), hint: `(100 kWh ${heater.carrier})`, value: heater.heat, detail: heater.note })),
+      rows: heaters.map((heater, index) => ({ label: heater.name, series: CARRIER_SERIES[heater.carrier], icon: createIcon(HEATER_ICONS[index]), hint: `(100 kWh ${heater.carrier})`, value: heater.heat, detail: heater.note })),
       formatValue: (kwh) => `${formatNumber(kwh)} kWh`,
     }),
     createElement("p", { className: "source", text: "Wärmepumpen: Jahresarbeitszahl, im Feldtest gemessen 3,4 (Luft) und 4,3 (Erdreich) im Altbau. Kessel: gerundete Annahmen für den Jahresnutzungsgrad." }),
@@ -404,7 +610,7 @@ function createLightHours() {
   const lamps = model.getLightHours();
   return [
     charts.createSimpleBars({
-      rows: lamps.map((lamp, index) => ({ label: lamp.name, icon: createIcon(LAMP_ICONS[index]), hint: `(${lamp.watts} W)`, value: lamp.hours })),
+      rows: lamps.map((lamp, index) => ({ label: lamp.name, series: CARRIER_SERIES.Strom, icon: createIcon(LAMP_ICONS[index]), hint: `(${lamp.watts} W)`, value: lamp.hours })),
       formatValue: (hours) => `${formatNumber(hours)} Stunden`,
     }),
     createTable({
@@ -439,7 +645,8 @@ function renderDistributionPlans(unit) {
   const { high, mediumLow } = data.DISTRIBUTION_COVERAGE_PERCENT;
   getElement("distribution-summary").textContent = `${view.summary}.`;
   getElement("distribution-chart").replaceChildren(
-    charts.createSimpleBars({ rows: rows.map((row) => ({ ...row, detail: `davon bis 2033: ${view.format(row.until2033)}` })), formatValue: view.format }),
+    createStateLegend([["first", "bis 2033"], ["later", "2034 bis 2045"]]),
+    charts.createSimpleBars({ rows: rows.map((row) => ({ ...row, firstPart: row.until2033, detail: `davon bis 2033: ${view.format(row.until2033)}` })), formatValue: view.format }),
     createElement("p", { className: "source", text: `Die Pläne decken ${high}% der Hochspannung und rund ${mediumLow}% der Mittel- und Niederspannung ab. Nicht gezeigt: ${view.format(model.sumDistribution(unit, ["other"]))} für das Gesamtnetz und Sonstiges.` }),
     createTable({
       caption: `Ausbau der Verteilnetze in ${view.unit}`,
@@ -525,14 +732,14 @@ function describeHeatPlan(plan) {
 /** Draws one heat plan. `energy` formats the energy beside a bar and in the table, `scope` says what the plan counts. */
 function drawHeatPlan(plan, { energy, scope, sourceLine }) {
   const formatPercent = (value) => `${formatNumber(value)}%`;
-  getElement("heat-plan-summary").replaceChildren(createElement("b", { text: `${plan.name}: ` }), describeHeatPlan(plan));
+  getElement("heat-plan-summary").replaceChildren(createElement("b", { text: `${plan.name}: ` }), plan.estimate ? `Schätzung, ${plan.estimate}. ` : "", describeHeatPlan(plan));
   getElement("heat-plan-chart").replaceChildren(
     createLegend(model.HEAT_GROUPS),
     // The bars show shares, so every plan has the same scale; the energy stands beside them.
     charts.createStackedBars({ rows: plan.rows, series: model.HEAT_GROUPS, formatValue: formatPercent, formatTotal: (_, row) => `${energy.format(row.energy)} ${energy.unit}` }),
     createElement("p", { className: "source", text: `${scope} Wärmenetze sind heute noch nicht klimaneutral. Die Pläne grenzen verschieden ab, ihre Energiemengen sind nicht direkt vergleichbar.` }),
     createTable({
-      caption: `Energie für Wärme, ${plan.name}`,
+      caption: `Energie für Wärme, ${plan.name}${plan.estimate ? " (Schätzung)" : ""}`,
       head: ["Jahr", ...Object.values(model.HEAT_GROUPS), `Energie in ${energy.unit}`],
       rows: plan.rows.map((row) => [row.label, ...Object.values(row.parts).map(formatPercent), energy.format(row.energy)]),
     }),
@@ -552,7 +759,9 @@ function drawCityPlan(plan) {
     `Zieljahr ${plan.target}.`,
     model.HEAT_BASES[plan.basis],
     plan.note ? `${plan.note}.` : "",
-    "„Andere“ sind vor allem Biomasse, Solarwärme und grüne Gase, dazu alles, was der Plan nicht zuordnet. Anteile auf etwa 2 Prozentpunkte genau.",
+    // A note that says what the other carriers are in this plan replaces the general sentence.
+    /„Andere“ (ist|sind)/.test(plan.note) ? "" : "„Andere“ sind vor allem Biomasse, Solarwärme und grüne Gase, dazu alles, was der Plan nicht zuordnet.",
+    "Anteile auf etwa 2 Prozentpunkte genau.",
   ].filter(Boolean).join(" ");
   const sourceLine = createElement("p", { className: "source" }, "Quelle: ", createElement("a", { href: plan.link.url, rel: "noopener", text: `Wärmeplan ${plan.name}` }), ` (${plan.link.year}), ${page}`);
   // A town needs a thousandth of a large city, so all cities are in GWh.
@@ -622,11 +831,7 @@ function renderStatePace(technology) {
   ];
   getElement("pace-summary").textContent = `Schnell genug: ${joinNames(onTrack)}. Am meisten fehlt: ${joinNames(rows.slice(0, 3).map((row) => row.name))}.`;
   getElement("pace-chart").replaceChildren(
-    createElement(
-      "ul",
-      { className: "legend" },
-      ...[["built", "gebaut, abzüglich Stilllegungen"], ["gap", "fehlt"], ["need", "nötig bis 2037"]].map(([key, text]) => createElement("li", {}, createElement("i", { className: `swatch ${key}` }), text)),
-    ),
+    createStateLegend([["built", "gebaut, abzüglich Stilllegungen"], ["gap", "fehlt"], ["need", "nötig bis 2037"]]),
     charts.createPaceBars({ rows: rows.map((row) => ({ ...row, details: describeRow(row) })), formatValue: formatPace, unit: "GW" }),
     createElement("p", {
       className: "source",
@@ -657,11 +862,7 @@ function renderStateBatteries() {
     { value: `${formatBattery(row.plan2037)} GW`, label: "Szenario B 2037" },
   ];
   getElement("battery-chart").replaceChildren(
-    createElement(
-      "ul",
-      { className: "legend" },
-      ...[["built", "in Betrieb"], ["gap", "noch nicht gebaut"], ["need", "Plan 2037"]].map(([key, text]) => createElement("li", {}, createElement("i", { className: `swatch ${key}` }), text)),
-    ),
+    createStateLegend([["built", "in Betrieb"], ["gap", "noch nicht gebaut"], ["need", "Plan 2037"]]),
     charts.createPaceBars({ rows: rows.map((row) => ({ name: row.name, pace: row.now, needed: row.plan2037, details: describeRow(row) })), formatValue: formatBattery, unit: "GW" }),
     createElement("p", {
       className: "source",
@@ -673,6 +874,35 @@ function renderStateBatteries() {
       rows: [...all, { name: "Deutschland", ...data.BATTERY_TOTALS }].map((row) => [row.name, formatNumber(row.now, 2), formatBattery(row.plan2037)]),
     }),
     createSourceLine("plants", "gridPlan"),
+  );
+}
+
+function renderBatteryCapacity() {
+  const { now, endOf2025 } = data.BATTERY_CAPACITY;
+  const { gw, gwh, startedGwh } = model.getLeagTotals();
+  const formatGwh = (value) => `${formatNumber(value, 1)} GWh`;
+  getElement("battery-capacity-chart").replaceChildren(
+    charts.createSimpleBars({
+      rows: [
+        { label: "Deutschland", hint: "Ende 2025", value: endOf2025 },
+        { label: "Deutschland", hint: "Dezember 2026", value: now },
+        { label: "LEAG-Projekte", hint: "bis Ende 2028", value: gwh, firstPart: startedGwh, detail: `davon im Bau: ${formatGwh(startedGwh)}, der Rest ist geplant` },
+      ],
+      formatValue: formatGwh,
+    }),
+    createElement("p", {
+      className: "source",
+      text: "Nutzbare Speicherkapazität der Batterien ab 1 MWh. Für Deutschland zählen nur Speicher in Betrieb, ohne offensichtlich falsche Einträge. Bis die LEAG-Projekte fertig sind, wächst auch der übrige Bestand.",
+    }),
+    createTable({
+      caption: "Batteriespeicher der LEAG in der Lausitz",
+      head: ["Projekt", "Ort", "Leistung", "Kapazität", "Stand", "Inbetriebnahme"],
+      rows: [
+        ...data.LEAG_BATTERIES.map((row) => [row.name, row.place, `${formatNumber(row.gw, 1)} GW`, `${formatNumber(row.gwh, 2)} GWh`, row.state, row.date]),
+        ["Zusammen", "", `${formatNumber(gw, 1)} GW`, `${formatNumber(gwh, 2)} GWh`, "", ""],
+      ],
+    }),
+    createSourceLine("storageRegister", "leagBoxberg", "leagConstruction"),
   );
 }
 
@@ -779,11 +1009,11 @@ install = startInstallButton({ button: getElement("install"), dialog: getElement
 renderIntroduction();
 startPicker("year-picker", renderFinalEnergy);
 renderEnergyUse();
-startPicker("power-picker", renderPowerMix);
+startLinkedPicker("power-picker", "stromerzeugung", { stack: "stromerzeugung", co2: "strom-nach-co2" }, renderPowerMix);
 renderGrid();
 renderRegions();
 startPicker("capacity-picker", renderCapacityMap);
-startPicker("network-picker", renderNetworkMap);
+startLinkedPicker("network-picker", "karte-netze", { power: "karte-netze-strom", gas: "karte-netze-gas", hydrogen: "karte-netze-wasserstoff" }, renderNetworkMap);
 addIcons();
 startPicker("efficiency-picker", renderEfficiency);
 startPicker("demand-picker", renderDemand);
@@ -793,6 +1023,7 @@ renderExpansion();
 startHeatPlanPicker();
 startPicker("pace-picker", renderStatePace);
 renderStateBatteries();
+renderBatteryCapacity();
 renderCosts();
 renderSources();
 linkSources();

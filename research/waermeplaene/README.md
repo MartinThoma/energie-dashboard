@@ -28,6 +28,9 @@ Seitenbildern abgelesen.
 - `art`: nur wenn der Link kein gewöhnliches PDF des Plans ist (Entwurf, gemeinsamer Plan, Internetseite).
 - `zieljahr`: Jahr, in dem das Zielszenario ohne Gas, Öl und Kohle auskommt.
 - `hinweis` in `zeitreihe`: was die Zahlen einschränkt, etwa „ohne Industrie“. Die App zeigt ihn an.
+- `geschaetzt` in `zeitreihe`: woher die Werte stammen, wenn die App sie als Schätzung kennzeichnen soll,
+  etwa „aus Abbildung 50 des Plans abgelesen“. Gesetzt bei Plattling; ältere abgelesene Reihen haben die
+  Kennzeichnung noch nicht.
 - `spitzenlast`: zusätzliche Last im Stromnetz durch Wärme, wo der Plan sie nennt.
 - `fakten`: Tempo, Stromnetz, Wärmenetze, Gebäude, Kosten, Besonderheiten, je mit PDF-Seite.
 
@@ -98,7 +101,7 @@ ist die Auswertung knapper als bei den Großstädten.
 | Schwaben | 44 | 26 |
 | Oberbayern | 50 | 30 |
 
-Von den 158 kleineren Städten haben 139 eine Zeitreihe, in 17 davon fehlt der Anteil der Wärmenetze oder
+Von den 158 kleineren Städten haben 140 eine Zeitreihe, in 17 davon fehlt der Anteil der Wärmenetze oder
 der Wärmepumpen. Den Stand der 151 Städte ohne auswertbaren Plan zeigt `ohne-plan.json`; er folgt dem
 Datensatz der dena vom 08.12.2026, ergänzt um eine eigene Suche.
 
@@ -129,7 +132,12 @@ Datensatz der dena vom 08.12.2026, ergänzt um eine eigene Suche.
   Industrie im Zielszenario aus.
 - **Widersprüche in den Plänen:** Deggendorf, Grafenau, Riedenburg und Waldkirchen nennen für dieselbe
   Größe verschiedene Werte; bei jeder Stadt steht, welche.
-- **Diagramme:** Die Werte von Deggendorf und Riedenburg sind teils aus dem Diagramm abgelesen.
+- **Diagramme:** Die Werte von Deggendorf und Riedenburg sind teils aus dem Diagramm abgelesen, die von
+  Plattling ganz: Balkenhöhen der Vektorgrafik in Abbildung 50 (S. 75). Die Summen treffen die 715 und
+  644 GWh im Text, die Werte für 2045 die Beschriftung in Abbildung 55 (S. 77) und Gas und Wasserstoff
+  die Abbildung 58 (S. 79).
+- **Plattling, Papierfabrik:** Sie schloss Ende 2023. In der Karte des Plans für 2022 (S. 32) hat ihr
+  Gelände weniger als 1 GWh, die 715 GWh enthalten sie also offenbar nicht. Der Plan sagt dazu nichts.
 
 # Quellen im Einzelnen
 

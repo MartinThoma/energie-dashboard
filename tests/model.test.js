@@ -49,12 +49,15 @@ data.POWER_YEARS.forEach((year, index) => {
   });
 });
 
-test("hydro power and gas sit next to the axis in both views of the power generation", () => {
+test("the stacked view of the power generation starts with hydro power and gas", () => {
   const parts = Object.keys(model.getPowerMix()[0].parts);
   assert.deepEqual(parts, Object.keys(model.POWER_SOURCES));
   assert.deepEqual(parts.slice(0, 2), ["hydro", "gas"]);
-  assert.equal(model.POWER_WITHOUT_CO2[0], "hydro");
-  assert.equal(model.POWER_WITH_CO2[0], "gas");
+});
+
+test("the CO₂ view lists the power sources from nuclear at the top to coal at the bottom", () => {
+  const fromTheTop = [...model.POWER_WITHOUT_CO2.toReversed(), ...model.POWER_WITH_CO2];
+  assert.deepEqual(fromTheTop, ["nuclear", "solar", "wind", "hydro", "other", "biomass", "gas", "coal"]);
 });
 
 test("the CO₂ view puts every power source on exactly one side of the axis", () => {
@@ -191,7 +194,7 @@ for (const [id, query, expected] of [
   ["unknown-place", "Buxtehude", []],
   ["middle-of-the-name", "laaber", ["Rottenburg an der Laaber"]],
   ["munich-before-its-neighbours", "munchen", ["München", "Garching bei München", "Schwabmünchen", "Grafing bei München", "Waldmünchen"]],
-  ["plan-without-chart", "platt", ["Plattling"]],
+  ["plan-without-chart", "passa", ["Passau"]],
 ]) {
   test(`the city search finds the heat plan of a city by its name: ${id}`, () => assert.deepEqual(model.findHeatPlans(query).map((city) => city.name), expected));
 }
@@ -253,13 +256,18 @@ test("every city of the chart has shares, a basis and a link to its plan", () =>
 for (const [id, name, year, expected] of [
   ["energy-by-carrier", "Kitzingen", "2030", { fossilHeating: 67, heatPumps: 20, heatNetworks: 10, otherHeating: 3 }],
   ["small-town", "Teuschnitz", "2045", { fossilHeating: 0, heatPumps: 26, heatNetworks: 0, otherHeating: 74 }],
+  ["estimate-from-a-diagram", "Plattling", "2035", { fossilHeating: 8, heatPumps: 1, heatNetworks: 5, otherHeating: 86 }],
 ]) {
   test(`a city plan splits the energy for heat into the groups of the chart: ${id}`, () => {
     assert.deepEqual(model.getCityHeatPlan(name).rows.find((row) => row.label === year).parts, expected);
   });
 }
 
-for (const [id, name] of [["incomplete-series", "Hof"], ["overlapping-shares", "Regensburg"], ["city-without-plan", "Dortmund"]]) {
+for (const [id, name, expected] of [["read-off-a-diagram", "Plattling", "aus Abbildung 50 des Plans abgelesen"], ["values-in-the-plan", "Kitzingen", undefined]]) {
+  test(`a city plan says whether its shares are an estimate: ${id}`, () => assert.equal(model.getCityHeatPlan(name).estimate, expected));
+}
+
+for (const [id, name] of [["incomplete-series", "Hof"], ["no-series", "Passau"], ["overlapping-shares", "Regensburg"], ["city-without-plan", "Dortmund"]]) {
   test(`a city without usable shares has no chart: ${id}`, () => assert.equal(model.getCityHeatPlan(name), undefined));
 }
 
@@ -280,6 +288,20 @@ for (const [key, tolerance] of [["now", 0.001], ["plan2037", 0.15]]) {
     assertClose(sum(rows.map((row) => row[key])), data.BATTERY_TOTALS[key], tolerance);
   });
 }
+
+test("the batteries of LEAG add up to the capacity in the text and store at most four hours", () => {
+  const { gw, gwh, startedGwh } = model.getLeagTotals();
+  assertClose(gwh, 10.137, 0.001);
+  assertClose(gw, 2.6, 0.001);
+  assertClose(startedGwh, 6.137, 0.001);
+  assert.deepEqual(data.LEAG_BATTERIES.filter((row) => row.gwh > 4 * row.gw + 0.001), []);
+});
+
+test("the capacity of the large batteries stores between one and four hours of their power", () => {
+  // The two sources have different dates, so this only catches a wrong unit.
+  const hours = data.BATTERY_CAPACITY.now / data.BATTERY_TOTALS.now;
+  assert.ok(hours > 1 && hours < 4, `${hours} h`);
+});
 
 const facts = model.getFacts();
 for (const [, key, text] of html.matchAll(/<data data-fact="([^"]+)">([^<]*)<\/data>/g)) {

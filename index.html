@@ -13,6 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preload" href="vendor/schibsted-grotesk/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="src/styles.css">
   <script type="module" src="src/main.js"></script>
 </head>
@@ -45,6 +46,7 @@
     <a href="#waermeplaene">Wärmepläne</a>
     <a href="#ausbau">Ausbau</a>
     <a href="#kosten">Kosten</a>
+    <a href="#sicherheit">Sicherheit</a>
     <a href="#weg">Der Weg</a>
     <a href="#quellen">Quellen</a>
   </nav>
@@ -81,6 +83,7 @@
         </figcaption>
         <div id="sector-chart"></div>
       </figure>
+      <div class="split">
       <div class="text">
         <h3 id="waerme"><a class="anchor" href="#waerme">Mehr als die Hälfte ist Wärme</a></h3>
         <p><data data-fact="heatShare">53</data>% der Endenergie werden als Wärme gebraucht: für Räume, warmes Wasser und Industrieprozesse. Wer die Energieversorgung umbauen will, muss deshalb vor allem Heizungen, Öfen und Motoren ersetzen, nicht nur Kraftwerke.</p>
@@ -89,6 +92,7 @@
         <figcaption><h3 id="zwecke"><a class="anchor" href="#zwecke">Endenergieverbrauch 2024 nach Zweck</a></h3></figcaption>
         <div id="purpose-chart"></div>
       </figure>
+      </div>
     </section>
 
     <section id="strom" tabindex="-1" aria-labelledby="strom-title">
@@ -96,7 +100,7 @@
         <h2 id="strom-title"><a class="anchor" href="#strom">Beim Strom ist mehr als die Hälfte geschafft</a></h2>
         <p>2026 deckten erneuerbare Energien nach vorläufigen Zahlen <data data-fact="renewables2026">58,6</data>% des Bruttostromverbrauchs (<a data-source="bdew2026">BDEW</a>). Das Gesetz verlangt mindestens 80% bis 2030. Kohle liefert weit weniger als vor zehn Jahren, Erdgas hält sich. Von 2023 bis 2025 führte Deutschland im Saldo Strom ein; für 2026 meldet der BDEW wieder einen kleinen Ausfuhrüberschuss.</p>
       </div>
-      <figure class="figure">
+      <figure class="figure" id="strom-nach-co2">
         <figcaption><h3 id="stromerzeugung"><a class="anchor" href="#stromerzeugung">Bruttostromerzeugung 2005 bis 2025 in TWh</a></h3>
           <fieldset class="picker" id="power-picker">
             <legend>Darstellung</legend>
@@ -120,14 +124,16 @@
       <div class="text">
         <h3 id="grosse-leitungen"><a class="anchor" href="#grosse-leitungen">Die großen Leitungen</a></h3>
         <p>Das Höchstspannungsnetz mit 220 und 380 kV verbindet die Kraftwerke und Windparks mit den Regionen. Was fehlt, sind starke Verbindungen vom windreichen Norden in den Süden und Westen. Diese Lücke sollen vor allem die großen Gleichstromleitungen schließen. Das Gas kommt über ein eigenes Fernleitungsnetz; unterirdische Speicher gleichen den Bedarf zwischen Sommer und Winter aus.</p>
+        <p>Das Netz für Wasserstoff entsteht gerade erst: <data data-fact="hydrogenOperatingKm">537</data> von <data data-fact="hydrogenCoreKm">9.040</data> km sind in Betrieb, fast alles umgestellte Erdgasleitungen; bis Ende 2027 sollen rund <data data-fact="hydrogenNextKm">900</data> km dazukommen (<a data-source="hydrogenFnb">FNB Gas</a>). Elektrolyseure, die Wasserstoff aus Strom herstellen, waren Ende September 2026 mit <data data-fact="electrolysisMw">184</data> MW in Betrieb, weitere <data data-fact="electrolysisBuildingMw">1.174</data> MW sind beschlossen oder im Bau (<a data-source="hydrogenMonitor">Wasserstoffmonitor</a>).</p>
       </div>
       <figure class="figure">
         <figcaption>
-          <h3 id="karte-netze"><a class="anchor" href="#karte-netze">Höchstspannungs- und Ferngasnetz</a></h3>
+          <h3 id="karte-netze"><a class="anchor" href="#karte-netze">Netze für Strom, Gas und Wasserstoff</a></h3>
           <fieldset class="picker" id="network-picker">
             <legend>Netz</legend>
-            <label><input type="radio" name="network" value="power" checked><span>Strom</span></label>
-            <label><input type="radio" name="network" value="gas"><span>Gas</span></label>
+            <label id="karte-netze-strom"><input type="radio" name="network" value="power" checked><span>Strom</span></label>
+            <label id="karte-netze-gas"><input type="radio" name="network" value="gas"><span>Gas</span></label>
+            <label id="karte-netze-wasserstoff"><input type="radio" name="network" value="hydrogen"><span>Wasserstoff</span></label>
           </fieldset>
         </figcaption>
         <div id="network-map"></div>
@@ -138,6 +144,7 @@
         <div><dt>Eingriffe gegen Engpässe</dt><dd>30,3 TWh</dd><dd class="hint">rund 2,9 Mrd. Euro im Jahr 2024</dd></div>
         <div><dt>Netzbetreiber</dt><dd>855</dd><dd class="hint">davon 4 für das Übertragungsnetz</dd></div>
       </dl>
+      <div class="split">
       <div class="text">
         <h3 id="netzausbau"><a class="anchor" href="#netzausbau">Der Ausbau hat Fahrt aufgenommen</a></h3>
         <p>Die vier Übertragungsnetzbetreiber investierten 2024 das <data data-fact="investmentFactor">11</data>-Fache von 2014. Solange Leitungen fehlen, müssen Kraftwerke vor dem Engpass gedrosselt und dahinter hochgefahren werden. Diese Eingriffe zahlen alle über die Netzentgelte.</p>
@@ -146,6 +153,7 @@
         <figcaption><h3 id="investitionen"><a class="anchor" href="#investitionen">Investitionen der Übertragungsnetzbetreiber in Mrd. Euro</a></h3><p>2025 ist ein Planwert</p></figcaption>
         <div id="investment-chart"></div>
       </figure>
+      </div>
     </section>
 
     <section id="regionen" tabindex="-1" aria-labelledby="regionen-title">
@@ -312,14 +320,31 @@
         <p id="pace-summary" class="scenario-note" aria-live="polite"></p>
         <div id="pace-chart"></div>
       </figure>
+      <div class="split">
       <div class="text">
         <h3 id="grossbatterien"><a class="anchor" href="#grossbatterien">Großbatterien wachsen schnell, von kleiner Basis</a></h3>
         <p>Anfang November 2026 waren <data data-fact="batteriesNow">4,8</data> GW am Netz, <data data-fact="batteriesAdded">2,0</data> GW davon kamen seit Jahresbeginn dazu. Szenario B rechnet für 2037 mit <data data-fact="batteriesPlan">68</data> GW. Dafür müssten im Schnitt <data data-fact="batteriesPerYear">5,6</data> GW im Jahr dazukommen.</p>
+        <p>Die Leistung sagt, wie schnell ein Speicher Strom abgibt, die Kapazität, wie viel hineinpasst. Ende Dezember fassten die Großbatterien zusammen <data data-fact="batteryGwhNow">10,1</data> GWh, ein Jahr zuvor <data data-fact="batteryGwh2025">4,1</data> GWh (<a data-source="storageRegister">Marktstammdatenregister</a>). Rechnerisch deckt das den deutschen Stromverbrauch für rund <data data-fact="batteryMinutes">10</data> Minuten.</p>
       </div>
       <figure class="figure">
         <figcaption><h3 id="batterien-je-land"><a class="anchor" href="#batterien-je-land">Großbatterien je Bundesland in GW: heute und im Plan 2037</a></h3></figcaption>
         <div id="battery-chart"></div>
       </figure>
+      </div>
+      <div class="split">
+      <div class="text">
+        <h3 id="batterien-lausitz"><a class="anchor" href="#batterien-lausitz">Neue Speicher an alten Kohlestandorten</a></h3>
+        <p>In der Lausitz baut und plant der Braunkohlekonzern LEAG <data data-fact="leagBatteries">5</data> große Batteriespeicher mit zusammen <data data-fact="leagGwh">10,1</data> GWh und <data data-fact="leagGw">2,6</data> GW. Das ist etwa so viel Kapazität, wie heute in ganz Deutschland am Netz ist. Sie stehen an oder nahe den Kraftwerken Boxberg und Jänschwalde. In Boxberg nutzt die LEAG Flächen und den Anschluss an das Höchstspannungsnetz weiter (<a data-source="leagBoxberg">LEAG</a>). An beiden Standorten will sie außerdem neue Gaskraftwerke bauen (<a data-source="leagGas">LEAG</a>).</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3 id="batterien-kapazitaet"><a class="anchor" href="#batterien-kapazitaet">Speicherkapazität der Großbatterien in GWh</a></h3></figcaption>
+        <div id="battery-capacity-chart"></div>
+      </figure>
+      </div>
+      <div class="text">
+        <h3 id="batterien-preise"><a class="anchor" href="#batterien-preise">Speicher glätten Preise, erzeugen aber keinen Strom</a></h3>
+        <p>Das <a data-source="batterySimulation">Fraunhofer ISE</a> hat mit den Börsengeboten von 2025 nachgerechnet, was <data data-fact="simulationGw">20</data> GW zusätzliche Batterien mit zwei Stunden Speicherdauer verändert hätten: Der Abstand zwischen der teuersten und der billigsten Viertelstunde eines Tages wäre im Mittel von <data data-fact="simulationSpreadBefore">130</data> auf <data data-fact="simulationSpreadAfter">53</data> Euro je MWh gesunken, die Zahl der Stunden mit negativen Preisen von <data data-fact="simulationNegativeBefore">575</data> auf <data data-fact="simulationNegativeAfter">271</data>. Das ist keine Prognose: Die Nachbarländer reagieren in der Rechnung nicht auf die Speicher. Wie viel Kohle und Gas dadurch eingespart würde, sagt sie nicht. Für windstille, dunkle Wochen braucht es weiter <a href="#weg">regelbare Kraftwerke</a>.</p>
+      </div>
       <div class="text">
         <h3 id="netzplan"><a class="anchor" href="#netzplan">Die Netze: Plan bestätigt, aber nicht vollständig</a></h3>
         <p>Am 10. Dezember 2026 hat die <a data-source="gridPlanApproval">Bundesnetzagentur den Netzentwicklungsplan bestätigt</a>:</p>
@@ -378,6 +403,52 @@
       <div class="text">
         <p>Die Importrechnung folgt den Weltmarktpreisen. Für 2026 erwartet die KfW wegen teurerer Öl- und Gasimporte <data data-fact="fossilImports2026Low">83</data> bis <data data-fact="fossilImports2026High">96</data> Mrd. Euro.</p>
         <p>Umsonst sind die Investitionen trotzdem nicht: Abschreibung und Zinsen zahlen die Stromkunden über Jahrzehnte mit dem Strompreis und den Netzentgelten. Auch geht nicht jeder Euro für Benzin oder Heizöl ins Ausland, Steuern, Raffinerien und Handel bleiben im Land; umgekehrt kommen Solarmodule und Batteriezellen meist aus dem Ausland. Beide Seiten über die Jahre gegeneinander zu rechnen braucht ein Modell. Das hat das Ariadne-Projekt getan: Seine Mehrkosten von 16 bis 26 Mrd. Euro pro Jahr (oben) sind das, was nach Abzug der eingesparten fossilen Energie übrig bleibt. Die Zahlen der KfW lassen sich davon nicht abziehen, weil Systemgrenzen und Jahre andere sind.</p>
+      </div>
+    </section>
+
+    <section id="sicherheit" tabindex="-1" aria-labelledby="sicherheit-title">
+      <div class="text">
+        <h2 id="sicherheit-title"><a class="anchor" href="#sicherheit">Weniger Abhängigkeit von Brennstoff, mehr vom Netz und von Software</a></h2>
+        <p>Heute hängen Heizung und Verkehr an Öl- und Gaslieferungen aus dem Ausland. Mit Wind, Sonne, Wärmepumpen und Elektroautos wird diese Abhängigkeit kleiner. Dafür hängt mehr am Stromnetz und an Millionen vernetzter Geräte. Beide Risiken sind real. Die Beispiele unten stammen aus Berichten von Behörden, Netzbetreibern und Fachleuten; eine Rangliste der Risiken bildet die Seite nicht.</p>
+
+        <h3 id="vorraete"><a class="anchor" href="#vorraete">Öl hat eine Pflichtreserve in Tagen, Gas eine Vorgabe für die Speicher</a></h3>
+        <p>Für Benzin, Diesel, Heizöl und Kerosin muss der Erdölbevorratungsverband Vorräte für mindestens <data data-fact="oilStockDays">90</data> Tage der durchschnittlichen Nettoeinfuhren halten (<a data-source="oilStocks">Erdölbevorratungsgesetz</a>). Beim Gas gibt es stattdessen eine Vorgabe, wie voll die Speicher am 1. November sein müssen. Die <data data-fact="gasStorages">47</data> Speicher, die der BDEW zählt, fassen <data data-fact="gasStorageTwh">247,5</data> TWh (<a data-source="gasStorageBdew">BDEW</a>); 2025 verbrauchte Deutschland <data data-fact="gasConsumption2025">864</data> TWh (<a data-source="gas2025">Bundesnetzagentur</a>). An kalten Wintertagen kommen bis zu <data data-fact="gasColdDayStorageShare">60</data>% des Gases aus den Speichern, weil Pipelines und Flüssiggas-Terminals allein die Spitzen nicht decken (<a data-source="gasStorageInes">INES</a>).</p>
+      </div>
+      <dl class="stats">
+        <div><dt>Pflichtvorrat Öl</dt><dd><data data-fact="oilStockDays">90</data> Tage</dd><dd class="hint">der Nettoeinfuhren</dd></div>
+        <div><dt>Gasspeicher, voll</dt><dd><data data-fact="gasStorageTwh">247,5</data> TWh</dd><dd class="hint">technische Kapazität</dd></div>
+        <div><dt>Füllstand am 1. November 2026</dt><dd><data data-fact="gasFillNovember2026">61</data>%</dd><dd class="hint">Vorgabe: <data data-fact="gasFillTarget">70</data>% (<a data-source="gasScenarios">INES</a>)</dd></div>
+      </dl>
+      <div class="text">
+        <p>Die Einfuhren kamen 2025 zu <data data-fact="gasImportNorway">44</data>% aus Norwegen, zu <data data-fact="gasImportNetherlands">24</data>% aus den Niederlanden, <data data-fact="gasImportBelgium">21</data>% aus Belgien und zu <data data-fact="gasImportLng">10,3</data>% über deutsche Flüssiggas-Terminals (<a data-source="gas2025">Bundesnetzagentur</a>). Wie lange die Speicher ohne jede Einfuhr reichen, rechnet die Seite nicht aus: Das hängt am Wetter, an der Ausspeicherleistung und daran, welche Leitung fehlt. Die Speicherbetreiber haben den laufenden Winter durchgerechnet: Bei normalem und mildem Wetter ist die Versorgung gesichert. In einem extrem kalten Winter wie 2010 könnten von Januar bis März 2027 bis zu <data data-fact="gasColdWinterGap">6,6</data> TWh im Monat fehlen (<a data-source="gasScenarios">INES</a>). INES vertritt die Speicherbetreiber und wirbt für vollere Speicher. Den aktuellen Füllstand zeigt <a data-source="agsi">AGSI+</a>.</p>
+        <p>Wie es ist, wenn ein Lieferant ausfällt, hat 2022 gezeigt: Im Juni rief die Bundesregierung die Alarmstufe des Notfallplans Gas aus, weil Nord Stream 1 nur noch <data data-fact="nordStreamShare2022">40</data>% seiner Leistung lieferte; die Speicher waren zu <data data-fact="gasFillJune2022">59</data>% gefüllt (<a data-source="gasAlarm2022">bpb</a>). Teuer wurde es in jedem Fall: Die Importrechnung für Öl, Gas und Steinkohle stieg 2022 auf <data data-fact="fossilImports2022">143</data> Mrd. Euro (<a href="#importe">siehe oben</a>).</p>
+
+        <h3 id="planbarkeit"><a class="anchor" href="#planbarkeit">Brennstoff schwankt mit dem Weltmarkt, Anlagen mit dem Zins</a></h3>
+        <p>Die Importrechnung für Öl, Gas und Steinkohle hat sich von 2019 bis 2022 mehr als verdoppelt, obwohl weniger eingeführt wurde (<a href="#importe">siehe oben</a>). Bei Wind und Sonne fallen die Kosten beim Bau an. Ihre Stromgestehungskosten hängen an Baukosten, Zinsen und Standort, nicht an einem Brennstoffpreis; bei Gas- und Kohlekraftwerken bestimmen Brennstoff- und CO₂-Preise mit (<a data-source="generationCost">Fraunhofer ISE</a>). Steht eine Anlage, sind ihre Kosten deshalb gut planbar. Vorher sind sie empfindlich für Zinsen und Baupreise, und das gilt genauso für Netze und Speicher.</p>
+
+        <h3 id="verteilt"><a class="anchor" href="#verteilt">Viele kleine Anlagen: kein einzelnes Ziel, aber oft dieselbe Technik</a></h3>
+        <p>Fällt ein Windpark oder eine Solaranlage aus, merkt das Netz kaum etwas. Selbst der gleichzeitige Ausfall aller <data data-fact="polandFarms">30</data> Wind- und Solarparks, die im Dezember 2025 in Polen angegriffen wurden, hätte das polnische Stromsystem nicht gefährdet (<a data-source="cyberPoland">CERT Polska</a>). Das Risiko liegt woanders: in vielen gleichen Geräten mit derselben Einstellung, derselben Software oder demselben Fernzugang.</p>
+        <ul>
+          <li>Bis 2011 mussten sich Solaranlagen bei einer Netzfrequenz von 50,2 Hertz alle zugleich abschalten. Damit hätten an einem sonnigen Tag schlagartig mehrere Gigawatt gefehlt. Von 2012 bis 2014 sollten rund <data data-fact="retrofitSystems">315.000</data> Anlagen mit etwa <data data-fact="retrofitGw">9</data> GW umgerüstet werden, meist per Software-Update (<a data-source="frequencyRetrofit">VDE FNN</a>).</li>
+          <li>Nach Einschätzung der Bundesregierung stammen <data data-fact="chineseInvertersLow">70</data> bis <data data-fact="chineseInvertersHigh">80</data>% der Solar-Wechselrichter in Europa von chinesischen Herstellern; sie prüft Einschränkungen (<a data-source="invertersChina">pv magazine</a>). Das BSI hält es für sehr kritisch, Wechselrichter über die Cloud der Hersteller zu steuern, und will die Steuerung über intelligente Messsysteme (<a data-source="invertersBsi">pv magazine</a>).</li>
+          <li>Eine Solaranlage auf dem Dach hilft bei einem Stromausfall nicht von selbst: Gewöhnliche Anlagen schalten dann ab. Notstrom braucht einen Hybrid-Wechselrichter, einen Speicher und eine Umschaltung (<a data-source="solarBackup">TÜV-Verband</a>).</li>
+        </ul>
+
+        <h3 id="angriffe"><a class="anchor" href="#angriffe">Angriffe treffen Leitungen und Steuerungen</a></h3>
+        <ul>
+          <li><strong>Berlin, Januar 2026:</strong> Ein Brandanschlag auf eine Kabelbrücke am Teltowkanal nahm <data data-fact="berlinHouseholds">45.400</data> Haushalten und <data data-fact="berlinBusinesses">2.200</data> Gewerbekunden den Strom, bei vielen vom 3. bis 7. Januar, also gut <data data-fact="berlinDays">4</data> Tage (<a data-source="outageBerlin">Stromnetz Berlin</a>). Viele blieben auch ohne Heizung (<a data-source="outageBerlinBpb">bpb</a>). Wie viel Strom irgendwo erzeugt wurde, half dabei nicht: Es fehlte die Leitung.</li>
+          <li><strong>Polen, Dezember 2025:</strong> Ein Cyberangriff zerstörte in mindestens <data data-fact="polandFarms">30</data> Wind- und Solarparks die Steuergeräte. Die Fernsteuerung fiel aus, Strom erzeugten die Parks weiter. In die Parks kamen die Angreifer über Fernzugänge ohne zweiten Faktor und über Standardpasswörter. Am selben Tag wollte derselbe Angreifer im IT-Netz eines Heizkraftwerks für fast eine halbe Million Kunden die Daten zerstören; dort stoppte eine Sicherheitssoftware das Schadprogramm (<a data-source="cyberPoland">CERT Polska</a>).</li>
+          <li><strong>Ostsee, September 2022:</strong> Explosionen beschädigten zwei Gasleitungen von Nord Stream. Der Generalbundesanwalt ermittelt wegen verfassungsfeindlicher Sabotage (<a data-source="nordStream">Bundesregierung</a>).</li>
+          <li><strong>Februar 2022:</strong> Ein Cyberangriff auf das Satellitennetz KA-SAT, den die EU Russland zuschreibt (<a data-source="kaSatEu">EU</a>), trennte rund <data data-fact="enerconTurbines">5.800</data> Windräder von Enercon mit <data data-fact="enerconGw">11</data> GW von der Fernüberwachung. Sie liefen weiter und lieferten Strom (<a data-source="satelliteWind">ZfK</a>).</li>
+        </ul>
+
+        <h3 id="stoerungen"><a class="anchor" href="#stoerungen">Technische Fehler: selten, aber teuer, wenn viele Geräte zugleich reagieren</a></h3>
+        <ul>
+          <li><strong>Spanien und Portugal, April 2025:</strong> Der schwerste Stromausfall in Europa seit 20 Jahren begann mit einer ungebremst steigenden Netzspannung. Die Fachleute von ENTSO-E nennen viele Ursachen zusammen: Konventionelle Kraftwerke lieferten weniger Blindleistung als vorgegeben, Wind- und Solarparks regelten die Spannung nicht mit, Schutzeinstellungen wichen von den Vorgaben ab. Das Übertragungsnetz war in Spanien nach <data data-fact="iberiaHoursSpain">16</data>, in Portugal nach <data data-fact="iberiaHoursPortugal">12</data> Stunden wieder in Betrieb (<a data-source="iberia">ENTSO-E</a>).</li>
+          <li><strong>Brände durch Solaranlagen:</strong> Bis 2014 fanden Fraunhofer ISE und TÜV Rheinland rund <data data-fact="solarFires">210</data> Brände, die Solaranlagen verursacht hatten, bei über <data data-fact="solarSystems">1,5</data> Millionen Anlagen. In etwa <data data-fact="solarFiresBuilding">80</data> Fällen war das Gebäude betroffen. Mit dem Alter der Anlagen erwarten die Forscher mehr Fehler an Kontakten und Isolierung (<a data-source="solarFires">Fraunhofer ISE</a>).</li>
+          <li><strong>Batteriespeicher:</strong> Weltweit zählte EPRI 2025 <data data-fact="batteryFailures2025">24</data> Ausfälle großer Batteriespeicher bei <data data-fact="batteryFleetGwh">634</data> GWh im Betrieb. Je GWh ist das <data data-fact="batteryFailureDrop">98</data>% weniger als 2018. EPRI zählt nur Fehler aus der Anlage selbst und warnt davor, aus der Rate Vorhersagen abzuleiten (<a data-source="batteryFailures">EPRI</a>).</li>
+          <li><strong>Verschleiß:</strong> Wie lange Anlagen und Leitungen halten, steht <a href="#importe">bei den Kosten</a>; wie oft der Strom heute ausfällt, <a href="#netze">bei den Netzen</a>.</li>
+        </ul>
       </div>
     </section>
 

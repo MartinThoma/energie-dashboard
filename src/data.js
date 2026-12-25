@@ -113,6 +113,150 @@ export const SOURCES = {
     asOf: "abgerufen im Dezember 2026",
     url: "https://www.gesetze-im-internet.de/stromnev/anlage_1.html",
   },
+  oilStocks: {
+    publisher: "Bundesrecht",
+    title: "Erdölbevorratungsgesetz, §\u00a03: Bevorratungspflicht",
+    asOf: "abgerufen im Dezember 2026",
+    url: "https://www.gesetze-im-internet.de/erd_lbevg_2012/__3.html",
+  },
+  gasStorageBdew: {
+    publisher: "BDEW",
+    title: "Gasversorgung sichern: Marktmechanismen und Vorsorge verbinden",
+    asOf: "28.09.2026",
+    url: "https://www.bdew.de/energie/gas-gasspeicher-fuellstaende-versorgung/",
+  },
+  gasStorageInes: {
+    publisher: "Initiative Energien Speichern (Verband der Speicherbetreiber)",
+    title: "Gasspeicherkapazitäten",
+    asOf: "abgerufen im Dezember 2026",
+    url: "https://energien-speichern.de/erdgasspeicher/gasspeicherkapazitaeten/",
+  },
+  gasScenarios: {
+    publisher: "Initiative Energien Speichern (Verband der Speicherbetreiber)",
+    title: "INES Gas-Szenarien: Niedrige Speicherfüllstände gefährden Versorgungssicherheit bei extremer Kälte",
+    asOf: "10.11.2026",
+    url: "https://energien-speichern.de/ines-gas-szenarien-niedrige-speicherfuellstaende-gefaehrden-versorgungssicherheit-bei-extremer-kaelte/",
+  },
+  gas2025: {
+    publisher: "Bundesnetzagentur",
+    title: "Rückblick: Gasversorgung im Jahr 2025",
+    asOf: "Januar 2026",
+    url: "https://www.bundesnetzagentur.de/DE/Gasversorgung/a_2025/start.htm",
+  },
+  gasAlarm2022: {
+    publisher: "Bundeszentrale für politische Bildung",
+    title: "Habeck ruft zweite Stufe eines Notfallplans aus",
+    asOf: "24.06.2022",
+    url: "https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/509729/habeck-ruft-zweite-stufe-eines-notfallplans-aus/",
+  },
+  nordStream: {
+    publisher: "Deutscher Bundestag",
+    title: "Antwort der Bundesregierung, Drucksache 20/4758: Die Anschläge auf die Nord-Stream-Erdgasleitung",
+    asOf: "30.11.2022",
+    url: "https://dserver.bundestag.de/btd/20/047/2004758.pdf",
+  },
+  kaSatEu: {
+    publisher: "Europäische Union, Hoher Vertreter",
+    title: "Russian cyber operations against Ukraine: Declaration on behalf of the European Union (englisch)",
+    asOf: "10.05.2022",
+    url: "https://www.eeas.europa.eu/delegations/ukraine/russian-cyber-operations-against-ukraine-declaration-high-representative-behalf_en",
+  },
+  outageBerlin: {
+    publisher: "Stromnetz Berlin",
+    title: "Steglitz-Zehlendorf: Aktueller Stand",
+    asOf: "10.01.2026",
+    url: "https://www.stromnetz.berlin/fur-berlin/steglitz-zehlendorf/",
+  },
+  outageBerlinBpb: {
+    publisher: "Bundeszentrale für politische Bildung",
+    title: "Stromausfall in Berlin",
+    asOf: "08.01.2026",
+    url: "https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/574274/stromausfall-in-berlin/",
+  },
+  cyberPoland: {
+    publisher: "CERT Polska",
+    title: "Energy Sector Incident Report – 29 December 2025 (englisch)",
+    asOf: "30.01.2026",
+    url: "https://cert.pl/uploads/docs/CERT_Polska_Energy_Sector_Incident_Report_2025.pdf",
+  },
+  satelliteWind: {
+    publisher: "ZfK",
+    title: "Satelliten-Störung schränkt Betrieb von Windkraftanlagen ein",
+    asOf: "01.03.2022",
+    url: "https://www.zfk.de/energie/strom/satelliten-stoerung-schraenkt-betrieb-von-windkraftanlagen-ein",
+  },
+  invertersChina: {
+    publisher: "pv magazine, nach einer Antwort der Bundesregierung",
+    title: "Cybersecurity: Bundesregierung prüft regulatorische Schritte gegen chinesische Wechselrichter",
+    asOf: "29.06.2026",
+    url: "https://www.pv-magazine.de/2026/06/29/cybersecurity-bundesregierung-prueft-regulatorische-schritte-gegen-chinesische-wechselrichter/",
+  },
+  invertersBsi: {
+    publisher: "pv magazine",
+    title: "Solarspitzen-Gesetz: BSI warnt vor Zugriff chinesischer Hersteller auf deutsche Photovoltaik-Anlagen",
+    asOf: "20.01.2025",
+    url: "https://www.pv-magazine.de/2025/01/20/solarspitzen-gesetz-bsi-warnt-vor-zugriff-chinesischer-hersteller-auf-deutsche-photovoltaik-anlagen/",
+  },
+  solarBackup: {
+    publisher: "Solarserver, nach dem TÜV-Verband",
+    title: "Notstrom mit Solaranlagen: TÜV-Verband legt Checkliste vor",
+    asOf: "24.02.2026",
+    url: "https://www.solarserver.de/2026/02/24/notstrom-mit-solaranlagen-tuev-verband-legt-checkliste-vor",
+  },
+  frequencyRetrofit: {
+    publisher: "VDE FNN, BSW-Solar, BDEW, ZVEH, ZVEI",
+    title: "Nachrüstung von Solarstromanlagen zur Lösung der 50,2-Hz-Problematik geplant",
+    asOf: "20.09.2011",
+    url: "https://www.vde.com/resource/blob/824828/e0b227dba34542c12db365dc745af6b1/vde-fnn-studie-50-2hz-pressemitteilung-data.pdf",
+  },
+  iberia: {
+    publisher: "ENTSO-E",
+    title: "Final Report on the Grid Incident in Spain and Portugal on 28 April 2025 (englisch)",
+    asOf: "20.03.2026",
+    url: "https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Publications/2025/iberian-blackout/Final%20Report%20on%20the%20Grid%20Incident%20in%20Spain%20and%20Portugal%20on%2028%20April%202025.pdf",
+  },
+  solarFires: {
+    publisher: "Fraunhofer ISE, TÜV Rheinland",
+    title: "Projekt zu Brandrisiken bei PV-Anlagen erfolgreich abgeschlossen",
+    asOf: "16.04.2015",
+    url: "https://www.ise.fraunhofer.de/de/presse-und-medien/presseinformationen/2015/projekt-zu-brandrisiken-bei-pv-anlagen-erfolgreich-abgeschlossen-tuev-rheinland-und-fraunhofer-ise-veroeffentlichen-leitfaden.html",
+  },
+  storageRegister: {
+    publisher: "Bundesnetzagentur",
+    title: "Marktstammdatenregister, eigene Auswertung: Batteriespeicher ab 1 MWh",
+    asOf: "25.12.2026",
+    url: "https://www.marktstammdatenregister.de/MaStR/Einheit/Einheiten/ErweiterteOeffentlicheEinheitenuebersicht",
+  },
+  leagBoxberg: {
+    publisher: "LEAG",
+    title: "LEAG Clean Power und Sungrow realisieren GigaBattery Boxberg 1000",
+    asOf: "04.12.2026",
+    url: "https://www.leag.de/de/news/details/leag-clean-power-und-sungrow-realisieren-gigabattery-boxberg-1000/",
+  },
+  leagConstruction: {
+    publisher: "Batteriespeicher-Report",
+    title: "LEAG-Batteriespeicher Jänschwalde und Boxberg: Baustart für 5.600 MWh in der Lausitz",
+    asOf: "03.10.2026",
+    url: "https://batteriespeicher-report.de/aktuelles/leag-5600-mwh-jaenschwalde-boxberg",
+  },
+  leagGas: {
+    publisher: "LEAG",
+    title: "LEAG erhält Zuschläge für sieben Zukunftskraftwerke in der Lausitz und in Bayern",
+    asOf: "03.11.2026",
+    url: "https://www.leag.de/de/news/details/leag-erhaelt-zuschlaege-fuer-sieben-zukunftskraftwerke-in-der-lausitz-und-in-bayern/",
+  },
+  batterySimulation: {
+    publisher: "Fraunhofer ISE",
+    title: "Was Batteriespeicher am Strommarkt bewirken: Simulation mit den Börsengeboten von 2025",
+    asOf: "21.09.2026",
+    url: "https://www.ise.fraunhofer.de/content/dam/ise/de/documents/presseinformationen/2026/Dokumentation_Batteriespeicher_Strommarkt_2025.pdf",
+  },
+  batteryFailures: {
+    publisher: "EPRI",
+    title: "Risk Factors and Failure Statistics of Lithium Ion BESS (englisch)",
+    asOf: "Oktober 2026",
+    url: "https://www.wpr.org/wp-content/uploads/2026/10/3002034920_Risk-Factors-and-Failure-Statistics-of-Lithium-Ion-BESS.pdf",
+  },
   ariadne: {
     publisher: "Kopernikus-Projekt Ariadne",
     title: "Eine kosteneffiziente Energiewende: Wo liegen die entscheidenden Hebel?",
@@ -226,6 +370,108 @@ export const SOURCES = {
     title: "Verwaltungsgebiete 1:5 000 000 (VG5000), Datenquellen",
     asOf: "abgerufen im Dezember 2026",
     url: "https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf",
+  },
+  hydrogenFnb: {
+    publisher: "FNB Gas, über gwf Gas + Energie",
+    title: "Zwei Jahre Wasserstoff-Kernnetz: Aus dem Plan entsteht ein Netz",
+    asOf: "Oktober 2026",
+    url: "https://gwf-gas.de/verbaende/zwei-jahre-wasserstoff-kernnetz-aus-dem-plan-entsteht-ein-netz/",
+  },
+  hydrogenCoreGrid: {
+    publisher: "Bundesnetzagentur",
+    title: "Genehmigung des Wasserstoff-Kernnetzes mit Maßnahmenlisten",
+    asOf: "Oktober 2024",
+    url: "https://www.bundesnetzagentur.de/wasserstoff-kernnetz",
+  },
+  hydrogenStatus: {
+    publisher: "Bundesnetzagentur, Netzbetreiber",
+    title: "Netzentwicklungsplan Gas und Wasserstoff 2025, zweiter Entwurf, mit Umsetzungsstand und Maßnahmenkarte",
+    asOf: "Juni 2026, Umsetzungsstand vom 01.09.2025",
+    url: "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/NEP/Gas/start.html",
+  },
+  plattlingHeatPlan: {
+    publisher: "Stadt Plattling",
+    title: "Kommunale Wärmeplanung, Abschlussbericht zur öffentlichen Auslegung (Entwurf)",
+    asOf: "04.03.2026",
+    url: "https://www.esb.de/_Resources/Persistent/e/c/a/1/eca199fc9757124c855397e74907b697dfecbe35/20260319_Kommunale%20W%C3%A4rmeplanung%20Plattling_Abschlussbericht_final.pdf",
+  },
+  hydrogenMonitor: {
+    publisher: "EWI im Auftrag des BDEW",
+    title: "Wasserstoffmonitor Q4/2026",
+    asOf: "30.09.2026",
+    url: "https://www.bdew.de/energie/gas-wasserstoff-biogas/wasserstoffmonitor/",
+  },
+  hydrogenGascade: {
+    publisher: "GASCADE",
+    title: "GASCADE nimmt 400 Kilometer Wasserstoff-Kernnetz in Betrieb",
+    asOf: "Dezember 2025",
+    url: "https://www.mynewsdesk.com/de/die-gas-und-wasserstoffwirtschaft/news/gascade-commissioning-400-kilometer-hydrogen-backbone-network-504296",
+  },
+  hydrogenGetH2: {
+    publisher: "RWE, OGE, Nowega, SYNEQT",
+    title: "GET H2 Nukleus nimmt Fahrt auf: Erster Wasserstoff aus Lingen erreicht Marl",
+    asOf: "04.08.2026",
+    url: "https://www.rwe.com/-/media/RWE/documents/07-presse/rwe-generation-se/2026/2026-08-04-get-h2-nukleus-nimmt-fahrt-auf.pdf",
+  },
+  hydrogenEmdenLine: {
+    publisher: "Energie & Management",
+    title: "EWE baut Anschluss ans H2-Kernnetz",
+    asOf: "Juli 2026",
+    url: "https://www.energie-und-management.de/nachrichten/energieerzeugung/detail/ewe-baut-anschluss-ans-h2-kernnetz-368693",
+  },
+  hydrogenIndustry: {
+    publisher: "CHEMIE TECHNIK",
+    title: "Wie sieht das neue Wasserstoff-Netz für Deutschland aus?",
+    asOf: "Februar 2025",
+    url: "https://www.chemietechnik.de/energie-utilities/wasserstoff/plaene-fuer-ein-nationales-wasserstoff-netz-in-deutschland-341.html",
+  },
+  electrolysis2025: {
+    publisher: "VALVE WORLD EXPO",
+    title: "Rückblick auf das Wasserstoffjahr 2025: Ludwigshafen, Oberhausen, Hamburg",
+    asOf: "2025",
+    url: "https://www.valveworldexpo.de/de/Media_News/News/Themen/R%C3%BCckblick_auf_das_Wasserstoffjahr_2025",
+  },
+  electrolysisLauchstaedt: {
+    publisher: "Uniper, VNG, über chemie.de",
+    title: "Energiepark Bad Lauchstädt produziert erstmals Grünen Wasserstoff",
+    asOf: "November 2026",
+    url: "https://www.chemie.de/news/1190357/energiepark-bad-lauchstaedt-produziert-erstmals-gruenen-wasserstoff.html",
+  },
+  electrolysisLingen: {
+    publisher: "ingenieur.de",
+    title: "400 MW Elektrolyse im Bau: Deutschlands Wasserstoff-Zentrum beliefert jetzt Chemie im Ruhrgebiet",
+    asOf: "09.12.2026",
+    url: "https://www.ingenieur.de/technik/fachbereiche/energie/wasserstoff-statt-erdol-diese-stadt-baut-mehr-elektrolyse-als-der-rest-des-landes/",
+  },
+  electrolysisHamburg: {
+    publisher: "H2 News",
+    title: "Hamburg: Letzte Module für 100-MW-Elektrolyseur eingetroffen (englisch)",
+    asOf: "02.09.2026",
+    url: "https://h2-news.de/en/wirtschaft-unternehmen/hamburg-letzte-module-fuer-100-mw-elektrolyseur-eingetroffen/",
+  },
+  electrolysisWesseling: {
+    publisher: "H2 international",
+    title: "100 MW PEM Electrolyser Refhyne 2: ITM Power Delivers First Stacks (englisch)",
+    asOf: "21.09.2026",
+    url: "https://www.h2-international.com/h2-production/h2-production-100-mw-pem-electrolyser-refhyne-2-itm-power-delivers-first-stacks",
+  },
+  electrolysisSalzgitter: {
+    publisher: "Mannesmann Line Pipe",
+    title: "SALCOS-Baustelle Salzgitter",
+    asOf: "2026",
+    url: "https://magazin.mannesmann-linepipe.com/de/2026/titelthema/salcos-baustelle-salzgitter/",
+  },
+  electrolysisLeuna: {
+    publisher: "Klimareporter",
+    title: "Sicherheitsvorfälle bremsen grünen Wasserstoff in Leuna aus",
+    asOf: "28.09.2026",
+    url: "https://klimareporter.de/technik/sicherheitsvorfaelle-bremsen-gruenen-wasserstoff-in-leuna-aus",
+  },
+  geonames: {
+    publisher: "GeoNames",
+    title: "Ortskoordinaten Deutschland, CC BY 4.0, gerundet",
+    asOf: "Dezember 2026",
+    url: "https://www.geonames.org/",
   },
 };
 
@@ -427,6 +673,582 @@ export const DISTRIBUTION_COVERAGE_PERCENT = { high: 100, mediumLow: 80 };
 /** Gas transmission network length at the end of 2024 in km, `monitoring`. */
 export const GAS_TRANSMISSION_KM = 43500;
 
+/**
+ * Hydrogen. `hydrogenFnb`: operatingKm of the core network in October 2026, further km by the end of 2027;
+ * `hydrogenCoreGrid`: coreKm approved for 2032. `hydrogenMonitor`, as of 30.09.2026: electrolysis in MW; it
+ * counts plants in commissioning, such as Lingen, as under construction. `hydrogenIndustry`: length of
+ * the older pipelines of the chemical industry, which are not part of the core network.
+ */
+export const HYDROGEN = {
+  operatingKm: 537, nextKm: 900, coreKm: 9040, coreYear: 2032,
+  electrolysisMw: 184, electrolysisBuildingMw: 1174,
+  industryKm: { rhineRuhr: 240, centralGermany: 150, heide: 30 },
+};
+/** Places on the hydrogen lines: longitude and latitude, `geonames`, rounded to about 1 km. */
+export const HYDROGEN_PLACES = {
+  "Achim": [9.03, 53.01],
+  "Altbach": [9.38, 48.72],
+  "Amelsbüren": [7.61, 51.88],
+  "Apollensdorf": [12.55, 51.88],
+  "Arzberg": [12.19, 50.06],
+  "Averbruch": [6.75, 51.55],
+  "Bad Bentheim": [7.16, 52.3],
+  "Bad Krozingen": [7.7, 47.92],
+  "Bad Lauchstädt": [11.87, 51.39],
+  "Bernburg": [11.74, 51.79],
+  "Bissingen": [10.62, 48.72],
+  "Blumberg": [13.62, 52.6],
+  "Bobbau": [12.27, 51.69],
+  "Bremen": [8.76, 53.13],
+  "Brunsbüttel": [9.14, 53.9],
+  "Buchholz": [12.93, 52.16],
+  "Bunde": [7.27, 53.18],
+  "Burgkirchen": [12.73, 48.17],
+  "Böhlen": [12.39, 51.2],
+  "Cavertitz": [13.13, 51.38],
+  "Cörmigk": [11.84, 51.73],
+  "Dillingen": [6.73, 49.36],
+  "Dingolfing": [12.49, 48.64],
+  "Dormagen": [6.83, 51.1],
+  "Dorsten": [6.97, 51.66],
+  "Dürrengleina": [11.54, 50.86],
+  "Ellund": [9.31, 54.8],
+  "Elsfleth": [8.46, 53.24],
+  "Elten": [6.16, 51.87],
+  "Emden": [7.21, 53.37],
+  "Emsbüren": [7.3, 52.39],
+  "Epe": [7.04, 52.18],
+  "Erlangen-Tennenlohe": [11.03, 49.55],
+  "Eynatten (Grenze)": [6.11, 50.69],
+  "Fessenheim (Frankreich)": [7.54, 47.92],
+  "Finsing": [11.82, 48.22],
+  "Fockbek": [9.6, 54.31],
+  "Folmhusen": [7.48, 53.17],
+  "Forchheim (Pförring)": [11.68, 48.83],
+  "Freiburg": [7.85, 48.0],
+  "Ganderkesee": [8.55, 53.04],
+  "Georgsmarienhütte": [8.04, 52.2],
+  "Gernsheim": [8.49, 49.75],
+  "Glöthe": [11.67, 51.91],
+  "Greifenhagen (Polen)": [14.49, 53.25],
+  "Grenzach": [7.68, 47.55],
+  "Großkugel": [12.15, 51.42],
+  "Haiming": [12.9, 48.22],
+  "Hallendorf": [10.38, 52.15],
+  "Hamborn": [6.78, 51.49],
+  "Heek": [7.1, 52.12],
+  "Heidelberg": [8.69, 49.41],
+  "Heidenau (Nordheide)": [9.65, 53.31],
+  "Heilbronn": [9.22, 49.14],
+  "Heist": [9.66, 53.65],
+  "Hennickendorf": [13.85, 52.51],
+  "Hittistetten": [10.1, 48.33],
+  "Huntorf": [8.39, 53.19],
+  "Höningen": [6.69, 51.09],
+  "Hüthum": [6.2, 51.85],
+  "Irsching": [11.58, 48.76],
+  "Ismaning": [11.68, 48.23],
+  "Jemgum": [7.39, 53.27],
+  "Kalle": [6.92, 52.58],
+  "Kalscheuren": [6.9, 50.87],
+  "Karlsruhe": [8.4, 49.01],
+  "Ketzin": [12.84, 52.48],
+  "Klein Offenseth": [9.69, 53.81],
+  "Kolshorn": [9.95, 52.42],
+  "Kulkwitz": [12.23, 51.28],
+  "Kösching": [11.5, 48.81],
+  "Kötz": [10.29, 48.41],
+  "Lampertheim": [8.47, 49.6],
+  "Legden": [7.1, 52.03],
+  "Lehringen": [9.4, 52.88],
+  "Leidingen (Grenze)": [6.6, 49.29],
+  "Lengthal": [12.81, 48.18],
+  "Leuna": [12.02, 51.32],
+  "Leversen": [9.9, 53.41],
+  "Lindau": [9.68, 47.55],
+  "Lingen": [7.33, 52.52],
+  "Lubmin": [13.62, 54.14],
+  "Ludwigshafen": [8.45, 49.48],
+  "Löchgau": [9.11, 49.0],
+  "Lüptitz": [12.77, 51.39],
+  "Mailing": [11.49, 48.77],
+  "March": [7.78, 48.06],
+  "Marl": [7.09, 51.66],
+  "Merkenich": [6.96, 51.03],
+  "Milzau": [11.9, 51.38],
+  "Moosburg": [11.94, 48.47],
+  "Möllen": [6.69, 51.58],
+  "Mühlberg": [13.22, 51.43],
+  "Münchsmünster": [11.68, 48.77],
+  "Nempitz": [12.15, 51.29],
+  "Neustadt an der Donau": [11.77, 48.81],
+  "Niederhohndorf": [12.47, 50.75],
+  "Nürnberg": [11.08, 49.45],
+  "Nüttermoor": [7.44, 53.26],
+  "Oberaußem": [6.68, 50.97],
+  "Ochtrup": [7.19, 52.21],
+  "Oude Statenzijl (Grenze)": [7.21, 53.2],
+  "Peine": [10.24, 52.32],
+  "Plattling": [12.88, 48.78],
+  "Plaußig": [12.45, 51.39],
+  "Praest": [6.34, 51.82],
+  "Quarnstedt": [9.79, 53.95],
+  "Radeland": [13.55, 52.06],
+  "Ranzenbüttel": [8.5, 53.19],
+  "Rastede": [8.2, 53.25],
+  "Reckrod": [9.79, 50.77],
+  "Reiningen": [8.32, 52.45],
+  "Riesa": [13.29, 51.31],
+  "Rimpar": [9.96, 49.86],
+  "Rinkerode": [7.69, 51.84],
+  "Rostock": [12.1, 54.14],
+  "Rothenstadt": [12.14, 49.63],
+  "Rückersdorf": [12.22, 50.82],
+  "Salzgitter": [10.33, 52.15],
+  "Sande": [8.01, 53.5],
+  "Sandkrug": [8.26, 53.06],
+  "Schkeuditz": [12.22, 51.4],
+  "Schmidhausen": [11.83, 48.42],
+  "Schnaitsee": [12.37, 48.07],
+  "Schwedt": [14.28, 53.06],
+  "Schönermark": [14.08, 53.11],
+  "Seyweiler": [7.27, 49.16],
+  "St. Hubert": [6.46, 51.38],
+  "Stade": [9.47, 53.59],
+  "Stadtroda": [11.73, 50.86],
+  "Uentrop": [7.95, 51.69],
+  "Vlieghuis (Grenze)": [6.86, 52.64],
+  "Vogelsdorf": [13.74, 52.5],
+  "Waidhaus": [12.5, 49.64],
+  "Waldshut-Tiengen": [8.22, 47.62],
+  "Wallach": [6.57, 51.6],
+  "Wedringen": [11.47, 52.27],
+  "Wefensleben": [11.16, 52.18],
+  "Weiden (Köln)": [6.84, 50.94],
+  "Weisweiler": [6.32, 50.83],
+  "Wertingen": [10.68, 48.56],
+  "Wesseling": [6.97, 50.83],
+  "Westerstede": [7.93, 53.26],
+  "Wettringen": [7.32, 52.21],
+  "Wilhelmshaven": [8.1, 53.55],
+  "Wolfsbehringen": [10.49, 51.01],
+  "Wrangelsburg": [13.59, 54.02],
+  "Xanten": [6.45, 51.66],
+  "Zöllnitz": [11.64, 50.87],
+};
+/**
+ * Hydrogen lines, one entry per route, drawn as straight lines between the places in `via`.
+ * status: "operating"; "building" (under construction in `hydrogenStatus` or by a later report in `source`);
+ * "planned": design planning, or an approval or regional planning procedure under way or in preparation, in
+ * `hydrogenStatus`; "idea": a project idea or feasibility study there, only for lines with an end in Bavaria
+ * or Baden-Württemberg, and the line to Plattling, which only `plattlingHeatPlan` names. `stage` gives the
+ * wording of the source. Left out: ideas in the rest of Germany, branches under 10 km (except
+ * Schmidhausen–Moosburg, the feeder for Plattling) and lines within Berlin and Hamburg.
+ * km: sum of the sections in the lists of `hydrogenCoreGrid`; null where the plan has since cut the
+ * sections differently or names no length. The operating routes add up to `HYDROGEN.operatingKm`.
+ * ids: numbers of the sections in `hydrogenStatus`; date: finished or planned to be finished.
+ */
+export const HYDROGEN_LINES = [
+  {
+    name: "Lubmin–Bobbau", status: "operating", via: ["Lubmin", "Schönermark", "Radeland", "Bobbau"],
+    km: 397, build: "umgestellte Erdgasleitung", operators: "GASCADE, Lubmin-Brandov Gastransport", date: "Dezember 2025",
+    ids: "H2-013, H2-014, H2-016, H2-1105", source: "hydrogenGascade",
+    note: "Größter Abschnitt des Kernnetzes, im Dezember 2025 mit Wasserstoff gefüllt.",
+  },
+  {
+    name: "Lingen–Legden", status: "operating", via: ["Lingen", "Bad Bentheim", "Legden"],
+    km: 88.7, build: "umgestellte Erdgasleitung", operators: "Nowega, OGE", date: "August 2026",
+    ids: "H2-051 bis H2-054, H2-087, H2-1033", source: "hydrogenGetH2",
+    note: "Hier fließt Wasserstoff von den Elektrolyseuren in Lingen Richtung Marl.",
+  },
+  {
+    name: "Legden–Marl", status: "operating", via: ["Legden", "Marl"],
+    km: null, build: "Leitung der Chemieindustrie", operators: "SYNEQT (Evonik)", date: "August 2026",
+    ids: null, source: "hydrogenGetH2",
+    note: "Letztes Stück des rund 120 km langen Wegs von Lingen zum Chemiepark Marl. Zählt nicht zu den Kilometern der Fernleitungsnetzbetreiber; Verlauf und Länge des Abschnitts sind in der Quelle nicht genannt.",
+  },
+  {
+    name: "Emsbüren–Bad Bentheim", status: "operating", via: ["Emsbüren", "Bad Bentheim"],
+    km: 14.5, build: "umgestellte Erdgasleitung", operators: "OGE", date: "keine eigene Meldung, geplant war Dezember 2025",
+    ids: "H2-066", source: "hydrogenFnb",
+    note: "Als in Betrieb eingezeichnet, weil die 537 km, die FNB Gas im Oktober 2026 nennt, nur mit diesem Abschnitt aufgehen.",
+  },
+  {
+    name: "Heek–Epe", status: "operating", via: ["Heek", "Epe"],
+    km: 11, build: "Neubau", operators: "OGE, Nowega", date: "Ende 2025",
+    ids: "H2-1048", source: "hydrogenGetH2",
+    note: "Führt zum Kavernenspeicher in Epe, der Mitte 2027 in Betrieb gehen soll.",
+  },
+  {
+    name: "Bad Lauchstädt–Leuna", status: "operating", via: ["Bad Lauchstädt", "Milzau", "Leuna"],
+    km: 25.3, build: "umgestellte Erdgasleitung", operators: "ONTRAS", date: "2025",
+    ids: "H2-107, H2-109, H2-111, H2-1101", source: "hydrogenStatus",
+    note: "Verbindet den Elektrolyseur in Bad Lauchstädt mit der Raffinerie in Leuna; die Lieferung an sie ist ab 2027 geplant.",
+  },
+  {
+    name: "Nüttermoor–Hamburg", status: "building", via: ["Nüttermoor", "Folmhusen", "Achim", "Heidenau (Nordheide)", "Leversen"],
+    km: 200.4, build: "umgestellte Erdgasleitung", operators: "Gasunie Deutschland", date: "Dezember 2027",
+    ids: "H2-031, H2-032, H2-038, H2-043, H2-044", source: "hydrogenStatus",
+    note: "Teil des Projekts Hyperlink. Mehr als 170 km sind laut FNB Gas schon umgestellt. Im Hamburger Hafen baut Hamburger Energienetze ein eigenes Netz, das bei Leversen angeschlossen werden soll.",
+  },
+  {
+    name: "Ganderkesee–Bremen", status: "building", via: ["Ganderkesee", "Bremen"],
+    km: 23.3, build: "umgestellte Erdgasleitung", operators: "Gasunie Deutschland", date: "Dezember 2027",
+    ids: "H2-033", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Emden–Leer", status: "building", via: ["Emden", "Nüttermoor"],
+    km: 24, build: "Neubau", operators: "EWE Netz", date: "Herbst 2027",
+    ids: "H2-1015", source: "hydrogenEmdenLine",
+    note: "Schließt den Elektrolyseur in Emden an. Baubeginn im Juli 2026.",
+  },
+  {
+    name: "Vlieghuis–Ochtrup", status: "building", via: ["Vlieghuis (Grenze)", "Kalle", "Ochtrup"],
+    km: 59, build: "umgestellte Erdgasleitung", operators: "Thyssengas H2", date: "Dezember 2027",
+    ids: "H2-129, H2-130", source: "hydrogenStatus",
+    note: "Anschluss an das Netz der Niederlande.",
+  },
+  {
+    name: "Legden–Duisburg", status: "building", via: ["Legden", "Dorsten", "Hamborn"],
+    km: 86.6, build: "Umstellung und Neubau", operators: "OGE, Nowega, Thyssengas H2", date: "Dezember 2027",
+    ids: "H2-088, H2-1050", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Wefensleben–Glöthe", status: "building", via: ["Wefensleben", "Wedringen", "Glöthe"],
+    km: 68.1, build: "umgestellte Erdgasleitung", operators: "ONTRAS", date: "Dezember 2029",
+    ids: "H2-101, H2-103", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Plaußig–Lüptitz", status: "building", via: ["Plaußig", "Lüptitz"],
+    km: 24.2, build: "umgestellte Erdgasleitung", operators: "ONTRAS", date: "Juni 2028",
+    ids: "H2-097", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Haiming–Burgkirchen", status: "building", via: ["Haiming", "Burgkirchen"],
+    km: 12.6, build: "umgestellte Erdgasleitung", operators: "bayernets", date: "Dezember 2026",
+    ids: "H2-003, H2-004", source: "hydrogenStatus",
+    note: "Versorgt das bayerische Chemiedreieck.",
+  },
+  {
+    name: "MosaHYc: Leidingen–Dillingen", status: "building", via: ["Leidingen (Grenze)", "Dillingen"],
+    km: null, build: null, operators: null, date: "2027",
+    ids: "H2-3096", source: "hydrogenMonitor",
+    note: "Deutscher Teil einer Leitung aus Frankreich nach Dillingen. Erster Spatenstich im August 2026. Der Netzentwicklungsplan nennt noch Oktober 2029.",
+  },
+  {
+    name: "Oude Statenzijl–Folmhusen", status: "planned", via: ["Oude Statenzijl (Grenze)", "Folmhusen"],
+    km: 23.6, build: "umgestellte Erdgasleitung", operators: "Gasunie Deutschland", date: "Dezember 2027",
+    ids: "H2-030", source: "hydrogenStatus",
+    note: "Anschluss an das Netz der Niederlande.",
+  },
+  {
+    name: "Wilhelmshaven–Jemgum", status: "planned", via: ["Wilhelmshaven", "Sande", "Jemgum"],
+    km: 106.2, build: "Umstellung und Neubau", operators: "OGE, GASCADE, GTG Nord", date: "Dezember 2027",
+    ids: "H2-1035, H2-1036, H2-027", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Bunde–Wettringen", status: "planned", via: ["Bunde", "Wettringen"],
+    km: 121.2, build: "Neubau", operators: "OGE", date: "Dezember 2027",
+    ids: "H2-1037", source: "hydrogenStatus",
+    note: "Verbindet die Nordseeküste mit dem Ruhrgebiet.",
+  },
+  {
+    name: "Huntorf–Sandkrug", status: "planned", via: ["Huntorf", "Elsfleth", "Ranzenbüttel", "Sandkrug"],
+    km: 36.4, build: "Umstellung und Neubau", operators: "GTG Nord", date: "Dezember 2027",
+    ids: "H2-025, H2-1016", source: "hydrogenStatus",
+    note: "Schließt den Speicherstandort Huntorf an. Das kurze Stück Elsfleth–Ranzenbüttel ist im Bau.",
+  },
+  {
+    name: "Huntorf–Westerstede", status: "planned", via: ["Huntorf", "Rastede", "Westerstede"],
+    km: 39, build: "Umstellung und Neubau", operators: "GTG Nord", date: "Dezember 2029",
+    ids: "H2-029, H2-1019", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Heidenau–Ellund", status: "planned", via: ["Heidenau (Nordheide)", "Heist", "Klein Offenseth", "Quarnstedt", "Fockbek", "Ellund"],
+    km: 190, build: "Umstellung und Neubau", operators: "Gasunie Deutschland", date: "Dezember 2029",
+    ids: "H2-039 bis H2-042, H2-048, H2-049, H2-1021", source: "hydrogenStatus",
+    note: "Führt zur dänischen Grenze.",
+  },
+  {
+    name: "Klein Offenseth–Brunsbüttel", status: "planned", via: ["Klein Offenseth", "Brunsbüttel"],
+    km: null, build: null, operators: null, date: "Juni 2029",
+    ids: "H2-3071", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Harsefeld–Stade", status: "planned", via: ["Heidenau (Nordheide)", "Stade"],
+    km: null, build: "umgestellte Erdgasleitung", operators: "Gasunie Deutschland", date: "Dezember 2028",
+    ids: "H2-141, H2-142", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Achim–Salzgitter", status: "planned", via: ["Achim", "Lehringen", "Kolshorn", "Peine", "Hallendorf"],
+    km: null, build: "Umstellung und Neubau", operators: "Gasunie Deutschland, Nowega", date: "Oktober 2029",
+    ids: "H2-1027, H2-061, H2-046, H2-1023", source: "hydrogenStatus",
+    note: "Anschluss des Stahlwerks in Salzgitter.",
+  },
+  {
+    name: "Salzgitter–Wefensleben", status: "planned", via: ["Salzgitter", "Wefensleben"],
+    km: 67, build: "Neubau", operators: "ONTRAS", date: "Dezember 2029",
+    ids: "H2-1063", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Glöthe–Bad Lauchstädt", status: "planned", via: ["Glöthe", "Bernburg", "Cörmigk", "Bad Lauchstädt"],
+    km: 62.1, build: "Umstellung und Neubau", operators: "ONTRAS", date: "Dezember 2029",
+    ids: "H2-104 bis H2-106, H2-1064, H2-1065", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Ketzin–Großkugel", status: "planned", via: ["Ketzin", "Buchholz", "Apollensdorf", "Bobbau", "Großkugel"],
+    km: 163.6, build: "umgestellte Erdgasleitung", operators: "ONTRAS", date: "Juni 2028",
+    ids: "H2-092 bis H2-095", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Milzau–Plaußig", status: "planned", via: ["Milzau", "Großkugel", "Schkeuditz", "Plaußig"],
+    km: 42.8, build: "Umstellung und Neubau", operators: "ONTRAS", date: "Dezember 2027",
+    ids: "H2-096, H2-097, H2-108, H2-1066", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Lüptitz–Riesa", status: "planned", via: ["Lüptitz", "Cavertitz", "Mühlberg", "Riesa"],
+    km: null, build: null, operators: "ONTRAS, SachsenNetze", date: "März 2029",
+    ids: "H2-098, H2-112, H2-3067, H2-3115", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Reiningen–Georgsmarienhütte", status: "planned", via: ["Reiningen", "Georgsmarienhütte"],
+    km: 40, build: "umgestellte Erdgasleitung", operators: "Nowega", date: "Dezember 2032",
+    ids: "H2-059", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Leuna–Kulkwitz", status: "planned", via: ["Leuna", "Nempitz", "Kulkwitz"],
+    km: 19.7, build: "Umstellung und Neubau", operators: "ONTRAS", date: "Juni 2028",
+    ids: "H2-111, H2-1067", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Leuna–Böhlen", status: "planned", via: ["Leuna", "Böhlen"],
+    km: 35.6, build: "umgestellte Erdgasleitung", operators: "ONTRAS", date: "Juni 2028",
+    ids: "H2-110", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Hennickendorf–Blumberg", status: "planned", via: ["Hennickendorf", "Vogelsdorf", "Blumberg"],
+    km: 31.1, build: "umgestellte Erdgasleitung", operators: "ONTRAS", date: "Dezember 2029",
+    ids: "H2-099, H2-100", source: "hydrogenStatus",
+    note: "Östlich von Berlin.",
+  },
+  {
+    name: "Rostock–Wrangelsburg", status: "planned", via: ["Rostock", "Wrangelsburg"],
+    km: 105, build: "Neubau", operators: "GASCADE", date: "Dezember 2028",
+    ids: "H2-1008", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Schönermark–Greifenhagen", status: "planned", via: ["Schönermark", "Schwedt", "Greifenhagen (Polen)"],
+    km: 49, build: "Neubau", operators: "GASCADE", date: "März 2029",
+    ids: "H2-1074, H2-1075", source: "hydrogenStatus",
+    note: "Anschluss der Raffinerie Schwedt und Polens.",
+  },
+  {
+    name: "Bobbau–Rückersdorf", status: "planned", via: ["Bobbau", "Rückersdorf"],
+    km: 120, build: "Neubau", operators: "GASCADE", date: "Dezember 2029",
+    ids: "H2-1107", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Rückersdorf–Reckrod", status: "planned", via: ["Rückersdorf", "Stadtroda", "Dürrengleina", "Wolfsbehringen", "Reckrod"],
+    km: 215.2, build: "umgestellte Erdgasleitung", operators: "GASCADE", date: "Dezember 2028",
+    ids: "H2-017 bis H2-020, H2-022", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Reckrod–Ludwigshafen", status: "planned", via: ["Reckrod", "Lampertheim", "Ludwigshafen"],
+    km: 212, build: "Umstellung und Neubau", operators: "GASCADE", date: "Dezember 2029",
+    ids: "H2-021, H2-1013", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Zöllnitz–Bad Lauchstädt", status: "planned", via: ["Zöllnitz", "Bad Lauchstädt"],
+    km: 73.9, build: "umgestellte Erdgasleitung", operators: "Ferngas", date: "Dezember 2027",
+    ids: "H2-012", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Emsbüren–Dorsten", status: "planned", via: ["Emsbüren", "Dorsten"],
+    km: 87, build: "Neubau", operators: "Thyssengas H2, OGE", date: "Juni 2030",
+    ids: "H2-1099", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Dorsten–Marl", status: "planned", via: ["Dorsten", "Marl"],
+    km: 9, build: "Neubau", operators: "OGE, Nowega", date: "Dezember 2027",
+    ids: "H2-1049", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Amelsbüren–Uentrop", status: "planned", via: ["Amelsbüren", "Rinkerode", "Uentrop"],
+    km: 40.2, build: "Umstellung und Neubau", operators: "Thyssengas H2", date: "Dezember 2030",
+    ids: "H2-124, H2-1095", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Elten–St. Hubert", status: "planned", via: ["Elten", "St. Hubert"],
+    km: 68.1, build: "umgestellte Erdgasleitung", operators: "Thyssengas H2, OGE", date: "Dezember 2030",
+    ids: "H2-120", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Hüthum–Praest", status: "planned", via: ["Hüthum", "Praest"],
+    km: 13.3, build: "umgestellte Erdgasleitung", operators: "Thyssengas H2", date: "Dezember 2030",
+    ids: "H2-140", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Höningen–Oberaußem", status: "planned", via: ["Höningen", "Oberaußem"],
+    km: null, build: "umgestellte Erdgasleitung", operators: "Thyssengas H2", date: "Juni 2030",
+    ids: "H2-132", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Xanten–Averbruch", status: "planned", via: ["Xanten", "Wallach", "Möllen", "Averbruch"],
+    km: 31.7, build: "Umstellung und Neubau", operators: "Thyssengas H2", date: "Dezember 2028",
+    ids: "H2-126, H2-131, H2-1088", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Oberaußem–Wesseling", status: "planned", via: ["Oberaußem", "Weiden (Köln)", "Kalscheuren", "Wesseling"],
+    km: 33.4, build: "Umstellung und Neubau", operators: "Thyssengas H2", date: "Juni 2030",
+    ids: "H2-127, H2-128, H2-1089 bis H2-1091", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Dormagen–Merkenich", status: "planned", via: ["Dormagen", "Merkenich"],
+    km: 18.3, build: "Neubau", operators: "Thyssengas H2", date: "August 2030",
+    ids: "H2-1093", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Eynatten–Weisweiler", status: "planned", via: ["Eynatten (Grenze)", "Weisweiler"],
+    km: 26.5, build: "Neubau", operators: "OGE", date: "Dezember 2029",
+    ids: "H2-1041", source: "hydrogenStatus",
+    note: "Anschluss an Belgien.",
+  },
+  {
+    name: "Seyweiler–Dillingen", status: "planned", via: ["Seyweiler", "Dillingen"],
+    km: null, build: null, operators: null, date: "Dezember 2032",
+    ids: "H2-3102", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Fessenheim–March", status: "planned", via: ["Fessenheim (Frankreich)", "Bad Krozingen", "Freiburg", "March"],
+    km: 37.5, build: "Umstellung und Neubau", operators: null, date: "Dezember 2030",
+    ids: "H2-117, H2-119, H2-1084", source: "hydrogenStatus",
+    note: "Anschluss an Frankreich.",
+  },
+  {
+    name: "Waldshut-Tiengen–Grenzach", status: "planned", via: ["Waldshut-Tiengen", "Grenzach"],
+    km: null, build: null, operators: null, date: "Dezember 2030",
+    ids: "H2-3099", source: "hydrogenStatus", note: null,
+  },
+  {
+    name: "Moosburg–Dingolfing–Plattling", status: "idea", via: ["Moosburg", "Dingolfing", "Plattling"],
+    km: null, build: "umgestellte Erdgasleitung", operators: "Energienetze Bayern", date: "bis 2035",
+    ids: null, source: "plattlingHeatPlan", stage: "Planung des Verteilnetzbetreibers",
+    note: "Gehört nicht zum genehmigten Kernnetz und steht nicht im Netzentwicklungsplan, sondern im Wärmeplan der Stadt Plattling (S. 49). Voraussetzung ist, dass das Kernnetz vorher Moosburg erreicht.",
+  },
+  {
+    name: "Schmidhausen–Moosburg", status: "idea", via: ["Schmidhausen", "Moosburg"],
+    km: 9.3, build: "umgestellte Erdgasleitung", operators: "bayernets", date: "Dezember 2030",
+    ids: "H2-006", source: "hydrogenStatus", stage: "Projektidee",
+    note: "Zubringer für die geplante Leitung nach Dingolfing und Plattling.",
+  },
+  {
+    name: "Finsing–Münchsmünster", status: "idea", via: ["Finsing", "Schmidhausen", "Münchsmünster"],
+    km: 65.3, build: "umgestellte Erdgasleitung", operators: "bayernets", date: "Dezember 2030",
+    ids: "H2-005", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Finsing–Lengthal", status: "idea", via: ["Finsing", "Schnaitsee", "Lengthal"],
+    km: 89.2, build: "umgestellte Erdgasleitung", operators: "bayernets", date: "Dezember 2032",
+    ids: "H2-007, H2-008", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Finsing–Ismaning", status: "idea", via: ["Finsing", "Ismaning"],
+    km: null, build: null, operators: "bayernets", date: "Dezember 2032",
+    ids: "H2-3088", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Ismaning–Münchsmünster", status: "idea", via: ["Ismaning", "Münchsmünster"],
+    km: null, build: null, operators: "bayernets", date: "Dezember 2033",
+    ids: "H2-3089", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Forchheim–Neustadt an der Donau", status: "idea", via: ["Forchheim (Pförring)", "Münchsmünster", "Neustadt an der Donau"],
+    km: 12.8, build: "umgestellte Erdgasleitung", operators: "bayernets", date: "Dezember 2028",
+    ids: "H2-001, H2-002", source: "hydrogenStatus", stage: "Grundlagenermittlung oder Machbarkeitsprüfung", note: null,
+  },
+  {
+    name: "Forchheim–Kösching", status: "idea", via: ["Forchheim (Pförring)", "Irsching", "Kösching"],
+    km: 22.1, build: "Umstellung und Neubau", operators: "bayernets, OGE", date: "Dezember 2028",
+    ids: "H2-009, H2-1004", source: "hydrogenStatus", stage: "Grundlagenermittlung oder Machbarkeitsprüfung", note: null,
+  },
+  {
+    name: "Kösching–Kötz", status: "idea", via: ["Kösching", "Mailing", "Kötz"],
+    km: 110.3, build: "umgestellte Erdgasleitung", operators: "bayernets", date: "Dezember 2030",
+    ids: "H2-010, H2-011", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Kötz–Hittistetten", status: "idea", via: ["Kötz", "Hittistetten"],
+    km: 17.3, build: "Neubau", operators: null, date: "Dezember 2034",
+    ids: "H2-1003", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Hittistetten–Lindau", status: "idea", via: ["Hittistetten", "Lindau"],
+    km: 120, build: "umgestellte Erdgasleitung", operators: null, date: "Dezember 2035",
+    ids: "H2-118", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Wertingen–Bissingen", status: "idea", via: ["Wertingen", "Bissingen"],
+    km: 30.2, build: "Neubau", operators: null, date: "Dezember 2035",
+    ids: "H2-1002", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Bissingen–Altbach", status: "idea", via: ["Bissingen", "Altbach"],
+    km: 100, build: "Neubau", operators: null, date: "Dezember 2033",
+    ids: "H2-1083", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Lampertheim–Altbach", status: "idea", via: ["Lampertheim", "Heidelberg", "Heilbronn", "Löchgau", "Altbach"],
+    km: 158, build: "Umstellung und Neubau", operators: "terranets bw", date: "Dezember 2030",
+    ids: "H2-114 bis H2-116, H2-1082", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Ludwigshafen–Karlsruhe", status: "idea", via: ["Ludwigshafen", "Karlsruhe"],
+    km: 59, build: "Neubau", operators: "GASCADE", date: "Dezember 2030",
+    ids: "H2-1014", source: "hydrogenStatus", stage: "Grundlagenermittlung oder Machbarkeitsprüfung", note: null,
+  },
+  {
+    name: "Gernsheim–Rothenstadt", status: "idea", via: ["Gernsheim", "Rimpar", "Rothenstadt"],
+    km: 293.1, build: "umgestellte Erdgasleitung", operators: null, date: "Dezember 2034",
+    ids: "H2-084, H2-085", source: "hydrogenStatus", stage: "Projektidee", note: null,
+  },
+  {
+    name: "Rothenstadt–Waidhaus", status: "idea", via: ["Rothenstadt", "Waidhaus"],
+    km: 28.5, build: "umgestellte Erdgasleitung", operators: "OGE, NaTran Deutschland", date: "Dezember 2032",
+    ids: "H2-086", source: "hydrogenStatus", stage: "Projektidee",
+    note: "Bis zur Grenze nach Tschechien.",
+  },
+  {
+    name: "Rothenstadt–Forchheim", status: "idea", via: ["Rothenstadt", "Forchheim (Pförring)"],
+    km: 102, build: "Neubau", operators: "NaTran Deutschland", date: "Dezember 2032",
+    ids: "H2-1047", source: "hydrogenStatus", stage: "Grundlagenermittlung oder Machbarkeitsprüfung", note: null,
+  },
+  {
+    name: "Waidhaus–Rückersdorf", status: "idea", via: ["Waidhaus", "Arzberg", "Niederhohndorf", "Rückersdorf"],
+    km: 203.5, build: "Neubau", operators: null, date: "Dezember 2035",
+    ids: "H2-1005 bis H2-1007", source: "hydrogenStatus", stage: "Grundlagenermittlung oder Machbarkeitsprüfung", note: null,
+  },
+  {
+    name: "Erlangen–Nürnberg", status: "idea", via: ["Erlangen-Tennenlohe", "Nürnberg"],
+    km: null, build: null, operators: "N-ERGIE Netz", date: "Dezember 2034",
+    ids: "H2-3025", source: "hydrogenStatus", stage: "Grundlagenermittlung oder Machbarkeitsprüfung", note: null,
+  },
+];
+/**
+ * A selection: electrolysers from 20 MW on, found in reports, that produce hydrogen (some still in commissioning) or are under construction.
+ * at: longitude and latitude of the site, rounded; mw: the part that `producing` speaks of.
+ */
+export const ELECTROLYSERS = [
+  { name: "Lingen (RWE)", at: [7.31, 52.48], mw: 200, producing: true, date: "liefert seit August 2026, noch in der Inbetriebnahme", note: "Zwei Anlagen mit je 100 MW. Eine dritte mit 100 MW soll 2027 folgen.", source: "electrolysisLingen" },
+  { name: "Ludwigshafen (BASF)", at: [8.43, 49.5], mw: 54, producing: true, date: "in Betrieb seit März 2025", note: "Laut Wasserstoffmonitor die größte Anlage im regulären Betrieb.", source: "electrolysis2025" },
+  { name: "Bad Lauchstädt (Uniper, VNG)", at: [11.87, 51.39], mw: 30, producing: true, date: "erster Wasserstoff im November 2026, noch im Testbetrieb", note: "Soll ab 2027 die Raffinerie in Leuna beliefern.", source: "electrolysisLauchstaedt" },
+  { name: "Oberhausen (Air Liquide)", at: [6.84, 51.53], mw: 20, producing: true, date: "in Betrieb, seit April 2025 für erneuerbaren Wasserstoff zertifiziert", note: null, source: "electrolysis2025" },
+  { name: "Emden (EWE)", at: [7.2, 53.36], mw: 320, producing: false, date: "geplant Ende 2027", note: null, source: "electrolysis2025" },
+  { name: "Lingen (bp)", at: [7.3, 52.56], mw: 100, producing: false, date: "geplant im zweiten Halbjahr 2027", note: "Vor allem für die eigene Raffinerie.", source: "electrolysisLingen" },
+  { name: "Hamburg-Moorburg", at: [9.95, 53.49], mw: 100, producing: false, date: "geplant im zweiten Halbjahr 2027", note: null, source: "electrolysisHamburg" },
+  { name: "Salzgitter (Salzgitter AG)", at: [10.41, 52.16], mw: 100, producing: false, date: "die Stahlproduktion mit Wasserstoff soll 2027 anlaufen", note: "Für das Stahlwerk am selben Ort.", source: "electrolysisSalzgitter" },
+  { name: "Wesseling (Shell)", at: [6.98, 50.83], mw: 100, producing: false, date: "geplant 2027", note: "Am selben Ort arbeitet seit 2021 eine Anlage mit 10 MW.", source: "electrolysisWesseling" },
+];
+
 /** Figure 43 of `monitoring`: investments of the transmission system operators in million €. */
 export const TRANSMISSION_INVESTMENT = [
   [2014, 1525], [2015, 2060], [2016, 2072], [2017, 2707], [2018, 2954], [2019, 2727],
@@ -624,6 +1446,29 @@ export const STATE_BATTERIES = {
 export const BATTERY_TOTALS = { now: 4.764216, plan2037: 67.6, endOf2025: 2.7892 };
 /** From the date of `plants`, 05.11.2026, to the end of 2037. */
 export const BATTERY_YEARS_TO_2037 = 11.15;
+/**
+ * `storageRegister`: usable capacity in GWh of the batteries in operation from 1 MWh on. Left out are 47
+ * entries under 100 kW with 0.27 GWh, mostly home batteries with a wrong unit. Not to be mixed with the
+ * GW of `BATTERY_TOTALS`, which have an earlier date and another threshold.
+ */
+export const BATTERY_CAPACITY = { now: 10.11, endOf2025: 4.14 };
+/**
+ * Batteries of LEAG in Lusatia: sizes from `storageRegister`; state and dates from `leagBoxberg` and
+ * `leagConstruction`, for Oberlausitz and Boxberg 400 from `storageRegister`. The register also has two
+ * projects without a reported contract (Jänschwalde 2000, Lippendorf 1000); they are left out.
+ */
+export const LEAG_BATTERIES = [
+  { name: "BigBattery Oberlausitz", place: "Boxberg, Sachsen", gw: 0.1, gwh: 0.137, started: true, state: "kurz vor der Inbetriebnahme", date: "Ende 2026" },
+  { name: "GridBattery Heinersbrück 100", place: "Heinersbrück, Brandenburg", gw: 0.1, gwh: 0.4, started: true, state: "im Bau", date: "2027" },
+  { name: "GigaBattery Boxberg 400", place: "Boxberg, Sachsen", gw: 0.4, gwh: 1.6, started: true, state: "im Bau", date: "Ende 2027" },
+  { name: "GigaBattery Jänschwalde 1000", place: "Jänschwalde, Brandenburg", gw: 1, gwh: 4, started: true, state: "im Bau", date: "2028" },
+  { name: "GigaBattery Boxberg 1000", place: "Boxberg, Sachsen", gw: 1, gwh: 4, started: false, state: "geplant, Baubeginn August 2027", date: "Oktober 2028" },
+];
+/**
+ * `batterySimulation`: the day-ahead market of 2025 with 20 GW more batteries that store two hours.
+ * spread: mean gap in €/MWh between the dearest and the cheapest quarter of an hour of a day.
+ */
+export const BATTERY_SIMULATION = { gw: 20, hours: 2, spread: [130.39, 52.66], negativeHours: [575, 271] };
 
 // ---------- Ausblick: Wärmepläne ----------
 
@@ -730,6 +1575,55 @@ export const FOSSIL_IMPORTS_BN = { 2022: 143, 2025: 72, average2008To2025: 78, s
 export const PLANT_LIFETIME_YEARS = { solar: 30, windOnshore: 25, battery: 15 };
 /** `gridLifetimes`, III.1.1: overhead lines and cables of 110 to 380 kV, in years. */
 export const LINE_LIFETIME_YEARS = [40, 50];
+
+/** Supply security. Each value names its source key; shares in percent. */
+export const SECURITY = {
+  /** `oilStocks`: stocks of crude oil and products in days of average net imports. */
+  oilStockDays: 90,
+  /** `gasStorageBdew`: technical capacity of the 47 German gas storages in TWh. */
+  gasStorageTwh: 247.5,
+  gasStorages: 47,
+  /** `gas2025`: gas consumption 2025 in TWh, and the shares of the import countries 2025. */
+  gasConsumption2025Twh: 864,
+  gasImportShares: { norway: 44, netherlands: 24, belgium: 21, lng: 10.3 },
+  /** `gasStorageInes`: share of consumption the storages cover on cold winter days, at most. */
+  gasColdDayStorageShare: 60,
+  /** `gasScenarios`: fill level on 1 November 2026 against the target, and the largest monthly gap
+   * in January to March 2027 in an extremely cold winter like 2010, in TWh. */
+  gasFillNovember2026: 61,
+  gasFillTarget: 70,
+  gasColdWinterGapTwh: 6.6,
+  /** `gasAlarm2022`: share of its capacity Nord Stream 1 delivered, and the storage level, June 2022. */
+  nordStreamShare2022: 40,
+  gasFillJune2022: 59,
+  /** `outageBerlin`: households and commercial customers without power from 3 to 7 January 2026. */
+  berlinHouseholds: 45400,
+  berlinBusinesses: 2200,
+  berlinDays: 4,
+  /** `cyberPoland`: wind and solar farms hit on 29 December 2025, at least. */
+  polandFarms: 30,
+  /** `satelliteWind`: Enercon turbines without remote access after the KA-SAT outage, and their GW. */
+  enerconTurbines: 5800,
+  enerconGw: 11,
+  /** `invertersChina`: share of PV inverters in Europe from Chinese makers, [low, high]. */
+  chineseInverterShare: [70, 80],
+  /** `frequencyRetrofit`: PV systems to retrofit 2012 to 2014, and their GW. */
+  retrofitSystems: 315000,
+  retrofitGw: 9,
+  /** `iberia`: hours until the transmission grid was back in Spain and in Portugal. */
+  iberiaHoursSpain: 16,
+  iberiaHoursPortugal: 12,
+  /** `solarFires`: fires caused by PV systems up to 2014, those that reached the building, and the
+   * PV systems in operation then, in millions. */
+  solarFires: 210,
+  solarFiresBuilding: 80,
+  solarSystemsMillion: 1.5,
+  /** `batteryFailures`: failures worldwide in 2025, the fleet in GWh, and the drop of failures per
+   * GWh since 2018 in percent. */
+  batteryFailures2025: 24,
+  batteryFleetGwh: 634,
+  batteryFailureDrop: 98,
+};
 
 /** `generationCost`: new plants in 2024, real, cent per kWh, [low, high]. */
 export const GENERATION_COST = [

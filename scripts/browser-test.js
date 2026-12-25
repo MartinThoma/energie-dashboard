@@ -92,7 +92,9 @@ try {
 
   logStep("feature: the year, the map and the scenario can be switched");
   await page.click('#power-picker label:has([value="co2"])');
-  assert.equal(await page.locator("#power-chart .stack.below").count(), 21);
+  assert.equal(await page.locator("#power-chart .area.below").count(), 4);
+  assert.equal(await page.locator("#power-chart .mark").count(), 21);
+  assert.match(await page.locator("#power-chart .mark").last().getAttribute("aria-label"), /^2025 \(vorläufig\): .* ohne CO₂, .* mit CO₂/);
   assert.match(await page.textContent("#power-chart .legend-groups"), /Kernenergie.*Schornstein.*Kohle/s);
   await page.click('#power-picker label:has([value="stack"])');
   await page.click('#year-picker label:has([value="1990"])');
@@ -103,11 +105,25 @@ try {
   await page.click('#capacity-picker label:has([value="pumpedStorage"])');
   assert.match(await page.textContent("#capacity-map"), /Österreich und Luxemburg/);
   assert.equal(await page.locator("#network-map .route").count(), 5);
+  const readNetworkPanel = () => page.textContent("#network-map .network-detail");
+  const isPanelBesideMap = () => page.evaluate(() => {
+    const [map, panel] = ["#network-map svg", "#network-map .network-detail"].map((selector) => document.querySelector(selector).getBoundingClientRect());
+    return panel.left >= map.right && panel.top < map.bottom;
+  });
+  assert.match(await readNetworkPanel(), /Höchstspannungsnetz im Überblick.*Stromkreise 2024.*Quelle/s);
+  assert.ok(await isPanelBesideMap(), "on a wide screen the details stand beside the map");
   await page.locator("#network-map .route").first().focus();
   assert.match(await page.textContent("#network-map .network-detail"), /A-Nord.*304 km.*Quelle/s);
   assert.equal(await page.locator("#network-map .route.selected .flow").count(), 1);
   await page.keyboard.press("ArrowRight");
   assert.match(await page.textContent("#network-map .network-detail"), /Ultranet.*2,4 Mrd\. Euro/s);
+  await page.click("#network-map .detail-back");
+  assert.match(await readNetworkPanel(), /im Überblick/);
+  assert.equal(await page.locator("#network-map .selected").count(), 0);
+  await page.locator("#network-map .route").first().focus();
+  assert.match(await readNetworkPanel(), /A-Nord/);
+  await page.locator("#network-map svg").click({ position: { x: 5, y: 5 } });
+  assert.match(await readNetworkPanel(), /im Überblick/);
   await page.keyboard.press("Escape");
   await page.click('#network-picker label:has([value="gas"])');
   assert.ok((await page.locator("#network-map .site").count()) > 40);
@@ -144,8 +160,16 @@ try {
   assert.equal(await page.locator("#city-list").isVisible(), false);
   await city.fill("platt");
   await options.first().click();
-  assert.match(await page.textContent("#heat-plan-summary"), /^Plattling: .*kein Diagramm/);
+  assert.match(await page.textContent("#heat-plan-summary"), /^Plattling: Schätzung, aus Abbildung 50/);
   assert.match(await page.textContent("#heat-plan-link"), /^Wärmeplan Plattling \(Entwurf, PDF von 2026\)/);
+  assert.match(await page.textContent("#heat-plan-chart caption"), /Plattling \(Schätzung\)/);
+  const scope = await page.textContent("#heat-plan-chart .source");
+  assert.match(scope, /„Andere“ ist ab 2035 vor allem Wasserstoff/);
+  assert.doesNotMatch(scope, /„Andere“ sind vor allem Biomasse/);
+  assert.equal(await page.locator("#heat-plan-chart .bar-row").count(), 5);
+  await city.fill("passau");
+  await city.press("Enter");
+  assert.match(await page.textContent("#heat-plan-summary"), /^Passau: .*kein Diagramm/);
   assert.equal(await page.locator("#heat-plan-chart .mark").count(), 0);
   await city.fill("munchen");
   await city.press("Enter");
@@ -193,6 +217,62 @@ try {
   assert.equal(await page.evaluate(() => location.hash), "#ausbau");
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${base}#ausbau`);
   await page.waitForSelector(".toast", { hasText: "Link zu diesem Abschnitt kopiert" });
+
+  logStep("feature: the CO₂ view of the power generation has a link of its own");
+  const readPowerView = () => page.inputValue("#power-picker input:checked");
+  const isFigureInView = () => page.evaluate(() => { const { top } = document.getElementById("strom-nach-co2").getBoundingClientRect(); return top >= 0 && top < innerHeight / 2; });
+  await page.click('#power-picker label:has([value="co2"])');
+  assert.equal(await page.evaluate(() => location.hash), "#strom-nach-co2");
+  await page.click("#stromerzeugung a");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${base}#strom-nach-co2`);
+  await page.click('#power-picker label:has([value="stack"])');
+  assert.equal(await page.evaluate(() => location.hash), "#stromerzeugung");
+  await page.evaluate(() => (location.hash = "#strom-nach-co2"));
+  await page.waitForSelector("#power-chart .area.below", { state: "attached" });
+  const linked = await context.newPage();
+  await linked.goto(`${base}#strom-nach-co2`);
+  await linked.waitForSelector("#power-chart .area.below", { state: "attached" });
+  await linked.close();
+  assert.equal(await readPowerView(), "co2");
+  await page.waitForFunction(() => scrollY > 0);
+  assert.ok(await isFigureInView(), "the link scrolls to the figure");
+  await page.evaluate(() => (location.hash = "#stromerzeugung"));
+  await page.waitForSelector("#power-chart .area.below", { state: "detached" });
+  assert.equal(await readPowerView(), "stack");
+
+  logStep("feature: each view of the network map has a link of its own");
+  const readNetworkView = () => page.inputValue("#network-picker input:checked");
+  await page.click('#network-picker label:has([value="hydrogen"])');
+  assert.equal(await page.evaluate(() => location.hash), "#karte-netze-wasserstoff");
+  assert.ok((await page.locator("#network-map .route").count()) > 40);
+  assert.equal(await page.locator("#network-map .flow").count(), 0);
+  await page.locator('#network-map .route[aria-label*="Moosburg–Dingolfing–Plattling"]').focus();
+  const idea = await page.textContent("#network-map .network-detail");
+  assert.match(idea, /Idee oder in Prüfung.*angestrebt bis 2035.*Energienetze Bayern.*nicht zum genehmigten Kernnetz.*Quelle.*Stadt Plattling/s);
+  assert.doesNotMatch(idea, /Netzentwicklungsplan Gas und Wasserstoff 2025/);
+  await page.locator('#network-map .route[aria-label*="Lubmin–Bobbau"]').focus();
+  assert.match(await page.textContent("#network-map .network-detail"), /Lubmin–Bobbau.*in Betrieb.*GASCADE.*Quelle/s);
+  await page.locator("#network-map .site").last().focus();
+  assert.match(await page.textContent("#network-map .network-detail"), /Lingen \(RWE\).*200 MW.*Quelle/s);
+  await page.keyboard.press("Escape");
+  await page.click("#karte-netze a");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${base}#karte-netze-wasserstoff`);
+  await page.evaluate(() => (location.hash = "#karte-netze-gas"));
+  await page.waitForSelector("#network-map svg.gas");
+  await page.evaluate(() => (location.hash = "#strom-nach-co2"));
+  await page.waitForSelector("#power-chart .area.below", { state: "attached" });
+  assert.equal(await readNetworkView(), "gas", "a link to another chart leaves the map alone");
+  for (const [hash, view] of [["karte-netze", "power"], ["karte-netze-strom", "power"], ["karte-netze-gas", "gas"], ["karte-netze-wasserstoff", "hydrogen"]]) {
+    const direct = await context.newPage();
+    await direct.goto(`${base}#${hash}`);
+    await direct.waitForSelector(`#network-map svg.${view}`);
+    await direct.waitForFunction(() => { const { top, bottom } = document.getElementById("karte-netze").getBoundingClientRect(); return top >= 0 && bottom < innerHeight / 2; });
+    assert.equal(await direct.evaluate(() => location.hash), `#${hash}`);
+    await direct.close();
+  }
+  await page.evaluate(() => (location.hash = "#karte-netze-strom"));
+  await page.waitForSelector("#network-map svg.power");
+  await page.click('#power-picker label:has([value="stack"])');
 
   logStep("feature: the navigation marks the section being read");
   await page.click('#sections a[href="#kosten"]');

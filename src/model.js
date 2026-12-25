@@ -51,12 +51,12 @@ export const POWER_SOURCES = {
 };
 /**
  * The split view: sources without CO₂ from the stack above the axis (from the axis up), sources
- * that burn fuel below it (from the axis down). Hydro power and gas change little, so next to the
- * axis they give wind and coal an almost level base. Biomass emits CO₂ that the climate balance counts as neutral; it
- * sits at the far end, away from the green-like colour of hydro power.
+ * that burn fuel below it (from the axis down). From top to bottom: nuclear, solar, wind, hydro, then
+ * oil, biomass, gas, coal. Hydro power, oil, biomass and gas change little, so next to the axis they
+ * give wind and coal an almost level base. Biomass emits CO₂ that the climate balance counts as neutral.
  */
 export const POWER_WITHOUT_CO2 = ["hydro", "wind", "solar", "nuclear"];
-export const POWER_WITH_CO2 = ["gas", "coal", "other", "biomass"];
+export const POWER_WITH_CO2 = ["other", "biomass", "gas", "coal"];
 export const DEMAND_SECTORS = {
   industry: "Industrie",
   services: "Gewerbe, Handel, Rechenzentren",
@@ -301,6 +301,12 @@ export function getStatePace(technology) {
 /** The same comparison for all states together. */
 export const getTotalPace = (technology) => createPaceRow("Deutschland", sum(data.STATES.map((state) => state[technology])), data.STATE_EXPANSION_TOTALS[technology]);
 
+/** Sum of the batteries of LEAG: GW, GWh and the GWh that are built or under construction. */
+export function getLeagTotals() {
+  const sumOf = (rows, key) => rows.reduce((sum, row) => sum + row[key], 0);
+  return { gw: sumOf(data.LEAG_BATTERIES, "gw"), gwh: sumOf(data.LEAG_BATTERIES, "gwh"), startedGwh: sumOf(data.LEAG_BATTERIES.filter(({ started }) => started), "gwh") };
+}
+
 /** Large batteries per state in GW, the largest gap to the plan first. */
 export function getStateBatteries() {
   return data.STATES.map(({ name }) => {
@@ -405,6 +411,17 @@ export function getFacts() {
     batteriesAdded: formatNumber(data.BATTERY_TOTALS.now - data.BATTERY_TOTALS.endOf2025, 1),
     batteriesPlan: formatNumber(data.BATTERY_TOTALS.plan2037),
     batteriesPerYear: formatNumber((data.BATTERY_TOTALS.plan2037 - data.BATTERY_TOTALS.now) / data.BATTERY_YEARS_TO_2037, 1),
+    batteryGwhNow: formatNumber(data.BATTERY_CAPACITY.now, 1),
+    batteryGwh2025: formatNumber(data.BATTERY_CAPACITY.endOf2025, 1),
+    batteryMinutes: formatNumber((data.BATTERY_CAPACITY.now / ((1000 * data.POWER_2026.grossConsumption) / (365 * 24))) * 60),
+    leagBatteries: formatNumber(data.LEAG_BATTERIES.length),
+    leagGwh: formatNumber(getLeagTotals().gwh, 1),
+    leagGw: formatNumber(getLeagTotals().gw, 1),
+    simulationGw: formatNumber(data.BATTERY_SIMULATION.gw),
+    simulationSpreadBefore: formatNumber(data.BATTERY_SIMULATION.spread[0]),
+    simulationSpreadAfter: formatNumber(data.BATTERY_SIMULATION.spread[1]),
+    simulationNegativeBefore: formatNumber(data.BATTERY_SIMULATION.negativeHours[0]),
+    simulationNegativeAfter: formatNumber(data.BATTERY_SIMULATION.negativeHours[1]),
     heatPlansFinished: formatNumber(data.HEAT_PLAN_STATUS.finished),
     heatPlanPeople: percent(data.HEAT_PLAN_STATUS.peopleFinished, data.HEAT_PLAN_STATUS.people),
     heatPlansLarge: formatNumber(data.HEAT_PLAN_STATUS.large),
@@ -435,5 +452,42 @@ export function getFacts() {
     lifetimeBattery: formatNumber(data.PLANT_LIFETIME_YEARS.battery),
     lifetimeLinesLow: formatNumber(data.LINE_LIFETIME_YEARS[0]),
     lifetimeLinesHigh: formatNumber(data.LINE_LIFETIME_YEARS[1]),
+    oilStockDays: formatNumber(data.SECURITY.oilStockDays),
+    gasStorageTwh: formatNumber(data.SECURITY.gasStorageTwh, 1),
+    gasStorages: formatNumber(data.SECURITY.gasStorages),
+    hydrogenOperatingKm: formatNumber(data.HYDROGEN.operatingKm),
+    hydrogenNextKm: formatNumber(data.HYDROGEN.nextKm),
+    hydrogenCoreKm: formatNumber(data.HYDROGEN.coreKm),
+    electrolysisMw: formatNumber(data.HYDROGEN.electrolysisMw),
+    electrolysisBuildingMw: formatNumber(data.HYDROGEN.electrolysisBuildingMw),
+    gasConsumption2025: formatNumber(data.SECURITY.gasConsumption2025Twh),
+    gasImportNorway: formatNumber(data.SECURITY.gasImportShares.norway),
+    gasImportNetherlands: formatNumber(data.SECURITY.gasImportShares.netherlands),
+    gasImportBelgium: formatNumber(data.SECURITY.gasImportShares.belgium),
+    gasImportLng: formatNumber(data.SECURITY.gasImportShares.lng, 1),
+    gasColdDayStorageShare: formatNumber(data.SECURITY.gasColdDayStorageShare),
+    gasFillNovember2026: formatNumber(data.SECURITY.gasFillNovember2026),
+    gasFillTarget: formatNumber(data.SECURITY.gasFillTarget),
+    gasColdWinterGap: formatNumber(data.SECURITY.gasColdWinterGapTwh, 1),
+    nordStreamShare2022: formatNumber(data.SECURITY.nordStreamShare2022),
+    gasFillJune2022: formatNumber(data.SECURITY.gasFillJune2022),
+    berlinHouseholds: formatNumber(data.SECURITY.berlinHouseholds),
+    berlinBusinesses: formatNumber(data.SECURITY.berlinBusinesses),
+    berlinDays: formatNumber(data.SECURITY.berlinDays),
+    polandFarms: formatNumber(data.SECURITY.polandFarms),
+    enerconTurbines: formatNumber(data.SECURITY.enerconTurbines),
+    enerconGw: formatNumber(data.SECURITY.enerconGw),
+    chineseInvertersLow: formatNumber(data.SECURITY.chineseInverterShare[0]),
+    chineseInvertersHigh: formatNumber(data.SECURITY.chineseInverterShare[1]),
+    retrofitSystems: formatNumber(data.SECURITY.retrofitSystems),
+    retrofitGw: formatNumber(data.SECURITY.retrofitGw),
+    iberiaHoursSpain: formatNumber(data.SECURITY.iberiaHoursSpain),
+    iberiaHoursPortugal: formatNumber(data.SECURITY.iberiaHoursPortugal),
+    solarFires: formatNumber(data.SECURITY.solarFires),
+    solarFiresBuilding: formatNumber(data.SECURITY.solarFiresBuilding),
+    solarSystems: formatNumber(data.SECURITY.solarSystemsMillion, 1),
+    batteryFailures2025: formatNumber(data.SECURITY.batteryFailures2025),
+    batteryFleetGwh: formatNumber(data.SECURITY.batteryFleetGwh),
+    batteryFailureDrop: formatNumber(data.SECURITY.batteryFailureDrop),
   };
 }

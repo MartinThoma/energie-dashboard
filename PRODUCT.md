@@ -26,6 +26,11 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      Fließrichtung. Ein gewählter Gasspeicher zeigt Arbeitsgas und Ausspeicherleistung und verlinkt
      auf den aktuellen Füllstand. Flüsse je Leitung gibt es nicht als offene Daten; die App erfindet
      keine.
+   - Dieselbe Karte zeigt Wasserstoff: Leitungen in Betrieb, im Bau und konkret geplant, für
+     Bayern und Baden-Württemberg blass auch Ideen und Machbarkeitsprüfungen, sowie eine Auswahl der Elektrolyseure ab 20 MW, die Wasserstoff erzeugen oder gebaut werden, je mit Stand und Quelle.
+     Strom, Gas und Wasserstoff haben je einen eigenen Link (`#karte-netze-strom`, `#karte-netze-gas`,
+     `#karte-netze-wasserstoff`); `#karte-netze` öffnet die Karte mit Strom.
+   - Solange auf der Netzkarte nichts gewählt ist, stehen dort Zahlen zum ganzen Netz.
    - Wo Strom erzeugt (Leistung je Bundesland und Energieträger) und wo er verbraucht wird
      (Entnahme je Bundesland).
 2. **Ausblick**
@@ -38,6 +43,9 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      Länderziele nennt; die App sagt, dass es kein Ziel der Länder ist.
    - Großbatterien je Bundesland: in Betrieb und in Szenario B 2037. Der Planwert beruht auf gemeldeten
      Projekten, deshalb nennt die App ihn nicht „nötig“.
+   - Speicherkapazität der Großbatterien in GWh, die Projekte der LEAG in der Lausitz als Beispiel und was
+     mehr Speicher laut Fraunhofer ISE an den Börsenpreisen von 2025 geändert hätten. Die App sagt dazu,
+     dass das keine Prognose ist und nichts über eingesparte Kohle und eingespartes Gas aussagt.
    - Womit die Kommunen künftig heizen wollen: Anteile von Gas/Öl/Kohle, Wärmepumpen, Wärmenetzen und
      Anderem heute bis 2045, für alle ausgewerteten Pläne zusammen oder für eine Stadt, deren Plan die
      Anteile für heute und mindestens ein späteres Jahr nennt.
@@ -48,6 +56,8 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      Einwohnern und alle Städte in Bayern, auch die mit eigenem Knopf und die ohne Diagramm. Nach der
      Auswahl steht über dem Diagramm immer der Link zum Plan. Gibt es kein Diagramm, steht dort der Grund;
      gibt es keinen öffentlichen Plan, der Stand. Entwürfe und gemeinsame Pläne sind als solche benannt.
+     Nennt ein Plan die Entwicklung nur als Diagramm ohne Zahlen (Plattling), zeigt die App die abgelesenen
+     Werte und nennt sie in der Zusammenfassung und in der Tabelle „Schätzung“.
      Für andere Orte verweist die App auf den Wärmewendeatlas der dena.
    - Wie viel auf welcher Netzebene gebaut wird: Übertragungsnetz im Text, Verteilnetz je
      Netzebene in Mrd. Euro und in km, umschaltbar.
@@ -55,14 +65,20 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Dass Investitionen bleiben und Brennstoff verbraucht wird: Lebensdauer der Anlagen und Leitungen
      neben der jährlichen Importrechnung für Öl, Gas und Steinkohle. Beides wird nicht verrechnet;
      die Netto-Rechnung kommt aus einer Studie, die beide Seiten modelliert.
+   - Wie sicher die Versorgung ist: Vorräte an Öl und Gas und was ein kalter Winter für das Gas heißt,
+     wie planbar Brennstoff und Anlagen sind, was viele kleine Anlagen sicherer und was sie angreifbarer
+     macht, Angriffe auf Netz und Steuerung, technische Fehler und Brände. Die Seite zeigt belegte
+     Vorfälle und Szenarien Dritter, nennt deren Interessen und bildet keine Rangliste der Risiken.
+     Wie lange Speicher ohne Einfuhr reichen, rechnet sie nicht selbst aus.
    - Was in allen Szenarien nötig ist und welche Entscheidungen noch offen sind.
 3. **Glaubwürdigkeit**: Jede Zahl hat eine Quelle mit Datum. Vorläufige Werte, Vorschläge und
    Interessen von Auftraggebern werden genannt. Nichts wird addiert oder verglichen, was nicht
    zusammenpasst (Leistung und Energie, Brutto und Netto, Studien mit anderen Grenzen).
 4. Jedes Diagramm hat eine Tabellenansicht und ist mit Tastatur und Screenreader lesbar.
 5. Teilen: Der Teilen-Knopf teilt den Link zum gerade gelesenen Abschnitt; jede Überschrift (h2, h3)
-   ist ein Link auf sich selbst, ein Klick kopiert ihn. Die Kennungen sind kurze deutsche Wörter
-   (`#netzebenen`) und bleiben stabil, weil geteilte Links sie enthalten.
+   ist ein Link auf sich selbst, ein Klick kopiert ihn. Die Ansicht „Nach CO₂“ der Stromerzeugung hat den
+   eigenen Link `#strom-nach-co2`; ist sie gewählt, kopiert die Überschrift diesen. Die
+   Kennungen sind kurze deutsche Wörter (`#netzebenen`) und bleiben stabil, weil geteilte Links sie enthalten.
 6. Funktioniert offline nach dem ersten Besuch; installierbar.
 
 ## Keine Ziele

@@ -159,7 +159,7 @@ export const HEAT_PLAN_LINKS = [
   {"name":"Pegnitz","year":2025,"url":"https://datenraum-waermeplanung.de/public/v1/waermeplan/094720175175/f027dc55-627e-454a-a3f2-5bc6a9384670"},
   {"name":"Hilpoltstein","year":2025,"url":"https://datenraum-waermeplanung.de/public/v1/waermeplan/095760127127/34436e30-8e13-477f-a2be-23a50402bf24"},
   {"name":"Neustadt an der Aisch","year":2025,"url":"https://datenraum-waermeplanung.de/public/v1/waermeplan/095750153153/1c19d35a-5c39-4c85-b9c1-4f12e930230e"},
-  {"name":"Plattling","year":2026,"url":"https://www.esb.de/_Resources/Persistent/e/c/a/1/eca199fc9757124c855397e74907b697dfecbe35/20260319_Kommunale%20W%C3%A4rmeplanung%20Plattling_Abschlussbericht_final.pdf","kind":"Entwurf, PDF","noChart":"noSeries"},
+  {"name":"Plattling","year":2026,"url":"https://www.esb.de/_Resources/Persistent/e/c/a/1/eca199fc9757124c855397e74907b697dfecbe35/20260319_Kommunale%20W%C3%A4rmeplanung%20Plattling_Abschlussbericht_final.pdf","kind":"Entwurf, PDF"},
   {"name":"Treuchtlingen","year":2025,"url":"https://datenraum-waermeplanung.de/public/v1/waermeplan/095770173173/540b1b27-44e8-4d4b-826b-98c811e35457"},
   {"name":"Roding","url":"https://www.roding.de/fileadmin/Dateien/stadt/umwelt/waermeplanung/waermeplanung-roding.pdf","kind":"PDF, nicht ausgewertet","noChart":"unread"},
   {"name":"Altötting","year":2025,"url":"https://datenraum-waermeplanung.de/public/v1/waermeplan/091710111111/f33ee025-f502-4915-8e8f-09fd99baa5de"},

@@ -17,7 +17,7 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
   Bundeskartellamt.
 - **Die großen Leitungen**: Karte des Höchstspannungsnetzes (220 und 380 kV) mit den
   Gleichstromleitungen im Bau und ihren Projektdaten, umschaltbar auf das Ferngasnetz mit den
-  Gasspeichern und Links zum aktuellen Füllstand.
+  Gasspeichern und Links zum aktuellen Füllstand und auf Wasserstoffleitungen und Elektrolyseure.
 - **Regionen**: Karten mit der Leistung von Wind, Photovoltaik, Wasserkraft, Biomasse,
   Pumpspeichern sowie Kohle und Gas je Bundesland neben der Stromentnahme je Bundesland.
 
@@ -85,7 +85,11 @@ GitHub Pages für den Hauptzweig einschalten. Eine Serverkonfiguration ist nicht
 Code: MIT. Die Daten gehören ihren Herausgebern, siehe Quellen auf der Seite. Ausnahmen:
 
 - Kartengrundlage: dl-de/by-2-0, © BKG (2026), Daten vereinfacht.
+- [vendor/schibsted-grotesk/](vendor/schibsted-grotesk/): die Schrift Schibsted Grotesk,
+  [SIL Open Font License 1.1](vendor/schibsted-grotesk/LICENSE).
 - [src/grid-power.js](src/grid-power.js): © OpenStreetMap-Mitwirkende; die Datei ist eine abgeleitete
   Datenbank unter der [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - [src/grid-gas.js](src/grid-gas.js): © DLR, SciGRID_gas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
   verändert (auf Deutschland zugeschnitten, vereinfacht).
+- `HYDROGEN_PLACES` in [src/data.js](src/data.js): Koordinaten von [GeoNames](https://www.geonames.org/),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gerundet.
