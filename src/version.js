@@ -2,4 +2,4 @@
 // manifest.webmanifest and VERSION equal to "version" in package.json; tests/pwa.test.js checks
 // both. To release: change "version" in package.json and VERSION here, then `make manifest`.
 export const APP_NAME = "Energie-Kompass";
-export const VERSION = "0.2.1";
+export const VERSION = "0.3.0";

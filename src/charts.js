@@ -188,17 +188,22 @@ function createBarRow({ name, value, bar, share, detail }) {
 const createBarName = ({ label, hint, icon = null }) =>
   createElement("span", {}, icon, createElement("strong", { text: label }), hint ? " " : null, hint ? createElement("span", { className: "bar-hint", text: hint.replaceAll(" ", "\u00a0") }) : null);
 
-/** Horizontal stacked bars: rows of { label, total, parts, hint, details }. All rows share one scale. `details` only show on hover. */
-export function createStackedBars({ rows, series, formatValue, formatTotal = formatValue, max = Math.max(...rows.map((row) => row.total)) }) {
-  const chart = createElement("div", { className: "bars" });
+/**
+ * Horizontal stacked bars: rows of { label, total, parts, hint, details }. All rows share one scale.
+ * `details` only show on hover. `createAction` makes the button of a row; it stands beside the row,
+ * because a row is an image to screen readers and would hide a button inside it.
+ */
+export function createStackedBars({ rows, series, formatValue, formatTotal = formatValue, max = Math.max(...rows.map((row) => row.total)), createAction = null }) {
+  const chart = createElement("div", { className: createAction ? "bars with-actions" : "bars" });
   const marks = [];
   for (const row of rows) {
     const bar = createElement("div", { className: "bar" });
     for (const [key, value] of Object.entries(row.parts)) {
       if (value > 0) bar.append(createSegment(key, value, formatValue(value).replace(/\s.*$/, "")));
     }
-    const line = createBarRow({ name: row.hint ? createBarName(row) : createElement("span", { text: row.label }), value: formatTotal(row.total, row), bar, share: row.total / max });
+    const line = createBarRow({ name: row.hint ? createBarName(row) : createElement("span", { text: row.label }), value: formatTotal(row.total, row), bar, share: max ? row.total / max : 0 });
     chart.append(line);
+    if (createAction) chart.append(createAction(row));
     marks.push([line, { title: `${row.label}, ${formatTotal(row.total, row)}`, rows: [...describeParts(row.parts, series, formatValue), ...(row.details ?? [])] }]);
   }
   connectMarks(chart, marks);

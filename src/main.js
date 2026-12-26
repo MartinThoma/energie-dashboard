@@ -871,14 +871,14 @@ function startHeatPlanPicker() {
 const demandPicker = getElement("heat-demand-picker");
 const demandFigure = demandPicker.closest("figure");
 const demandViews = [...demandPicker.querySelectorAll("input")];
-/** The two cities the reader chose. */
-let chosenCities = model.FIRST_CHOICE;
+/** The cities in the comparison, which the reader can remove and add to. */
+let comparedCities = model.LARGEST_CITIES;
 
 const formatPeople = (people) => (people >= 1_000_000 ? `${formatNumber(people / 1_000_000, 2)} Mio. Einwohner` : `${formatNumber(Math.round(people / 1000))}.000 Einwohner`);
 const formatPerPerson = (value) => `${formatNumber(value, 1)} MWh`;
 const formatGwhTotal = (value) => `${formatNumber(value)} GWh`;
 
-/** One sentence about a chosen city, for those who cannot see the change in the chart. */
+/** One sentence about an added city, for those who cannot see the change in the chart. */
 function describeDemand({ label, gwh, perPerson, parts, total }) {
   if (!gwh) return `${label}: ${model.getDemandNote(model.getCity(label))}.`;
   const share = parts.households ? `, davon ${formatNumber((100 * parts.households) / total)}% für Haushalte` : "";
@@ -899,21 +899,33 @@ function createDemandSource() {
   return createElement("p", { className: "source" }, "Quelle: Wärmepläne der Städte, siehe „Quellen und was die Pläne zählen“; Einwohner: ", createElement("a", { href: url, rel: "noopener", text: publisher }), ` (${asOf})`);
 }
 
+function createRemoveButton({ label }) {
+  const button = createElement("button", { type: "button", className: "button ghost remove", "aria-label": `${label} entfernen`, title: `${label} entfernen` }, createIcon("close"));
+  button.addEventListener("click", () => removeDemandCity(label));
+  return button;
+}
+
 function renderHeatDemand() {
   const isPerPerson = demandPicker.querySelector("input:checked").value === "person";
   const formatValue = isPerPerson ? formatPerPerson : formatGwhTotal;
   const formatTotal = (value) => (value ? formatValue(value) : "keine Angabe");
-  const rows = model.compareHeatDemand([...model.LARGEST_CITIES, ...chosenCities], isPerPerson).map((row) => ({
+  const rows = model.compareHeatDemand(comparedCities, isPerPerson).map((row) => ({
     ...row,
     hint: row.people ? formatPeople(row.people) : "",
     details: row.gwh ? [{ value: isPerPerson ? formatGwhTotal(row.gwh) : formatPerPerson(row.perPerson), label: isPerPerson ? "insgesamt" : "je Einwohner" }, { value: model.DEMAND_KINDS[row.kind], label: "nennt der Plan" }] : [],
   }));
+  if (!rows.length) {
+    getElement("heat-demand-chart").replaceChildren(createElement("p", { className: "empty-chart", text: "Keine Stadt im Vergleich." }));
+    getElement("heat-demand-notes").replaceChildren();
+    return;
+  }
   const used = Object.keys(model.HEAT_USERS).filter((key) => rows.some((row) => row.parts[key]));
   const showPart = (row, key) => (row.parts[key] ? formatValue(row.parts[key]).replace(/\s.*$/, "") : "–");
-  getElement("heat-demand-summary").textContent = rows.slice(-chosenCities.length).map(describeDemand).join(" ");
   getElement("heat-demand-chart").replaceChildren(
     createLegend(model.HEAT_USERS, used),
-    charts.createStackedBars({ rows, series: model.HEAT_USERS, formatValue, formatTotal }),
+    charts.createStackedBars({ rows, series: model.HEAT_USERS, formatValue, formatTotal, createAction: createRemoveButton }),
+  );
+  getElement("heat-demand-notes").replaceChildren(
     createElement("p", {
       className: "source",
       text: "Keine Rangliste: Manche Pläne zählen die Prozesswärme der Industrie mit, andere nicht. Manche nennen die Endenergie, die in die Heizung geht, andere den kleineren Wärmebedarf, also die Wärme, die herauskommt. Auf drei Stellen gerundet.",
@@ -928,46 +940,63 @@ function renderHeatDemand() {
   );
 }
 
-/** Shows the chosen view and cities. The link names the cities unless they are the first choice. */
+/** Shows the chosen view and cities. The link names how the cities differ from the largest five. */
 function showDemand(isChoice) {
-  const { view } = demandPicker.querySelector("input:checked").dataset;
-  const isFirstChoice = chosenCities.join() === model.FIRST_CHOICE.join();
-  const link = [view, ...(isFirstChoice ? [] : chosenCities.map(model.createCitySlug))].join("+");
+  const choice = model.createCityChoice(comparedCities);
+  const link = demandPicker.querySelector("input:checked").dataset.view + choice;
   placeViewTarget(demandFigure, link);
   linkView(demandFigure, link, isChoice);
-  chosenCities.forEach((name, index) => setDemandCity[index](name));
+  demandReset.hidden = !choice;
   renderHeatDemand();
 }
 
-/** Takes view and cities from the address: "#waermebedarf-gesamt+leipzig+passau". Returns whether it names them. */
+/** Takes view and cities from the address: "#waermebedarf-gesamt+leipzig~berlin". Returns whether it names them. */
 function readDemandLink() {
-  const [view, ...slugs] = decodeURIComponent(location.hash.slice(1)).split("+");
+  const [, view, choice] = decodeURIComponent(location.hash.slice(1)).match(/^([^+~]*)(.*)$/);
   const input = demandViews.find(({ dataset }) => dataset.view === view);
   if (!input) return false;
   input.checked = true;
-  const names = slugs.map((slug) => model.getCityBySlug(slug)?.name).filter((name) => name && !model.LARGEST_CITIES.includes(name));
-  chosenCities = [...new Set([...names, ...model.FIRST_CHOICE])].slice(0, model.FIRST_CHOICE.length);
+  comparedCities = model.readCityChoice(choice);
   return true;
 }
 
-const setDemandCity = [0, 1].map((index) =>
-  startCitySearch({
-    input: getElement(`demand-city-${index + 1}`),
-    list: getElement(`demand-list-${index + 1}`),
-    status: getElement(`demand-status-${index + 1}`),
-    findCities: (query) => model.findHeatPlans(query).filter(({ name }) => !model.LARGEST_CITIES.includes(name) && name !== chosenCities[1 - index]),
-    getNote: model.getDemandNote,
-    onChoose: (name) => {
-      chosenCities = chosenCities.with(index, name);
-      showDemand(true);
-    },
-  }),
-);
+function setDemandCities(names, message) {
+  comparedCities = model.orderCities(names);
+  showDemand(true);
+  getElement("heat-demand-status").textContent = message;
+}
+
+function addDemandCity(name) {
+  setSearchedDemandCity("");
+  if (comparedCities.includes(name)) return;
+  setDemandCities([...comparedCities, name], `${name} hinzugefügt. ${describeDemand(model.compareHeatDemand([name], false)[0])}`);
+}
+
+/** Removes a city. The button that had the focus is gone, so the one that takes its place gets it. */
+function removeDemandCity(name) {
+  const index = comparedCities.indexOf(name);
+  setDemandCities(comparedCities.filter((city) => city !== name), `${name} entfernt.`);
+  const buttons = getElement("heat-demand-chart").querySelectorAll(".remove");
+  (buttons[index] ?? buttons[index - 1] ?? demandReset).focus();
+}
+
+const demandReset = getElement("demand-reset");
+const setSearchedDemandCity = startCitySearch({
+  input: getElement("demand-city"),
+  list: getElement("demand-list"),
+  status: getElement("demand-status"),
+  getNote: (city) => (comparedCities.includes(city.name) ? "schon im Vergleich" : model.getDemandNote(city)),
+  onChoose: addDemandCity,
+});
 
 function startDemandPicker() {
   readDemandLink();
   showDemand(false);
   demandPicker.addEventListener("change", () => showDemand(true));
+  demandReset.addEventListener("click", () => {
+    setDemandCities(model.LARGEST_CITIES, "Die fünf größten Städte im Vergleich.");
+    getElement("heat-demand-chart").querySelector(".remove").focus();
+  });
   addEventListener("hashchange", () => {
     if (!readDemandLink()) return;
     showDemand(false);

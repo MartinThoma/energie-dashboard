@@ -311,33 +311,27 @@
         <span class="view-target" id="waermebedarf-je-einwohner"></span>
         <figcaption>
           <h3 id="waermebedarf"><a class="anchor" href="#waermebedarf">Wie viel Energie die Städte heute für Wärme brauchen</a></h3>
-          <p>Die fünf größten Städte und zwei zur Wahl, nach ihren Wärmeplänen</p>
+          <p>Nach den Wärmeplänen der Städte</p>
           <fieldset class="picker" id="heat-demand-picker">
             <legend>Vergleich</legend>
             <label><input type="radio" name="heat-demand" value="total" data-view="waermebedarf-gesamt" checked><span>Insgesamt</span></label>
             <label><input type="radio" name="heat-demand" value="person" data-view="waermebedarf-je-einwohner"><span>Je Einwohner</span></label>
           </fieldset>
-          <div class="city-choice">
-            <search class="city-search" aria-label="Sechste Stadt">
-              <label for="demand-city-1">6. Stadt</label>
-              <div class="city-field">
-                <input type="text" id="demand-city-1" role="combobox" aria-expanded="false" aria-controls="demand-list-1" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="Stadt suchen">
-                <ul id="demand-list-1" role="listbox" aria-label="Städte" hidden></ul>
-              </div>
-              <p id="demand-status-1" class="visually-hidden" role="status"></p>
-            </search>
-            <search class="city-search" aria-label="Siebte Stadt">
-              <label for="demand-city-2">7. Stadt</label>
-              <div class="city-field">
-                <input type="text" id="demand-city-2" role="combobox" aria-expanded="false" aria-controls="demand-list-2" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="Stadt suchen">
-                <ul id="demand-list-2" role="listbox" aria-label="Städte" hidden></ul>
-              </div>
-              <p id="demand-status-2" class="visually-hidden" role="status"></p>
-            </search>
-          </div>
         </figcaption>
-        <p id="heat-demand-summary" class="scenario-note" aria-live="polite"></p>
+        <p id="heat-demand-status" class="visually-hidden" role="status"></p>
         <div id="heat-demand-chart"></div>
+        <div class="city-choice">
+          <search class="city-search">
+            <label for="demand-city">Stadt hinzufügen</label>
+            <div class="city-field">
+              <input type="text" id="demand-city" role="combobox" aria-expanded="false" aria-controls="demand-list" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="Stadt suchen">
+              <ul id="demand-list" role="listbox" aria-label="Städte" hidden></ul>
+            </div>
+            <p id="demand-status" class="visually-hidden" role="status"></p>
+          </search>
+          <button type="button" class="button small" id="demand-reset" hidden>Die fünf größten zeigen</button>
+        </div>
+        <div id="heat-demand-notes"></div>
       </figure>
       <div class="text">
         <h3 id="waerme-tempo"><a class="anchor" href="#waerme-tempo">Reicht das Tempo?</a></h3>

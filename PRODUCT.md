@@ -54,8 +54,9 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      Dazu, ob das Tempo reicht und was das für das Stromnetz heißt. Der Strom für Wärmepumpen steckt
      schon in den Szenarien des Netzentwicklungsplans und wird nie dazugezählt. Städte werden mit den
      Angaben ihrer eigenen Pläne gezeigt; die App bildet keine eigene Rangliste.
-   - Wie viel Energie die Städte heute für Wärme brauchen: die fünf größten Städte und zwei, die man selbst
-     wählt, mit Einwohnerzahl und Aufteilung auf Haushalte, Gewerbe, Industrie, öffentliche Gebäude und Andere,
+   - Wie viel Energie die Städte heute für Wärme brauchen: am Anfang die fünf größten Städte. Jede lässt
+     sich entfernen, jede andere hinzufügen. Dazu Einwohnerzahl und Aufteilung auf Haushalte, Gewerbe,
+     Industrie, öffentliche Gebäude und Andere,
      insgesamt oder je Einwohner. Die Aufteilung stammt aus dem Plan der Stadt. Wo keine vorliegt (etwa
      Hamburg und München), steht „nicht aufgeteilt“, und die App schätzt keine. Die Pläne zählen
      Verschiedenes; was jeder zählt, steht mit Seite und Link unter dem Diagramm. Gemeinsame Pläne mehrerer
@@ -86,7 +87,7 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
 5. Teilen: Der Teilen-Knopf teilt den Link zum gerade gelesenen Abschnitt; jede Überschrift (h2, h3)
    ist ein Link auf sich selbst, ein Klick kopiert ihn. Jede
    Ansicht eines Diagramms mit Umschalter hat einen eigenen Link (`#strom-nach-co2`, `#szenarien-c`), auch
-   jede gesuchte Stadt (`#waerme-mix-koeln`) und jeder Städtevergleich (`#waermebedarf-gesamt+bremen+passau`).
+   jede gesuchte Stadt (`#waerme-mix-koeln`) und jeder Städtevergleich (`#waermebedarf-gesamt+bremen~berlin`).
    Adresszeile und Überschrift verlinken immer die gezeigte Ansicht. Die
    Kennungen sind kurze deutsche Wörter (`#netzebenen`) und bleiben stabil, weil geteilte Links sie enthalten.
 6. Funktioniert offline nach dem ersten Besuch; installierbar.

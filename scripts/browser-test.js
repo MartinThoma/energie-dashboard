@@ -286,7 +286,7 @@ try {
     if (isChange) assert.equal(await readHash(), `#${view}`);
   }
   // The links to a city name something the page only creates when the link is opened.
-  const cityViews = ["waerme-mix-koeln", "waermebedarf-je-einwohner+passau+plattling"];
+  const cityViews = ["waerme-mix-koeln", "waermebedarf-je-einwohner+passau~berlin"];
   const isShown = (id) => {
     const heading = document.getElementById(id)?.closest("figure").querySelector("h3");
     const { top, bottom } = heading?.getBoundingClientRect() ?? {};
@@ -306,26 +306,46 @@ try {
   // A few at a time: one after the other takes long, all at once would overload the computer.
   while (links.length) await Promise.all(links.splice(0, 6).map(checkDirectLink));
 
-  logStep("feature: the heat demand of two chosen cities is compared with the five largest");
+  logStep("feature: cities can be removed from the comparison of the heat demand and added to it");
   await page.click('#heat-demand-picker label:has([value="total"])');
   const readCities = () => page.locator("#heat-demand-chart .bar-row strong").allTextContents();
-  assert.deepEqual(await readCities(), ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Düsseldorf", "Stuttgart"]);
-  await page.fill("#demand-city-1", "koln");
-  assert.equal(await page.locator("#demand-list-1 [role=option]").count(), 0, "a city that always shows is not offered");
-  await page.fill("#demand-city-1", "bremen");
-  await page.press("#demand-city-1", "Enter");
-  await page.fill("#demand-city-2", "platt");
-  await page.press("#demand-city-2", "Enter");
-  assert.deepEqual((await readCities()).slice(5), ["Bremen", "Plattling"]);
-  assert.equal(await readHash(), "#waermebedarf-gesamt+bremen+plattling");
+  const readFocus = () => page.evaluate(() => document.activeElement.getAttribute("aria-label") ?? document.activeElement.id);
+  const removeCity = (name) => page.click(`#heat-demand-chart button[aria-label="${name} entfernen"]`);
+  const addCity = async (query) => {
+    await page.fill("#demand-city", query);
+    await page.press("#demand-city", "Enter");
+  };
+  const largest = ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main"];
+  assert.deepEqual(await readCities(), largest);
+  assert.equal(await page.isVisible("#demand-reset"), false);
+  await addCity("bremen");
+  assert.equal(await page.inputValue("#demand-city"), "", "the field is not ready for the next city");
+  await addCity("platt");
+  assert.match(await page.textContent("#heat-demand-status"), /Plattling braucht 715 GWh/);
+  await page.fill("#demand-city", "koln");
+  assert.match(await page.textContent("#demand-list [role=option]"), /Köln.*schon im Vergleich/);
+  await page.press("#demand-city", "Enter");
+  assert.deepEqual(await readCities(), [...largest, "Bremen", "Plattling"]);
+  await removeCity("Berlin");
+  assert.equal(await readFocus(), "Hamburg entfernen");
+  await removeCity("Plattling");
+  assert.equal(await readFocus(), "Bremen entfernen");
+  assert.deepEqual(await readCities(), [...largest.slice(1), "Bremen"]);
+  assert.equal(await readHash(), "#waermebedarf-gesamt+bremen~berlin");
   await page.click('#heat-demand-picker label:has([value="person"])');
-  assert.equal(await readHash(), "#waermebedarf-je-einwohner+bremen+plattling");
-  assert.match(await page.textContent("#heat-demand-summary"), /Bremen braucht 6\.960 GWh.*Plattling braucht 715 GWh/s);
-  assert.match(await page.textContent("#heat-demand-chart .plan-notes"), /Bremen: Endenergie\. Ohne das Stahlwerk/);
-  await page.evaluate(() => (location.hash = "#waermebedarf-gesamt+passau"));
-  await page.waitForFunction(() => document.getElementById("demand-city-1").value === "Passau");
-  assert.deepEqual((await readCities()).slice(5), ["Passau", "Düsseldorf"]);
+  assert.equal(await readHash(), "#waermebedarf-je-einwohner+bremen~berlin");
+  assert.match(await page.textContent("#heat-demand-notes .plan-notes"), /Bremen: Endenergie\. Ohne das Stahlwerk/);
+  for (const name of await readCities()) await removeCity(name);
+  assert.match(await page.textContent("#heat-demand-chart"), /Keine Stadt/);
+  assert.equal(await readFocus(), "demand-reset");
+  await addCity("passau");
   assert.match(await page.textContent("#heat-demand-chart .bars"), /Passau.*keine Angabe/s);
+  await page.click("#demand-reset");
+  assert.deepEqual(await readCities(), largest);
+  assert.equal(await readHash(), "#waermebedarf-je-einwohner");
+  await page.evaluate(() => (location.hash = "#waermebedarf-gesamt+passau~berlin"));
+  await page.waitForFunction(() => document.querySelector("#heat-demand-chart .bars").textContent.includes("Passau"));
+  assert.deepEqual(await readCities(), [...largest.slice(1), "Passau"]);
 
   logStep("feature: the navigation marks the section being read");
   await page.click('#sections a[href="#kosten"]');

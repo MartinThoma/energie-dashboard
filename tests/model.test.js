@@ -269,7 +269,27 @@ test("the comparison shows the five largest cities and offers two more as a star
   const people = HEAT_DEMAND.map((city) => city.people);
   assert.deepEqual(people, people.toSorted((a, b) => b - a));
   assert.deepEqual(model.LARGEST_CITIES, ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main"]);
-  assert.deepEqual(model.FIRST_CHOICE, ["Düsseldorf", "Stuttgart"]);
+});
+
+for (const [id, names, choice] of [
+  ["largest-five", ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main"], ""],
+  ["cities-added", ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Passau", "Bremen"], "+passau+bremen"],
+  ["cities-removed", ["Berlin", "München", "Köln"], "~hamburg~frankfurt-am-main"],
+  ["added-and-removed", ["Hamburg", "München", "Köln", "Frankfurt am Main", "Bremen"], "+bremen~berlin"],
+  ["no-city", [], "~berlin~hamburg~muenchen~koeln~frankfurt-am-main"],
+]) {
+  test(`a link brings back the compared cities: ${id}`, () => {
+    assert.equal(model.createCityChoice(names), choice);
+    assert.deepEqual(model.readCityChoice(choice), names);
+  });
+}
+
+test("a link with unknown or repeated cities still shows the known ones", () => {
+  assert.deepEqual(model.readCityChoice("+atlantis+bremen+bremen+koeln~atlantis~~berlin+"), ["Hamburg", "München", "Köln", "Frankfurt am Main", "Bremen"]);
+});
+
+test("a large city that comes back takes its old place in the comparison", () => {
+  assert.deepEqual(model.orderCities(["Köln", "Bremen", "Berlin"]), ["Berlin", "Köln", "Bremen"]);
 });
 
 for (const [id, name, isPerPerson, total, keys] of [

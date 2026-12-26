@@ -293,9 +293,29 @@ export function findHeatPlans(query) {
   return [...matches.filter(isStart), ...matches.filter((city) => !isStart(city))];
 }
 
-/** The five largest cities always show in the comparison of the demand; the next two are the first choice for the rest. */
+/** The cities the comparison of the demand starts with. */
 export const LARGEST_CITIES = HEAT_DEMAND.slice(0, 5).map((city) => city.name);
-export const FIRST_CHOICE = HEAT_DEMAND.slice(5, 7).map((city) => city.name);
+
+/** The order of the comparison: the largest cities first, then the added ones as they came. */
+export const orderCities = (names) => [...LARGEST_CITIES.filter((name) => names.includes(name)), ...names.filter((name) => !LARGEST_CITIES.includes(name))];
+
+/** The part of a link that stands for the compared cities, as the difference to the largest ones: "+bremen~berlin" adds Bremen and leaves out Berlin. */
+export function createCityChoice(names) {
+  const added = names.filter((name) => !LARGEST_CITIES.includes(name));
+  const removed = LARGEST_CITIES.filter((name) => !names.includes(name));
+  return [...added.map((name) => `+${createCitySlug(name)}`), ...removed.map((name) => `~${createCitySlug(name)}`)].join("");
+}
+
+/** The cities `createCityChoice` stands for; unknown ones are left out. */
+export function readCityChoice(choice) {
+  const names = new Set(LARGEST_CITIES);
+  for (const [, sign, slug] of choice.matchAll(/([+~])([^+~]*)/g)) {
+    const name = getCityBySlug(slug)?.name;
+    if (name && sign === "+") names.add(name);
+    else names.delete(name);
+  }
+  return [...names];
+}
 
 /** What the plan of a city says about the energy for heat today; without `total` if it does not say it. */
 export const getHeatDemand = (name) => HEAT_DEMAND.find((city) => city.name === name) ?? { name };

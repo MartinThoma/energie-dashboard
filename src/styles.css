@@ -123,6 +123,7 @@ body {
 }
 .button:active:not(:disabled) { transform: scale(0.96); }
 .button:disabled { opacity: 0.4; cursor: default; }
+.button[hidden] { display: none; }
 .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .button.ghost { background: transparent; border-color: transparent; }
@@ -298,8 +299,9 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .city-field small { color: var(--muted); font-size: 0.84rem; }
 .city-field li[aria-selected="true"] small { color: inherit; }
 .plan-link { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4rem; margin: -0.5rem 0 1rem; color: var(--muted); }
-.city-choice { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; flex: 1 1 100%; min-width: 0; }
-.city-choice .city-search { flex: 1 1 20rem; }
+.city-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; margin-top: 1.25rem; }
+.city-choice .city-search { flex: 0 1 30rem; }
+.empty-chart { margin: 0; padding-block: 1.5rem; color: var(--muted); }
 .plan-notes { margin: 0; padding-left: 1.1rem; }
 .plan-notes li { margin-block: 0.35rem; }
 .plan-link:empty { display: none; }
@@ -377,6 +379,10 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 /* Rows of name, bar and value; the value stands at the end of its bar. */
 .bars { --name: 14rem; --tip: 8rem; display: grid; gap: 0.9rem; }
 .bars:has(.bar-detail) { --name: 22rem; }
+/* A button at the end of every row. Its margin lets it reach into the gaps, so that it does not push the rows apart. */
+.bars.with-actions { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.25rem; align-items: center; }
+.bars .remove { margin: -0.45rem -0.7rem -0.45rem 0; padding: 0; color: var(--muted); }
+.bars .remove:hover { background: var(--bg); color: var(--text); }
 .bar-row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; column-gap: 1.25rem; border-radius: 6px; font-size: 0.95rem; }
 .bar-name { min-width: 0; line-height: 1.35; }
 .bar-hint { color: var(--muted); }

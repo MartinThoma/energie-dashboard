@@ -122,6 +122,10 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   grün; Violett ist neben Blau zu ähnlich. „Nicht aufgeteilt“ ist schraffiert, damit es nicht wie eine Gruppe
   aussieht. Umschalter „Insgesamt / Je Einwohner“, weil eine kleine Stadt neben Berlin sonst nicht zu sehen ist.
   Die Daten stehen in `src/heat-demand.js`, erzeugt aus `sektoren` in `staedte.json`.
+- Der Vergleich beginnt mit den fünf größten Städten. Das × zum Entfernen steht am Ende jeder Zeile, neben ihr
+  statt darin, weil die Zeile für Screenreader ein Bild ist. Das Feld „Stadt hinzufügen“ steht unter der letzten
+  Zeile, wo die neue Stadt erscheint. Große Städte kommen an ihren alten Platz zurück. Der Link nennt nur den
+  Unterschied zu den fünf: `+bremen` fügt hinzu, `~berlin` lässt weg. So bleiben ältere Links gültig.
 - Jede Farbfolge, die nebeneinander steht, ist mit dem Farbsehschwäche-Prüfer der dataviz-Regeln
   geprüft, hell gegen `#ffffff` und dunkel gegen `#17201f`. Wer eine Farbe oder
   Reihenfolge ändert, prüft neu, und zwar jedes Paar, das in den Daten nebeneinander liegt: Teile mit dem
