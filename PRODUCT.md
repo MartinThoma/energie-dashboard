@@ -48,6 +48,12 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Speicherkapazität der Großbatterien in GWh, die Projekte der LEAG in der Lausitz als Beispiel und was
      mehr Speicher laut Fraunhofer ISE an den Börsenpreisen von 2025 geändert hätten. Die App sagt dazu,
      dass das keine Prognose ist und nichts über eingesparte Kohle und eingespartes Gas aussagt.
+   - Woher der Strom in einer Dunkelflaute käme: Szenario C 2045 mit dem Wetter von 2025, für jede der 24 Stunden an
+     jedem Tag der Kalenderwochen 1 bis 52. Eine Übersicht zeigt je Woche den Anteil von Wasserstoff und Import; die Woche
+     lässt sich mit einem Regler, zwei Knöpfen oder dem Knopf „Jahr abspielen“ wählen. Am Anfang steht die Woche mit
+     dem größten Anteil. Dunkelflauten sind in der Woche und in der Übersicht markiert, nach der Grenze des Deutschen
+     Wetterdienstes (48 Stunden unter 10% der Nennleistung); die App sagt, dass andere Grenzen andere Zahlen ergeben. Es ist eine eigene, vereinfachte Rechnung und so benannt. Darunter steht, wie sie von der
+     Rechnung der Netzbetreiber abweicht und was sie nicht zeigt; die App folgert nicht, dass die Versorgung in jedem Jahr sicher ist.
    - Womit die Kommunen künftig heizen wollen: Anteile von Gas/Öl/Kohle, Wärmepumpen, Wärmenetzen und
      Anderem heute bis 2045, für alle ausgewerteten Pläne zusammen und daneben für einzelne Städte: am Anfang
      die fünf größten, jede lässt sich entfernen, jede andere hinzufügen. Ein Diagramm gibt es, wenn der Plan die
@@ -89,14 +95,16 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    ist ein Link auf sich selbst, ein Klick kopiert ihn. Jede
    Ansicht eines Diagramms mit Umschalter hat einen eigenen Link (`#strom-nach-co2`, `#szenarien-c`), auch
    jede Stadt (`#waerme-mix-koeln`) und jeder Städtevergleich (`#waerme-mix-alle+passau`,
-   `#waermebedarf-gesamt+bremen~berlin`).
+   `#waermebedarf-gesamt+bremen~berlin`) und jede Woche der Dunkelflaute (`#dunkelflaute-kw-3`).
    Adresszeile und Überschrift verlinken immer die gezeigte Ansicht. Die
    Kennungen sind kurze deutsche Wörter (`#netzebenen`) und bleiben stabil, weil geteilte Links sie enthalten.
 6. Funktioniert offline nach dem ersten Besuch; installierbar.
 
 ## Keine Ziele
 
-- Keine eigene Modellrechnung und keine eigene Empfehlung eines „besten“ Szenarios: die Seite zeigt,
+- Keine eigene Modellrechnung, mit einer Ausnahme: der Dunkelflaute, weil keine Quelle das Wetter von 2025 auf die
+  Anlagen von 2045 überträgt. Annahmen und Abweichungen vom Netzentwicklungsplan stehen auf der Seite.
+- Keine eigene Empfehlung eines „besten“ Szenarios: die Seite zeigt,
   was in allen Szenarien gilt, und benennt die offenen Fragen.
 - Keine Live-Daten (Börsenstrompreise, aktuelle Einspeisung); der Datenstand ist auf der Seite genannt.
 - Keine Konten, keine Nutzerdaten, keine Statistik über Besucher.

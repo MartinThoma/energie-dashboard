@@ -27,6 +27,8 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
   Netzentwicklungsplans und was die drei Szenarien unterscheidet.
 - **Bausteine**: Photovoltaik, Wind, Batterien, regelbare Kraftwerke, Elektrolyse, Wärmepumpen und
   Elektroautos heute, 2037 und 2045, je Szenario.
+- **Dunkelflaute**: woher der Strom in jeder Stunde käme, mit den Anlagen aus Szenario C für 2045 und dem Wetter
+  von 2025, Woche für Woche oder als Ablauf des Jahres (eigene, vereinfachte Rechnung).
 - **Wärmepläne**: womit die Kommunen bis 2045 heizen wollen (377 ausgewertete Pläne, dazu gut 180
   einzelne Städte), ob das Tempo reicht und was das für das Stromnetz heißt. Ein Suchfeld im Diagramm
   führt zum Wärmeplan jeder Großstadt und jeder Stadt in Bayern. Dazu der heutige Wärmebedarf der fünf
@@ -55,6 +57,10 @@ OpenStreetMap](https://zenodo.org/records/18619025) und [SciGRID_gas IGGIELGNC-1
 Der Baufortschritt der Gleichstromleitungen (`PLANNED_DC_LINES` in `data.js`) kommt von den
 Vorhabenseiten auf [netzausbau.de](https://www.netzausbau.de/Vorhaben/de.html); beim Aktualisieren
 auch das Datum in `SOURCES` (`bbplg1` bis `bbplg5`) anpassen.
+
+Die Rechnung zur Dunkelflaute erzeugt `node scripts/build-lull.mjs <Ordner>`. Das Skript lädt Erzeugung und Verbrauch von
+[SMARD](https://www.smard.de/) und Temperaturen vom [Deutschen Wetterdienst](https://opendata.dwd.de/) in den Ordner (braucht `unzip`) und
+vergleicht das Ergebnis mit dem Netzentwicklungsplan. [DESIGN.md](DESIGN.md) erklärt die Annahmen.
 
 Die Umrisse der Bundesländer erzeugt `node scripts/build-map.mjs` aus den Verwaltungsgebieten
 VG5000 des Bundesamts für Kartographie und Geodäsie (© BKG (2026) dl-de/by-2-0, Datenquellen:
@@ -92,5 +98,7 @@ Code: MIT. Die Daten gehören ihren Herausgebern, siehe Quellen auf der Seite. A
   Datenbank unter der [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - [src/grid-gas.js](src/grid-gas.js): © DLR, SciGRID_gas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
   verändert (auf Deutschland zugeschnitten, vereinfacht).
+- [src/lull-data.js](src/lull-data.js): berechnet aus Daten von Bundesnetzagentur | SMARD.de und Deutschem Wetterdienst, beide
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), verändert.
 - `HYDROGEN_PLACES` in [src/data.js](src/data.js): Koordinaten von [GeoNames](https://www.geonames.org/),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gerundet.

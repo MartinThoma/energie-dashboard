@@ -346,6 +346,14 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .c-wind { --fill: var(--blue); --on: var(--on-blue); }
 .c-hydro { --fill: var(--aqua); }
 .c-biomass { --fill: var(--green); --on: var(--on-green); }
+.c-steady { --fill: var(--green); --on: var(--on-green); }
+.c-sun { --fill: var(--yellow); }
+.c-discharge { --fill: var(--aqua); }
+.c-hydrogenPower { --fill: var(--orange); }
+.c-imports { --fill: var(--magenta); }
+.c-consumption { --fill: var(--text); }
+.c-lull { --fill: var(--lull); }
+.swatch.c-consumption { height: 3px; border-radius: 2px; }
 .c-solar { --fill: var(--yellow); }
 .c-heat { --fill: var(--orange); }
 .c-motion { --fill: var(--blue); --on: var(--on-blue); }
@@ -444,6 +452,52 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .area-year:focus-visible { outline-offset: 0; border-radius: 4px; }
 .area-labels { position: relative; height: 1.4rem; margin: 0.5rem var(--names) 0 var(--axis); color: var(--muted); font-size: 0.82rem; }
 .area-labels span { position: absolute; transform: translateX(-50%); }
+
+/* One week, hour by hour: narrow bands, so the gaps between them are finer, and no names at the right edge. */
+.week-chart { --names: 0px; }
+.week-chart, .legend { --lull: color-mix(in srgb, var(--text) 16%, var(--surface)); }
+/* Behind the stack, so that the colours of the sources stay the same; the line on top is what stays visible above a high stack. */
+.time-span { position: absolute; inset-block: 0; border-top: 4px solid var(--text); background: var(--lull); }
+.time-span span { display: block; padding: 0.15rem 0.4rem; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.week-chart .area-plot { height: clamp(250px, min(38vw, 48vh), 420px); }
+.week-chart .area-edge { stroke-width: 1px; }
+.week-chart .area-year::before { border-left-width: 1px; }
+.area-line { fill: none; stroke: var(--text); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.area-line.halo { stroke: var(--surface); stroke-width: 5px; }
+.day-line { position: absolute; inset-block: 0; border-left: 1px solid color-mix(in srgb, var(--text) 25%, transparent); }
+.area-labels small { font-size: inherit; }
+
+.week-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.week-name { margin: 0; font-size: 1.15rem; }
+.week-buttons { display: flex; gap: 0.4rem; }
+.week-buttons .button { padding-inline: 0.7rem; }
+/* As wide with "Anhalten" as with "Jahr abspielen", so that the buttons beside it stay where they are. */
+#lull-play { min-width: 10.5rem; }
+/* The columns stand above the positions of the thumb, whose centre moves from half its width to half its width before the end. */
+.week-choice { --thumb: 24px; --edge: calc((var(--thumb) / 2 - 100% / 104) * 52 / 51); margin: 0.75rem 0 1rem; }
+.week-choice label { color: var(--muted); font-size: 0.88rem; }
+.week-strip { position: relative; display: flex; height: 64px; margin: 0.4rem var(--edge) 0; border-bottom: 1px solid var(--line); }
+.week-strip .time-span { inset-block: calc(100% + 3px) auto; height: 4px; border: 0; border-radius: 2px; background: var(--text); }
+.week-strip span { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; }
+.week-strip span:hover, .week-strip .current { background: var(--accent-soft); }
+.week-strip i { width: 76%; margin-inline: auto; background: var(--fill); }
+.week-months { position: relative; height: 1.3rem; margin-inline: var(--edge); color: var(--muted); font-size: 0.82rem; }
+.week-months span { position: absolute; }
+.week-choice input {
+  appearance: none; display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: 0;
+  background: transparent; cursor: pointer; touch-action: pan-y;
+}
+.week-choice input::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--muted); }
+.week-choice input::-moz-range-track { height: 6px; border-radius: 999px; background: var(--muted); }
+.week-choice input::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc((6px - var(--thumb)) / 2); border: 0; border-radius: 50%; background: var(--accent); }
+.week-choice input::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: var(--accent); }
+.week-choice input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+#lull-legend { margin-top: 0.75rem; }
+.week-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 1.5rem; margin: 0 0 0.4rem; }
+.week-facts div { display: flex; flex-direction: column; justify-content: space-between; }
+.week-facts dt { color: var(--muted); font-size: 0.88rem; line-height: 1.3; }
+.week-facts dd { margin: 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.figure > .hint { margin: 0.4rem 0 1rem; color: var(--muted); font-size: 0.88rem; }
 
 .columns-plot { position: relative; height: clamp(230px, 45vw, 340px); margin-left: 2.2rem; }
 .columns { position: relative; display: flex; height: 100%; }
@@ -580,6 +634,12 @@ tbody th { font-weight: 500; }
   .bar-value { grid-area: 1 / 2; margin: 0; align-self: start; }
   .area-chart { --names: 0.5rem; }
   .area-names { display: none; }
+  .week-chart { --names: 0px; }
+  .week-chart .area-labels small, .week-months span:nth-child(even) { display: none; }
+  .week-strip { height: 40px; }
+  .week-choice { margin: 0.4rem 0; }
+  .week-name { font-size: 1.05rem; }
+  .week-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ranges-chart { --name: 0px; --value: 0px; }
   .range-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.25rem; padding-bottom: 0.7rem; }
   .range-row > :is(.bar-name, .range-value) { background: var(--surface); }
@@ -603,7 +663,7 @@ tbody th { font-weight: 500; }
 }
 
 @media (forced-colors: active) {
-  .segment, .bar.single, .bar-part, .area, .area-edge, .column-bar, .range, .target-fill, .target-track, .pace-fill, .pace-gap, .swatch, .step { forced-color-adjust: none; }
+  .segment, .bar.single, .bar-part, .area, .area-edge, .area-line, .time-span, .week-strip i, .column-bar, .range, .target-fill, .target-track, .pace-fill, .pace-gap, .swatch, .step { forced-color-adjust: none; }
 }
 
 /* ---------- Dialog ---------- */

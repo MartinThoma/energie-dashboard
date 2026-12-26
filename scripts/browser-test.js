@@ -83,7 +83,7 @@ try {
   await page.keyboard.press("Escape");
 
   logStep("feature: every figure is drawn and names its source");
-  const figures = ["intro-chart", "sector-chart", "purpose-chart", "power-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "distribution-chart", "heat-plan-chart", "heat-demand-chart", "target-chart", "pace-chart", "battery-chart", "cost-chart"];
+  const figures = ["intro-chart", "sector-chart", "purpose-chart", "power-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "lull-chart", "distribution-chart", "heat-plan-chart", "heat-demand-chart", "target-chart", "pace-chart", "battery-chart", "cost-chart"];
   for (const id of figures) assert.ok(await page.locator(`#${id} .mark`).count(), `${id} shows no data`);
   assert.equal(await page.locator("figure").count(), await page.locator("figure:has(.source a[href^='https://'])").count(), "a figure has no source");
   assert.equal(await page.locator('a[data-source]:not([href^="https://"])').count(), 0, "a source link in the text is dead");
@@ -195,6 +195,43 @@ try {
   assert.equal(await page.evaluate(() => location.hash), "#waerme-mix-alle");
   assert.equal(await page.isVisible("#heat-plan-reset"), false);
 
+  logStep("feature: the weeks of the lull chart can be chosen, played and linked");
+  const readWeek = () => page.textContent("#lull-week");
+  const readLullHash = () => page.evaluate(() => location.hash);
+  const waitForWeek = (number) => page.waitForFunction((text) => document.querySelector("#lull-week b").textContent === text, `KW ${number}`, { timeout: 5000 });
+  assert.equal(await page.locator("#lull-chart .mark").count(), 168);
+  assert.equal(await readWeek(), "KW 3 13. bis 19. Januar");
+  assert.equal(await page.textContent("#lull-chart .time-span"), "Dunkelflaute");
+  assert.equal(await page.locator("#lull-strip .time-span").count(), 12);
+  assert.match(await page.locator("#lull-chart .mark").last().getAttribute("aria-label"), /^Sonntag, 19\. Januar, 23 Uhr \(Dunkelflaute\)/);
+  await page.click("#lull-next");
+  assert.match(await readWeek(), /^KW 4 /);
+  assert.equal(await readLullHash(), "#dunkelflaute-kw-4");
+  assert.match(await page.textContent("#lull-status"), /^Kalenderwoche 4, .*Wasserstoff und Import/);
+  await page.focus("#lull-slider");
+  await page.keyboard.press("End");
+  assert.match(await readWeek(), /^KW 52 /);
+  assert.equal(await readLullHash(), "#dunkelflaute-kw-52");
+  await page.click("#lull-play");
+  await waitForWeek(1); // after the last week the year begins again
+  await waitForWeek(2);
+  assert.equal(await readLullHash(), "#dunkelflaute-kw-52", "the address does not change while the year is playing");
+  await page.click("#lull-play");
+  const stopped = await readWeek();
+  assert.equal(await readLullHash(), `#dunkelflaute-kw-${stopped.match(/\d+/)[0]}`);
+  await page.waitForTimeout(1200);
+  assert.equal(await readWeek(), stopped, "the year plays on after the stop");
+  await page.locator("#lull-strip .week-strip span").nth(6).click();
+  assert.match(await readWeek(), /^KW 7 /);
+  await page.mouse.move(0, 0); // a mark under the pointer would show its own tooltip
+  await page.locator('#lull-chart .mark[tabindex="0"]').focus();
+  await page.keyboard.press("ArrowRight");
+  assert.match(await page.textContent(".tooltip"), /10\. Februar, 01 Uhr.*Verbrauch.*Wind/s);
+  await page.keyboard.press("Escape");
+  await page.click("#lull-play");
+  await page.evaluate(() => document.querySelector("#quellen").scrollIntoView());
+  await page.getByRole("button", { name: "Jahr abspielen" }).waitFor({ state: "attached", timeout: 5000 });
+
   logStep("feature: the scenario can be switched");
   await page.click('#demand-picker label:has([value="C"])');
   assert.equal(await page.locator("#demand-chart .bar-row").count(), 3);
@@ -287,7 +324,7 @@ try {
     if (isChange) assert.equal(await readHash(), `#${view}`);
   }
   // The links to a city name something the page only creates when the link is opened.
-  const cityViews = ["waerme-mix-alle", "waerme-mix-koeln", "waerme-mix-alle+passau~berlin", "waermebedarf-je-einwohner+passau~berlin"];
+  const cityViews = ["dunkelflaute-kw-7", "waerme-mix-alle", "waerme-mix-koeln", "waerme-mix-alle+passau~berlin", "waermebedarf-je-einwohner+passau~berlin"];
   const isShown = (id) => {
     const heading = document.getElementById(id)?.closest("figure").querySelector("h3");
     const { top, bottom } = heading?.getBoundingClientRect() ?? {};

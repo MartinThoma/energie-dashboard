@@ -75,7 +75,52 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
 - Teile einer Menge sind Stufen einer Farbe: gebaut und fehlend, bis 2033 und danach.
 - Die Blasenkarten haben eine Größenlegende. Beide Karten beginnen auf derselben Höhe (Subgrid).
 
+- Dunkelflaute: eine Woche mit 7 × 24 Stunden als gestapelte Flächen, darüber die Verbrauchslinie. Keine
+  Durchschnittstage, weil der Durchschnitt die Flaute versteckt. Die Skala ist in jeder Woche gleich, sonst
+  täuscht das Abspielen. Die 52 Säulen über dem Regler stehen genau über den Positionen des Griffs. Beim Abspielen
+  bleiben Adresse und Screenreader-Meldung stehen, bis der Leser anhält; es endet auch, wenn die Abbildung aus dem Bild ist.
+- Dunkelflauten sind grau hinter den Flächen, mit einem dunklen Strich am oberen Rand und dem Namen, wo er Platz hat; in der
+  Übersicht als Striche unter den Säulen, auf die Stunde genau. Grau, weil es keine Energiequelle ist. Alle Stunden jedes
+  48-Stunden-Fensters unter der Grenze zählen dazu, auch eine sonnige Mittagsstunde.
+
+## Rechnung zur Dunkelflaute
+
+`scripts/build-lull.mjs` rechnet und schreibt `src/lull-data.js`; `src/lull.js` liest die Datei und leitet
+Wasserstoff, Import und Überschuss aus der Bilanz jeder Stunde ab. Gespeichert sind nur fünf Reihen in Schritten von 0,1 GW.
+
+- Wind: Auslastung je Stunde 2025 (SMARD) × Leistung in Szenario C, so skaliert, dass ein mittleres Jahr (2021 bis
+  2025) die Volllaststunden des Netzentwicklungsplans (NEP) ergibt. 2025 bleibt damit ein schwaches Windjahr.
+- Photovoltaik: Verlauf von SMARD, Jahressumme vom NEP, weil SMARD den Eigenverbrauch nicht enthält.
+- Verbrauch: Summen vom NEP. Heizen folgt der Temperatur (DWD, zwölf Stationen), geeicht auf das NEP-Wetterjahr 2012.
+  80% der Elektroautos laden innerhalb von 24 Stunden dort, wo am wenigsten fehlt.
+- Reihenfolge: Speicher, Wasserstoffkraftwerke (81,3 GW), Import (höchstens 49,6 GW). Der Speichereinsatz kennt das
+  ganze Jahr im Voraus (dynamische Programmierung in Schritten von 1 GWh). Elektrolyse und Fernwärme laufen nur mit Überschuss.
+
+Vergleich in TWh (das Skript gibt ihn aus; nach jeder Änderung prüfen):
+
+| | hier | NEP C 2045 |
+|---|---|---|
+| Wind an Land | 436 | 473 |
+| Wind auf See | 240 | 248 |
+| Photovoltaik | 418 | 415 |
+| Speicher, Entladung | 64 | 99 |
+| Wasserstoff | 120 | 32 |
+| Import, Export | 3, – | 215, 124 |
+| Verbrauch ohne Elektrolyse und Fernwärme | 1000 | 1015 |
+| Elektrolyse und Fernwärme | 231 | 272 |
+| Überschuss | 12 | 8 |
+| Höchste Last ohne Wind und Sonne (GW) | 141, ohne verschobene Autos 181 | 164 |
+
+Hier arbeiten die Speicher weniger, weil es keinen Handel mit den Nachbarn gibt und die Autos zuerst ausgleichen.
+Wasserstoff und Import stehen auf der Seite nicht als gleiche Summe neben dem NEP (123 und netto 91 + 32 TWh): Das passt nur
+zufällig, weil hier weniger Wind, weniger Elektrolyse und kein Export gerechnet sind. Auf dem Handy steht das Diagramm direkt unter
+dem Regler, damit man es beim Abspielen sieht; Legende und Kennzahlen folgen darunter.
+
 ## Farben in Diagrammen
+
+- Dunkelflaute, von unten: Wasser/Biomasse/Abfall grün, Photovoltaik gelb, Wind blau, Speicher aqua, Wasserstoffkraftwerke
+  orange, Import magenta. Sonne liegt unter dem Wind, weil Gelb und Orange nebeneinander nicht zu unterscheiden sind und
+  Wind nie null ist. Die Kraftwerke sind orange wie die regelbaren Kraftwerke, nicht violett: Violett ist neben Blau zu ähnlich.
 
 - Eine Farbe gehört zu einer Sache und bleibt in allen Diagrammen gleich: Öl rot, Strom aqua, Gas
   orange, Kohle violett, Erneuerbare und Biomasse grün, Fernwärme und Kernenergie magenta, Wind blau,

@@ -10,6 +10,7 @@ import { projectToMap } from "./geo.js";
 import { addIcons, createIcon } from "./icons.js";
 import { GAS_PIPELINES, GAS_STORAGES } from "./grid-gas.js";
 import { POWER_LINES } from "./grid-power.js";
+import * as lull from "./lull.js";
 import { MAP_ORIGIN, MAP_SIZE, STATE_SHAPES } from "./map-data.js";
 import * as model from "./model.js";
 import { showToast } from "./toast.js";
@@ -793,6 +794,151 @@ function renderBuildingBlocks(scenario) {
   getElement("blocks-body").replaceChildren(...body);
 }
 
+const LULL_STEP_MS = 900;
+/** GW without decimals: the calculation is not more exact than that. */
+const formatHourGw = (value) => (value < 0.5 ? "unter 1 GW" : `${formatNumber(value)} GW`);
+
+/** Draws the week hour by hour, its key figures and its days as a table. */
+function drawLullWeek(week) {
+  const spans = lull.getWeekLulls(week.number);
+  const items = week.hours.map((hour, index) => ({
+    label: `${lull.formatHour(hour.time)}${spans.some(({ start, end }) => index >= start && index < end) ? " (Dunkelflaute)" : ""}`,
+    parts: hour.parts,
+    demand: hour.demand,
+    rows: Object.keys(lull.LULL_USES).filter((key) => hour.uses[key] > 0).map((key) => ({ label: lull.LULL_USES[key], value: formatHourGw(hour.uses[key]) })),
+  }));
+  const days = lull.getDays(week);
+  const chart = getElement("lull-chart");
+  const notes = getElement("lull-notes");
+  const isTableOpen = notes.querySelector(".table-view")?.open ?? false;
+  charts.hideTooltip();
+  chart.replaceChildren(
+    charts.createWeekAreas({ items, days, spans, spanName: "Dunkelflaute", series: lull.LULL_SOURCES, demandName: "Verbrauch", ticks: [0, 100, 200, 300], max: 340, formatValue: formatHourGw, formatTick: String }),
+  );
+  notes.replaceChildren(
+    createTable({
+      caption: `Strom in Kalenderwoche ${week.number}, ${week.dates}, in GWh je Tag`,
+      head: ["Tag", ...Object.values(lull.LULL_SOURCES), "Verbrauch", ...Object.values(lull.LULL_USES), "Stunden in einer Dunkelflaute"],
+      rows: days.map((day) => [`${day.name} ${day.date}`, ...[...Object.values(day.parts), day.demand, ...Object.values(day.uses), day.lullHours].map((value) => formatNumber(value))]),
+    }),
+    createSourceLine("smard", "dwd", "gridPlanResults", "gridPlan"),
+  );
+  notes.querySelector(".table-view").open = isTableOpen;
+  getElement("lull-week").replaceChildren(createElement("b", { text: `KW ${week.number}` }), ` ${week.dates}`);
+  const { shares } = week;
+  for (const [id, value] of [["renewable", shares.renewable], ["hydrogen", shares.hydrogenPower], ["import", shares.imports]]) getElement(`lull-${id}`).textContent = formatShare(value);
+  getElement("lull-backup").textContent = `${formatNumber(lull.getBackup(lull.findHardestHour(week.hours)))} GW`;
+}
+
+/**
+ * The weeks of the lull chart: a slider, buttons for the next and the previous week, and one that plays the
+ * year until the reader stops it. The link follows the week, but not while the year is playing.
+ */
+function startLullWeeks() {
+  const [chart, slider, play, status] = ["lull-chart", "lull-slider", "lull-play", "lull-status"].map(getElement);
+  const figure = chart.closest("figure");
+  let timer = null;
+
+  const describeWeek = ({ number, dates, shares }) => `Kalenderwoche ${number}, ${dates}: ${formatShare(shares.renewable)} Wind und Sonne, ${formatShare(shares.hydrogenPower + shares.imports)} Wasserstoff und Import${lull.getWeekLulls(number).length ? ", mit Dunkelflaute" : ""}`;
+  const getWeek = () => lull.LULL_YEAR[slider.valueAsNumber - 1];
+
+  function showWeek(number) {
+    slider.value = number;
+    slider.setAttribute("aria-valuetext", describeWeek(getWeek()));
+    getElement("lull-strip").querySelector(".current")?.classList.remove("current");
+    getElement("lull-strip").querySelectorAll("span")[number - 1].classList.add("current");
+    drawLullWeek(getWeek());
+  }
+
+  function linkWeek(isChoice) {
+    const link = lull.createWeekLink(slider.value);
+    placeViewTarget(figure, link);
+    linkView(figure, link, isChoice);
+  }
+
+  function showPlayButton(isPlaying) {
+    play.replaceChildren(createIcon(isPlaying ? "pause" : "play"), isPlaying ? "Anhalten" : "Jahr abspielen");
+  }
+
+  /** `isChoice` is false when the reader has left the figure: the address may already name another section. */
+  function stopPlaying(isChoice) {
+    if (timer === null) return;
+    clearInterval(timer);
+    timer = null;
+    showPlayButton(false);
+    linkWeek(isChoice);
+    status.textContent = describeWeek(getWeek());
+  }
+
+  const getNeighbour = (step) => ((slider.valueAsNumber - 1 + step + lull.WEEK_COUNT) % lull.WEEK_COUNT) + 1;
+
+  function chooseWeek(number) {
+    stopPlaying(false);
+    showWeek(number);
+    linkWeek(true);
+  }
+
+  function moveWeek(step) {
+    chooseWeek(getNeighbour(step));
+    status.textContent = describeWeek(getWeek());
+  }
+
+  play.addEventListener("click", () => {
+    if (timer !== null) return stopPlaying(true);
+    status.textContent = "";
+    showPlayButton(true);
+    showWeek(getNeighbour(1));
+    timer = setInterval(() => showWeek(getNeighbour(1)), LULL_STEP_MS);
+  });
+  getElement("lull-previous").addEventListener("click", () => moveWeek(-1));
+  getElement("lull-next").addEventListener("click", () => moveWeek(1));
+  slider.addEventListener("input", () => {
+    stopPlaying(false);
+    showWeek(slider.valueAsNumber);
+  });
+  slider.addEventListener("change", () => linkWeek(true));
+  // The hour that has the focus would vanish with the next week.
+  chart.addEventListener("focusin", () => stopPlaying(true));
+  document.addEventListener("visibilitychange", () => document.hidden && stopPlaying(false));
+  new IntersectionObserver(([entry]) => entry.isIntersecting || stopPlaying(false)).observe(figure);
+
+  const strip = charts.createWeekStrip({
+    weeks: lull.LULL_YEAR.map((week) => ({ parts: week.shares })),
+    series: { hydrogenPower: "", imports: "" },
+    max: lull.getBackupShare(lull.HARDEST_WEEK),
+    spans: lull.LULLS,
+    hours: lull.WEEK_COUNT * lull.HOURS_PER_WEEK,
+  });
+  // For the mouse: the slider below does the same with the keyboard and by touch.
+  strip.addEventListener("click", (event) => {
+    const index = [...strip.children].indexOf(event.target.closest("span"));
+    if (index >= 0) chooseWeek(index + 1);
+  });
+  getElement("lull-strip").replaceChildren(strip);
+  getElement("lull-months").replaceChildren(
+    ...lull.LULL_YEAR.filter(({ month }, index) => month !== lull.LULL_YEAR[index - 1]?.month).map(({ month, number }) => {
+      const label = createElement("span", { text: month });
+      label.style.left = `${(100 * (number - 1)) / lull.WEEK_COUNT}%`;
+      return label;
+    }),
+  );
+  getElement("lull-legend").replaceChildren(createLegend({ consumption: "Verbrauch", lull: "Dunkelflaute", ...lull.LULL_SOURCES }, ["lull", "consumption", ...Object.keys(lull.LULL_SOURCES).reverse()]));
+
+  const readAddress = () => lull.readWeekLink(location.hash.slice(1));
+  addEventListener("hashchange", () => {
+    const number = readAddress();
+    if (!number) return;
+    stopPlaying(false);
+    showWeek(number);
+    linkWeek(false);
+    // The browser looked for the target before it existed.
+    getElement(lull.createWeekLink(number)).scrollIntoView();
+  });
+  showPlayButton(false);
+  showWeek(readAddress() ?? lull.HARDEST_WEEK.number);
+  linkWeek(false);
+}
+
 function renderExpansion() {
   const rows = model.getExpansion();
   getElement("target-chart").replaceChildren(
@@ -1199,6 +1345,7 @@ startPicker("efficiency-picker", renderEfficiency);
 startPicker("demand-picker", renderDemand);
 startPicker("distribution-picker", renderDistributionPlans);
 startPicker("scenario-picker", renderBuildingBlocks);
+startLullWeeks();
 renderExpansion();
 startHeatMixes();
 startHeatDemand();

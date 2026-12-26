@@ -6,6 +6,8 @@ import * as data from "./data.js";
 import { CITIES_WITHOUT_HEAT_PLAN, HEAT_PLAN_LINKS } from "./heat-plan-links.js";
 import { HEAT_PLAN_SERIES } from "./heat-plan-series.js";
 import { HEAT_DEMAND } from "./heat-demand.js";
+import { getBackup, getBackupShare, findLulls, formatLullDates, getLullTotals, HARDEST_WEEK, LONGEST_LULL, LULL_RULE, LULLS } from "./lull.js";
+import { LULL_LIMITS, LULL_UNSHIFTED_PEAK, LULL_WIND_INDEX } from "./lull-data.js";
 
 const PJ_PER_TWH = 3.6;
 const NORTHERN_WIND_STATES = ["Niedersachsen", "Schleswig-Holstein", "Brandenburg", "Mecklenburg-Vorpommern", "Sachsen-Anhalt"];
@@ -458,6 +460,8 @@ export function getFacts() {
   const levels = data.GRID_LEVELS;
   const [solar, windOnshore, windOffshore] = getExpansion();
   const investment = Object.fromEntries(data.TRANSMISSION_INVESTMENT);
+  const lull = getLullTotals();
+  const plan = data.GRID_PLAN_C_2045;
   const percent = (part, whole) => formatNumber((100 * part) / whole);
   return {
     finalEnergy: formatNumber(convertPjToTwh(all.total[final2024])),
@@ -588,5 +592,37 @@ export function getFacts() {
     batteryFailures2025: formatNumber(data.SECURITY.batteryFailures2025),
     batteryFleetGwh: formatNumber(data.SECURITY.batteryFleetGwh),
     batteryFailureDrop: formatNumber(data.SECURITY.batteryFailureDrop),
+    lullRuleHours: formatNumber(LULL_RULE.hours),
+    lullRuleShare: formatNumber(100 * LULL_RULE.share),
+    lullCount: formatNumber(LULLS.length),
+    lullCountStrict: formatNumber(findLulls(0.06).length),
+    lullCountLoose: formatNumber(findLulls(0.15).length),
+    lullLongestDates: formatLullDates(LONGEST_LULL),
+    lullLongestDays: formatNumber((LONGEST_LULL.end - LONGEST_LULL.start) / 24),
+    dwdLullsPerYear: formatNumber(data.DWD_LULLS_PER_YEAR),
+    lullStorageHours: formatNumber(lull.storageHours, 1),
+    lullStorageGwh: formatNumber(LULL_LIMITS.storageGwh),
+    lullWeek: formatNumber(HARDEST_WEEK.number),
+    lullWeekDates: HARDEST_WEEK.dates,
+    lullWeekShare: formatNumber(getBackupShare(HARDEST_WEEK)),
+    lullPeak: formatNumber(getBackup(lull.hardestHour)),
+    lullHydrogenGw: formatNumber(LULL_LIMITS.hydrogen),
+    lullImportGw: formatNumber(LULL_LIMITS.imports),
+    lullLargestImport: formatNumber(lull.largestImport),
+    lullHydrogenTwh: formatNumber(lull.hydrogenTwh),
+    lullImportTwh: formatNumber(lull.importTwh),
+    lullFlexibleCars: formatNumber(100 * LULL_LIMITS.flexibleCars),
+    lullWindBelowMean: formatNumber(100 * (1 - LULL_WIND_INDEX.onshore)),
+    lullFlexibleTwh: formatNumber(lull.flexibleTwh),
+    lullFuelTwh: formatNumber((lull.hydrogenTwh * plan.turbineFuel) / plan.hydrogenPower),
+    lullElectrolysisTwh: formatNumber(lull.flexibleTwh * plan.electrolysisEfficiency),
+    lullUnshiftedPeak: formatNumber(LULL_UNSHIFTED_PEAK),
+    lullResidualPeak: formatNumber(lull.residualPeak),
+    planTurbineEfficiency: percent(plan.hydrogenPower, plan.turbineFuel),
+    planFlexibleTwh: formatNumber(plan.flexible),
+    planResidualPeak: formatNumber(plan.residualPeak),
+    planImportTwh: formatNumber(plan.imports),
+    planExportTwh: formatNumber(plan.exports),
+    planHydrogenTwh: formatNumber(plan.hydrogenPower),
   };
 }

@@ -40,7 +40,7 @@ function getTooltip() {
   return tooltip;
 }
 
-function hideTooltip() {
+export function hideTooltip() {
   tooltip?.classList.remove("visible");
 }
 
@@ -243,6 +243,27 @@ function createGridlines(ticks, toPercent, formatTick) {
 }
 
 /**
+ * Draws parts on top of each other from the zero line, up (`sign` 1) or down (-1), into `drawing`. The lines
+ * between them go into `edges`, to be drawn last. Returns the inner and outer value of each part in the last item.
+ */
+function drawStack({ items, keys, sign, toPoint, drawing, edges }) {
+  let inner = items.map(() => 0);
+  return keys.map((key, position) => {
+    const outer = items.map((item, index) => inner[index] + sign * item.parts[key]);
+    const points = [...outer.map(toPoint), ...inner.map(toPoint).reverse()];
+    drawing.append(createSvgElement("path", { d: `M${points.join("L")}Z`, class: `area c-${key}${sign < 0 ? " below" : ""}` }));
+    // A gap in the surface colour between two parts, but only where both of them exist.
+    if (position) {
+      const line = items.slice(1).map((item, index) => (item.parts[key] || items[index].parts[key] ? `M${toPoint(inner[index], index)}L${toPoint(inner[index + 1], index + 1)}` : ""));
+      edges.push(createSvgElement("path", { d: line.join(""), class: "area-edge" }));
+    }
+    const ends = { key, from: inner.at(-1), to: outer.at(-1) };
+    inner = outer;
+    return ends;
+  });
+}
+
+/**
  * Stacked areas over time: items of { label, total, parts, note }, one per year. With `split`
  * ({ above, below, labels }), the parts in `above` stack up from a zero line in that order and the
  * parts in `below` stack down from it; ticks may be negative and are labelled by their amount.
@@ -262,29 +283,18 @@ export function createAreas({ items, series, ticks, formatValue, formatTick, lab
   const drawing = createSvgElement("svg", { viewBox: "0 0 100 100", preserveAspectRatio: "none", class: "areas", "aria-hidden": "true" });
   const edges = [];
   const names = createElement("div", { className: "area-names", "aria-hidden": "true" });
-  const drawStack = (keys, sign) => {
-    let inner = items.map(() => 0);
-    keys.forEach((key, position) => {
-      const outer = items.map((item, index) => inner[index] + sign * item.parts[key]);
-      const points = [...outer.map(toPoint), ...inner.map(toPoint).reverse()];
-      drawing.append(createSvgElement("path", { d: `M${points.join("L")}Z`, class: `area c-${key}${sign < 0 ? " below" : ""}` }));
-      // A gap in the surface colour between two parts, but only where both of them exist.
-      if (position) {
-        const line = items.slice(1).map((item, index) => (item.parts[key] || items[index].parts[key] ? `M${toPoint(inner[index], index)}L${toPoint(inner[index + 1], index + 1)}` : ""));
-        edges.push(createSvgElement("path", { d: line.join(""), class: "area-edge" }));
-      }
-      const [from, to] = [toPercent(inner.at(-1)), toPercent(outer.at(-1))];
-      if (Math.abs(to - from) > 5) {
-        const name = createElement("span", {}, shortenName(series[key]), " ", createElement("b", { text: formatTick(Math.round(items.at(-1).parts[key])) }));
-        name.style.bottom = `${(from + to) / 2}%`;
-        names.append(name);
-      }
-      inner = outer;
-    });
-  };
-  drawStack(above, 1);
-  drawStack(below, -1);
+  const ends = [
+    ...drawStack({ items, keys: above, sign: 1, toPoint, drawing, edges }),
+    ...drawStack({ items, keys: below, sign: -1, toPoint, drawing, edges }),
+  ];
   drawing.append(...edges);
+  for (const { key, ...values } of ends) {
+    const [from, to] = [toPercent(values.from), toPercent(values.to)];
+    if (Math.abs(to - from) <= 5) continue;
+    const name = createElement("span", {}, shortenName(series[key]), " ", createElement("b", { text: formatTick(Math.round(items.at(-1).parts[key])) }));
+    name.style.bottom = `${(from + to) / 2}%`;
+    names.append(name);
+  }
 
   const years = createElement("div", { className: "area-years" });
   const labels = createElement("div", { className: "area-labels", "aria-hidden": "true" });
@@ -317,6 +327,77 @@ export function createAreas({ items, series, ticks, formatValue, formatTick, lab
   }
   plot.append(names, years);
   return createElement("div", { className: "area-chart" }, plot, labels);
+}
+
+/**
+ * One week hour by hour: stacked sources and a line for the demand. Items are { label, parts, demand, rows },
+ * where `rows` are more lines for the tooltip; `days` are { name, date }. `max` keeps the scale the same for
+ * every week. `spans` ({ start, end } in hours) are shaded over the whole height and carry `spanName`.
+ */
+export function createWeekAreas({ items, days, spans, spanName, series, demandName, ticks, max, formatValue, formatTick }) {
+  const toPercent = (value) => (100 * value) / max;
+  // Each value stands in the middle of its hour, so that a day begins at its line.
+  const toX = (index) => (100 * (index + 0.5)) / items.length;
+  const toPoint = (value, index) => `${toX(index).toFixed(3)} ${(100 - toPercent(value)).toFixed(3)}`;
+  const drawing = createSvgElement("svg", { viewBox: "0 0 100 100", preserveAspectRatio: "none", class: "areas", "aria-hidden": "true" });
+  const edges = [];
+  drawStack({ items, keys: Object.keys(series), sign: 1, toPoint, drawing, edges });
+  const demand = `M${items.map((item, index) => toPoint(item.demand, index)).join("L")}`;
+  drawing.append(...edges, createSvgElement("path", { d: demand, class: "area-line halo" }), createSvgElement("path", { d: demand, class: "area-line" }));
+
+  const hours = createElement("div", { className: "area-years" });
+  connectMarks(
+    hours,
+    items.map((item, index) => {
+      const hour = createElement("div", { className: "area-year" });
+      hour.style.left = `${(100 * index) / items.length}%`;
+      hour.style.width = `${100 / items.length}%`;
+      hours.append(hour);
+      const rows = [{ label: demandName, value: formatValue(item.demand), series: "consumption" }, ...describeParts(item.parts, series, formatValue).reverse(), ...item.rows];
+      return [hour, { title: item.label, rows }];
+    }),
+  );
+
+  const labels = createElement("div", { className: "area-labels", "aria-hidden": "true" });
+  const lines = days.map(({ name, date }, index) => {
+    const label = createElement("span", {}, createElement("b", { text: name }), createElement("small", { text: ` ${date}` }));
+    label.style.left = `${(100 * (index + 0.5)) / days.length}%`;
+    labels.append(label);
+    const line = createElement("div", { className: "day-line" });
+    line.style.left = `${(100 * index) / days.length}%`;
+    return line;
+  });
+  const plot = createElement("div", { className: "area-plot" }, ...createSpans(spans, items.length, spanName), ...createGridlines(ticks, toPercent, formatTick), drawing, ...lines, hours);
+  return createElement("div", { className: "area-chart week-chart" }, plot, labels);
+}
+
+/** Shaded stretches of a time axis with `length` hours. The name appears where it has room, so that it is never cut off. */
+function createSpans(spans, length, name = "") {
+  return spans.map(({ start, end }) => {
+    const share = (end - start) / length;
+    const span = createElement("div", { className: "time-span", "aria-hidden": "true" }, share > 0.3 ? createElement("span", { text: name }) : null);
+    span.style.left = `${(100 * start) / length}%`;
+    span.style.width = `${100 * share}%`;
+    return span;
+  });
+}
+
+/**
+ * A small column per week, to sit above a slider: weeks of { label, parts } in percent, and `spans` in hours of
+ * the year as lines below them. Decoration: the slider has the values.
+ */
+export function createWeekStrip({ weeks, series, max, spans, hours }) {
+  const strip = createElement("div", { className: "week-strip", "aria-hidden": "true" });
+  for (const { parts } of weeks) {
+    const bars = Object.keys(series).map((key) => {
+      const bar = createElement("i", { className: `c-${key}` });
+      bar.style.height = `${(100 * parts[key]) / max}%`;
+      return bar;
+    });
+    strip.append(createElement("span", {}, ...bars.reverse()));
+  }
+  strip.append(...createSpans(spans, hours));
+  return strip;
 }
 
 /** Columns for one series: items of { label, value, note, isPlanned }. The first and the last show their value. */

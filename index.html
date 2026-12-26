@@ -43,6 +43,7 @@
     <a href="#regionen">Regionen</a>
     <a href="#bedarf">Bedarf</a>
     <a href="#bausteine">Bausteine</a>
+    <a href="#dunkelflaute">Dunkelflaute</a>
     <a href="#waermeplaene">Wärmepläne</a>
     <a href="#ausbau">Ausbau</a>
     <a href="#kosten">Kosten</a>
@@ -271,6 +272,58 @@
         </table>
         <p class="source">Quelle: <a data-source="framework">Bundesnetzagentur, Genehmigung des Szenariorahmens 2025-2037/2045</a> (April 2025). Für Wind an Land in Szenario A 2037 ist zusätzlich ein Wert von 140,5 GW genehmigt.</p>
       </figure>
+    </section>
+
+    <section id="dunkelflaute" tabindex="-1" aria-labelledby="dunkelflaute-title">
+      <div class="text">
+        <h2 id="dunkelflaute-title"><a class="anchor" href="#dunkelflaute">Dunkelflaute: Speicher reichen für Stunden, nicht für Tage</a></h2>
+        <p>In einer Dunkelflaute weht kaum Wind, und die Sonne scheint wenig. Hier zählt als Dunkelflaute, wenn beide <data data-fact="lullRuleHours">48</data> Stunden lang im Mittel weniger als <data data-fact="lullRuleShare">10</data>% ihrer Nennleistung liefern; diese Grenze hat der <a data-source="dwdLull">Deutsche Wetterdienst</a> verwendet. Mit dem Wetter von 2025 gibt es <data data-fact="lullCount">12</data> solche Zeiten, die längste vom <data data-fact="lullLongestDates">14. bis 22. Januar</data>. Sie sind im Diagramm grau unterlegt.</p>
+        <p>Alle Speicher aus Szenario C fassen 2045 zusammen <data data-fact="lullStorageGwh">419</data> GWh. Das ist so viel Strom, wie Deutschland dann im Schnitt in <data data-fact="lullStorageHours">3,7</data> Stunden verbraucht. Sie verschieben Strom vom Mittag in den Abend. Dauert die Flaute Tage, müssen Kraftwerke mit Wasserstoff und die Nachbarländer liefern.</p>
+        <p>Diese Seite hat ausgerechnet, woher der Strom in jeder Stunde gekommen wäre: mit den Anlagen und dem Verbrauch aus Szenario C für 2045 und dem Wetter von 2025. In der schwierigsten Woche, KW&nbsp;<data data-fact="lullWeek">3</data> vom <data data-fact="lullWeekDates">13. bis 19. Januar</data>, decken Wasserstoff und Importe <data data-fact="lullWeekShare">50</data>% des Verbrauchs. In der knappsten Stunde des Jahres müssen sie <data data-fact="lullPeak">102</data> GW liefern.</p>
+      </div>
+      <figure class="figure">
+        <figcaption>
+          <h3 id="dunkelflaute-woche"><a class="anchor" href="#dunkelflaute-woche">Woher der Strom in jeder Stunde käme: Szenario C 2045 mit dem Wetter von 2025</a></h3>
+          <p>Eigene, vereinfachte Rechnung, kein Ergebnis der Netzbetreiber. Leistung in GW, Uhrzeit in Winterzeit</p>
+        </figcaption>
+        <div class="week-head">
+          <p id="lull-week" class="week-name"></p>
+          <div class="week-buttons">
+            <button type="button" class="button primary" id="lull-play"></button>
+            <button type="button" class="button" id="lull-previous" aria-label="Vorige Woche" title="Vorige Woche" data-icon="previous"></button>
+            <button type="button" class="button" id="lull-next" aria-label="Nächste Woche" title="Nächste Woche" data-icon="next"></button>
+          </div>
+        </div>
+        <p id="lull-status" class="visually-hidden" role="status"></p>
+        <div class="week-choice">
+          <label for="lull-slider">Woche wählen. Säulen: Anteil von Wasserstoff und Import, Striche darunter: Dunkelflauten</label>
+          <div id="lull-strip"></div>
+          <input type="range" id="lull-slider" min="1" max="52" step="1" value="3">
+          <div id="lull-months" class="week-months" aria-hidden="true"></div>
+        </div>
+        <div id="lull-chart"></div>
+        <div id="lull-legend"></div>
+        <p class="hint">Was über der Verbrauchslinie liegt, lädt Speicher, erzeugt Wasserstoff und Fernwärme oder bleibt übrig. Vor einer Flaute laufen auch Wasserstoffkraftwerke, um die Speicher zu füllen.</p>
+        <dl class="week-facts">
+          <div><dt>Wind und Sonne</dt><dd id="lull-renewable"></dd></div>
+          <div><dt>Wasserstoff</dt><dd id="lull-hydrogen"></dd></div>
+          <div><dt>Import</dt><dd id="lull-import"></dd></div>
+          <div><dt>Wasserstoff und Import, Spitze</dt><dd id="lull-backup"></dd></div>
+        </dl>
+        <p class="hint">Prozent des Verbrauchs der Woche. Über 100% bleibt Strom übrig, der Rest zu 100% kommt aus Speichern, Wasser, Biomasse und Abfall.</p>
+        <div id="lull-notes"></div>
+      </figure>
+      <div class="text">
+        <h3 id="dunkelflaute-grenzen"><a class="anchor" href="#dunkelflaute-grenzen">Was die Rechnung zeigt und was nicht</a></h3>
+        <ul>
+          <li><strong>Wasserstoff oder Import:</strong> Hier laufen zuerst die Wasserstoffkraftwerke (<data data-fact="lullHydrogenTwh">120</data> TWh im Jahr), Importe füllen nur den Rest (<data data-fact="lullImportTwh">3</data> TWh). Die Netzbetreiber rechnen den europäischen Markt mit: <data data-fact="planHydrogenTwh">32</data> TWh aus Wasserstoff, <data data-fact="planImportTwh">215</data> TWh Einfuhr und <data data-fact="planExportTwh">124</data> TWh Ausfuhr (<a data-source="gridPlanResults">Netzentwicklungsplan</a>). In Wirklichkeit käme also wohl mehr aus dem Ausland und weniger aus Wasserstoff.</li>
+          <li><strong>Der Wasserstoff muss da sein:</strong> Für <data data-fact="lullHydrogenTwh">120</data> TWh Strom verbrennen die Kraftwerke rund <data data-fact="lullFuelTwh">297</data> TWh Wasserstoff, mit <data data-fact="planTurbineEfficiency">41</data>% Wirkungsgrad wie bei den Netzbetreibern. Elektrolyse und Fernwärme bekommen hier zusammen <data data-fact="lullFlexibleTwh">231</data> TWh Strom, bei den Netzbetreibern <data data-fact="planFlexibleTwh">272</data> TWh. Selbst wenn alles davon in die Elektrolyse ginge, entstünden nur <data data-fact="lullElectrolysisTwh">162</data> TWh Wasserstoff. Der Rest müsste eingeführt werden. Die Rechnung nimmt an, dass immer genug in den Speichern liegt.</li>
+          <li><strong>Die Nachbarn:</strong> Eine Flaute trifft oft mehrere Länder zugleich. Die Rechnung nimmt an, dass Importe bis zur Grenze der Leitungen von <data data-fact="lullImportGw">50</data> GW immer möglich sind. Gebraucht werden höchstens <data data-fact="lullLargestImport">21</data> GW, wenn alle Wasserstoffkraftwerke mit <data data-fact="lullHydrogenGw">81</data> GW laufen.</li>
+          <li><strong>Was als Dunkelflaute zählt, ist eine Festlegung:</strong> Mit einer Grenze von 6% statt <data data-fact="lullRuleShare">10</data>% wären es <data data-fact="lullCountStrict">5</data> statt <data data-fact="lullCount">12</data>, mit 15% wären es <data data-fact="lullCountLoose">30</data>. Der <a data-source="dwdLull">Wetterdienst</a> kam 2018 mit <data data-fact="lullRuleShare">10</data>% im Mittel auf <data data-fact="dwdLullsPerYear">2</data> Fälle pro Jahr, aber für andere Jahre, andere Anlagen und mit einem anderen Verfahren.</li>
+          <li><strong>Ein einziges Jahr:</strong> 2025 war ein schwaches Windjahr, an Land <data data-fact="lullWindBelowMean">8</data>% unter dem Mittel von 2021 bis 2025. Längere Flauten als 2025 sind trotzdem möglich. Dass jede Stunde gedeckt ist, beweist also nicht, dass es in jedem Jahr reicht.</li>
+          <li><strong>Zu günstig gerechnet:</strong> Engpässe im Netz und Ausfälle von Kraftwerken fehlen. Die Speicher kennen das Wetter im Voraus, und <data data-fact="lullFlexibleCars">80</data>% der Elektroautos laden dann, wenn am meisten Strom da ist. Dadurch sinkt die höchste Last, die Wind und Sonne übrig lassen, von <data data-fact="lullUnshiftedPeak">181</data> auf <data data-fact="lullResidualPeak">141</data> GW; die Netzbetreiber kommen auf <data data-fact="planResidualPeak">164</data> GW.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="waermeplaene" tabindex="-1" aria-labelledby="waermeplaene-title">
@@ -534,6 +587,7 @@
           <li>Die Energiebilanz rechnet in Petajoule; umgerechnet wird mit 3,6 Petajoule je Terawattstunde.</li>
           <li>Der nötige Zubau ist die Lücke zum Ziel für 2030, verteilt auf die 49 Monate von Ende November 2026 bis Ende 2030.</li>
           <li>Leistung von Wind und Sonne ist Bruttoleistung, die von Kohle und Gas Nettoleistung.</li>
+          <li id="rechnung-dunkelflaute"><b>Rechnung zur Dunkelflaute:</b> Wind und Sonne folgen der Erzeugung von 2025 je Stunde (<a data-source="smard">SMARD</a>), umgerechnet auf die Leistung und die Volllaststunden aus Szenario C. Der Verbrauch 2045 stammt aus dem <a data-source="gridPlanResults">Netzentwicklungsplan</a>. Geräte und Industrie haben den heutigen Tagesverlauf, Rechenzentren laufen gleichmäßig, Heizungen folgen der Temperatur (<a data-source="dwd">DWD</a>) mit dem Wirkungsgrad von Wärmepumpen nach <a data-source="heatPumpEfficiency">Ruhnau u. a.</a> Reichen Wind, Sonne, Wasser und Biomasse nicht, kommen erst Speicher, dann Wasserstoffkraftwerke, dann Importe; vor Engpässen laufen die Kraftwerke früher an und füllen die Speicher. Für die Pumpspeicher ist die heutige Kapazität von 39 GWh angenommen (<a data-source="pumpedStorage">Bundeswirtschaftsministerium</a>).</li>
           <li>Studien von Verbänden und Unternehmen vertreten auch Interessen. Auftraggeber sind genannt, wo sie bekannt sind.</li>
         </ul>
       </div>

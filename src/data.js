@@ -59,6 +59,42 @@ export const SOURCES = {
     asOf: "März 2026",
     url: "https://www.netzentwicklungsplan.de/sites/default/files/2026-03/NEP_2037_2045_V2025_2_Entwurf_Kap2.pdf",
   },
+  gridPlanResults: {
+    publisher: "Übertragungsnetzbetreiber",
+    title: "Netzentwicklungsplan Strom 2037/2045 (2025), 2. Entwurf, Kapitel 3",
+    asOf: "März 2026",
+    url: "https://www.netzentwicklungsplan.de/sites/default/files/2026-03/NEP_2037_2045_V2025_2_Entwurf_Kap3.pdf",
+  },
+  smard: {
+    publisher: "Bundesnetzagentur | SMARD.de",
+    title: "Stromerzeugung und Stromverbrauch je Stunde 2025, CC BY 4.0, umgerechnet",
+    asOf: "2025",
+    url: "https://www.smard.de/home/downloadcenter/download-marktdaten/",
+  },
+  dwd: {
+    publisher: "Deutscher Wetterdienst",
+    title: "Lufttemperatur je Stunde an zwölf Stationen, CC BY 4.0, umgerechnet",
+    asOf: "2012 und 2025",
+    url: "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/historical/",
+  },
+  dwdLull: {
+    publisher: "Deutscher Wetterdienst",
+    title: "Pressemitteilung zur Klima-Pressekonferenz: Wind- und Sonnenflauten",
+    asOf: "März 2018",
+    url: "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2018/20180306_pressemitteilung_klima_pk_news.html",
+  },
+  pumpedStorage: {
+    publisher: "Bundeswirtschaftsministerium",
+    title: "Fragen und Antworten zur Stromspeicher-Strategie",
+    asOf: "abgerufen Dezember 2026",
+    url: "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/FAQ/Stromspeicher-Strategie/faq-stromspeicher-strategie.html",
+  },
+  heatPumpEfficiency: {
+    publisher: "Ruhnau, Hirth und Praktiknjo",
+    title: "Time series of heat demand and heat pump efficiency for energy system modeling, Scientific Data",
+    asOf: "Oktober 2019",
+    url: "https://doi.org/10.1038/s41597-019-0199-y",
+  },
   gridPlanSummary: {
     publisher: "Übertragungsnetzbetreiber",
     title: "Netzentwicklungsplan Strom 2037/2045 (2025), 2. Entwurf kompakt",
@@ -1666,3 +1702,13 @@ export const GENERATION_COST = [
   { name: "Biogas", group: "dispatchable", range: [20.2, 32.5] },
   { name: "Gasturbine, ab 2035 Wasserstoff", group: "dispatchable", range: [20.4, 35.6] },
 ];
+
+/**
+ * Scenario C 2045 as the grid operators calculate it, from `gridPlanResults`. TWh from figure 21: `flexible` is
+ * electrolysis and heat pumps and boilers of district heating. `turbineFuel` (figure 41) is the hydrogen burnt for
+ * `hydrogenPower`. `residualPeak` (figure 32) in GW: the largest demand minus wind and solar.
+ */
+export const GRID_PLAN_C_2045 = { hydrogenPower: 32.1, turbineFuel: 79.2, imports: 214.8, exports: 123.8, flexible: 241 + 30.8, residualPeak: 164.3, electrolysisEfficiency: 0.7 };
+
+/** `dwdLull`: periods of 48 hours a year, on average, in which wind and solar in Germany stay below 10% of their capacity. */
+export const DWD_LULLS_PER_YEAR = 2;
