@@ -2732,7 +2732,9 @@ BY, 23.427 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://gersthof
 | Wärmenetze | 52% | 56% | 62% | 68% | 68% |
 | Wärmepumpen und Strom | 0% | 3% | 5% | 7% | 7% |
 
-Endenergie nach Sektoren (S. 42): Haushalte 39%, Gewerbe und Industrie zusammen 51%, Öffentliche Gebäude 4%, Andere 7%. „Andere“ sind Gebäude mit gemischter Nutzung.
+Hinweis: Zu den Wärmenetzen zählt der Plan auch die Reststoffe, die im Industriepark Dampf erzeugen, heute rund 305 GWh.
+
+Endenergie nach Sektoren (S. 35): Haushalte 118 GWh, Gewerbe und Industrie zusammen 460 GWh, Öffentliche Gebäude 12 GWh, Andere 21 GWh. Rund 305 GWh bei Gewerbe und Industrie sind Reststoffe (vor allem aufbereiteter Abfall), die im Industriepark Dampf erzeugen. Der Strom der Chlor-Alkali-Elektrolyse dort zählt nicht mit. „Andere“ sind Gebäude mit gemischter Nutzung.
 
 - **Abwärme und Quellen:** Drei Kläranlagen könnten etwa 20, 10 und 30 GWh Wärme im Jahr liefern. (S. 62)
 

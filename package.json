@@ -1,6 +1,6 @@
 {
   "name": "energie-kompass",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Wie Deutschland heute Energie verbraucht, wie die Stromnetze aussehen und was der Weg zu sauberer, bezahlbarer Energie braucht.",
   "type": "module",

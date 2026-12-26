@@ -108,7 +108,7 @@ export const HEAT_DEMAND = [
   {"name":"Roth","people":25458,"total":300,"kind":"endenergie","page":"31","parts":{"households":206,"services":33.3,"industry":36.3,"publicBuildings":24}},
   {"name":"Herzogenaurach","people":24237,"total":345,"kind":"waerme","page":"137","note":"Ohne öffentliche Einrichtungen"},
   {"name":"Senden","people":23641,"total":283,"kind":"endenergie","page":"15","parts":{"households":202,"businesses":77.9,"publicBuildings":3.3}},
-  {"name":"Gersthofen","people":23427,"total":610,"kind":"endenergie","page":"42","note":"„Andere“ sind Gebäude mit gemischter Nutzung","parts":{"households":236,"businesses":308,"publicBuildings":24.2,"other":42.3}},
+  {"name":"Gersthofen","people":23427,"total":610,"kind":"endenergie","page":"35","note":"Rund 305 GWh bei Gewerbe und Industrie sind Reststoffe (vor allem aufbereiteter Abfall), die im Industriepark Dampf erzeugen. Der Strom der Chlor-Alkali-Elektrolyse dort zählt nicht mit. „Andere“ sind Gebäude mit gemischter Nutzung","parts":{"households":118,"businesses":459,"publicBuildings":12,"other":21}},
   {"name":"Weilheim in Oberbayern","people":23279,"total":247,"kind":"endenergie","page":"98"},
   {"name":"Bad Kissingen","people":23223,"total":309,"kind":"endenergie","page":"29","parts":{"households":213,"businesses":80.3,"publicBuildings":15.5}},
   {"name":"Kitzingen","people":22936,"total":373,"kind":"waerme","page":"12","parts":{"households":145,"businesses":209,"publicBuildings":18.7}},

@@ -5745,18 +5745,19 @@
     "2035": 5,
     "2040": 7,
     "2045": 7
-   }
+   },
+   "hinweis": "Zu den Wärmenetzen zählt der Plan auch die Reststoffe, die im Industriepark Dampf erzeugen, heute rund 305 GWh"
   },
   "sektoren": {
-   "seite": "42",
+   "seite": "35",
    "bezug": "endenergie",
-   "prozent": {
-    "haushalte": 39,
-    "betriebe": 51,
-    "oeffentlich": 4,
-    "andere": 7
+   "gwh": {
+    "haushalte": 118,
+    "betriebe": 460,
+    "oeffentlich": 12,
+    "andere": 21
    },
-   "hinweis": "„Andere“ sind Gebäude mit gemischter Nutzung"
+   "hinweis": "Rund 305 GWh bei Gewerbe und Industrie sind Reststoffe (vor allem aufbereiteter Abfall), die im Industriepark Dampf erzeugen. Der Strom der Chlor-Alkali-Elektrolyse dort zählt nicht mit. „Andere“ sind Gebäude mit gemischter Nutzung"
   },
   "fakten": [
    {

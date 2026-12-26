@@ -249,6 +249,13 @@ test("the sectors of the heat demand add up to the demand of the city", () => {
   }
 });
 
+test("the sectors of a city include the waste its industrial park burns", () => {
+  // The plan of Gersthofen also names shares without this waste; they do not belong to the total of 610 GWh.
+  const { parts } = model.getHeatDemand("Gersthofen");
+  assertClose(parts.households, 118, 1);
+  assertClose(parts.businesses, 460, 1);
+});
+
 test("a plan for several towns gives no energy per person of one of them", () => {
   const joint = HEAT_PLAN_LINKS.filter((city) => city.kind?.startsWith("Gemeinsamer Plan mehrerer Kommunen"));
   assert.ok(joint.length > 3);
