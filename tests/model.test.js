@@ -33,6 +33,28 @@ for (const [sector, { total, ...purposes }] of Object.entries(data.ENERGY_USE_20
   });
 }
 
+[2024, 2025].forEach((year, index) => {
+  test(`the emissions of the sectors add up to the total: ${year}`, () => {
+    const total = data.EMISSIONS_KT[data.EMISSION_YEARS.indexOf(year)];
+    assertClose(sum(Object.values(data.EMISSIONS_BY_SECTOR_KT).map((values) => values[index])), total, 0.5);
+  });
+});
+
+test("the emissions chart has one place per year from 1990 to the target for 2030", () => {
+  const items = model.getEmissions();
+  assert.equal(data.EMISSIONS_KT.length, data.EMISSION_YEARS.length);
+  assert.deepEqual(items.map((item) => Number(item.label)), Array.from({ length: 41 }, (_, i) => 1990 + i));
+  assert.deepEqual(items.filter((item) => item.value === null).map((item) => item.label), ["2026", "2027", "2028", "2029"]);
+  assert.equal(items.at(-1).isPlanned, true);
+  assertClose(items.at(-1).value, 0.35 * items[0].value, 0.01);
+});
+
+test("the parts of the household power price add up to the price, the largest first", () => {
+  const values = model.getPowerPrice().map((row) => row.value);
+  assertClose(sum(values), data.POWER_PRICE_2026.total, 0.05);
+  assert.deepEqual(values, values.toSorted((a, b) => b - a));
+});
+
 test("primary energy sources add up to the total", () => {
   const { total, ...sources } = data.PRIMARY_ENERGY_2024_PJ;
   assertClose(sum(Object.values(sources)), total, 0.2);

@@ -205,6 +205,41 @@ function renderEnergyUse() {
   );
 }
 
+function renderEmissions() {
+  const items = model.getEmissions();
+  getElement("emissions-chart").replaceChildren(
+    charts.createColumns({
+      items,
+      series: "emissions",
+      ticks: [0, 500, 1000, 1500],
+      formatValue: (value) => `${formatNumber(value)} Mio. t`,
+      formatTick: (value) => formatNumber(value),
+      formatLabel: (value) => formatNumber(value),
+      labelEvery: 10,
+    }),
+    createTable({
+      caption: "Treibhausgase in Mio. t CO₂-Äquivalent",
+      head: ["Jahr", "Mio. t"],
+      rows: items.filter((item) => item.value !== null).map((item) => [item.label + (item.note ? ` (${item.note})` : ""), formatNumber(item.value)]),
+    }),
+    createSourceLine("emissions", "climateAct"),
+  );
+}
+
+function renderPowerPrice() {
+  const rows = model.getPowerPrice();
+  const formatPrice = (value) => `${formatNumber(value, 1)} ct`;
+  getElement("power-price-chart").replaceChildren(
+    charts.createSimpleBars({ rows, formatValue: formatPrice }),
+    createTable({
+      caption: "Strompreis für Haushalte 2026 in Cent je kWh",
+      head: ["Bestandteil", "Cent je kWh"],
+      rows: [...rows.map((row) => [row.label, formatNumber(row.value, 2)]), ["Zusammen, gerundet", formatNumber(data.POWER_PRICE_2026.total, 1)]],
+    }),
+    createSourceLine("powerPrice"),
+  );
+}
+
 function renderPowerMix(view) {
   const items = model.getPowerMix();
   items.at(-1).note = "vorläufig";
@@ -1335,7 +1370,9 @@ install = startInstallButton({ button: getElement("install"), dialog: getElement
 renderIntroduction();
 startPicker("year-picker", renderFinalEnergy);
 renderEnergyUse();
+renderEmissions();
 startPicker("power-picker", renderPowerMix);
+renderPowerPrice();
 renderGrid();
 renderRegions();
 startPicker("capacity-picker", renderCapacityMap);

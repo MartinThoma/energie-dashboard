@@ -71,7 +71,11 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   eine Menge vortäuschen würden.
 - Im Balken der Einleitung hat Strom die größte Zahl, weil die Überschrift von ihm handelt. Alle Teile sind
   gleich hoch, damit die Flächen die Anteile zeigen.
-- Planwerte sind gestrichelt umrandet und hell gefüllt (Investitionen 2025), nie wie ein Istwert.
+- Planwerte sind gestrichelt umrandet und hell gefüllt (Investitionen 2025, Ziel der Emissionen 2030), nie wie ein
+  Istwert. Jahre ohne Wert behalten ihren Platz (2026 bis 2029 bei den Emissionen), sonst sähe der Weg zum Ziel zu
+  kurz und zu steil aus.
+- Der Strompreis steht in drei Balken einer Farbe statt in einem geteilten Balken: Der Vergleich der Teile ist
+  die Aussage, und es braucht keine neue Farbreihenfolge.
 - Teile einer Menge sind Stufen einer Farbe: gebaut und fehlend, bis 2033 und danach.
 - Die Blasenkarten haben eine Größenlegende. Beide Karten beginnen auf derselben Höhe (Subgrid).
 

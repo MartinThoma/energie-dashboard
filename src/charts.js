@@ -400,22 +400,29 @@ export function createWeekStrip({ weeks, series, max, spans, hours }) {
   return strip;
 }
 
-/** Columns for one series: items of { label, value, note, isPlanned }. The first and the last show their value. */
+/**
+ * Columns for one series: items of { label, value, note, isPlanned, hasLabel }. The first, the last and those
+ * with `hasLabel` show their value. A `value` of null keeps the place of a year without a column.
+ */
 export function createColumns({ items, series, ticks, formatValue, formatTick, formatLabel, labelEvery = 1 }) {
   const toPercent = (value) => (100 * value) / ticks.at(-1);
   const plot = createElement("div", { className: "columns-plot" }, ...createGridlines(ticks, toPercent, formatTick));
   const columns = createElement("div", { className: "columns" });
   const labels = createElement("div", { className: "column-labels", "aria-hidden": "true" });
-  const marks = items.map((item, index) => {
-    const bar = createElement("span", { className: `column-bar c-${series}${item.isPlanned ? " planned" : ""}` });
-    bar.style.height = `${toPercent(item.value)}%`;
-    const hasValue = index === 0 || index === items.length - 1;
-    const column = createElement("div", { className: "column" }, hasValue ? createElement("b", { text: formatLabel(item.value) }) : null, bar);
-    columns.append(column);
+  const marks = items.flatMap((item, index) => {
     // Counted from the newest column, so that the latest year always has its label.
     const labelled = (items.length - 1 - index) % labelEvery === 0;
     labels.append(createElement("span", { text: labelled ? item.label : "" }));
-    return [column, { title: item.label, rows: [{ series, value: formatValue(item.value), label: item.note }] }];
+    if (item.value === null) {
+      columns.append(createElement("div", { className: "column" }));
+      return [];
+    }
+    const bar = createElement("span", { className: `column-bar c-${series}${item.isPlanned ? " planned" : ""}` });
+    bar.style.height = `${toPercent(item.value)}%`;
+    const hasValue = item.hasLabel || index === 0 || index === items.length - 1;
+    const column = createElement("div", { className: "column" }, hasValue ? createElement("b", { text: formatLabel(item.value) }) : null, bar);
+    columns.append(column);
+    return [[column, { title: item.label, rows: [{ series, value: formatValue(item.value), label: item.note }] }]];
   });
   plot.append(columns);
   connectMarks(columns, marks);

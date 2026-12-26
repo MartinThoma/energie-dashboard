@@ -369,7 +369,7 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 /* Stripes, because the plan says nothing here: gray alone is the group "Andere". */
 .c-undivided { --fill: repeating-linear-gradient(135deg, var(--gray) 0 3px, var(--surface) 3px 6px); }
 .c-undivided .segment-label { display: none; }
-.c-investment, .c-withdrawal { --fill: var(--accent); --on: var(--on-accent); }
+.c-investment, .c-withdrawal, .c-emissions { --fill: var(--accent); --on: var(--on-accent); }
 .c-renewable { --fill: var(--blue); --on: var(--on-blue); }
 .c-dispatchable { --fill: var(--orange); }
 .c-fossilHeating { --fill: var(--orange); }

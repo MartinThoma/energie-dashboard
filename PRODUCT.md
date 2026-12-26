@@ -15,7 +15,12 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
 
 1. **Aktuelle Lage**
    - Energieverbrauch nach Sektor (Industrie, Haushalte, Gewerbe/Handel/Dienstleistungen, Verkehr),
-     nach Energieträger und nach Zweck (Wärme, Bewegung, Kälte, Information, Licht).
+     nach Energieträger und nach Zweck (Wärme, Bewegung, Kälte, Information, Licht). Der Text sagt, dass der
+     Verbrauch 2025 wieder gestiegen ist.
+   - Treibhausgase je Jahr seit 1990 neben dem gesetzlichen Ziel für 2030, was sich im letzten Jahr je Sektor
+     geändert hat und wie weit die geltenden Maßnahmen laut Umweltbundesamt reichen.
+   - Was Haushalte für Strom zahlen: Durchschnittspreis des Jahres mit seinen Teilen (Beschaffung, Netz, Steuern
+     und Umlagen). Ein Jahreswert mit Stand, kein aktueller Tarif.
    - Stromerzeugung nach Energieträgern über die Zeit, umschaltbar auf „Nach CO₂“: ohne CO₂ im Betrieb
      (Kernenergie, Wind, Wasser, Sonne) über der Achse, Verbrennung darunter.
    - Stromnetze je Spannungsebene (Länge, Rolle) mit Kennzahlen zu Last, Ausfällen, Engpässen und
@@ -44,7 +49,7 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      Photovoltaik. Maßstab ist Szenario B 2037 des Netzentwicklungsplans, weil das EEG keine
      Länderziele nennt; die App sagt, dass es kein Ziel der Länder ist.
    - Großbatterien je Bundesland: in Betrieb und in Szenario B 2037. Der Planwert beruht auf gemeldeten
-     Projekten, deshalb nennt die App ihn nicht „nötig“.
+     Projekten, deshalb nennt die App ihn nicht „nötig“; wie viele Batterien es braucht, steht bei den offenen Fragen.
    - Speicherkapazität der Großbatterien in GWh, die Projekte der LEAG in der Lausitz als Beispiel und was
      mehr Speicher laut Fraunhofer ISE an den Börsenpreisen von 2025 geändert hätten. Die App sagt dazu,
      dass das keine Prognose ist und nichts über eingesparte Kohle und eingespartes Gas aussagt.
@@ -52,7 +57,7 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      jedem Tag der Kalenderwochen 1 bis 52. Eine Übersicht zeigt je Woche den Anteil von Wasserstoff und Import; die Woche
      lässt sich mit einem Regler, zwei Knöpfen oder dem Knopf „Jahr abspielen“ wählen. Am Anfang steht die Woche mit
      dem größten Anteil. Dunkelflauten sind in der Woche und in der Übersicht markiert, nach der Grenze des Deutschen
-     Wetterdienstes (48 Stunden unter 10% der Nennleistung); die App sagt, dass andere Grenzen andere Zahlen ergeben. Es ist eine eigene, vereinfachte Rechnung und so benannt. Darunter steht, wie sie von der
+     Wetterdienstes (Wind und Sonne zusammen 48 Stunden unter 10% der Nennleistung); die App sagt, dass andere Grenzen andere Zahlen ergeben. Es ist eine eigene, vereinfachte Rechnung und so benannt. Darunter steht, wie sie von der
      Rechnung der Netzbetreiber abweicht und was sie nicht zeigt; die App folgert nicht, dass die Versorgung in jedem Jahr sicher ist.
    - Womit die Kommunen künftig heizen wollen: Anteile von Gas/Öl/Kohle, Wärmepumpen, Wärmenetzen und
      Anderem heute bis 2045, für alle ausgewerteten Pläne zusammen und daneben für einzelne Städte: am Anfang

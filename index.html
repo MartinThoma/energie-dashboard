@@ -69,7 +69,7 @@
     <section id="verbrauch" tabindex="-1" aria-labelledby="verbrauch-title">
       <div class="text">
         <h2 id="verbrauch-title"><a class="anchor" href="#verbrauch">Verkehr fährt mit Öl, Gebäude heizen mit Gas</a></h2>
-        <p>Der Verkehr hängt zu <data data-fact="transportOilShare">92</data>% am Mineralöl. In Haushalten gehen <data data-fact="householdHeatShare">89</data>% der Energie in Wärme. Nimmt man die Verluste bei der Umwandlung hinzu, stammen <data data-fact="fossilPrimaryShare">77</data>% der gesamten Primärenergie aus Kohle, Öl und Gas.</p>
+        <p>Der Verkehr hängt zu <data data-fact="transportOilShare">92</data>% am Mineralöl. In Haushalten gehen <data data-fact="householdHeatShare">89</data>% der Energie in Wärme. Nimmt man die Verluste bei der Umwandlung hinzu, stammen <data data-fact="fossilPrimaryShare">77</data>% der gesamten Primärenergie aus Kohle, Öl und Gas. 2025 ist der Verbrauch wieder gestiegen, nach vorläufigen Zahlen um <data data-fact="finalEnergyRise">1,8</data>% auf <data data-fact="finalEnergy2025">2.302</data> TWh Endenergie: im Gewerbe um <data data-fact="servicesRise">5,1</data>%, in den Haushalten um <data data-fact="householdsRise">3,7</data>%, im Verkehr um <data data-fact="transportRise">3,4</data>%. Nur die Industrie brauchte weniger, <data data-fact="industryDrop">3,8</data>%.</p>
       </div>
       <figure class="figure">
         <span class="view-target" id="sektoren-1990"></span>
@@ -97,6 +97,17 @@
         <div id="purpose-chart"></div>
       </figure>
       </div>
+      <div class="split">
+      <div class="text">
+        <h3 id="emissionen"><a class="anchor" href="#emissionen">2025 sanken die Emissionen kaum</a></h3>
+        <p>Rund <data data-fact="emissionsFromFuel">84</data>% der Treibhausgase entstehen, wenn Kohle, Öl und Gas verbrannt werden (<a data-source="emissionsPage">Umweltbundesamt</a>). 2025 stieß Deutschland <data data-fact="emissions2025">649</data> Mio. Tonnen aus, <data data-fact="emissionsCut">48</data>% weniger als 1990, aber nur <data data-fact="emissionsDrop">0,1</data>% weniger als 2024. Die Industrie sparte <data data-fact="emissionsIndustryDrop">5,6</data> Mio. Tonnen, auch weil sie weniger produzierte. Gebäude (+<data data-fact="emissionsBuildingsRise">3,4</data>, vor allem wegen kühlerer Heizmonate) und Verkehr (+<data data-fact="emissionsTransportRise">2,1</data>) zehrten das fast auf.</p>
+        <p>Für das Ziel von 2030, mindestens <data data-fact="emissionsTarget2030">65</data>% weniger als 1990, müssten die Emissionen ab 2026 jedes Jahr um <data data-fact="emissionsNeededPerYear">42</data> Mio. Tonnen sinken. Die Maßnahmen, die im November 2025 galten, reichen laut Projektion für <data data-fact="emissionsProjected2030">62,6</data>% (<a data-source="emissionsProjection">Umweltbundesamt</a>).</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3 id="treibhausgase"><a class="anchor" href="#treibhausgase">Treibhausgase 1990 bis 2025 in Mio. Tonnen</a></h3><p>Umgerechnet in CO₂, ohne Landnutzung und Wald. 2025 ist geschätzt, 2030 das gesetzliche Ziel</p></figcaption>
+        <div id="emissions-chart"></div>
+      </figure>
+      </div>
     </section>
 
     <section id="strom" tabindex="-1" aria-labelledby="strom-title">
@@ -114,6 +125,17 @@
           <p>2025 vorläufig</p></figcaption>
         <div id="power-chart"></div>
       </figure>
+      <div class="split">
+      <div class="text">
+        <h3 id="strompreis"><a class="anchor" href="#strompreis">Nur ein Teil des Strompreises ist der Strom selbst</a></h3>
+        <p>Wer 2026 einen neuen Stromvertrag abschloss, zahlte im Durchschnitt <data data-fact="powerPrice">37,3</data> Cent je Kilowattstunde. Bei <data data-fact="powerPriceConsumption">3.500</data> kWh im Jahr sind das rund <data data-fact="powerPriceMonth">109</data> Euro im Monat. Beschaffung und Vertrieb machen davon <data data-fact="powerPriceProcurementShare">41</data>% aus, der Rest sind Netzentgelte, Steuern, Abgaben und Umlagen (<a data-source="powerPrice">BDEW</a>).</p>
+        <p>Die Netzentgelte sind gegenüber 2025 um <data data-fact="powerPriceGridFeeDrop">1,7</data> Cent gesunken, weil ein Zuschuss die Kosten des Übertragungsnetzes mitträgt. Im Herbst zogen die Preise für neue Verträge wieder an, weil Strom im Großhandel durch den Iran-Krieg teurer wurde. Was Strom aus neuen Anlagen in der Erzeugung kostet, steht <a href="#stromgestehungskosten">bei den Kosten</a>.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3 id="strompreis-teile"><a class="anchor" href="#strompreis-teile">Strompreis für Haushalte 2026 in Cent je kWh</a></h3><p>Durchschnitt neuer Verträge mit Grundpreis, Stand Oktober 2026. Ohne Tarife für Wärmepumpen und ohne Bonus für neue Kunden</p></figcaption>
+        <div id="power-price-chart"></div>
+      </figure>
+      </div>
     </section>
 
     <section id="netze" tabindex="-1" aria-labelledby="netze-title">
@@ -206,7 +228,7 @@
     <section id="bedarf" tabindex="-1" aria-labelledby="bedarf-title">
       <div class="text">
         <h2 id="bedarf-title"><a class="anchor" href="#bedarf">Weniger Energie, aber etwa doppelt so viel Strom</a></h2>
-        <p>Seit 1990 ist der Endenergieverbrauch um <data data-fact="finalEnergyCut">14</data>% gesunken, von <data data-fact="finalEnergy1990">2.631</data> auf <data data-fact="finalEnergy">2.261</data> TWh. Er soll weiter sinken: Das <a data-source="efficiencyAct">Energieeffizienzgesetz</a> verlangt bis 2030 höchstens <data data-fact="finalEnergyTarget">1.867</data> TWh und strebt bis 2045 <data data-fact="finalEnergyAim">45</data>% weniger als 2008 an. Das Gesetz zählt nach den Regeln der EU; seine Werte sind mit der Energiebilanz oben nur ungefähr vergleichbar.</p>
+        <p>Seit 1990 ist der Endenergieverbrauch um <data data-fact="finalEnergyCut">14</data>% gesunken, von <data data-fact="finalEnergy1990">2.631</data> auf <data data-fact="finalEnergy">2.261</data> TWh im Jahr 2024; 2025 stieg er <a href="#verbrauch">wieder etwas</a>. Er soll weiter sinken: Das <a data-source="efficiencyAct">Energieeffizienzgesetz</a> verlangt bis 2030 höchstens <data data-fact="finalEnergyTarget">1.867</data> TWh und strebt bis 2045 <data data-fact="finalEnergyAim">45</data>% weniger als 2008 an. Das Gesetz zählt nach den Regeln der EU; seine Werte sind mit der Energiebilanz oben nur ungefähr vergleichbar.</p>
         <p>Der Grund: Ein Elektromotor braucht für dieselbe Strecke deutlich weniger Energie als ein Verbrenner, eine Wärmepumpe holt den größten Teil ihrer Wärme aus Luft oder Boden. Strom ersetzt also mehr Öl und Gas, als er selbst an Energie braucht. Deshalb wächst der Strombedarf, während der gesamte Bedarf sinkt. Beim Licht ist es dasselbe: Eine LED braucht für dieselbe Helligkeit nur ein <data data-fact="lampRatio">9</data>.&nbsp;Teil der Energie einer Glühlampe.</p>
       </div>
       <figure class="figure">
@@ -225,7 +247,7 @@
       </figure>
       <div class="text">
         <h3 id="strombedarf"><a class="anchor" href="#strombedarf">Der Strombedarf</a></h3>
-        <p>Bis 2045 soll Deutschland klimaneutral sein, bis 2030 sollen die Emissionen um mindestens 65% und bis 2040 um mindestens 88% gegenüber 1990 sinken (<a data-source="climateAct">§&nbsp;3 Klimaschutzgesetz</a>). Dafür ersetzt Strom Öl und Gas im Verkehr, in Heizungen und in der Industrie. Der Bruttostromverbrauch steigt je nach Szenario auf das <data data-fact="demandFactorLow">1,9</data>- bis <data data-fact="demandFactorHigh">2,5</data>-Fache.</p>
+        <p>Bis 2045 soll Deutschland klimaneutral sein, bis 2030 sollen die Emissionen um mindestens <data data-fact="emissionsTarget2030">65</data>% und bis 2040 um mindestens <data data-fact="emissionsTarget2040">88</data>% gegenüber 1990 sinken (<a data-source="climateAct">§&nbsp;3 Klimaschutzgesetz</a>). Dafür ersetzt Strom Öl und Gas im Verkehr, in Heizungen und in der Industrie. Der Bruttostromverbrauch steigt je nach Szenario auf das <data data-fact="demandFactorLow">1,9</data>- bis <data data-fact="demandFactorHigh">2,5</data>-Fache.</p>
         <p>Für 2030 rechnet das Monitoring der Bundesregierung mit 600 bis 700 TWh, weniger als früher angenommen (<a data-source="demand2030">BDEW</a>). Heute sind es rund 524 TWh.</p>
       </div>
       <figure class="figure">
@@ -277,7 +299,7 @@
     <section id="dunkelflaute" tabindex="-1" aria-labelledby="dunkelflaute-title">
       <div class="text">
         <h2 id="dunkelflaute-title"><a class="anchor" href="#dunkelflaute">Dunkelflaute: Speicher reichen für Stunden, nicht für Tage</a></h2>
-        <p>In einer Dunkelflaute weht kaum Wind, und die Sonne scheint wenig. Hier zählt als Dunkelflaute, wenn beide <data data-fact="lullRuleHours">48</data> Stunden lang im Mittel weniger als <data data-fact="lullRuleShare">10</data>% ihrer Nennleistung liefern; diese Grenze hat der <a data-source="dwdLull">Deutsche Wetterdienst</a> verwendet. Mit dem Wetter von 2025 gibt es <data data-fact="lullCount">12</data> solche Zeiten, die längste vom <data data-fact="lullLongestDates">14. bis 22. Januar</data>. Sie sind im Diagramm grau unterlegt.</p>
+        <p>In einer Dunkelflaute weht kaum Wind, und die Sonne scheint wenig. Hier zählt als Dunkelflaute, wenn Wind und Sonne zusammen <data data-fact="lullRuleHours">48</data> Stunden lang im Mittel weniger als <data data-fact="lullRuleShare">10</data>% ihrer Nennleistung liefern; diese Grenze hat der <a data-source="dwdLull">Deutsche Wetterdienst</a> verwendet. Mit dem Wetter von 2025 gibt es <data data-fact="lullCount">12</data> solche Zeiten, die längste vom <data data-fact="lullLongestDates">14. bis 22. Januar</data>. Sie sind im Diagramm grau unterlegt. Weil der Mittelwert zählt, kann auch eine sonnige Mittagsstunde dazugehören.</p>
         <p>Alle Speicher aus Szenario C fassen 2045 zusammen <data data-fact="lullStorageGwh">419</data> GWh. Das ist so viel Strom, wie Deutschland dann im Schnitt in <data data-fact="lullStorageHours">3,7</data> Stunden verbraucht. Sie verschieben Strom vom Mittag in den Abend. Dauert die Flaute Tage, müssen Kraftwerke mit Wasserstoff und die Nachbarländer liefern.</p>
         <p>Diese Seite hat ausgerechnet, woher der Strom in jeder Stunde gekommen wäre: mit den Anlagen und dem Verbrauch aus Szenario C für 2045 und dem Wetter von 2025. In der schwierigsten Woche, KW&nbsp;<data data-fact="lullWeek">3</data> vom <data data-fact="lullWeekDates">13. bis 19. Januar</data>, decken Wasserstoff und Importe <data data-fact="lullWeekShare">50</data>% des Verbrauchs. In der knappsten Stunde des Jahres müssen sie <data data-fact="lullPeak">102</data> GW liefern.</p>
       </div>
@@ -329,7 +351,7 @@
     <section id="waermeplaene" tabindex="-1" aria-labelledby="waermeplaene-title">
       <div class="text">
         <h2 id="waermeplaene-title"><a class="anchor" href="#waermeplaene">Fast jede Großstadt hat einen Wärmeplan, jetzt zählt das Tempo</a></h2>
-        <p>Jede Kommune muss festlegen, wo künftig Wärmenetze liegen und wo Wärmepumpen heizen. <data data-fact="heatPlansLargeFinished">79</data> der <data data-fact="heatPlansLarge">80</data> Großstädte sind damit fertig, nur Dortmund arbeitet noch daran; die Frist war der 30. Juni 2026. Kleinere Kommunen haben bis Mitte 2028 Zeit. <data data-fact="heatPlanPeople">64</data>% der Menschen leben schon an einem Ort mit fertigem Plan (<a data-source="heatPlanStatus">dena, Dezember 2026</a>).</p>
+        <p>Jede Kommune muss festlegen, wo künftig Wärmenetze liegen und wo Wärmepumpen heizen. <data data-fact="heatPlansLargeFinished">79</data> der <data data-fact="heatPlansLarge">80</data> Großstädte sind damit fertig, nur Dortmund arbeitet noch daran; die Frist war der 30. Juni 2026. Kleinere Kommunen haben bis Mitte 2028 Zeit, die mit höchstens 15.000 Einwohnern bis Ende 2028; so steht es in einer <a data-source="heatPlanningAct">Gesetzesänderung</a>, die im Dezember 2026 durch Bundestag und Bundesrat ging und mit der Verkündung gilt. <data data-fact="heatPlanPeople">64</data>% der Menschen leben schon an einem Ort mit fertigem Plan (<a data-source="heatPlanStatus">dena, Dezember 2026</a>).</p>
         <p>Das Diagramm beginnt mit den fünf größten Städten. Hinzufügen lässt sich jede Stadt mit mehr als 100.000 Einwohnern und jede der <data data-fact="heatPlansBavaria">317</data> Städte in Bayern. In Bayern haben <data data-fact="heatPlansBavariaPublic">166</data> Städte schon einen öffentlichen Plan. Pläne anderer Orte zeigt der <a data-source="heatPlanAtlas">Wärmewendeatlas der dena</a>.</p>
       </div>
       <figure class="figure">
@@ -436,7 +458,7 @@
       <div class="split">
       <div class="text">
         <h3 id="batterien-lausitz"><a class="anchor" href="#batterien-lausitz">Neue Speicher an alten Kohlestandorten</a></h3>
-        <p>In der Lausitz baut und plant der Braunkohlekonzern LEAG <data data-fact="leagBatteries">5</data> große Batteriespeicher mit zusammen <data data-fact="leagGwh">10,1</data> GWh und <data data-fact="leagGw">2,6</data> GW. Das ist etwa so viel Kapazität, wie heute in ganz Deutschland am Netz ist. Sie stehen an oder nahe den Kraftwerken Boxberg und Jänschwalde. In Boxberg nutzt die LEAG Flächen und den Anschluss an das Höchstspannungsnetz weiter (<a data-source="leagBoxberg">LEAG</a>). An beiden Standorten will sie außerdem neue Gaskraftwerke bauen (<a data-source="leagGas">LEAG</a>).</p>
+        <p>In der Lausitz baut und plant der Braunkohlekonzern LEAG <data data-fact="leagBatteries">5</data> große Batteriespeicher mit zusammen <data data-fact="leagGwh">10,1</data> GWh und <data data-fact="leagGw">2,6</data> GW. Das ist etwa so viel, wie heute alle Großbatterien in Deutschland zusammen fassen; Heimspeicher zählen dabei nicht mit. Die Speicher der LEAG stehen an oder nahe den Kraftwerken Boxberg und Jänschwalde. In Boxberg nutzt die LEAG Flächen und den Anschluss an das Höchstspannungsnetz weiter (<a data-source="leagBoxberg">LEAG</a>). Für neue Gaskraftwerke an beiden Standorten bekam sie im November 2026 den Zuschlag der Bundesnetzagentur; sie müssen bis Ende 2031 in Betrieb gehen (<a data-source="leagGas">LEAG</a>).</p>
       </div>
       <figure class="figure">
         <figcaption><h3 id="batterien-kapazitaet"><a class="anchor" href="#batterien-kapazitaet">Speicherkapazität der Großbatterien in GWh</a></h3></figcaption>
@@ -542,7 +564,7 @@
         <ul>
           <li><strong>Berlin, Januar 2026:</strong> Ein Brandanschlag auf eine Kabelbrücke am Teltowkanal nahm <data data-fact="berlinHouseholds">45.400</data> Haushalten und <data data-fact="berlinBusinesses">2.200</data> Gewerbekunden den Strom, bei vielen vom 3. bis 7. Januar, also gut <data data-fact="berlinDays">4</data> Tage (<a data-source="outageBerlin">Stromnetz Berlin</a>). Viele blieben auch ohne Heizung (<a data-source="outageBerlinBpb">bpb</a>). Wie viel Strom irgendwo erzeugt wurde, half dabei nicht: Es fehlte die Leitung.</li>
           <li><strong>Polen, Dezember 2025:</strong> Ein Cyberangriff zerstörte in mindestens <data data-fact="polandFarms">30</data> Wind- und Solarparks die Steuergeräte. Die Fernsteuerung fiel aus, Strom erzeugten die Parks weiter. In die Parks kamen die Angreifer über Fernzugänge ohne zweiten Faktor und über Standardpasswörter. Am selben Tag wollte derselbe Angreifer im IT-Netz eines Heizkraftwerks für fast eine halbe Million Kunden die Daten zerstören; dort stoppte eine Sicherheitssoftware das Schadprogramm (<a data-source="cyberPoland">CERT Polska</a>).</li>
-          <li><strong>Ostsee, September 2022:</strong> Explosionen beschädigten zwei Gasleitungen von Nord Stream. Der Generalbundesanwalt ermittelt wegen verfassungsfeindlicher Sabotage (<a data-source="nordStream">Bundesregierung</a>).</li>
+          <li><strong>Ostsee, September 2022:</strong> Explosionen beschädigten zwei Gasleitungen von Nord Stream (<a data-source="nordStream">Bundesregierung</a>). Seit Oktober 2026 steht deshalb ein früherer Offizier der ukrainischen Streitkräfte in Hamburg vor Gericht. Die Bundesanwaltschaft wirft ihm ein Kriegsverbrechen vor; seine Verteidigung bezweifelt, dass ihm die Tat nachzuweisen ist (<a data-source="nordStreamTrial">Correctiv</a>).</li>
           <li><strong>Februar 2022:</strong> Ein Cyberangriff auf das Satellitennetz KA-SAT, den die EU Russland zuschreibt (<a data-source="kaSatEu">EU</a>), trennte rund <data data-fact="enerconTurbines">5.800</data> Windräder von Enercon mit <data data-fact="enerconGw">11</data> GW von der Fernüberwachung. Sie liefen weiter und lieferten Strom (<a data-source="satelliteWind">ZfK</a>).</li>
         </ul>
 
@@ -558,20 +580,21 @@
 
     <section id="weg" tabindex="-1" aria-labelledby="weg-title">
       <div class="text">
-        <h2 id="weg-title"><a class="anchor" href="#weg">Der Weg: fünf sichere Schritte, fünf offene Fragen</a></h2>
+        <h2 id="weg-title"><a class="anchor" href="#weg">Der Weg: fünf sichere Schritte, sechs offene Fragen</a></h2>
         <p>Ein „bester Weg“ hängt davon ab, was einem wichtiger ist: niedrige Kosten, wenig Importe, wenig Leitungen in der Landschaft. Die drei Szenarien zeigen aber, was in jedem Fall gebraucht wird. Sie setzen Klimaneutralität bis 2045 voraus und rechnen ohne neue Kernkraftwerke.</p>
         <h3 id="sichere-schritte"><a class="anchor" href="#sichere-schritte">In allen drei Szenarien nötig</a></h3>
       </div>
       <ol class="steps">
         <li><h4>Wind und Sonne weiter ausbauen</h4><p>Selbst das sparsamste Szenario braucht 2045 rund <data data-fact="minSolar">315</data> GW Photovoltaik, <data data-fact="minWindOnshore">144</data> GW Wind an Land und <data data-fact="minWindOffshore">60</data> GW Wind auf See. Der größte Rückstand besteht bei der Windkraft.</p></li>
         <li><h4>Verteilnetze stärken</h4><p>Hier entstehen neue Lasten und neue Erzeugung zugleich. Ohne Anschlüsse vor Ort nützt die beste Fernleitung wenig.</p></li>
-        <li><h4>Verbrauch und Speicher beweglich machen</h4><p>Rund <data data-fact="minBatteries">101</data> GW Batterieleistung stehen 2045 mindestens im Plan, 2024 waren es 11,6. Dazu kommen Autos und Wärmepumpen, die dann laden und heizen, wenn viel Strom da ist.</p></li>
+        <li><h4>Verbrauch und Speicher beweglich machen</h4><p>Autos und Wärmepumpen sollen dann laden und heizen, wenn viel Strom da ist. Batterien verschieben Strom vom Mittag in den Abend. Alle Szenarien rechnen mit deutlich mehr davon als heute; wie viele es sein müssen, ist <a href="#offene-fragen">offen</a>.</p></li>
         <li><h4>Gesicherte Leistung bereithalten</h4><p>Für windstille, dunkle Wochen sehen alle Szenarien regelbare Kraftwerke vor, 2045 mindestens rund <data data-fact="minThermal">63</data> GW, dann überwiegend mit Wasserstoff.</p></li>
         <li><h4>Wärme und Verkehr elektrifizieren</h4><p>Mindestens rund <data data-fact="minHeatPumps">11</data> Millionen Wärmepumpen und <data data-fact="minVehicles">37</data> Millionen Elektrofahrzeuge. Ariadne nennt die direkte Nutzung von Strom in den meisten Bereichen den effizientesten und günstigsten Pfad.</p></li>
       </ol>
       <div class="text"><h3 id="offene-fragen"><a class="anchor" href="#offene-fragen">Darüber muss noch entschieden werden</a></h3></div>
       <div class="questions">
         <article><h4>Wie viel Wind auf See?</h4><p>Das Gesetz nennt 70 GW bis 2045. <a data-source="aurora">Aurora</a> hält im Auftrag der EnBW 55 GW zusammen mit mehr Gas- und Wasserstoffkraftwerken für günstiger und beziffert die Ersparnis auf 78 Mrd. Euro von 2025 bis 2045. <a data-source="ariadne">Ariadne</a> sieht gemessen am Netzplan von 2023 in 6 GW weniger nur eine kleine Ersparnis beim Netz, knapp 8 Mrd. Euro, und in flexibleren Anbindungen mit rund 50 Mrd. Euro den größeren Hebel.</p></article>
+        <article><h4>Wie viele Batterien?</h4><p>In den Szenarien stehen 2045 mindestens <data data-fact="minBatteries">101</data> GW, 2024 waren es <data data-fact="batteries2024">11,6</data>. Bei den Großbatterien beruht der Wert auf gemeldeten Projekten, er ist kein berechneter Bedarf. <a data-source="aurora">Aurora</a> rechnet im Auftrag der EnBW mit eigenen Szenarien und größeren Speichern je GW: <data data-fact="auroraBatteries">70</data> statt <data data-fact="auroraBatteriesReference">141</data> GW seien günstiger. Die Studie beziffert die Ersparnis auf <data data-fact="auroraBatteriesSaving">84</data> Mrd. Euro von 2025 bis 2045. Das setzt mehr Gas- und Wasserstoffkraftwerke voraus und einen Verbrauch, der sich stark nach dem Angebot richtet.</p></article>
         <article><h4>Freileitung oder Erdkabel?</h4><p>Freileitungen für neue Gleichstromtrassen ab 2030 könnten laut <a data-source="ariadne">Ariadne</a> rund 18 Mrd. Euro sparen. Dagegen steht die Akzeptanz vor Ort.</p></article>
         <article><h4>Ein Strompreis für alle Regionen?</h4><p>Die Szenarien behalten eine einheitliche Preiszone bei. <a data-source="ariadne">Ariadne</a> erwartet von regionalen Preisen und besserer Planung im Schnitt 7,5 Cent je kWh niedrigere Netzentgelte. Die Preise lägen dann je nach Region auseinander, laut der Studie aber überall unter dem heutigen Weg.</p></article>
         <article><h4>Wie viel Wasserstoff aus dem eigenen Land?</h4><p>Die Szenarien reichen 2045 von 32 bis 70 GW Elektrolyse. Weniger davon senkt den Strombedarf, erhöht aber den Importbedarf.</p></article>

@@ -10,8 +10,10 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
 
 **Heute**
 - **Verbrauch**: Endenergie nach Sektor und Energieträger (1990, 2024, 2025) und nach Zweck
-  (Wärme, Bewegung, Kälte …), AG Energiebilanzen.
-- **Strommix**: Bruttostromerzeugung 2005 bis 2025, BDEW; Stand 2026 im Text.
+  (Wärme, Bewegung, Kälte …), AG Energiebilanzen. Dazu die Treibhausgase seit 1990 und das Ziel für 2030,
+  Umweltbundesamt.
+- **Strommix**: Bruttostromerzeugung 2005 bis 2025, BDEW; Stand 2026 im Text. Dazu der
+  Strompreis für Haushalte 2026 und woraus er besteht, BDEW.
 - **Netze**: Stromkreislänge je Spannungsebene, Höchstlast, Ausfallzeit, Engpasskosten und
   Investitionen der Übertragungsnetzbetreiber, Monitoringbericht von Bundesnetzagentur und
   Bundeskartellamt.

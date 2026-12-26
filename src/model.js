@@ -152,6 +152,40 @@ export function getEnergyUse() {
   });
 }
 
+/**
+ * Greenhouse gases per year in million tonnes, then the legal target for 2030. The years between have no
+ * value (null), so that the target stands at its place on the time axis.
+ */
+export function getEmissions() {
+  const items = data.EMISSION_YEARS.map((year, i) => ({ label: String(year), value: data.EMISSIONS_KT[i] / 1000, note: "" }));
+  Object.assign(items.at(-1), { note: "Schätzung", hasLabel: true });
+  for (let year = data.EMISSION_YEARS.at(-1) + 1; year < 2030; year += 1) items.push({ label: String(year), value: null });
+  const target = items[0].value * (1 - data.EMISSION_TARGETS_PERCENT[2030] / 100);
+  return [...items, { label: "2030", value: target, note: "Ziel, höchstens", isPlanned: true }];
+}
+
+/** How much more (or, below zero, less) a sector emitted in 2025 than in 2024, in million tonnes. */
+export function getEmissionChange(sector) {
+  const [before, after] = data.EMISSIONS_BY_SECTOR_KT[sector];
+  return (after - before) / 1000;
+}
+
+/** The parts of the household power price in ct/kWh, the largest first. */
+export function getPowerPrice() {
+  const { procurement, gridFee, valueAddedTax, powerTax, levies } = data.POWER_PRICE_2026;
+  const allLevies = sum(Object.values(levies));
+  const format = (value) => formatNumber(value, 2); // rounded to one digit they would not add up
+  return [
+    { label: "Beschaffung und Vertrieb", value: procurement },
+    {
+      label: "Steuern, Abgaben und Umlagen",
+      value: valueAddedTax + powerTax + allLevies,
+      detail: `Mehrwertsteuer ${format(valueAddedTax)}, Umlagen und Konzessionsabgabe ${format(allLevies)}, Stromsteuer ${format(powerTax)}`,
+    },
+    { label: "Netzentgelte", value: gridFee },
+  ];
+}
+
 export function getPowerMix() {
   const table = data.POWER_GENERATION_TWH;
   return data.POWER_YEARS.map((year, i) => {
@@ -452,6 +486,10 @@ export function getDistributionPlans(unit) {
 
 export function getFacts() {
   const final2024 = data.FINAL_ENERGY_YEARS.indexOf(2024);
+  const final2025 = data.FINAL_ENERGY_YEARS.indexOf(2025);
+  const getChange2025 = ({ total }) => 100 * (total[final2025] / total[final2024] - 1);
+  const [emissions2024, emissions2025] = data.EMISSIONS_KT.slice(-2);
+  const price = data.POWER_PRICE_2026;
   const all = data.FINAL_ENERGY_PJ.all;
   const primary = data.PRIMARY_ENERGY_2024_PJ;
   const use = data.ENERGY_USE_2024_PJ.all;
@@ -467,6 +505,28 @@ export function getFacts() {
     finalEnergy: formatNumber(convertPjToTwh(all.total[final2024])),
     finalEnergy1990: formatNumber(convertPjToTwh(all.total[0])),
     finalEnergyCut: formatNumber(100 * (1 - all.total[final2024] / all.total[0])),
+    finalEnergy2025: formatNumber(convertPjToTwh(all.total[final2025])),
+    finalEnergyRise: formatNumber(getChange2025(all), 1),
+    transportRise: formatNumber(getChange2025(transport), 1),
+    householdsRise: formatNumber(getChange2025(data.FINAL_ENERGY_PJ.households), 1),
+    servicesRise: formatNumber(getChange2025(data.FINAL_ENERGY_PJ.services), 1),
+    industryDrop: formatNumber(-getChange2025(data.FINAL_ENERGY_PJ.industry), 1),
+    emissions2025: formatNumber(emissions2025 / 1000),
+    emissionsCut: formatNumber(100 * (1 - emissions2025 / data.EMISSIONS_KT[0])),
+    emissionsDrop: formatNumber(100 * (1 - emissions2025 / emissions2024), 1),
+    emissionsFromFuel: formatNumber(data.EMISSIONS_FROM_FUEL_PERCENT),
+    emissionsIndustryDrop: formatNumber(-getEmissionChange("industry"), 1),
+    emissionsBuildingsRise: formatNumber(getEmissionChange("buildings"), 1),
+    emissionsTransportRise: formatNumber(getEmissionChange("transport"), 1),
+    emissionsTarget2030: formatNumber(data.EMISSION_TARGETS_PERCENT[2030]),
+    emissionsTarget2040: formatNumber(data.EMISSION_TARGETS_PERCENT[2040]),
+    emissionsNeededPerYear: formatNumber(data.EMISSIONS_PROJECTION.neededPerYearMt),
+    emissionsProjected2030: formatNumber(data.EMISSIONS_PROJECTION.cut2030Percent, 1),
+    powerPrice: formatNumber(price.total, 1),
+    powerPriceConsumption: formatNumber(price.consumptionKwh),
+    powerPriceMonth: formatNumber((price.total * price.consumptionKwh) / 100 / 12),
+    powerPriceProcurementShare: percent(price.procurement, price.total),
+    powerPriceGridFeeDrop: formatNumber(price.gridFeeDrop, 1),
     finalEnergyTarget: formatNumber(data.FINAL_ENERGY_TARGET_2030_TWH),
     finalEnergyAim: formatNumber(data.FINAL_ENERGY_AIM_2045_PERCENT),
     lampRatio: formatNumber(data.LAMPS_800_LM.at(-1).watts / data.LAMPS_800_LM[0].watts),
@@ -510,6 +570,10 @@ export function getFacts() {
     minWindOffshore: formatNumber(getRobustMinimum("windOffshore")),
     minBatteries: formatNumber(getRobustMinimum("smallBatteries") + getRobustMinimum("largeBatteries")),
     minThermal: formatNumber(getRobustMinimum("thermal")),
+    batteries2024: formatNumber(sum(data.BUILDING_BLOCKS.filter(({ id }) => ["smallBatteries", "largeBatteries"].includes(id)).map(({ values }) => values[0])), 1),
+    auroraBatteries: formatNumber(data.AURORA_BATTERIES.proposed),
+    auroraBatteriesReference: formatNumber(data.AURORA_BATTERIES.reference),
+    auroraBatteriesSaving: formatNumber(data.AURORA_BATTERIES.savingBn),
     batteriesNow: formatNumber(data.BATTERY_TOTALS.now, 1),
     batteriesAdded: formatNumber(data.BATTERY_TOTALS.now - data.BATTERY_TOTALS.endOf2025, 1),
     batteriesPlan: formatNumber(data.BATTERY_TOTALS.plan2037),

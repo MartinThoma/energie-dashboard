@@ -83,7 +83,7 @@ try {
   await page.keyboard.press("Escape");
 
   logStep("feature: every figure is drawn and names its source");
-  const figures = ["intro-chart", "sector-chart", "purpose-chart", "power-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "lull-chart", "distribution-chart", "heat-plan-chart", "heat-demand-chart", "target-chart", "pace-chart", "battery-chart", "cost-chart"];
+  const figures = ["intro-chart", "sector-chart", "purpose-chart", "emissions-chart", "power-chart", "power-price-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "lull-chart", "distribution-chart", "heat-plan-chart", "heat-demand-chart", "target-chart", "pace-chart", "battery-chart", "cost-chart"];
   for (const id of figures) assert.ok(await page.locator(`#${id} .mark`).count(), `${id} shows no data`);
   assert.equal(await page.locator("figure").count(), await page.locator("figure:has(.source a[href^='https://'])").count(), "a figure has no source");
   assert.equal(await page.locator('a[data-source]:not([href^="https://"])').count(), 0, "a source link in the text is dead");
@@ -99,6 +99,10 @@ try {
   await page.click('#power-picker label:has([value="stack"])');
   await page.click('#year-picker label:has([value="1990"])');
   assert.match(await readTableRow("sector-chart", "Verkehr"), /66[0-9]/);
+  assert.equal(await page.locator("#emissions-chart .column").count(), 41);
+  assert.equal(await page.locator("#emissions-chart .mark").count(), 37, "a year without a value is no mark");
+  assert.equal(await page.locator("#emissions-chart .mark").first().getAttribute("aria-label"), "1990:  1.253 Mio. t");
+  assert.match(await page.locator("#emissions-chart .mark").last().getAttribute("aria-label"), /^2030: Ziel, höchstens 439 Mio\. t$/);
   await page.click('#capacity-picker label:has([value="solar"])');
   assert.equal(await page.locator("#capacity-map svg").getAttribute("aria-label"), "Photovoltaik je Bundesland in GW");
   assert.equal(await page.textContent("#karte-leistung"), "Installierte Leistung in GW");

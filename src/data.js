@@ -17,6 +17,24 @@ export const SOURCES = {
     asOf: "März 2026",
     url: "https://ag-energiebilanzen.de/wp-content/uploads/EBD24e_AnwBil.pdf",
   },
+  emissions: {
+    publisher: "Umweltbundesamt",
+    title: "Emissionsübersichten nach Sektoren des Bundes-Klimaschutzgesetzes 1990 bis 2025",
+    asOf: "12.03.2026",
+    url: "https://www.umweltbundesamt.de/system/files/document/Emissions%C3%BCbersichten%20KSG-Sektoren%201990-2025.xlsx",
+  },
+  emissionsPage: {
+    publisher: "Umweltbundesamt",
+    title: "Treibhausgas-Emissionen in Deutschland",
+    asOf: "02.07.2026",
+    url: "https://www.umweltbundesamt.de/daten/umweltzustand-trends/klima/treibhausgas-emissionen-in-deutschland",
+  },
+  emissionsProjection: {
+    publisher: "Bundesumweltministerium, Umweltbundesamt",
+    title: "Treibhausgasdaten zeigen: Klimaschutz braucht neuen Schub",
+    asOf: "14.03.2026",
+    url: "https://www.umweltbundesamt.de/presse/pressemitteilungen/treibhausgasdaten-zeigen-klimaschutz-braucht-neuen",
+  },
   bdew: {
     publisher: "BDEW",
     title: "Stromerzeugung und -verbrauch in Deutschland 1991 bis 2025",
@@ -28,6 +46,12 @@ export const SOURCES = {
     title: "Stromerzeugung und -verbrauch 2026, vorläufig und teilweise geschätzt",
     asOf: "08.12.2026",
     url: "https://www.bdew.de/media/documents/STRERZ_Tabelle_2026_12_08.pdf",
+  },
+  powerPrice: {
+    publisher: "BDEW",
+    title: "Strompreisanalyse Oktober 2026",
+    asOf: "Oktober 2026",
+    url: "https://www.bdew.de/media/documents/BDEW_Strompreisanalyse_102026_1.pdf",
   },
   monitoring: {
     publisher: "Bundesnetzagentur, Bundeskartellamt",
@@ -190,6 +214,12 @@ export const SOURCES = {
     title: "Antwort der Bundesregierung, Drucksache 20/4758: Die Anschläge auf die Nord-Stream-Erdgasleitung",
     asOf: "30.11.2022",
     url: "https://dserver.bundestag.de/btd/20/047/2004758.pdf",
+  },
+  nordStreamTrial: {
+    publisher: "Correctiv",
+    title: "Verteidiger: „Nord Stream war eine Waffe Russlands“",
+    asOf: "15.10.2026",
+    url: "https://correctiv.org/aktuelles/international/2026/10/15/verteidiger-nord-stream-war-eine-waffe-russlands/",
   },
   kaSatEu: {
     publisher: "Europäische Union, Hoher Vertreter",
@@ -401,6 +431,12 @@ export const SOURCES = {
     asOf: "08.12.2026",
     url: "https://api.kww-halle.de/fileadmin/user_upload/KWW-Datensatz_Status-quo-KWP_Dezember-2026.xlsx",
   },
+  heatPlanningAct: {
+    publisher: "Deutscher Bundestag, Bundesrat",
+    title: "Gesetz zur Änderung des Wärmeplanungsgesetzes, Drucksache 731/26",
+    asOf: "11.12.2026",
+    url: "https://dserver.bundestag.de/brd/2026/0731-26.pdf",
+  },
   heatPlanAtlas: {
     publisher: "Kompetenzzentrum Kommunale Wärmewende (dena)",
     title: "Status quo der Kommunalen Wärmeplanung und Wärmewendeatlas",
@@ -600,6 +636,38 @@ export const ENERGY_USE_2024_PJ = {
   all: { heat: 4324.1, cold: 208.3, motion: 3098.2, computing: 277.1, light: 232.9, total: 8140.6 },
 };
 
+// ---------- Heute: Emissionen ----------
+
+export const EMISSION_YEARS = Array.from({ length: 36 }, (_, i) => 1990 + i);
+/**
+ * `emissions`, sheet "THG kurz": greenhouse gases in thousand tonnes of CO₂ equivalent, without land use
+ * and forests, one value per year of EMISSION_YEARS; 2025 is an estimate.
+ */
+export const EMISSIONS_KT = [
+  1253127.9, 1206392.3, 1157977.0, 1148482.6, 1130813.9, 1123404.1, 1140199.9, 1104782.6, 1079982.5,
+  1045537.5, 1042998.2, 1057082.3, 1036658.0, 1030538.8, 1010676.3, 988947.5, 1001999.0, 963510.9,
+  964925.1, 901284.5, 933249.9, 907615.2, 916945.4, 936610.2, 895231.9, 898605.7, 899030.1,
+  886279.8, 850135.0, 798000.5, 730972.4, 762772.7, 749266.4, 669578.4, 649769.5, 648866.6,
+];
+/** The same sheet: the sectors of the Klimaschutzgesetz in 2024 and 2025. */
+export const EMISSIONS_BY_SECTOR_KT = {
+  energy: [189698.6, 189088.0],
+  industry: [149767.1, 144141.7],
+  buildings: [99998.0, 103365.9],
+  transport: [144182.3, 146305.2],
+  agriculture: [60846.1, 60842.5],
+  waste: [5277.3, 5123.5],
+};
+/** `emissionsPage`: share of all greenhouse gases 2025 that comes from burning fossil fuels, in percent. */
+export const EMISSIONS_FROM_FUEL_PERCENT = 83.9;
+/** `climateAct`: cut against 1990 in percent, at least. */
+export const EMISSION_TARGETS_PERCENT = { 2030: 65, 2040: 88 };
+/**
+ * `emissionsProjection`: cut by 2030 in percent with the measures in place in November 2025, and the cut
+ * per year that the target for 2030 needs from 2026 on, in million tonnes.
+ */
+export const EMISSIONS_PROJECTION = { cut2030Percent: 62.6, neededPerYearMt: 42 };
+
 // ---------- Heute: Strom ----------
 
 export const POWER_YEARS = Array.from({ length: 21 }, (_, i) => 2005 + i);
@@ -633,6 +701,21 @@ export const POWER_2026 = {
   grossGeneration: 527.2,
   grossConsumption: 524.1,
   exchange: -3.0,
+};
+
+/**
+ * `powerPrice`, page 10: average price of new contracts for households in ct/kWh in 2026, as of October,
+ * with the basic charge. `gridFeeDrop` is how much the grid fee fell against 2025 (summary of the report).
+ */
+export const POWER_PRICE_2026 = {
+  consumptionKwh: 3500,
+  total: 37.3,
+  procurement: 15.41,
+  gridFee: 9.24,
+  valueAddedTax: 5.95,
+  powerTax: 2.05,
+  levies: { offshoreGrid: 0.941, specialGridUse: 1.559, combinedHeatPower: 0.446, concession: 1.666 },
+  gridFeeDrop: 1.7,
 };
 
 // ---------- Heute: Netze ----------
@@ -1420,6 +1503,12 @@ export const BUILDING_BLOCKS = [
   { id: "heatPumps", name: "Wärmepumpen in Gebäuden", unit: "Mio.", values: [2.0, 7.7, 8.7, 9.5, 11.3, 13.3, 14.0] },
   { id: "electricVehicles", name: "Elektrofahrzeuge", unit: "Mio.", values: [2.4, 27.8, 33.6, 37.8, 36.8, 44.5, 44.9] },
 ];
+/**
+ * `aurora`, step 2 of the final scenario: batteries in 2045 in GW in Aurora's reference scenario and in its
+ * cheaper one, and what the difference saves from 2025 to 2045 in billion €, together with step 3 (more
+ * gas and hydrogen plants).
+ */
+export const AURORA_BATTERIES = { reference: 141, proposed: 70, savingBn: 84 };
 
 /** Legal targets in GW (`renewablesAct`, `offshoreAct`) and net additions in the last twelve months in MW. */
 export const EXPANSION = [
