@@ -58,6 +58,14 @@ async function measureOverflow(width) {
   await page.setViewportSize({ width, height: 740 });
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 }
+/** How many pairs of numbers in the emissions chart cover each other at this width. */
+async function countOverlappingBadges(width) {
+  await page.setViewportSize({ width, height: 740 });
+  return page.locator("#emissions-chart .milestone .milestone-badge").evaluateAll((badges) => {
+    const boxes = badges.map((badge) => badge.getBoundingClientRect());
+    return boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => Math.hypot(a.x - b.x, a.y - b.y) < a.width)).length;
+  });
+}
 const manifestPath = join(ROOT, "asset-manifest.js");
 const realManifest = readFileSync(manifestPath, "utf8");
 
@@ -103,6 +111,8 @@ try {
   assert.equal(await page.locator("#emissions-chart .mark").count(), 37, "a year without a value is no mark");
   assert.equal(await page.locator("#emissions-chart .mark").first().getAttribute("aria-label"), "1990:  1.253 Mio. t");
   assert.match(await page.locator("#emissions-chart .mark").last().getAttribute("aria-label"), /^2030: Ziel, höchstens 439 Mio\. t$/);
+  assert.match(await page.locator("#emissions-chart .mark").nth(33).getAttribute("aria-label"), /^2023: .*\. Praktisch nur noch LEDs$/);
+  assert.equal(await page.locator("#emissions-chart .milestone").count(), await page.locator('#emissions-chart .milestone-list a[href^="https://"]').count(), "a number in the chart is not explained with a source");
   await page.click('#capacity-picker label:has([value="solar"])');
   assert.equal(await page.locator("#capacity-map svg").getAttribute("aria-label"), "Photovoltaik je Bundesland in GW");
   assert.equal(await page.textContent("#karte-leistung"), "Installierte Leistung in GW");
@@ -408,6 +418,7 @@ try {
 
   logStep("phone width: no horizontal scrolling");
   for (const width of [320, 360, 768]) assert.equal(await measureOverflow(width), 0, `the page scrolls sideways at ${width} px`);
+  for (const width of [320, 360]) assert.equal(await countOverlappingBadges(width), 0, `numbers in the emissions chart overlap at ${width} px`);
   await page.setViewportSize({ width: 360, height: 740 });
   await page.evaluate(() => scrollTo(0, 0));
   await saveScreenshot("screenshot-phone.png");

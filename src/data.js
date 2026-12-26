@@ -35,6 +35,54 @@ export const SOURCES = {
     asOf: "14.03.2026",
     url: "https://www.umweltbundesamt.de/presse/pressemitteilungen/treibhausgasdaten-zeigen-klimaschutz-braucht-neuen",
   },
+  emissionsDrop2023: {
+    publisher: "Umweltbundesamt",
+    title: "Finale Daten für 2023: Klimaschädliche Emissionen sanken um zehn Prozent",
+    asOf: "15.01.2025",
+    url: "https://www.umweltbundesamt.de/presse/pressemitteilungen/finale-daten-fuer-2023-klimaschaedliche-emissionen",
+  },
+  renewablesActStart: {
+    publisher: "Umweltbundesamt",
+    title: "2000: Erneuerbare Energien werden per Gesetz gefördert",
+    asOf: "05.10.2020",
+    url: "https://www.umweltbundesamt.de/2000",
+  },
+  emissionsTrading: {
+    publisher: "Umweltbundesamt",
+    title: "Der Europäische Emissionshandel",
+    asOf: "24.09.2026",
+    url: "https://www.umweltbundesamt.de/daten/umweltzustand-trends/klima/der-europaeische-emissionshandel",
+  },
+  emissionsDrop2009: {
+    publisher: "Umweltbundesamt",
+    title: "Klimaschutz: Treibhausgasemissionen im Jahr 2009 um 8,4 Prozent gesunken",
+    asOf: "05.03.2010",
+    url: "https://www.umweltbundesamt.de/presse/pressemitteilungen/klimaschutz-treibhausgasemissionen-im-jahr-2009-um",
+  },
+  bulbPhaseOut: {
+    publisher: "Umweltbundesamt",
+    title: "Häufige Fragen zum Thema Licht",
+    asOf: "23.07.2014",
+    url: "https://www.umweltbundesamt.de/themen/klima-energie/energiesparen/licht/haeufige-fragen-thema-licht",
+  },
+  emissionTargetsPage: {
+    publisher: "Umweltbundesamt",
+    title: "Treibhausgasminderungsziele Deutschlands",
+    asOf: "30.06.2026",
+    url: "https://www.umweltbundesamt.de/daten/umweltzustand-trends/klima/treibhausgasminderungsziele-deutschlands",
+  },
+  fuelEmissionsAct: {
+    publisher: "Bundesrecht",
+    title: "Brennstoffemissionshandelsgesetz, §\u00a010",
+    asOf: "abgerufen im Dezember 2026",
+    url: "https://www.gesetze-im-internet.de/behg/__10.html",
+  },
+  lampPhaseOut: {
+    publisher: "licht.de",
+    title: "Zeitplan und Übersichten zum Lampenausstieg",
+    asOf: "abgerufen im Dezember 2026",
+    url: "https://www.licht.de/de/lichtthemen/lampenausstieg/zeitplan-fuer-den-ausstieg",
+  },
   bdew: {
     publisher: "BDEW",
     title: "Stromerzeugung und -verbrauch in Deutschland 1991 bis 2025",
@@ -667,6 +715,20 @@ export const EMISSION_TARGETS_PERCENT = { 2030: 65, 2040: 88 };
  * per year that the target for 2030 needs from 2026 on, in million tonnes.
  */
 export const EMISSIONS_PROJECTION = { cut2030Percent: 62.6, neededPerYearMt: 42 };
+/**
+ * What readers know from everyday life or see as a dip in the emissions, in the order of the years. `source` is
+ * the key of the source that gives the date. No entry says how much it cut: the sources don't give that on the
+ * same basis as the emissions. The text has no full stop, because the link to the source follows it.
+ */
+export const EMISSION_MILESTONES = [
+  { year: 2000, title: "Erneuerbare-Energien-Gesetz", text: "Strom aus Wind, Sonne und Biomasse bekommt eine feste Vergütung", source: "renewablesActStart" },
+  { year: 2005, title: "EU-Emissionshandel", text: "Kraftwerke und große Fabriken brauchen für jede Tonne CO₂ eine Berechtigung", source: "emissionsTrading" },
+  { year: 2009, title: "Wirtschaftskrise", text: "Die Industrie stößt viel weniger aus und braucht weniger Strom", source: "emissionsDrop2009" },
+  { year: 2012, title: "Aus für Glühlampen", text: "Seit September dürfen sie bis auf Ausnahmen nicht mehr neu in den Handel", source: "bulbPhaseOut" },
+  { year: 2020, title: "Corona-Pandemie", text: "Ihre Folgen erklären nur einen Teil des Rückgangs von 2019 auf 2020", source: "emissionTargetsPage" },
+  { year: 2021, title: "CO₂-Preis fürs Heizen und Tanken", text: "Er beginnt bei 25 Euro je Tonne", source: "fuelEmissionsAct" },
+  { year: 2023, title: "Praktisch nur noch LEDs", text: "Auch Leuchtstoffröhren und kleine Halogenlampen (G4, G9) dürfen nicht mehr neu in den Handel. Reste werden noch verkauft", source: "lampPhaseOut" },
+];
 
 // ---------- Heute: Strom ----------
 

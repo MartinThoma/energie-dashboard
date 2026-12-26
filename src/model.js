@@ -533,6 +533,7 @@ export function getFacts() {
     electricityShare: percent(all.electricity[final2024], all.total[final2024]),
     fossilPrimaryShare: percent(primary.hardCoal + primary.lignite + primary.oil + primary.gas, primary.total),
     heatShare: percent(use.heat, use.total),
+    lightShare: percent(use.light, use.total),
     transportOilShare: percent(transport.oil[final2024], transport.total[final2024]),
     householdHeatShare: percent(data.ENERGY_USE_2024_PJ.households.heat, data.ENERGY_USE_2024_PJ.households.total),
     renewables2026: formatNumber(data.POWER_2026.renewablesShareOfConsumption, 1),

@@ -74,6 +74,13 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
 - Planwerte sind gestrichelt umrandet und hell gefüllt (Investitionen 2025, Ziel der Emissionen 2030), nie wie ein
   Istwert. Jahre ohne Wert behalten ihren Platz (2026 bis 2029 bei den Emissionen), sonst sähe der Weg zum Ziel zu
   kurz und zu steil aus.
+- Ereignisse in der Emissionskurve sind Nummern über den Säulen, mit einer Linie zu ihrem Jahr und einer Liste darunter.
+  Namen passen auf dem Handy nicht ins Bild. Die Nummern sind dunkel statt farbig, weil sie keine Datenreihe sind. Zwei
+  Nummern brauchen drei Säulen Abstand, sonst rückt eine nach oben.
+- Welche Ereignisse: Regeln, die man aus dem Alltag oder den Nachrichten kennt, und die beiden Krisen, die in der Kurve als
+  Einbruch zu sehen sind. Ohne die Krisen würde man die Einbrüche der nächsten Regel zuschreiben. Jedes braucht eine Quelle für
+  das Datum. Der Hinweis „wann, nicht wie viel“ steht sichtbar über der Liste, und der Text ordnet das LED-Jahr 2023 ein, weil
+  es auf den stärksten Rückgang fällt. Es heißt „praktisch nur noch LEDs“, weil Ausnahmen und Restbestände erlaubt sind.
 - Der Strompreis steht in drei Balken einer Farbe statt in einem geteilten Balken: Der Vergleich der Teile ist
   die Aussage, und es braucht keine neue Farbreihenfolge.
 - Teile einer Menge sind Stufen einer Farbe: gebaut und fehlend, bis 2033 und danach.

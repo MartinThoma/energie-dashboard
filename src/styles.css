@@ -502,7 +502,8 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .columns-plot { position: relative; height: clamp(230px, 45vw, 340px); margin-left: 2.2rem; }
 .columns { position: relative; display: flex; height: 100%; }
 .column { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-.column b { font-size: 0.9rem; line-height: 1.5; }
+/* A halo instead of a background, which would hide the top of a column beside the value. */
+.column b { font-size: 0.9rem; line-height: 1.5; text-shadow: 0 0 2px var(--surface), 0 0 2px var(--surface), 0 0 3px var(--surface); }
 .column-bar { flex: none; width: min(24px, 72%); border-radius: 4px 4px 0 0; background: var(--fill); }
 .column-bar.planned { border: 2px dashed var(--fill); border-bottom: 0; background: var(--accent-soft); }
 .column:is(:hover, :focus-visible) .column-bar { filter: brightness(1.15); }
@@ -511,6 +512,20 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .legend-groups p { margin: 0 0 0.35rem; font-size: 0.92rem; font-weight: 600; }
 .column-labels { display: flex; margin: 0.5rem 0 0 2.2rem; color: var(--muted); font-size: 0.82rem; }
 .column-labels span { flex: 1; width: 0; display: flex; justify-content: center; white-space: nowrap; }
+
+/* Numbers above the columns, with a line from each down to its column. The same numbers stand in the list below. */
+.milestones { position: absolute; inset: 0; isolation: isolate; }
+.milestone { position: absolute; top: 1.4rem; width: 0; border-left: 1px solid var(--muted); }
+.milestone.level-1 { top: 0; }
+.milestone-badge { display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--text); color: var(--surface); font-size: 0.75rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.milestone .milestone-badge { position: absolute; z-index: 1; top: 0; left: -0.5px; transform: translateX(-50%); }
+/* On the narrowest phones three columns are only 16 px wide. */
+@media (max-width: 22rem) { .milestone .milestone-badge { width: 15px; height: 15px; font-size: 0.68rem; } }
+.milestone-hint { margin: 1.2rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.milestone-list { display: grid; gap: 0.5rem; margin: 0.7rem 0 0; padding: 0; list-style: none; font-size: 0.92rem; }
+.milestone-list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }
+.milestone-list p { margin: 0; line-height: 1.45; }
+.milestone-list .milestone-badge { margin-top: 0.12rem; }
 
 /* One axis for all rows: its lines run behind them from the first to the last. */
 .ranges-chart { --name: 15rem; --value: 8.5rem; position: relative; font-size: 0.95rem; }

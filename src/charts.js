@@ -4,7 +4,7 @@
 // style attributes in markup. Colours come from classes "c-<series>" in styles.css.
 //
 // Each chart is one tab stop: the arrow keys move between its marks, and focus shows the same
-// tooltip as the pointer. The tooltip only repeats what the table under each figure also has.
+// tooltip as the pointer. The tooltip only repeats what the table or the list under each figure also has.
 
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -63,8 +63,8 @@ function placeTooltip() {
   tooltip.style.top = `${above > 8 ? above : Math.min(anchor.bottom + 8, innerHeight - height - 8)}px`;
 }
 
-/** `rows` are { value, label, series }; the value leads, the name follows. */
-function showTooltip(mark, { title, rows }) {
+/** `rows` are { value, label, series }; the value leads, the name follows. `note` is a last line of text. */
+function showTooltip(mark, { title, rows, note }) {
   const box = getTooltip();
   box.replaceChildren(
     createElement("strong", { text: title }),
@@ -77,6 +77,7 @@ function showTooltip(mark, { title, rows }) {
         createElement("span", { text: row.label }),
       ),
     ),
+    ...(note ? [createElement("span", { text: note })] : []),
   );
   box.classList.add("visible");
   tooltipMark = mark;
@@ -90,7 +91,7 @@ function connectMarks(container, marks) {
     element.classList.add("mark");
     element.tabIndex = index === 0 ? 0 : -1;
     element.setAttribute("role", "img");
-    element.setAttribute("aria-label", `${content.title}: ${content.rows.map((row) => `${row.label} ${row.value}`).join(", ")}`);
+    element.setAttribute("aria-label", `${content.title}: ${content.rows.map((row) => `${row.label} ${row.value}`).join(", ")}${content.note ? `. ${content.note}` : ""}`);
     element.addEventListener("pointerenter", () => showTooltip(element, content));
     element.addEventListener("pointerleave", hideTooltip);
     element.addEventListener("focus", () => showTooltip(element, content));
@@ -400,11 +401,36 @@ export function createWeekStrip({ weeks, series, max, spans, hours }) {
   return strip;
 }
 
+/** The number of a milestone, the same in the chart and in the list below it. */
+export function createMilestoneBadge(number) {
+  return createElement("span", { className: "milestone-badge", "aria-hidden": "true", text: String(number) });
+}
+
+/**
+ * Numbered badges above the columns, each with a line down to its column. Two badges need three columns between
+ * them on a phone, so a closer one moves up a level.
+ */
+function createMilestones(milestones, items, toPercent) {
+  const lastOnLevel = [];
+  const badges = milestones.map(({ year }, i) => {
+    const index = items.findIndex((item) => item.label === String(year));
+    let level = 0;
+    while (index - lastOnLevel[level] < 3) level += 1;
+    lastOnLevel[level] = index;
+    const milestone = createElement("div", { className: `milestone level-${level}` }, createMilestoneBadge(i + 1));
+    milestone.style.left = `${(100 * (index + 0.5)) / items.length}%`;
+    milestone.style.bottom = `${toPercent(items[index].value)}%`;
+    return milestone;
+  });
+  return createElement("div", { className: "milestones", "aria-hidden": "true" }, ...badges);
+}
+
 /**
  * Columns for one series: items of { label, value, note, isPlanned, hasLabel }. The first, the last and those
- * with `hasLabel` show their value. A `value` of null keeps the place of a year without a column.
+ * with `hasLabel` show their value. A `value` of null keeps the place of a year without a column. `milestones`
+ * are { year, title } in the order of the years; the caller lists them below the chart.
  */
-export function createColumns({ items, series, ticks, formatValue, formatTick, formatLabel, labelEvery = 1 }) {
+export function createColumns({ items, series, ticks, formatValue, formatTick, formatLabel, labelEvery = 1, milestones = [] }) {
   const toPercent = (value) => (100 * value) / ticks.at(-1);
   const plot = createElement("div", { className: "columns-plot" }, ...createGridlines(ticks, toPercent, formatTick));
   const columns = createElement("div", { className: "columns" });
@@ -422,8 +448,10 @@ export function createColumns({ items, series, ticks, formatValue, formatTick, f
     const hasValue = item.hasLabel || index === 0 || index === items.length - 1;
     const column = createElement("div", { className: "column" }, hasValue ? createElement("b", { text: formatLabel(item.value) }) : null, bar);
     columns.append(column);
-    return [[column, { title: item.label, rows: [{ series, value: formatValue(item.value), label: item.note }] }]];
+    const note = milestones.find(({ year }) => String(year) === item.label)?.title;
+    return [[column, { title: item.label, rows: [{ series, value: formatValue(item.value), label: item.note }], note }]];
   });
+  if (milestones.length) plot.append(createMilestones(milestones, items, toPercent));
   plot.append(columns);
   connectMarks(columns, marks);
   return createElement("div", { className: "columns-chart" }, plot, labels);

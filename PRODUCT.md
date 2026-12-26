@@ -18,7 +18,9 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      nach Energieträger und nach Zweck (Wärme, Bewegung, Kälte, Information, Licht). Der Text sagt, dass der
      Verbrauch 2025 wieder gestiegen ist.
    - Treibhausgase je Jahr seit 1990 neben dem gesetzlichen Ziel für 2030, was sich im letzten Jahr je Sektor
-     geändert hat und wie weit die geltenden Maßnahmen laut Umweltbundesamt reichen.
+     geändert hat und wie weit die geltenden Maßnahmen laut Umweltbundesamt reichen. Nummern in der Grafik zeigen, wann
+     wichtige Regeln begannen (etwa seit wann es praktisch nur noch LEDs neu zu kaufen gibt) und wann Krisen waren, jeweils
+     mit Quelle. Die Grafik behauptet nicht, wie viel ein Ereignis gespart hat.
    - Was Haushalte für Strom zahlen: Durchschnittspreis des Jahres mit seinen Teilen (Beschaffung, Netz, Steuern
      und Umlagen). Ein Jahreswert mit Stand, kein aktueller Tarif.
    - Stromerzeugung nach Energieträgern über die Zeit, umschaltbar auf „Nach CO₂“: ohne CO₂ im Betrieb

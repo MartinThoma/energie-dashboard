@@ -49,6 +49,20 @@ test("the emissions chart has one place per year from 1990 to the target for 203
   assertClose(items.at(-1).value, 0.35 * items[0].value, 0.01);
 });
 
+for (const [index, { year, title, text, source }] of data.EMISSION_MILESTONES.entries()) {
+  test(`a milestone stands at a year with emissions, after the one before it, and names its source: ${year} ${title}`, () => {
+    assert.ok(data.EMISSION_YEARS.includes(year));
+    assert.ok(index === 0 || year > data.EMISSION_MILESTONES[index - 1].year);
+    assert.ok(data.SOURCES[source]);
+    assert.doesNotMatch(text, /\.$/, "the list puts the link to the source before the full stop");
+  });
+}
+
+test("the text about 2023 names the year with the largest drop of the emissions", () => {
+  const drops = data.EMISSIONS_KT.slice(1).map((value, i) => data.EMISSIONS_KT[i] - value);
+  assert.equal(data.EMISSION_YEARS[drops.indexOf(Math.max(...drops)) + 1], 2023);
+});
+
 test("the parts of the household power price add up to the price, the largest first", () => {
   const values = model.getPowerPrice().map((row) => row.value);
   assertClose(sum(values), data.POWER_PRICE_2026.total, 0.05);

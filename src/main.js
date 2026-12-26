@@ -205,6 +205,20 @@ function renderEnergyUse() {
   );
 }
 
+/** What the numbers in the chart of the emissions stand for, each with its source. */
+function createMilestoneList() {
+  const items = data.EMISSION_MILESTONES.map(({ year, title, text, source }, index) => {
+    const { url, publisher } = data.SOURCES[source];
+    return createElement(
+      "li",
+      {},
+      charts.createMilestoneBadge(index + 1),
+      createElement("p", {}, createElement("strong", { text: `${year}: ${title}.` }), ` ${text} (`, createElement("a", { href: url, rel: "noopener", text: publisher }), ")."),
+    );
+  });
+  return createElement("ol", { className: "milestone-list" }, ...items);
+}
+
 function renderEmissions() {
   const items = model.getEmissions();
   getElement("emissions-chart").replaceChildren(
@@ -216,7 +230,10 @@ function renderEmissions() {
       formatTick: (value) => formatNumber(value),
       formatLabel: (value) => formatNumber(value),
       labelEvery: 10,
+      milestones: data.EMISSION_MILESTONES,
     }),
+    createElement("p", { className: "milestone-hint", text: "Die Nummern zeigen, wann etwas geschah, nicht wie viel CO₂ es sparte." }),
+    createMilestoneList(),
     createTable({
       caption: "Treibhausgase in Mio. t CO₂-Äquivalent",
       head: ["Jahr", "Mio. t"],
