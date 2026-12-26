@@ -284,6 +284,29 @@ for (const [id, names, choice] of [
   });
 }
 
+for (const [id, names, choice] of [
+  ["largest-five", ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main"], "alle"],
+  ["one-city", ["Köln"], "koeln"],
+  ["few-cities", ["Köln", "Passau"], "koeln+passau"],
+  ["changed-largest", ["Hamburg", "München", "Köln", "Frankfurt am Main", "Passau"], "alle+passau~berlin"],
+  ["no-city", [], "alle~berlin~hamburg~muenchen~koeln~frankfurt-am-main"],
+]) {
+  test(`a link brings back the compared heat plans: ${id}`, () => {
+    assert.equal(model.createMixChoice(names), choice);
+    assert.deepEqual(model.readMixChoice(choice), names);
+  });
+}
+
+test("a link to the heat plan of an unknown city shows nothing instead of a wrong city", () => {
+  assert.equal(model.readMixChoice("atlantis"), undefined);
+});
+
+test("every heat plan in the comparison says what its shares refer to", () => {
+  for (const name of [...data.HEAT_PLANS.map((plan) => plan.name), ...HEAT_PLAN_SERIES.map((plan) => plan.name)]) {
+    assert.ok(model.HEAT_BASIS_NAMES[model.getHeatMix(name).basis], name);
+  }
+});
+
 test("a link with unknown or repeated cities still shows the known ones", () => {
   assert.deepEqual(model.readCityChoice("+atlantis+bremen+bremen+koeln~atlantis~~berlin+"), ["Hamburg", "München", "Köln", "Frankfurt am Main", "Bremen"]);
 });

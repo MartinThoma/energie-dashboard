@@ -243,6 +243,14 @@ export const HEAT_BASES = {
   unklar: "Der Plan rechnet mit Endenergie; ob er die Umweltwärme der Wärmepumpen mitzählt, ist unklar.",
 };
 
+/** The same in a few words, for the chart. */
+export const HEAT_BASIS_NAMES = {
+  umwelt: "Endenergie mit Umweltwärme",
+  strom: "Endenergie, bei Wärmepumpen nur Strom",
+  waerme: "Wärmebedarf statt Endenergie",
+  unklar: "Endenergie, Umweltwärme unklar",
+};
+
 /** The heat plan of a city that has a series, in the shape of getHeatPlan(); undefined for all others. */
 export function getCityHeatPlan(name) {
   const plan = HEAT_PLAN_SERIES.find((candidate) => candidate.name === name);
@@ -256,6 +264,12 @@ export function getCityHeatPlan(name) {
     return { label, total: 100, parts, energy: plan.total[year] / 1000 };
   });
   return { ...plan, link: getCity(name), rows, saving: 100 * (1 - rows.at(-1).energy / rows[0].energy) };
+}
+
+/** The heat plan of a city, by energy carrier where the app knows them all; undefined if there is no chart. */
+export function getHeatMix(name) {
+  const detailed = data.HEAT_PLANS.find((plan) => plan.name === name);
+  return detailed ? getHeatPlan(detailed.id) : getCityHeatPlan(name);
 }
 
 /** Why a city with a plan has no chart; `noChart` in heat-plan-links.js. */
@@ -293,7 +307,7 @@ export function findHeatPlans(query) {
   return [...matches.filter(isStart), ...matches.filter((city) => !isStart(city))];
 }
 
-/** The cities the comparison of the demand starts with. */
+/** The cities both comparisons start with, that of the heat plans and that of the demand. */
 export const LARGEST_CITIES = HEAT_DEMAND.slice(0, 5).map((city) => city.name);
 
 /** The order of the comparison: the largest cities first, then the added ones as they came. */
@@ -306,15 +320,32 @@ export function createCityChoice(names) {
   return [...added.map((name) => `+${createCitySlug(name)}`), ...removed.map((name) => `~${createCitySlug(name)}`)].join("");
 }
 
-/** The cities `createCityChoice` stands for; unknown ones are left out. */
-export function readCityChoice(choice) {
-  const names = new Set(LARGEST_CITIES);
+/** The cities `createCityChoice` stands for; unknown ones are left out. `start`: the cities it changes. */
+export function readCityChoice(choice, start = LARGEST_CITIES) {
+  const names = new Set(start);
   for (const [, sign, slug] of choice.matchAll(/([+~])([^+~]*)/g)) {
     const name = getCityBySlug(slug)?.name;
     if (name && sign === "+") names.add(name);
     else names.delete(name);
   }
-  return [...names];
+  return orderCities([...names]);
+}
+
+/**
+ * The same for the heat plans, whose links began as names of single cities: "alle" stands for the largest
+ * cities, "koeln+passau" for just these two. The shorter form is the link.
+ */
+export function createMixChoice(names) {
+  const changes = `alle${createCityChoice(names)}`;
+  const list = names.map(createCitySlug).join("+");
+  return list && list.length < changes.length ? list : changes;
+}
+
+/** The cities `createMixChoice` stands for; undefined if it begins with neither "alle" nor a city. */
+export function readMixChoice(choice) {
+  const [, first, changes] = choice.match(/^([^+~]*)(.*)$/);
+  if (first === "alle") return readCityChoice(changes);
+  return getCityBySlug(first) && readCityChoice(`+${choice}`, []);
 }
 
 /** What the plan of a city says about the energy for heat today; without `total` if it does not say it. */

@@ -106,25 +106,30 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   Stromheizungen blau, Wärmenetze magenta, Andere grün. Blau statt Aqua für Strom, weil Aqua neben
   Magenta schlecht zu unterscheiden ist. Die Balken zeigen Anteile, damit Pläne mit sehr
   verschiedenen Energiemengen dieselbe Skala haben; die Energiemenge steht rechts am Balken.
-- Das Diagramm der Wärmepläne hat vier Knöpfe und daneben das Suchfeld „Stadt suchen“
-  (`src/city-search.js`), ein Textfeld mit Liste nach dem Combobox-Muster der ARIA Authoring Practices.
+- Das Diagramm der Wärmepläne zeigt je Plan ein kleines Diagramm mit einem Balken je Jahr, nebeneinander, weil
+  der Verlauf die Aussage ist. „Alle Pläne“ steht immer an erster Stelle als Maßstab und hat kein ×. Was der Plan
+  zählt, steht unter jeder Stadt, denn das entscheidet, ob zwei Städte vergleichbar sind. Der Link nennt wenige
+  Städte beim Namen (`#waerme-mix-koeln+passau`), sonst den Unterschied zu den fünf größten
+  (`#waerme-mix-alle+passau~berlin`), je nachdem, was kürzer ist.
+- Beide Städtevergleiche haben dieselbe Bedienung (`startCityComparison` in `src/main.js`).
+  Das Suchfeld „Stadt hinzufügen“ (`src/city-search.js`) ist ein Textfeld mit Liste nach dem Combobox-Muster der
+  ARIA Authoring Practices.
   Ein Klick zeigt alle Städte, Tippen grenzt sie ein. Kein `datalist`: „Koeln“ oder „Koln“ soll Köln
-  finden, und die Liste sagt bei jeder Stadt ohne Diagramm, woran es liegt. Knöpfe und Suchfeld zeigen
-  immer dieselbe Stadt.
+  finden, und die Liste sagt bei jeder Stadt ohne Diagramm, woran es liegt.
 - Links und Stand der Pläne stehen in `src/heat-plan-links.js`, erzeugt aus
   `research/waermeplaene/staedte.json` und `ohne-plan.json`; `noChart` nennt dort den Grund, warum es kein
   Diagramm gibt. Die Reihen stehen in `src/heat-plan-series.js` (erzeugt): nur Jahre, in denen der Plan
   alle drei Anteile nennt, und nur ohne Überschneidung. `estimate` (in `staedte.json` `geschaetzt`) sagt,
-  woher geschätzte Werte stammen; der Text steht am Anfang der Zusammenfassung über dem Diagramm. Städte stehen in GWh, weil kleine in TWh bei null
-  lägen. Unter dem Diagramm steht die Bilanz des Plans.
+  woher geschätzte Werte stammen; der Text steht in der Liste „Quellen und was die Pläne zählen“.
+  Städte stehen in GWh, weil kleine in TWh bei null lägen. Unter jeder Stadt steht die Bilanz des Plans.
 - Beim Wärmebedarf der Städte sind Haushalte aqua, Gewerbe orange und Industrie blau wie bei den Sektoren,
   öffentliche Gebäude magenta, Andere grau. Nennt ein Plan Gewerbe und Industrie nur zusammen, ist das Stück
   grün; Violett ist neben Blau zu ähnlich. „Nicht aufgeteilt“ ist schraffiert, damit es nicht wie eine Gruppe
   aussieht. Umschalter „Insgesamt / Je Einwohner“, weil eine kleine Stadt neben Berlin sonst nicht zu sehen ist.
   Die Daten stehen in `src/heat-demand.js`, erzeugt aus `sektoren` in `staedte.json`.
-- Der Vergleich beginnt mit den fünf größten Städten. Das × zum Entfernen steht am Ende jeder Zeile, neben ihr
-  statt darin, weil die Zeile für Screenreader ein Bild ist. Das Feld „Stadt hinzufügen“ steht unter der letzten
-  Zeile, wo die neue Stadt erscheint. Große Städte kommen an ihren alten Platz zurück. Der Link nennt nur den
+- Beide Vergleiche beginnen mit den fünf größten Städten. Beim Wärmebedarf steht das × zum Entfernen am Ende
+  jeder Zeile, neben ihr statt darin, weil die Zeile für Screenreader ein Bild ist. Das Feld „Stadt hinzufügen“ steht unter der letzten
+  Stadt, wo die neue Stadt erscheint. Große Städte kommen an ihren alten Platz zurück. Der Link nennt nur den
   Unterschied zu den fünf: `+bremen` fügt hinzu, `~berlin` lässt weg. So bleiben ältere Links gültig.
 - Jede Farbfolge, die nebeneinander steht, ist mit dem Farbsehschwäche-Prüfer der dataviz-Regeln
   geprüft, hell gegen `#ffffff` und dunkel gegen `#17201f`. Wer eine Farbe oder

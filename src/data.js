@@ -1503,6 +1503,7 @@ export const BATTERY_SIMULATION = { gw: 20, hours: 2, spread: [130.39, 52.66], n
 export const HEAT_PLANS = [
   {
     id: "all",
+    basis: "umwelt",
     name: "Alle ausgewerteten Pläne",
     source: "heatPlansAll",
     unit: "percent",
@@ -1525,6 +1526,7 @@ export const HEAT_PLANS = [
   },
   {
     id: "berlin",
+    basis: "umwelt",
     name: "Berlin",
     source: "heatPlanBerlin",
     unit: "TWh",
@@ -1545,6 +1547,7 @@ export const HEAT_PLANS = [
   },
   {
     id: "hamburg",
+    basis: "umwelt",
     name: "Hamburg",
     source: "heatPlanHamburg",
     unit: "GWh",
@@ -1560,6 +1563,7 @@ export const HEAT_PLANS = [
   },
   {
     id: "munich",
+    basis: "umwelt",
     name: "München",
     source: "heatPlanMunich",
     unit: "GWh",

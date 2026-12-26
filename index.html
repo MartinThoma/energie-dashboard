@@ -277,34 +277,28 @@
       <div class="text">
         <h2 id="waermeplaene-title"><a class="anchor" href="#waermeplaene">Fast jede Großstadt hat einen Wärmeplan, jetzt zählt das Tempo</a></h2>
         <p>Jede Kommune muss festlegen, wo künftig Wärmenetze liegen und wo Wärmepumpen heizen. <data data-fact="heatPlansLargeFinished">79</data> der <data data-fact="heatPlansLarge">80</data> Großstädte sind damit fertig, nur Dortmund arbeitet noch daran; die Frist war der 30. Juni 2026. Kleinere Kommunen haben bis Mitte 2028 Zeit. <data data-fact="heatPlanPeople">64</data>% der Menschen leben schon an einem Ort mit fertigem Plan (<a data-source="heatPlanStatus">dena, Dezember 2026</a>).</p>
-        <p>Im Diagramm lässt sich der Plan jeder Stadt mit mehr als 100.000 Einwohnern und jeder der <data data-fact="heatPlansBavaria">317</data> Städte in Bayern suchen. In Bayern haben <data data-fact="heatPlansBavariaPublic">166</data> Städte schon einen öffentlichen Plan. Pläne anderer Orte zeigt der <a data-source="heatPlanAtlas">Wärmewendeatlas der dena</a>.</p>
+        <p>Das Diagramm beginnt mit den fünf größten Städten. Hinzufügen lässt sich jede Stadt mit mehr als 100.000 Einwohnern und jede der <data data-fact="heatPlansBavaria">317</data> Städte in Bayern. In Bayern haben <data data-fact="heatPlansBavariaPublic">166</data> Städte schon einen öffentlichen Plan. Pläne anderer Orte zeigt der <a data-source="heatPlanAtlas">Wärmewendeatlas der dena</a>.</p>
       </div>
       <figure class="figure">
         <span class="view-target" id="waerme-mix-alle"></span>
-        <span class="view-target" id="waerme-mix-berlin"></span>
-        <span class="view-target" id="waerme-mix-hamburg"></span>
-        <span class="view-target" id="waerme-mix-muenchen"></span>
         <figcaption>
           <h3 id="waerme-mix"><a class="anchor" href="#waerme-mix">Womit die Kommunen heizen wollen: Anteile an der Endenergie für Wärme</a></h3>
-          <fieldset class="picker" id="heat-plan-picker">
-            <legend>Wärmeplan</legend>
-            <label><input type="radio" name="heat-plan" value="all" data-view="waerme-mix-alle" checked><span>Alle Pläne</span></label>
-            <label><input type="radio" name="heat-plan" value="berlin" data-view="waerme-mix-berlin"><span>Berlin</span></label>
-            <label><input type="radio" name="heat-plan" value="hamburg" data-view="waerme-mix-hamburg"><span>Hamburg</span></label>
-            <label><input type="radio" name="heat-plan" value="munich" data-view="waerme-mix-muenchen"><span>München</span></label>
-          </fieldset>
-          <search class="city-search" id="waermeplan-suche">
-            <label for="heat-plan-city">Stadt suchen</label>
-            <div class="city-field">
-              <input type="text" id="heat-plan-city" role="combobox" aria-expanded="false" aria-controls="city-list" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="z. B. Plattling">
-              <ul id="city-list" role="listbox" aria-label="Städte" hidden></ul>
-            </div>
-            <p id="city-status" class="visually-hidden" role="status"></p>
-          </search>
         </figcaption>
-        <p id="heat-plan-summary" class="scenario-note" aria-live="polite"></p>
-        <p id="heat-plan-link" class="plan-link"></p>
+        <p id="heat-plan-summary" class="scenario-note"></p>
+        <p id="heat-plan-status" class="visually-hidden" role="status"></p>
         <div id="heat-plan-chart"></div>
+        <div class="city-choice">
+          <search class="city-search" id="waermeplan-suche">
+            <label for="heat-plan-city">Stadt hinzufügen</label>
+            <div class="city-field">
+              <input type="text" id="heat-plan-city" role="combobox" aria-expanded="false" aria-controls="heat-plan-list" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="Stadt suchen">
+              <ul id="heat-plan-list" role="listbox" aria-label="Städte" hidden></ul>
+            </div>
+            <p id="heat-plan-hits" class="visually-hidden" role="status"></p>
+          </search>
+          <button type="button" class="button small" id="heat-plan-reset" hidden>Die fünf größten zeigen</button>
+        </div>
+        <div id="heat-plan-notes"></div>
       </figure>
       <figure class="figure">
         <span class="view-target" id="waermebedarf-gesamt"></span>
@@ -322,14 +316,14 @@
         <div id="heat-demand-chart"></div>
         <div class="city-choice">
           <search class="city-search">
-            <label for="demand-city">Stadt hinzufügen</label>
+            <label for="heat-demand-city">Stadt hinzufügen</label>
             <div class="city-field">
-              <input type="text" id="demand-city" role="combobox" aria-expanded="false" aria-controls="demand-list" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="Stadt suchen">
-              <ul id="demand-list" role="listbox" aria-label="Städte" hidden></ul>
+              <input type="text" id="heat-demand-city" role="combobox" aria-expanded="false" aria-controls="heat-demand-list" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="Stadt suchen">
+              <ul id="heat-demand-list" role="listbox" aria-label="Städte" hidden></ul>
             </div>
-            <p id="demand-status" class="visually-hidden" role="status"></p>
+            <p id="heat-demand-hits" class="visually-hidden" role="status"></p>
           </search>
-          <button type="button" class="button small" id="demand-reset" hidden>Die fünf größten zeigen</button>
+          <button type="button" class="button small" id="heat-demand-reset" hidden>Die fünf größten zeigen</button>
         </div>
         <div id="heat-demand-notes"></div>
       </figure>

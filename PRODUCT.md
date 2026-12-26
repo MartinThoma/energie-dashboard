@@ -49,8 +49,9 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      mehr Speicher laut Fraunhofer ISE an den Börsenpreisen von 2025 geändert hätten. Die App sagt dazu,
      dass das keine Prognose ist und nichts über eingesparte Kohle und eingespartes Gas aussagt.
    - Womit die Kommunen künftig heizen wollen: Anteile von Gas/Öl/Kohle, Wärmepumpen, Wärmenetzen und
-     Anderem heute bis 2045, für alle ausgewerteten Pläne zusammen oder für eine Stadt, deren Plan die
-     Anteile für heute und mindestens ein späteres Jahr nennt.
+     Anderem heute bis 2045, für alle ausgewerteten Pläne zusammen und daneben für einzelne Städte: am Anfang
+     die fünf größten, jede lässt sich entfernen, jede andere hinzufügen. Ein Diagramm gibt es, wenn der Plan die
+     Anteile für heute und mindestens ein späteres Jahr nennt. Unter jeder Stadt steht, was ihr Plan zählt.
      Dazu, ob das Tempo reicht und was das für das Stromnetz heißt. Der Strom für Wärmepumpen steckt
      schon in den Szenarien des Netzentwicklungsplans und wird nie dazugezählt. Städte werden mit den
      Angaben ihrer eigenen Pläne gezeigt; die App bildet keine eigene Rangliste.
@@ -62,11 +63,11 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      Verschiedenes; was jeder zählt, steht mit Seite und Link unter dem Diagramm. Gemeinsame Pläne mehrerer
      Kommunen zeigen keinen Wert, weil er nicht zur Einwohnerzahl einer Stadt passt.
    - Zum eigenen Wärmeplan kommen: Das Suchfeld im Diagramm zum Heizungsmix kennt alle Städte mit mehr als 100.000
-     Einwohnern und alle Städte in Bayern, auch die mit eigenem Knopf und die ohne Diagramm. Nach der
-     Auswahl steht über dem Diagramm immer der Link zum Plan. Gibt es kein Diagramm, steht dort der Grund;
+     Einwohnern und alle Städte in Bayern, auch die ohne Diagramm. Unter
+     jeder Stadt im Vergleich steht der Link zum Plan. Gibt es kein Diagramm, steht dort der Grund;
      gibt es keinen öffentlichen Plan, der Stand. Entwürfe und gemeinsame Pläne sind als solche benannt.
      Nennt ein Plan die Entwicklung nur als Diagramm ohne Zahlen (Plattling), zeigt die App die abgelesenen
-     Werte und nennt sie in der Zusammenfassung und in der Tabelle „Schätzung“.
+     Werte und nennt sie unter dem Diagramm und in der Tabelle „Schätzung“.
      Für andere Orte verweist die App auf den Wärmewendeatlas der dena.
    - Wie viel auf welcher Netzebene gebaut wird: Übertragungsnetz im Text, Verteilnetz je
      Netzebene in Mrd. Euro und in km, umschaltbar.
@@ -87,7 +88,8 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
 5. Teilen: Der Teilen-Knopf teilt den Link zum gerade gelesenen Abschnitt; jede Überschrift (h2, h3)
    ist ein Link auf sich selbst, ein Klick kopiert ihn. Jede
    Ansicht eines Diagramms mit Umschalter hat einen eigenen Link (`#strom-nach-co2`, `#szenarien-c`), auch
-   jede gesuchte Stadt (`#waerme-mix-koeln`) und jeder Städtevergleich (`#waermebedarf-gesamt+bremen~berlin`).
+   jede Stadt (`#waerme-mix-koeln`) und jeder Städtevergleich (`#waerme-mix-alle+passau`,
+   `#waermebedarf-gesamt+bremen~berlin`).
    Adresszeile und Überschrift verlinken immer die gezeigte Ansicht. Die
    Kennungen sind kurze deutsche Wörter (`#netzebenen`) und bleiben stabil, weil geteilte Links sie enthalten.
 6. Funktioniert offline nach dem ersten Besuch; installierbar.
