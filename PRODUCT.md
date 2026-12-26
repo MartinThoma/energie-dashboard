@@ -34,9 +34,11 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Wo Strom erzeugt (Leistung je Bundesland und Energieträger) und wo er verbraucht wird
      (Entnahme je Bundesland).
 2. **Ausblick**
-   - Warum Strom mehr leistet: Reichweite, Wärme und Licht aus 100 kWh im Vergleich, in einer Karte mit Umschalter Verkehr / Wärme / Licht.
+   - Warum Strom mehr leistet: Reichweite, Wärme und Licht (in Tagen) aus 100 kWh im Vergleich, in einer Karte mit Umschalter Verkehr / Wärme / Licht.
    - Wie sich der gesamte Energiebedarf und der Strombedarf bis 2037 und 2045 ändern, je Szenario
      umschaltbar statt alle auf einmal.
+   - Was die Szenarien unterscheidet: sechs Merkmale (etwa Stromverbrauch, Wasserstoffimporte, Flexibilität) auf
+     einer Skala von niedrig bis hoch, wie der Netzentwicklungsplan sie einordnet, ohne Bewertung.
    - Was dafür gebaut werden muss, je Szenario, und wie schnell der Ausbau heute vorankommt.
    - Wo der Zubau fehlt: Zubau 2026 gegen nötigen Zubau je Bundesland, für Wind an Land und
      Photovoltaik. Maßstab ist Szenario B 2037 des Netzentwicklungsplans, weil das EEG keine
@@ -52,7 +54,13 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
      Dazu, ob das Tempo reicht und was das für das Stromnetz heißt. Der Strom für Wärmepumpen steckt
      schon in den Szenarien des Netzentwicklungsplans und wird nie dazugezählt. Städte werden mit den
      Angaben ihrer eigenen Pläne gezeigt; die App bildet keine eigene Rangliste.
-   - Zum eigenen Wärmeplan kommen: Das Suchfeld in diesem Diagramm kennt alle Städte mit mehr als 100.000
+   - Wie viel Energie die Städte heute für Wärme brauchen: die fünf größten Städte und zwei, die man selbst
+     wählt, mit Einwohnerzahl und Aufteilung auf Haushalte, Gewerbe, Industrie, öffentliche Gebäude und Andere,
+     insgesamt oder je Einwohner. Die Aufteilung stammt aus dem Plan der Stadt. Wo keine vorliegt (etwa
+     Hamburg und München), steht „nicht aufgeteilt“, und die App schätzt keine. Die Pläne zählen
+     Verschiedenes; was jeder zählt, steht mit Seite und Link unter dem Diagramm. Gemeinsame Pläne mehrerer
+     Kommunen zeigen keinen Wert, weil er nicht zur Einwohnerzahl einer Stadt passt.
+   - Zum eigenen Wärmeplan kommen: Das Suchfeld im Diagramm zum Heizungsmix kennt alle Städte mit mehr als 100.000
      Einwohnern und alle Städte in Bayern, auch die mit eigenem Knopf und die ohne Diagramm. Nach der
      Auswahl steht über dem Diagramm immer der Link zum Plan. Gibt es kein Diagramm, steht dort der Grund;
      gibt es keinen öffentlichen Plan, der Stand. Entwürfe und gemeinsame Pläne sind als solche benannt.
@@ -76,8 +84,10 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    zusammenpasst (Leistung und Energie, Brutto und Netto, Studien mit anderen Grenzen).
 4. Jedes Diagramm hat eine Tabellenansicht und ist mit Tastatur und Screenreader lesbar.
 5. Teilen: Der Teilen-Knopf teilt den Link zum gerade gelesenen Abschnitt; jede Überschrift (h2, h3)
-   ist ein Link auf sich selbst, ein Klick kopiert ihn. Die Ansicht „Nach CO₂“ der Stromerzeugung hat den
-   eigenen Link `#strom-nach-co2`; ist sie gewählt, kopiert die Überschrift diesen. Die
+   ist ein Link auf sich selbst, ein Klick kopiert ihn. Jede
+   Ansicht eines Diagramms mit Umschalter hat einen eigenen Link (`#strom-nach-co2`, `#szenarien-c`), auch
+   jede gesuchte Stadt (`#waerme-mix-koeln`) und jeder Städtevergleich (`#waermebedarf-gesamt+bremen+passau`).
+   Adresszeile und Überschrift verlinken immer die gezeigte Ansicht. Die
    Kennungen sind kurze deutsche Wörter (`#netzebenen`) und bleiben stabil, weil geteilte Links sie enthalten.
 6. Funktioniert offline nach dem ersten Besuch; installierbar.
 

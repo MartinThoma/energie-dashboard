@@ -71,14 +71,17 @@
         <p>Der Verkehr hängt zu <data data-fact="transportOilShare">92</data>% am Mineralöl. In Haushalten gehen <data data-fact="householdHeatShare">89</data>% der Energie in Wärme. Nimmt man die Verluste bei der Umwandlung hinzu, stammen <data data-fact="fossilPrimaryShare">77</data>% der gesamten Primärenergie aus Kohle, Öl und Gas.</p>
       </div>
       <figure class="figure">
+        <span class="view-target" id="sektoren-1990"></span>
+        <span class="view-target" id="sektoren-2024"></span>
+        <span class="view-target" id="sektoren-2025"></span>
         <figcaption>
           <h3 id="sektoren"><a class="anchor" href="#sektoren">Endenergieverbrauch nach Sektor und Energieträger</a></h3>
           <p>„Erneuerbare direkt“ heißt: im Verkehr Biokraftstoffe, die Diesel und Benzin beigemischt werden; in Gebäuden vor allem Holz, Umweltwärme von Wärmepumpen und Solarwärme; in der Industrie vor allem Biomasse.</p>
           <fieldset class="picker" id="year-picker">
             <legend>Jahr</legend>
-            <label><input type="radio" name="year" value="1990"><span>1990</span></label>
-            <label><input type="radio" name="year" value="2024" checked><span>2024</span></label>
-            <label><input type="radio" name="year" value="2025"><span>2025 (vorläufig)</span></label>
+            <label><input type="radio" name="year" value="1990" data-view="sektoren-1990"><span>1990</span></label>
+            <label><input type="radio" name="year" value="2024" data-view="sektoren-2024" checked><span>2024</span></label>
+            <label><input type="radio" name="year" value="2025" data-view="sektoren-2025"><span>2025 (vorläufig)</span></label>
           </fieldset>
         </figcaption>
         <div id="sector-chart"></div>
@@ -104,8 +107,8 @@
         <figcaption><h3 id="stromerzeugung"><a class="anchor" href="#stromerzeugung">Bruttostromerzeugung 2005 bis 2025 in TWh</a></h3>
           <fieldset class="picker" id="power-picker">
             <legend>Darstellung</legend>
-            <label><input type="radio" name="power" value="stack" checked><span>Gestapelt</span></label>
-            <label><input type="radio" name="power" value="co2"><span>Nach CO₂</span></label>
+            <label><input type="radio" name="power" value="stack" data-view="stromerzeugung" checked><span>Gestapelt</span></label>
+            <label><input type="radio" name="power" value="co2" data-view="strom-nach-co2"><span>Nach CO₂</span></label>
           </fieldset>
           <p>2025 vorläufig</p></figcaption>
         <div id="power-chart"></div>
@@ -127,13 +130,16 @@
         <p>Das Netz für Wasserstoff entsteht gerade erst: <data data-fact="hydrogenOperatingKm">537</data> von <data data-fact="hydrogenCoreKm">9.040</data> km sind in Betrieb, fast alles umgestellte Erdgasleitungen; bis Ende 2027 sollen rund <data data-fact="hydrogenNextKm">900</data> km dazukommen (<a data-source="hydrogenFnb">FNB Gas</a>). Elektrolyseure, die Wasserstoff aus Strom herstellen, waren Ende September 2026 mit <data data-fact="electrolysisMw">184</data> MW in Betrieb, weitere <data data-fact="electrolysisBuildingMw">1.174</data> MW sind beschlossen oder im Bau (<a data-source="hydrogenMonitor">Wasserstoffmonitor</a>).</p>
       </div>
       <figure class="figure">
+        <span class="view-target" id="karte-netze-strom"></span>
+        <span class="view-target" id="karte-netze-gas"></span>
+        <span class="view-target" id="karte-netze-wasserstoff"></span>
         <figcaption>
           <h3 id="karte-netze"><a class="anchor" href="#karte-netze">Netze für Strom, Gas und Wasserstoff</a></h3>
           <fieldset class="picker" id="network-picker">
             <legend>Netz</legend>
-            <label id="karte-netze-strom"><input type="radio" name="network" value="power" checked><span>Strom</span></label>
-            <label id="karte-netze-gas"><input type="radio" name="network" value="gas"><span>Gas</span></label>
-            <label id="karte-netze-wasserstoff"><input type="radio" name="network" value="hydrogen"><span>Wasserstoff</span></label>
+            <label><input type="radio" name="network" value="power" data-view="karte-netze-strom" checked><span>Strom</span></label>
+            <label><input type="radio" name="network" value="gas" data-view="karte-netze-gas"><span>Gas</span></label>
+            <label><input type="radio" name="network" value="hydrogen" data-view="karte-netze-wasserstoff"><span>Wasserstoff</span></label>
           </fieldset>
         </figcaption>
         <div id="network-map"></div>
@@ -163,16 +169,22 @@
       </div>
       <div class="maps">
         <figure class="figure">
+          <span class="view-target" id="karte-leistung-wind"></span>
+          <span class="view-target" id="karte-leistung-solar"></span>
+          <span class="view-target" id="karte-leistung-wasser"></span>
+          <span class="view-target" id="karte-leistung-biomasse"></span>
+          <span class="view-target" id="karte-leistung-pumpspeicher"></span>
+          <span class="view-target" id="karte-leistung-kohle-gas"></span>
           <figcaption>
             <h3 id="karte-leistung"><a class="anchor" href="#karte-leistung">Installierte Leistung in GW</a></h3>
             <fieldset class="picker" id="capacity-picker">
               <legend>Erzeugung</legend>
-              <label><input type="radio" name="capacity" value="wind" checked><span>Wind</span></label>
-              <label><input type="radio" name="capacity" value="solar"><span>Solar</span></label>
-              <label><input type="radio" name="capacity" value="hydro"><span>Wasser</span></label>
-              <label><input type="radio" name="capacity" value="biomass"><span>Biomasse</span></label>
-              <label><input type="radio" name="capacity" value="pumpedStorage"><span>Pumpspeicher</span></label>
-              <label><input type="radio" name="capacity" value="fossil"><span>Kohle, Gas</span></label>
+              <label><input type="radio" name="capacity" value="wind" data-view="karte-leistung-wind" checked><span>Wind</span></label>
+              <label><input type="radio" name="capacity" value="solar" data-view="karte-leistung-solar"><span>Solar</span></label>
+              <label><input type="radio" name="capacity" value="hydro" data-view="karte-leistung-wasser"><span>Wasser</span></label>
+              <label><input type="radio" name="capacity" value="biomass" data-view="karte-leistung-biomasse"><span>Biomasse</span></label>
+              <label><input type="radio" name="capacity" value="pumpedStorage" data-view="karte-leistung-pumpspeicher"><span>Pumpspeicher</span></label>
+              <label><input type="radio" name="capacity" value="fossil" data-view="karte-leistung-kohle-gas"><span>Kohle, Gas</span></label>
             </fieldset>
           </figcaption>
           <div id="capacity-map"></div>
@@ -197,12 +209,15 @@
         <p>Der Grund: Ein Elektromotor braucht für dieselbe Strecke deutlich weniger Energie als ein Verbrenner, eine Wärmepumpe holt den größten Teil ihrer Wärme aus Luft oder Boden. Strom ersetzt also mehr Öl und Gas, als er selbst an Energie braucht. Deshalb wächst der Strombedarf, während der gesamte Bedarf sinkt. Beim Licht ist es dasselbe: Eine LED braucht für dieselbe Helligkeit nur ein <data data-fact="lampRatio">9</data>.&nbsp;Teil der Energie einer Glühlampe.</p>
       </div>
       <figure class="figure">
+        <span class="view-target" id="was-100-kwh-leisten-verkehr"></span>
+        <span class="view-target" id="was-100-kwh-leisten-waerme"></span>
+        <span class="view-target" id="was-100-kwh-leisten-licht"></span>
         <figcaption><h3 id="was-100-kwh-leisten"><a class="anchor" href="#was-100-kwh-leisten">Was 100 kWh leisten</a></h3>
           <fieldset class="picker" id="efficiency-picker">
             <legend>Anwendung</legend>
-            <label><input type="radio" name="efficiency" value="car" checked><span data-icon="car">Verkehr</span></label>
-            <label><input type="radio" name="efficiency" value="heat"><span data-icon="house">Wärme</span></label>
-            <label><input type="radio" name="efficiency" value="light"><span data-icon="lamp">Licht</span></label>
+            <label><input type="radio" name="efficiency" value="car" data-view="was-100-kwh-leisten-verkehr" checked><span data-icon="car">Verkehr</span></label>
+            <label><input type="radio" name="efficiency" value="heat" data-view="was-100-kwh-leisten-waerme"><span data-icon="house">Wärme</span></label>
+            <label><input type="radio" name="efficiency" value="light" data-view="was-100-kwh-leisten-licht"><span data-icon="lamp">Licht</span></label>
           </fieldset></figcaption>
         <p id="efficiency-summary" class="scenario-note" aria-live="polite"></p>
         <div id="efficiency-chart"></div>
@@ -213,15 +228,19 @@
         <p>Für 2030 rechnet das Monitoring der Bundesregierung mit 600 bis 700 TWh, weniger als früher angenommen (<a data-source="demand2030">BDEW</a>). Heute sind es rund 524 TWh.</p>
       </div>
       <figure class="figure">
+        <span class="view-target" id="szenarien-a"></span>
+        <span class="view-target" id="szenarien-b"></span>
+        <span class="view-target" id="szenarien-c"></span>
         <figcaption><h3 id="szenarien"><a class="anchor" href="#szenarien">Nettostromverbrauch 2024 und in einem Szenario des Netzentwicklungsplans</a></h3>
           <fieldset class="picker" id="demand-picker">
             <legend>Szenario</legend>
-            <label><input type="radio" name="demand" value="A"><span>A</span></label>
-            <label><input type="radio" name="demand" value="B" checked><span>B</span></label>
-            <label><input type="radio" name="demand" value="C"><span>C</span></label>
+            <label><input type="radio" name="demand" value="A" data-view="szenarien-a"><span>A</span></label>
+            <label><input type="radio" name="demand" value="B" data-view="szenarien-b" checked><span>B</span></label>
+            <label><input type="radio" name="demand" value="C" data-view="szenarien-c"><span>C</span></label>
           </fieldset>
           <p>Rechenergebnis der Netzbetreiber auf Grundlage des genehmigten Szenariorahmens</p></figcaption>
         <p id="demand-summary" class="scenario-note" aria-live="polite"></p>
+        <div id="scenario-profile"></div>
         <div id="demand-chart"></div>
       </figure>
     </section>
@@ -232,13 +251,16 @@
         <p>Die Bundesnetzagentur hat drei Pfade genehmigt. Alle drei führen 2045 zur Klimaneutralität, unterscheiden sich aber darin, wie viel direkt mit Strom läuft und wie viel mit Wasserstoff.</p>
       </div>
       <figure class="figure">
+        <span class="view-target" id="bausteine-tabelle-a"></span>
+        <span class="view-target" id="bausteine-tabelle-b"></span>
+        <span class="view-target" id="bausteine-tabelle-c"></span>
         <figcaption>
           <h3 id="bausteine-tabelle"><a class="anchor" href="#bausteine-tabelle">Bausteine heute, 2037 und 2045</a></h3>
           <fieldset class="picker" id="scenario-picker">
             <legend>Szenario</legend>
-            <label><input type="radio" name="scenario" value="A"><span>A</span></label>
-            <label><input type="radio" name="scenario" value="B" checked><span>B</span></label>
-            <label><input type="radio" name="scenario" value="C"><span>C</span></label>
+            <label><input type="radio" name="scenario" value="A" data-view="bausteine-tabelle-a"><span>A</span></label>
+            <label><input type="radio" name="scenario" value="B" data-view="bausteine-tabelle-b" checked><span>B</span></label>
+            <label><input type="radio" name="scenario" value="C" data-view="bausteine-tabelle-c"><span>C</span></label>
           </fieldset>
         </figcaption>
         <p id="scenario-summary" aria-live="polite"></p>
@@ -258,14 +280,18 @@
         <p>Im Diagramm lässt sich der Plan jeder Stadt mit mehr als 100.000 Einwohnern und jeder der <data data-fact="heatPlansBavaria">317</data> Städte in Bayern suchen. In Bayern haben <data data-fact="heatPlansBavariaPublic">166</data> Städte schon einen öffentlichen Plan. Pläne anderer Orte zeigt der <a data-source="heatPlanAtlas">Wärmewendeatlas der dena</a>.</p>
       </div>
       <figure class="figure">
+        <span class="view-target" id="waerme-mix-alle"></span>
+        <span class="view-target" id="waerme-mix-berlin"></span>
+        <span class="view-target" id="waerme-mix-hamburg"></span>
+        <span class="view-target" id="waerme-mix-muenchen"></span>
         <figcaption>
           <h3 id="waerme-mix"><a class="anchor" href="#waerme-mix">Womit die Kommunen heizen wollen: Anteile an der Endenergie für Wärme</a></h3>
           <fieldset class="picker" id="heat-plan-picker">
             <legend>Wärmeplan</legend>
-            <label><input type="radio" name="heat-plan" value="all" checked><span>Alle Pläne</span></label>
-            <label><input type="radio" name="heat-plan" value="berlin"><span>Berlin</span></label>
-            <label><input type="radio" name="heat-plan" value="hamburg"><span>Hamburg</span></label>
-            <label><input type="radio" name="heat-plan" value="munich"><span>München</span></label>
+            <label><input type="radio" name="heat-plan" value="all" data-view="waerme-mix-alle" checked><span>Alle Pläne</span></label>
+            <label><input type="radio" name="heat-plan" value="berlin" data-view="waerme-mix-berlin"><span>Berlin</span></label>
+            <label><input type="radio" name="heat-plan" value="hamburg" data-view="waerme-mix-hamburg"><span>Hamburg</span></label>
+            <label><input type="radio" name="heat-plan" value="munich" data-view="waerme-mix-muenchen"><span>München</span></label>
           </fieldset>
           <search class="city-search" id="waermeplan-suche">
             <label for="heat-plan-city">Stadt suchen</label>
@@ -279,6 +305,39 @@
         <p id="heat-plan-summary" class="scenario-note" aria-live="polite"></p>
         <p id="heat-plan-link" class="plan-link"></p>
         <div id="heat-plan-chart"></div>
+      </figure>
+      <figure class="figure">
+        <span class="view-target" id="waermebedarf-gesamt"></span>
+        <span class="view-target" id="waermebedarf-je-einwohner"></span>
+        <figcaption>
+          <h3 id="waermebedarf"><a class="anchor" href="#waermebedarf">Wie viel Energie die Städte heute für Wärme brauchen</a></h3>
+          <p>Die fünf größten Städte und zwei zur Wahl, nach ihren Wärmeplänen</p>
+          <fieldset class="picker" id="heat-demand-picker">
+            <legend>Vergleich</legend>
+            <label><input type="radio" name="heat-demand" value="total" data-view="waermebedarf-gesamt" checked><span>Insgesamt</span></label>
+            <label><input type="radio" name="heat-demand" value="person" data-view="waermebedarf-je-einwohner"><span>Je Einwohner</span></label>
+          </fieldset>
+          <div class="city-choice">
+            <search class="city-search" aria-label="Sechste Stadt">
+              <label for="demand-city-1">6. Stadt</label>
+              <div class="city-field">
+                <input type="text" id="demand-city-1" role="combobox" aria-expanded="false" aria-controls="demand-list-1" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="Stadt suchen">
+                <ul id="demand-list-1" role="listbox" aria-label="Städte" hidden></ul>
+              </div>
+              <p id="demand-status-1" class="visually-hidden" role="status"></p>
+            </search>
+            <search class="city-search" aria-label="Siebte Stadt">
+              <label for="demand-city-2">7. Stadt</label>
+              <div class="city-field">
+                <input type="text" id="demand-city-2" role="combobox" aria-expanded="false" aria-controls="demand-list-2" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search" placeholder="Stadt suchen">
+                <ul id="demand-list-2" role="listbox" aria-label="Städte" hidden></ul>
+              </div>
+              <p id="demand-status-2" class="visually-hidden" role="status"></p>
+            </search>
+          </div>
+        </figcaption>
+        <p id="heat-demand-summary" class="scenario-note" aria-live="polite"></p>
+        <div id="heat-demand-chart"></div>
       </figure>
       <div class="text">
         <h3 id="waerme-tempo"><a class="anchor" href="#waerme-tempo">Reicht das Tempo?</a></h3>
@@ -310,11 +369,13 @@
         <p>Das EEG nennt Ziele nur für ganz Deutschland. Wie sich der Ausbau auf die Länder verteilen könnte, haben die Netzbetreiber für 2037 durchgerechnet (<a data-source="gridPlan">Netzentwicklungsplan, Szenario B</a>). Daran gemessen müssten im Schnitt <data data-fact="stateWindNeeded">7,7</data> GW Wind und <data data-fact="stateSolarNeeded">19,0</data> GW Photovoltaik im Jahr hinzukommen; 2026 waren es hochgerechnet <data data-fact="stateWindPace">4,8</data> und <data data-fact="stateSolarPace">17,6</data> GW. Beim Wind ist weniger nötig als oben, weil das Gesetz den schnellsten Zubau schon bis 2030 verlangt.</p>
       </div>
       <figure class="figure">
+        <span class="view-target" id="zubau-je-land-wind"></span>
+        <span class="view-target" id="zubau-je-land-solar"></span>
         <figcaption><h3 id="zubau-je-land"><a class="anchor" href="#zubau-je-land">Zubau 2026 und nötiger Zubau je Bundesland in GW pro Jahr</a></h3>
           <fieldset class="picker" id="pace-picker">
             <legend>Technik</legend>
-            <label><input type="radio" name="pace" value="wind" checked><span>Wind an Land</span></label>
-            <label><input type="radio" name="pace" value="solar"><span>Photovoltaik</span></label>
+            <label><input type="radio" name="pace" value="wind" data-view="zubau-je-land-wind" checked><span>Wind an Land</span></label>
+            <label><input type="radio" name="pace" value="solar" data-view="zubau-je-land-solar"><span>Photovoltaik</span></label>
           </fieldset>
           <p>Januar bis November 2026, auf zwölf Monate hochgerechnet</p></figcaption>
         <p id="pace-summary" class="scenario-note" aria-live="polite"></p>
@@ -361,11 +422,13 @@
         <p><strong>Verteilnetze.</strong> Die 82 größten Verteilnetzbetreiber wollen bis 2045 rund <data data-fact="distributionKm">502.000</data> km Leitungen bauen oder verstärken, fast alle in der Mittel- und Niederspannung. Das meiste Geld braucht trotzdem die Hochspannung: rund <data data-fact="highVoltageInvestment">60</data> Mrd. Euro oder <data data-fact="highVoltageShare">29</data>% der <data data-fact="distributionInvestment">207</data> Mrd. Euro. Die Mittelspannung braucht rund <data data-fact="mediumVoltageInvestment">45</data>, die Niederspannung rund <data data-fact="lowVoltageInvestment">39</data> und die Umspannwerke zwischen den Ebenen zusammen rund <data data-fact="substationInvestment">59</data> Mrd. Euro (<a data-source="distributionPlans">Bundesnetzagentur</a>).</p>
       </div>
       <figure class="figure">
+        <span class="view-target" id="verteilnetz-ausbau-kosten"></span>
+        <span class="view-target" id="verteilnetz-ausbau-leitungen"></span>
         <figcaption><h3 id="verteilnetz-ausbau"><a class="anchor" href="#verteilnetz-ausbau">Ausbau der Verteilnetze bis 2045 je Netzebene</a></h3>
           <fieldset class="picker" id="distribution-picker">
             <legend>Einheit</legend>
-            <label><input type="radio" name="distribution" value="bn" checked><span>Kosten</span></label>
-            <label><input type="radio" name="distribution" value="km"><span>Leitungen</span></label>
+            <label><input type="radio" name="distribution" value="bn" data-view="verteilnetz-ausbau-kosten" checked><span>Kosten</span></label>
+            <label><input type="radio" name="distribution" value="km" data-view="verteilnetz-ausbau-leitungen"><span>Leitungen</span></label>
           </fieldset>
           <p>Netzausbaupläne der 82 größten Verteilnetzbetreiber</p></figcaption>
         <p id="distribution-summary" class="scenario-note" aria-live="polite"></p>

@@ -335,6 +335,12 @@ export const SOURCES = {
     asOf: "24.08.2026",
     url: "https://www.oeko.de/fileadmin/oekodoc/Komm-Waermeplanung-DE.pdf",
   },
+  population: {
+    publisher: "Statistisches Bundesamt",
+    title: "Städte nach Fläche, Bevölkerung und Bevölkerungsdichte",
+    asOf: "31.12.2024",
+    url: "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/05-staedte.html",
+  },
   heatPlanBerlin: {
     publisher: "Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt Berlin",
     title: "Berliner Wärmeplan 2026",
@@ -1295,6 +1301,21 @@ export const SCENARIOS = [
   { id: "A", name: "Szenario A", summary: "Weniger Elektrifizierung, mehr importierter Wasserstoff und CO₂-Abscheidung in der Industrie." },
   { id: "B", name: "Szenario B", summary: "Direkte Elektrifizierung, Ausbau der Erneuerbaren genau entlang der gesetzlichen Pfade." },
   { id: "C", name: "Szenario C", summary: "Sehr starke Elektrifizierung und viel Wasserstoff aus heimischer Elektrolyse." },
+];
+/**
+ * Figure 3 of `gridPlan`: how the grid operators place the scenarios against each other, from level 1
+ * ("niedrig", the inner ring) to 4 ("hoch"). A drawing without values; the levels are read from its
+ * rings. Left out: "Netzdienlichkeit" and "Interkonnektivität" (B lies between two rings). The plan sets
+ * neither import quotas nor a hydrogen demand (section 2.4.6), so there are no TWh for them.
+ */
+export const SCENARIO_LEVELS = 4;
+export const SCENARIO_TRAITS = [
+  { id: "power", name: "Stromverbrauch", levels: { A: 1, B: 3, C: 4 } },
+  { id: "renewables", name: "Erneuerbare Energien", levels: { A: 1, B: 3, C: 4 } },
+  { id: "hydrogenDemand", name: "Wasserstoffbedarf", levels: { A: 3, B: 2, C: 1 } },
+  { id: "hydrogenImports", name: "Wasserstoffimporte", levels: { A: 3, B: 2, C: 1 } },
+  { id: "flexibility", name: "Flexibilität und Speicher", levels: { A: 2, B: 3, C: 4 } },
+  { id: "largeConsumers", name: "Neue Großverbraucher", levels: { A: 1, B: 2, C: 3 } },
 ];
 export const SCENARIO_COLUMNS = ["2024", "A 2037", "B 2037", "C 2037", "A 2045", "B 2045", "C 2045"];
 /** Figure 6 of `gridPlan`: TWh, partly results of the market simulation. One value per column. */

@@ -32,6 +32,11 @@ const ICONS = {
   compactLamp: [["path", { d: "M9.5 17h5v3.5h-5zM9 15c-1.5 0-1.5-2 0-2h6c1.5 0 1.5-2 0-2H9c-1.5 0-1.5-2 0-2h6c1.5 0 1.5-2 0-2H9c-1.5 0-1.5-2 0-2h3" }]],
   halogen: [["path", { d: "M9.5 4h5v7.5a2.5 2.5 0 0 1-5 0zM10.8 14.5v5M13.2 14.5v5" }]],
   bulb: [["path", { d: LAMP }], ["path", { d: "M10 11.5l1-1.5 1 1.5 1-1.5 1 1.5" }]],
+  windTurbine: [["path", { d: "M12 10v11M9.5 21h5M12 8.5V2.5M12 8.5l5.2 3M12 8.5l-5.2 3" }], ["circle", { cx: 12, cy: 8.5, r: 1.2 }]],
+  molecule: [["circle", { cx: 8, cy: 12, r: 4.5 }], ["circle", { cx: 16, cy: 12, r: 4.5 }]],
+  ship: [["path", { d: "M3 14h18l-2.5 5h-13zM6 14v-3.5h12V14M9 10.5V7h3v3.5M2.5 21.5c1.5-1 3-1 4.7 0s3.2 1 4.8 0 3.2-1 4.8 0 3.2 1 4.7 0" }]],
+  battery: [["path", { d: "M4 8h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM21.5 10.5v3M7 10.5v3M10.5 10.5v3" }]],
+  factory: [["path", { d: "M3 20V10l5 3.5V10l5 3.5V10l3 2V4h3.5v16zM7 17h2M12 17h2" }]],
 };
 
 /** Create the icon `name` as an inline SVG element. */

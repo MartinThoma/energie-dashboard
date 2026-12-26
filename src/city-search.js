@@ -1,4 +1,4 @@
-// The search field of the heat plan chart: a text field with a list of all cities that shrinks while
+// The city search of the heat plan charts: a text field with a list of cities that shrinks while
 // typing. A <datalist> would not find "Köln" for "Koln" and cannot say which city has no plan yet.
 // Follows the combobox pattern of the ARIA Authoring Practices: the focus stays in the field.
 import { createElement } from "./charts.js";
@@ -6,8 +6,11 @@ import { findHeatPlans, getCityNote } from "./model.js";
 
 const STATUS_DELAY = 400; // ms, so that a screen reader does not read a count for every letter
 
-/** Connects field and list. Returns a function that shows the name of a city in the field. */
-export function startCitySearch({ input, list, status, onChoose }) {
+/**
+ * Connects field and list. `findCities` answers a query, `getNote` says what is special about a city.
+ * Returns a function that shows the name of a city in the field.
+ */
+export function startCitySearch({ input, list, status, onChoose, findCities = findHeatPlans, getNote = getCityNote }) {
   let current = "";
   let active = -1;
   let timer;
@@ -32,10 +35,10 @@ export function startCitySearch({ input, list, status, onChoose }) {
   }
 
   function openList(query) {
-    const cities = findHeatPlans(query);
+    const cities = findCities(query);
     list.replaceChildren(...cities.map((city, i) => {
-      const note = getCityNote(city);
-      return createElement("li", { id: `city-option-${i}`, role: "option", "aria-selected": "false", "data-city": city.name },
+      const note = getNote(city);
+      return createElement("li", { id: `${list.id}-option-${i}`, role: "option", "aria-selected": "false", "data-city": city.name },
         createElement("span", { text: city.name }), note ? createElement("small", { text: note }) : null);
     }));
     list.hidden = !cities.length;

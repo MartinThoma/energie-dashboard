@@ -10,7 +10,7 @@ Folgt den PWA-Standards 1.0.0 ohne Abweichungen. Keine Bibliotheken, keine Build
 - `src/model.js`: rechnet ohne DOM (Umrechnung PJ → TWh, Gruppen, Anteile, Zubau-Tempo,
   Mindestwerte über alle Szenarien) und liefert in `getFacts()` jede Zahl, die der Text nennt.
 - `src/charts.js`: kleine Diagrammbausteine aus HTML und SVG (gestapelte Balken, gestapelte Flächen,
-  Säulen, Spannen, Ziele, Blasenkarte), jeweils mit Tooltip, Tastaturbedienung und Tabellenansicht.
+  Säulen, Spannen, Ziele, Stufen, Blasenkarte), jeweils mit Tooltip, Tastaturbedienung und Tabellenansicht.
 - `src/main.js`: zeichnet die Abbildungen und verbindet Auswahlfelder, Teilen und Navigation.
   Die Seite hat keine ungespeicherte Arbeit; `isBusy()` ist immer false.
 - `src/map-data.js` wird von `scripts/build-map.mjs` erzeugt (BKG VG5000, UTM 32N, 1 Einheit = 1 km),
@@ -48,8 +48,12 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   jede h2/h3 einen Link hat und alle Kennungen eindeutig sind.
 - Umschalter (Jahr, Energieträger, Szenario) sind Radiobuttons im Stil eines Segment-Schalters; sie
   brechen auf schmalen Bildschirmen um. Szenarien werden einzeln gezeigt, auf einer gemeinsamen Skala.
-  Vergleiche mit verschiedenen Einheiten (km, kWh Wärme, Stunden Licht) teilen sich eine Karte mit
+  Vergleiche mit verschiedenen Einheiten (km, kWh Wärme, Tage Licht) teilen sich eine Karte mit
   Umschalter statt nebeneinander zu stehen; der Titel bleibt, ein Satz darunter wechselt.
+- Jeder Umschalter nennt je Knopf in `data-view` die Kennung seiner Ansicht. `startPicker` in `src/main.js` setzt
+  damit den Link der Überschrift und die Adresse (`replaceState`, damit „Zurück“ nicht durch Ansichten
+  führt). Ziel des Links ist ein leeres `<span class="view-target">` am Anfang der Abbildung, damit sie ganz zu
+  sehen ist. Für Städte entsteht es erst beim Öffnen des Links (`placeViewTarget`).
 - Kleine Strich-Icons (`src/icons.js`, 24 × 24, Textfarbe bzw. Akzent) schmücken Umschalter und
   Balkenzeilen. Sie stehen immer neben einem Text und sind für Screenreader verborgen.
 - Navigationsleiste klebt oben, markiert den gelesenen Abschnitt und scrollt auf dem Handy mit.
@@ -62,6 +66,9 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   einer Linie im Jahr unter dem Zeiger und den Namen am rechten Rand, wo das Band dick genug ist. Eine
   einzelne Reihe über Jahre: Säulen. Vergleich: Balken in Zeilen aus Name, Balken, Wert; der Wert steht am
   Ende des Balkens. Spannen: eine gemeinsame Achse, deren Linien durch alle Zeilen laufen.
+- Merkmale der Szenarien: je Merkmal eine Linie von „niedrig“ bis „hoch“ mit den Buchstaben A, B und C, der
+  gewählte ist gefüllt. Keine Zahlen und kein Netzdiagramm, weil die Quelle nur vier Stufen kennt und Flächen
+  eine Menge vortäuschen würden.
 - Im Balken der Einleitung hat Strom die größte Zahl, weil die Überschrift von ihm handelt. Alle Teile sind
   gleich hoch, damit die Flächen die Anteile zeigen.
 - Planwerte sind gestrichelt umrandet und hell gefüllt (Investitionen 2025), nie wie ein Istwert.
@@ -110,6 +117,11 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   alle drei Anteile nennt, und nur ohne Überschneidung. `estimate` (in `staedte.json` `geschaetzt`) sagt,
   woher geschätzte Werte stammen; der Text steht am Anfang der Zusammenfassung über dem Diagramm. Städte stehen in GWh, weil kleine in TWh bei null
   lägen. Unter dem Diagramm steht die Bilanz des Plans.
+- Beim Wärmebedarf der Städte sind Haushalte aqua, Gewerbe orange und Industrie blau wie bei den Sektoren,
+  öffentliche Gebäude magenta, Andere grau. Nennt ein Plan Gewerbe und Industrie nur zusammen, ist das Stück
+  grün; Violett ist neben Blau zu ähnlich. „Nicht aufgeteilt“ ist schraffiert, damit es nicht wie eine Gruppe
+  aussieht. Umschalter „Insgesamt / Je Einwohner“, weil eine kleine Stadt neben Berlin sonst nicht zu sehen ist.
+  Die Daten stehen in `src/heat-demand.js`, erzeugt aus `sektoren` in `staedte.json`.
 - Jede Farbfolge, die nebeneinander steht, ist mit dem Farbsehschwäche-Prüfer der dataviz-Regeln
   geprüft, hell gegen `#ffffff` und dunkel gegen `#17201f`. Wer eine Farbe oder
   Reihenfolge ändert, prüft neu, und zwar jedes Paar, das in den Daten nebeneinander liegt: Teile mit dem

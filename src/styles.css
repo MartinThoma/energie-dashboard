@@ -248,6 +248,9 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
   border-radius: var(--radius);
   min-width: 0;
 }
+/* Where the link of a view of a figure leads: the top of the figure, so that its heading is in view too. */
+.figure:has(> .view-target) { position: relative; }
+.view-target { position: absolute; top: 0; }
 .figure figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; margin-bottom: 1.25rem; }
 .figure figcaption p { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 0.92rem; }
 .source { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.84rem; overflow-wrap: anywhere; }
@@ -295,6 +298,10 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .city-field small { color: var(--muted); font-size: 0.84rem; }
 .city-field li[aria-selected="true"] small { color: inherit; }
 .plan-link { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4rem; margin: -0.5rem 0 1rem; color: var(--muted); }
+.city-choice { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; flex: 1 1 100%; min-width: 0; }
+.city-choice .city-search { flex: 1 1 20rem; }
+.plan-notes { margin: 0; padding-left: 1.1rem; }
+.plan-notes li { margin-block: 0.35rem; }
 .plan-link:empty { display: none; }
 .plan-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .scenario-note { margin: -0.25rem 0 1rem; }
@@ -337,6 +344,11 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .c-services { --fill: var(--orange); }
 .c-households { --fill: var(--aqua); }
 .c-transport { --fill: var(--yellow); }
+.c-businesses { --fill: var(--green); --on: var(--on-green); }
+.c-publicBuildings { --fill: var(--magenta); }
+/* Stripes, because the plan says nothing here: gray alone is the group "Andere". */
+.c-undivided { --fill: repeating-linear-gradient(135deg, var(--gray) 0 3px, var(--surface) 3px 6px); }
+.c-undivided .segment-label { display: none; }
 .c-investment, .c-withdrawal { --fill: var(--accent); --on: var(--on-accent); }
 .c-renewable { --fill: var(--blue); --on: var(--on-blue); }
 .c-dispatchable { --fill: var(--orange); }
@@ -381,6 +393,18 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .bar.parted { background: var(--accent-mid); }
 .bar-part { background: var(--accent); border-right: 2px solid var(--surface); }
 .bar-detail { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
+
+/* The scenarios on scales without values: the chosen letter is filled, the others are outlined. */
+.chart-title { margin: 0 0 0.6rem; font-size: 0.95rem; font-weight: 600; }
+#scenario-profile { margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 3rem; }
+.level-column { display: grid; align-content: start; }
+.level-row, .level-scale { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); align-items: center; column-gap: 1rem; border-radius: 6px; font-size: 0.95rem; }
+.level-row { min-height: 40px; }
+.level-scale { display: flex; justify-content: space-between; margin-left: 14.5rem; color: var(--muted); font-size: 0.82rem; }
+.level-track { position: relative; height: 24px; margin-inline: 12px; background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat; }
+.level-mark { position: absolute; top: 0; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 0.8rem; font-weight: 600; line-height: 1; transform: translateX(-50%); }
+.level-mark.selected { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 750; outline: 2px solid var(--accent-soft); }
 
 .mark { cursor: default; }
 .mark:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
@@ -531,6 +555,9 @@ tbody th { font-weight: 500; }
   .pace-track { grid-area: 2 / 1 / auto / -1; }
   .segmented :is(.segment-name, .segment-label) { padding-left: 6px; }
   .segmented .segment-name { font-size: 0.85rem; }
+  .level-row { grid-template-columns: minmax(0, 1fr); row-gap: 0.25rem; padding-block: 0.4rem; }
+  .level-scale { margin-left: 0; }
+  .level-column + .level-column .level-scale { display: none; }
   .bars, .split .bars { --tip: 0px; gap: 1.1rem; }
   .bar-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.3rem; }
   .bar-track { grid-area: 2 / 1 / auto / -1; }
@@ -696,5 +723,3 @@ dialog p { margin: 0.5rem 0; font-size: 0.95rem; line-height: 1.45; }
 .swatch.dotted { width: 18px; height: 3px; border-radius: 2px; background: radial-gradient(circle, var(--fill) 1.3px, transparent 1.6px) 0 0 / 4.5px 3px; transform: translateY(-3px); }
 .swatch.dot, .swatch.ring { width: 10px; height: 10px; border-radius: 50%; }
 .swatch.ring { border: 2px solid var(--fill); background: none; }
-/* Room above the views of a linked picker, so that their links show the heading of the chart too. */
-#network-picker label { scroll-margin-top: 5rem; }

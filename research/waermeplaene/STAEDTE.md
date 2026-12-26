@@ -17,6 +17,8 @@ BE, 3.685.265 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://daten
 | Wärmenetze | 30% | 36% | 41% | 49% | 54% |
 | Wärmepumpen und Strom | 4% | 13% | 25% | 34% | 43% |
 
+Wärmebedarf nach Sektoren (S. 138), 31.100 GWh: Haushalte 60%, Gewerbe und Industrie zusammen 30%, Andere 10%. Ohne Prozesswärme; das Diagramm zum Heizungsmix zählt sie mit und nennt die Endenergie. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude, „Andere“ sind Gebäude mit Wohnungen und Gewerbe.
+
 - **Gebäude:** Sanierungsrate im Zielszenario im Mittel 1,7% pro Jahr; das Szenario mit 2,0% wurde verworfen. (S. 89)
 - **Wärmenetze:** Das Fernwärmenetz wächst heute um rund 20 km Leitung und 25.000 Wohneinheiten pro Jahr. (S. 24)
 - **Kosten:** Stromnetz Berlin will in fünf Jahren 2,9 Mrd. €, Berliner Energie und Wärme 3,3 Mrd. € investieren. (S. 121)
@@ -62,6 +64,8 @@ NRW, 1.024.621 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://date
 | Wärmenetze | 13% | 18% | 24% | 33% | 42% |
 | Wärmepumpen und Strom | 2% | 13% | 24% | 37% | 52% |
 
+Endenergie nach Sektoren (S. 47): Haushalte 5.800 GWh, Gewerbe 1.900 GWh, Industrie 520 GWh, Öffentliche Gebäude 800 GWh, Andere 110 GWh.
+
 - **Stromnetz:** RheinEnergie erwartet, dass der Leistungsbedarf im Stromnetz auf das 2- bis 2,5-Fache steigt (Wärme, Verkehr, Speicher, Rechenzentren zusammen). (S. 104)
 - **Kosten:** Rund 2 Mrd. € für Umbau und Ausbau der Energieinfrastruktur bis 2035, wenn die Bedingungen stimmen. (S. 104)
 - **Tempo:** Im Schnitt müssen 5% der Gas- und Ölheizungen pro Jahr ersetzt werden. (S. 96)
@@ -79,6 +83,8 @@ HE, 756.021 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenra
 | Wärmenetze | 30% | 31% | 34% | 37% | 40% |
 | Wärmepumpen und Strom | 0% | 9% | 20% | 27% | 36% |
 
+Endenergie nach Sektoren (S. 70), 10.846 GWh: Haushalte 4.367 GWh, Gewerbe 2.156 GWh, Industrie 3.408 GWh, Öffentliche Gebäude 915 GWh. Mit Prozesswärme der Industrie; das Diagramm zum Heizungsmix lässt sie weg.
+
 - **Stromnetz:** Lastspitze 2025: 860 MW, davon 280 MW Rechenzentren. Bis 2045 könnten Rechenzentren 1.000 bis 1.500 MW, Elektroautos 650 MW und Wärmepumpen 600 MW brauchen; die Anschlusskapazität müsste sich verdreifachen. (S. 62)
 - **Stromnetz:** Geplant sind ein 380-kV-Umspannwerk in Eschborn (bis 2031), neue Umspannwerke in Griesheim und Frankfurt-Ostend und eine neue 380-kV-Leitung. (S. 62)
 - **Abwärme und Quellen:** 951 GWh Abwärme pro Jahr aus bestehenden Rechenzentren, dazu rund 4.185 GWh aus dem Industriepark Höchst (S. 122, theoretisch). (S. 113)
@@ -95,6 +101,8 @@ NRW, 618.685 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 12% | 17% | 23% | 30% | 36% |
 | Wärmepumpen und Strom | 3% | 12% | 21% | 34% | 48% |
 
+Endenergie nach Sektoren (S. 29): Haushalte 55%, Gewerbe 8%, Industrie 28%, Öffentliche Gebäude 9%.
+
 - **Gebäude:** Sanierungsrate nur 1% pro Jahr (bundesweit 0,7%); das sind bis 2045 rund 26.000 von 134.000 Gebäuden und 520 GWh weniger Wärmebedarf. (S. 88)
 - **Zu beachten:** Die Stadt will schon 2035 klimaneutral sein, der Wärmeplan rechnet aber bis 2045. (S. 3)
 
@@ -108,6 +116,8 @@ BW, 612.663 Einwohner · Plan von 2023 · Zieljahr 2035 · [PDF](https://datenra
 | Gas, Öl, Kohle | 70% | 31% | 0% |
 | Wärmenetze | 27% | 43% | 51% |
 | Wärmepumpen und Strom | 2% | 21% | 41% |
+
+Endenergie nach Sektoren (S. 14), 6.479 GWh: Haushalte 50%, Gewerbe und Industrie zusammen 50%. Wert für 2019. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude.
 
 - **Tempo:** Pro Jahr nötig: 5.500 Heizungswechsel, 3.400 Wärmepumpen, 1.500 Anschlüsse ans Wärmenetz und 2.600 Sanierungen (gezählt in Flurstücken). (S. 15)
 - **Wärmenetze:** Im Schnitt 27 km neue Trasse pro Jahr bis 2035, im Spitzenjahr 2031 sogar 50 km. (S. 100)
@@ -142,6 +152,8 @@ HB, 586.271 Einwohner · Plan von 2026 · Zieljahr 2038 · [PDF](https://datenra
 | Wärmenetze | 15% | 27% | 38% | 47% |
 | Wärmepumpen und Strom | 1% | 5% | 9% | 14% |
 
+Endenergie nach Sektoren (S. 17), 6.957 GWh: Haushalte 3.529 GWh, Gewerbe 1.237 GWh, Industrie 1.467 GWh, Öffentliche Gebäude 724 GWh. Ohne das Stahlwerk, das mit 8.220 GWh mehr Wärme braucht als die ganze übrige Stadt.
+
 - **Stromnetz:** Jahreshöchstlast steigt durch Wärme von 732 MW (2023) auf 971 MW (+33%, Szenario 1) oder 1.086 MW (+48%, Szenario 2) im Jahr 2038, ohne Speicher und Gleichzeitigkeit gerechnet. (S. 186)
 - **Kosten:** Investitionskosten zusammen 18,9 Mrd. €. (S. 11)
 - **Wärmenetze:** Gebäude am Wärmenetz: 7.817 auf 23.456 (7% auf 20%) in Szenario 2. Der Netzausbau müsste von 10 auf 16 km pro Jahr steigen (S. 198). (S. 189)
@@ -159,6 +171,8 @@ NRW, 574.682 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 17% | 56% |
 | Wärmepumpen und Strom | 4% | 27% |
 
+Endenergie nach Sektoren (S. 26): Haushalte 70%, Gewerbe und Industrie zusammen 30%. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude.
+
 - **Stromnetz:** +270 bis +450 MW Spitzenlast durch Wärme, örtlich das Zwei- bis Dreifache von heute. Der Netzbetreiber sieht trotzdem viele Lastreserven. (S. 79)
 - **Wärmenetze:** 332 km neue Fernwärmetrassen (+70%). (S. 80)
 
@@ -172,6 +186,8 @@ SN, 564.904 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenra
 | Gas, Öl, Kohle | 51% | 38% | 18% | 4% | 0% |
 | Wärmenetze | 46% | 45% | 54% | 65% | 67% |
 | Wärmepumpen und Strom | 2% | 13% | 20% | 23% | 26% |
+
+Endenergie nach Sektoren (S. 40): Haushalte 3.071 GWh, Gewerbe 1.461 GWh, Industrie 32 GWh, Öffentliche Gebäude 128 GWh. Ohne Prozesswärme der Industrie.
 
 - **Stromnetz:** +195 MW Spitzenlast durch Wärme in der Niederspannung bis 2045, mit Gleichzeitigkeitsfaktor 0,7. Höchstlast heute: 435 MW (S. 55). (S. 32)
 - **Kosten:** Rund 5 Mrd. € insgesamt: 2,26 Mrd. € für neue Heizungen, 1,77 Mrd. € für Fernwärme, 0,69 Mrd. € für Effizienz. Für das Stromnetz 0,33 Mrd. € (S. 141). (S. 13)
@@ -189,6 +205,8 @@ BY, 529.508 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenra
 | Wärmenetze | 20% | 26% | 34% | 43% | 50% |
 | Wärmepumpen und Strom | 5% | 9% | 16% | 25% | 38% |
 
+Endenergie nach Sektoren (S. 41): Haushalte 2.716 GWh, Gewerbe und Industrie zusammen 3.073 GWh, Öffentliche Gebäude 172 GWh.
+
 - **Gebäude:** Drei Effizienzszenarien mit 0,99%, 1,87% und 2,41% Sanierungsrate pro Jahr. (S. 56)
 - **Kosten:** Altholzkraftwerk für die Fernwärme: rund 110 Mio. €. (S. 160)
 
@@ -203,6 +221,8 @@ NI, 522.131 Einwohner · Plan von 2024 · Zieljahr 2045 · [PDF](https://datenra
 | Wärmenetze | 28% | 46% | 62% | 64% | 65% |
 | Wärmepumpen und Strom | 0% | 11% | 19% | 27% | 34% |
 
+Wärmebedarf nach Sektoren (S. 13): Haushalte 57%, Gewerbe und Industrie zusammen 43%. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude.
+
 - **Kosten:** enercity investiert über 750 Mio. € in den Umbau der Fernwärme. (S. 76)
 - **Wärmenetze:** Der Anteil der Wärmenetze steigt von 28% auf 65%; der größte Teil des Zuwachses fällt in die Zeit bis 2035. (S. 21)
 
@@ -216,6 +236,8 @@ NRW, 502.270 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 74% | 56% | 42% | 25% | 0% |
 | Wärmenetze | 21% | 34% | 43% | 56% | 71% |
 | Wärmepumpen und Strom | 1% | 3% | 5% | 8% | 15% |
+
+Wärmebedarf nach Sektoren (S. 27), 3.512 GWh: Haushalte 68%, Gewerbe 9%, Industrie 9%, Öffentliche Gebäude 14%. Ohne die Schwerindustrie, deren Prozesswärme der Plan mit rund 57 TWh ansetzt.
 
 - **Stromnetz:** Zusätzliche Lastspitzen bis 2045: Wärmepumpen bis +186 MW, Ladesäulen bis +113 MW, Einspeisung aus Photovoltaik bis 518 MW. (S. 133)
 - **Tempo:** Hausanschlüsse ans Fernwärmenetz: von rund 150 auf rund 350 pro Jahr. (S. 145)
@@ -232,6 +254,8 @@ NRW, 358.676 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 18% | 25% | 28% | 33% | 37% |
 | Wärmepumpen und Strom | 1% | 17% | 38% | 48% | 63% |
 
+Endenergie nach Sektoren (S. 18), 3.180 GWh: Haushalte 57%, Gewerbe 15%, Industrie 11%, Öffentliche Gebäude 15%. „Gewerbe“ enthält auch Verkehr und Sonstige.
+
 - **Gebäude:** Sanierungsrate steigt von 0,8% (2026) auf 1,5% (2035). (S. 80)
 - **Stromnetz:** Das Stromnetz stößt laut Plan zunehmend an seine Kapazitätsgrenzen. (S. 149)
 - **Zu beachten:** Industrie (360 GWh) ist nicht enthalten. Der Plan nennt statt Wärmepumpen „dezentrale Versorgung“. (S. 104)
@@ -247,6 +271,8 @@ NRW, 358.193 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 14% | 24% | 32% | 42% | 57% |
 | Wärmepumpen und Strom | 1% | 6% | 11% | 19% | 33% |
 
+Endenergie nach Sektoren (S. 28): Haushalte 47,2%, Gewerbe 15,6%, Industrie 25,7%, Öffentliche Gebäude 11,5%.
+
 - **Gebäude:** 73% der Gebäude heizen 2045 mit Luft- oder Erdwärmepumpen; sie brauchen 483 GWh Strom. (S. 105)
 - **Wärmenetze:** Wärmenetze: 484 auf 840 GWh. (S. 105)
 
@@ -260,6 +286,8 @@ NRW, 331.605 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenr
 | Gas, Öl, Kohle | 80% | 54% | 0% |
 | Wärmenetze | 16% | 35% | 75% |
 | Wärmepumpen und Strom | 1% | 7% | 17% |
+
+Wärmebedarf nach Sektoren (S. 23), 2.823 GWh: Haushalte 64,3%, Gewerbe 12,2%, Industrie 15,1%, Öffentliche Gebäude 8,4%.
 
 - **Tempo:** Rund 3.000 neue Wärmepumpen pro Jahr nötig. (S. 53)
 - **Tempo:** Hausanschlüsse ans Wärmenetz: von rund 50 auf rund 350 pro Jahr. (S. 77)
@@ -304,6 +332,8 @@ BW, 309.050 Einwohner · Plan von 2023 · Zieljahr 2040 · [PDF](https://datenra
 | Wärmenetze | 26% | 40% | 58% |
 | Wärmepumpen und Strom | 0% | 16% | 42% |
 
+Wärmebedarf nach Sektoren (S. 30), 3.150 GWh: Haushalte 62,5%, Gewerbe und Industrie zusammen 34,5%, Öffentliche Gebäude 3%. Wert für 2019.
+
 - **Zu beachten:** Der Plan nennt sein Szenario für 2040 selbst „ambitioniert und theoretisch“: 4,8% Sanierungsrate und jedes Jahr 4,8% der Heizungen auf Wärmepumpen. (S. 108)
 - **Stromnetz:** Wärmepumpen allein bräuchten rund 800 GWh Strom zusätzlich. (S. 84)
 
@@ -317,6 +347,8 @@ NRW, 308.258 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 76% | 57% | 45% | 25% | 0% |
 | Wärmenetze | 20% | 25% | 30% | 36% | 46% |
 | Wärmepumpen und Strom | 1% | 9% | 18% | 28% | 41% |
+
+Wärmebedarf nach Sektoren (S. 56), 2.617 GWh: Haushalte 65,3%, Gewerbe 13,9%, Öffentliche Gebäude 16,7%.
 
 - **Tempo:** Pro Jahr über 2.000 Gebäude auf dezentrale Heizungen und 120 bis 170 auf Fernwärme umstellen; heute sind es rund 1.000 neue Zentralheizungen pro Jahr. Zusammen 48.000 Gebäude bis 2045. (S. 143)
 - **Stromnetz:** Dezentrale Wärmepumpen brauchen 2045 rund 555 GWh Strom. (S. 224)
@@ -361,6 +393,8 @@ NRW, 267.930 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | – | 39% |
 | Wärmepumpen und Strom | – | 60% |
 
+Endenergie nach Sektoren (S. 20-21), 18.199 GWh: Haushalte 7%, Gewerbe und Industrie zusammen 92%, Öffentliche Gebäude 1%. Mit zwei Raffinerien. Ohne Industrie sind es 1.784 GWh, davon 73% in Wohngebäuden.
+
 - **Zu beachten:** Die Tabelle für 2045 enthält noch 11.880 GWh Heizöl für die Industrie. Die Anteile oben gelten ohne Industrie. (S. 77)
 - **Wärmenetze:** Beide Fernwärmenetze sollen um je rund 2 km pro Jahr wachsen. (S. 81)
 
@@ -384,6 +418,8 @@ NRW, 262.670 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 77% | 54% | 36% | 15% | 0% |
 | Wärmenetze | 14% | 23% | 31% | 36% | 41% |
 | Wärmepumpen und Strom | 5% | 19% | 27% | 36% | 46% |
+
+Wärmebedarf nach Sektoren (S. 50): Haushalte 56%, Gewerbe 38%, Industrie 6%. „Gewerbe“ enthält auch produzierende Betriebe.
 
 - **Stromnetz:** +320 GWh Strom und +230 MW Netzlast durch dezentrale Wärmepumpen bis 2045. (S. 136)
 - **Tempo:** Neue Fernwärmeleitungen: von 1,5 auf 4,5 km pro Jahr, laut Plan „sehr ambitioniert“. Dazu 2.000 Gebäude pro Jahr umstellen (S. 138). (S. 122)
@@ -463,6 +499,8 @@ NRW, 231.406 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 9% | 14% | 17% | 24% | 40% |
 | Wärmepumpen und Strom | 1% | 8% | 12% | 20% | 55% |
 
+Endenergie nach Sektoren (S. 31): Haushalte 52%, Gewerbe und Industrie zusammen 35%, Öffentliche Gebäude 6%, Andere 8%. „Andere“ sind Gebäude mit Wohnungen und Gewerbe.
+
 - **Stromnetz:** 44.000 Wärmepumpen brauchen 300 bis 400 MW elektrische Leistung. Der Netzbetreiber sieht das Netz dafür gerüstet. (S. 87)
 - **Zu beachten:** 2040 sind noch 49% fossil; der Rest soll in fünf Jahren wegfallen. (S. 90)
 
@@ -491,6 +529,8 @@ RLP, 224.684 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenr
 | Wärmenetze | 15% | 17% | 31% | 50% |
 | Wärmepumpen und Strom | 2% | 31% | 55% | 50% |
 
+Endenergie nach Sektoren (S. 26), 2.562 GWh: Haushalte 1.575,7 GWh, Gewerbe und Industrie zusammen 705,5 GWh, Öffentliche Gebäude 278 GWh, Andere 1 GWh.
+
 - **Gebäude:** Sanierungsrate 2% pro Jahr. (S. 134)
 
 ### Erfurt
@@ -503,6 +543,8 @@ TH, 218.793 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenra
 | Gas, Öl, Kohle | 65% | 53% | 36% | 18% | 0% |
 | Wärmenetze | 29% | 34% | 38% | 42% | 47% |
 | Wärmepumpen und Strom | 1% | 2% | 2% | 3% | 4% |
+
+Endenergie nach Sektoren (S. 69), 1.770 GWh: Haushalte 972,7 GWh, Gewerbe 508,7 GWh, Industrie 289,1 GWh. Wert für 2023.
 
 - **Zu beachten:** 2045 sind 568 GWh (36%) „unbekannt“: Für die Prüfgebiete steht die Technik noch nicht fest. Deshalb ist der Anteil der Wärmepumpen oben zu klein. (S. 179)
 - **Stromnetz:** In einigen Ortsteilen gibt es schon heute Engpässe im Stromnetz. (S. 121)
@@ -517,6 +559,8 @@ SH, 216.889 Einwohner · Plan von 2024 · Zieljahr 2040 · [PDF](https://datenra
 | Gas, Öl, Kohle | 78% | 38% | 0% |
 | Wärmenetze | 11% | 40% | 67% |
 | Wärmepumpen und Strom | 8% | 14% | 18% |
+
+Wärmebedarf nach Sektoren (S. 28), 2.500 GWh: Haushalte 57,3%, Gewerbe 15,9%, Industrie 14,6%, Öffentliche Gebäude 12,2%.
 
 - **Gebäude:** Sanierung soll die Wärmeabnahme bis 2040 um rund 35% senken. (S. 70)
 - **Stromnetz:** Den Ausbau des Stromnetzes klammert der Plan ausdrücklich aus. (S. 45)
@@ -568,6 +612,8 @@ NRW, 190.384 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 2% | 3% | 3% | 10% | 21% |
 | Wärmepumpen und Strom | 1% | 23% | 45% | 62% | 76% |
 
+Endenergie nach Sektoren (S. 19): Haushalte 961,3 GWh, Gewerbe 446,9 GWh, Industrie 1.408,3 GWh, Öffentliche Gebäude 56,3 GWh.
+
 - **Tempo:** Der Netzausbau beginnt erst spät: Fernwärme bleibt bis 2035 bei 3% und steigt dann in zehn Jahren auf 21% (900 auf bis zu 8.000 Anschlüsse, S. 70). (S. 80)
 - **Zu beachten:** Für den Rückbau der 22.000 Gasanschlüsse gibt es laut Plan keine Anhaltspunkte, obwohl 2045 kein Gas mehr fließen soll. (S. 83)
 
@@ -581,6 +627,8 @@ BB, 184.754 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenra
 | Gas, Öl, Kohle | 54% | 35% | 22% | 10% | 0% |
 | Wärmenetze | 45% | 47% | 50% | 52% | 54% |
 | Wärmepumpen und Strom | 1% | 12% | 20% | 28% | 36% |
+
+Endenergie nach Sektoren (S. 16): Haushalte 919 GWh, Gewerbe 335 GWh, Industrie 46 GWh, Öffentliche Gebäude 50 GWh.
 
 - **Wärmenetze:** Fernwärmenetz: 220 km heute, mindestens 120 km mehr bis 2045. (S. 88)
 - **Stromnetz:** Bis zu 80 GWh Strom für Wärmepumpen im Jahr 2035. (S. 71)
@@ -596,6 +644,8 @@ SL, 182.971 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenra
 | Wärmenetze | 26% | 60% |
 | Wärmepumpen und Strom | 3% | 34% |
 
+Wärmebedarf nach Sektoren (S. 28), 1.800 GWh: Haushalte 76,7%, Gewerbe 7,3%, Industrie 3,9%, Öffentliche Gebäude 12,2%.
+
 - **Gebäude:** Sanierungsrate nur 1,1% pro Jahr; der Wärmebedarf sinkt um 22% (S. 74). (S. 72)
 - **Stromnetz:** 80% der Gebäude heizen 2045 mit Wärmepumpen (291 GWh Strom, S. 85); der Plan warnt vor einer Belastung des Verteilnetzes. (S. 84)
 
@@ -610,6 +660,8 @@ NRW, 179.968 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 7% | 12% | 17% | 23% | 29% |
 | Wärmepumpen und Strom | 1% | 13% | 25% | 40% | 53% |
 
+Endenergie nach Sektoren (S. 6): Haushalte 1.130 GWh, Gewerbe 186 GWh, Industrie 156 GWh, Öffentliche Gebäude 69 GWh.
+
 - **Gebäude:** Sanierungsrate 1,25% pro Jahr, „realistisch, aber ambitioniert“. (S. 18)
 
 ### Ludwigshafen am Rhein
@@ -622,6 +674,8 @@ RLP, 177.222 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 71% | 52% | 35% | 20% | 0% |
 | Wärmenetze | 24% | 33% | 42% | 50% | 59% |
 | Wärmepumpen und Strom | 0% | 10% | 18% | 23% | 32% |
+
+Wärmebedarf nach Sektoren (S. 29-30), 1.205 GWh: Haushalte 70,8%, Gewerbe 20,3%, Öffentliche Gebäude 8,9%. Ohne den Chemiekonzern BASF.
 
 - **Stromnetz:** Strom für Wärmepumpen: 61 GWh (2030) auf 155 GWh (2045). (S. 116)
 - **Wärmenetze:** 40 km neue Wärmenetze, rund 3 km pro Jahr bis 2038. (S. 100)
@@ -638,6 +692,8 @@ NI, 176.614 Einwohner · Plan von 2025 · Zieljahr 2035 · [PDF](https://datenra
 | Wärmenetze | 4% | 25% | 48% |
 | Wärmepumpen und Strom | 1% | 23% | 45% |
 
+Wärmebedarf nach Sektoren (S. 37), 1.628 GWh: Haushalte 69%, Gewerbe 14,3%, Industrie 8,8%, Öffentliche Gebäude 8%.
+
 - **Tempo:** 4.300 Wärmepumpen pro Jahr ab 2026, bei heute insgesamt rund 1.300. Ziel ist 2035. Dazu 300 Hausanschlüsse ans Wärmenetz pro Jahr. (S. 122)
 
 ### Mülheim an der Ruhr
@@ -650,6 +706,8 @@ NRW, 173.050 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 89% | 63% | 43% | 19% | 0% |
 | Wärmenetze | 7% | 18% | 24% | 29% | 34% |
 | Wärmepumpen und Strom | 3% | 17% | 31% | 41% | 54% |
+
+Wärmebedarf nach Sektoren (S. 38), 1.567 GWh: Haushalte 58,6%, Gewerbe und Industrie zusammen 34,8%, Öffentliche Gebäude 6,6%.
 
 - **Stromnetz:** +240 GWh Strom und +230 MW Netzlast durch dezentrale Wärmepumpen, dazu rund 40 MW für zentrale Anlagen. (S. 120)
 - **Tempo:** Über 1.500 Gebäude pro Jahr auf dezentrale Heizungen, 150 auf Fernwärme umstellen; über 4 km Trasse pro Jahr (S. 115). (S. 122)
@@ -666,6 +724,8 @@ NRW, 168.581 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 11% | 4% | 17% | 28% | 43% |
 | Wärmepumpen und Strom | 0% | 7% | 18% | 34% | 56% |
 
+Wärmebedarf nach Sektoren (S. 57), 1.286 GWh: Haushalte 955 GWh, Gewerbe 101 GWh, Industrie 62 GWh, Öffentliche Gebäude 59 GWh, Andere 109 GWh. Ohne Prozesswärme der Industrie.
+
 - **Zu beachten:** Bis 2030 bleibt der fossile Anteil bei 88%; danach muss er in 15 Jahren auf null fallen. (S. 149)
 - **Gebäude:** Sanierungsrate 2% pro Jahr. (S. 143)
 
@@ -680,6 +740,8 @@ HE, 167.029 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenra
 | Wärmenetze | 15% | 24% | 32% |
 | Wärmepumpen und Strom | 4% | 30% | 65% |
 
+Wärmebedarf nach Sektoren (S. 53), 1.383 GWh: Haushalte 975,3 GWh, Gewerbe und Industrie zusammen 326,4 GWh, Andere 81,2 GWh. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude, „Andere“ sind Gebäude mit gemischter Nutzung.
+
 - **Gebäude:** Verglichen werden 1% (Trend) und 2% Sanierungsrate pro Jahr. (S. 84)
 
 ### Osnabrück
@@ -692,6 +754,8 @@ NI, 166.057 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenra
 | Gas, Öl, Kohle | 95% | 82% | 57% | 12% | 0% |
 | Wärmenetze | 2% | 2% | 4% | 11% | 14% |
 | Wärmepumpen und Strom | 1% | 7% | 24% | 51% | 61% |
+
+Endenergie nach Sektoren (S. 60): Haushalte 1.438,5 GWh, Gewerbe und Industrie zusammen 891,4 GWh. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude.
 
 - **Gebäude:** Sanierungsrate 1,25% pro Jahr. (S. 26)
 - **Zu beachten:** Der fossile Anteil fällt vor allem zwischen 2035 (57%) und 2040 (12%). (S. 96)
@@ -707,6 +771,8 @@ NRW, 165.626 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 6% | 11% | 16% | 22% | 30% |
 | Wärmepumpen und Strom | 1% | 11% | 19% | 33% | 53% |
 
+Wärmebedarf nach Sektoren (S. 38), 1.430 GWh: Haushalte 71%, Gewerbe 22%, Öffentliche Gebäude 7%.
+
 - **Stromnetz:** +280 GWh Strom und +183 MW Netzlast durch dezentrale Wärmepumpen, dazu 28 MW für zentrale Anlagen. (S. 125)
 - **Kosten:** Rund 2,7 Mrd. € Investitionen; die Hälfte ist Sanierung, die rund 30% zum Ziel beiträgt. (S. 140)
 
@@ -721,6 +787,8 @@ NRW, 156.378 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 1% | 10% | 12% | 21% | 22% |
 | Wärmepumpen und Strom | 2% | 15% | 39% | 54% | 54% |
 
+Wärmebedarf nach Sektoren (S. 29), 1.792 GWh: Haushalte 715 GWh, Gewerbe 662 GWh, Industrie 287 GWh, Öffentliche Gebäude 128 GWh. „Gewerbe“ enthält auch Sonstige.
+
 - **Stromnetz:** Strom für Wärme: 140 GWh (2030) auf 270 GWh (ab 2035). (S. 121)
 
 ### Herne
@@ -733,6 +801,8 @@ NRW, 155.851 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 82% | 70% | 56% | 35% | 0% |
 | Wärmenetze | 17% | 24% | 32% | 45% | 69% |
 | Wärmepumpen und Strom | 1% | 6% | 11% | 19% | 31% |
+
+Wärmebedarf nach Sektoren (S. 22), 1.594 GWh: Haushalte 696,5 GWh, Gewerbe 175,6 GWh, Industrie 628,4 GWh, Öffentliche Gebäude 93,6 GWh. Mit Prozesswärme der Industrie; das Diagramm zum Heizungsmix lässt sie weg.
 
 - **Stromnetz:** Anschlussleistung für Wärme: 2 MW auf 80 bis 105 MW, das sind 67% bis 88% der heutigen Kapazität des Verteilnetzes. Elektroautos kommen dazu. (S. 69)
 - **Tempo:** Rund 1.200 fossile Heizungen pro Jahr ersetzen. (S. 86)
@@ -749,6 +819,8 @@ BW, 155.756 Einwohner · Plan von 2023 · Zieljahr 2040 · [PDF](https://datenra
 | Wärmenetze | 46% | 66% | 84% |
 | Wärmepumpen und Strom | 2% | 3% | 4% |
 
+Wärmebedarf nach Sektoren (S. 47), 1.381 GWh: Haushalte 58%, Gewerbe 33%, Industrie 6%, Öffentliche Gebäude 3%. Wert für 2020.
+
 - **Wärmenetze:** Wärmenetze steigen von 46% auf 84% bis 2040. (S. 173)
 - **Kosten:** Rund 2,8 Mrd. € für die ganze Wärmewende, davon über 500 Mio. € für die Fernwärme. (S. 164)
 - **Stromnetz:** Volle Dachflächen-Photovoltaik würde 200 bis 250 MW einspeisen, ein Vielfaches der heutigen Netzhöchstlast (65 MW Niederspannung, 125 MW Mittelspannung). (S. 107)
@@ -763,6 +835,8 @@ NRW, 154.317 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 93% | 73% | 54% | 31% | 0% |
 | Wärmenetze | 2% | 8% | 13% | 20% | 29% |
 | Wärmepumpen und Strom | 4% | 17% | 30% | 45% | 66% |
+
+Endenergie nach Sektoren (S. 59), 3.400 GWh: Haushalte 22%, Gewerbe und Industrie zusammen 77%, Öffentliche Gebäude 1%. Gesamtwert ungefähr. Das Diagramm zum Heizungsmix zählt nur Wohngebäude.
 
 - **Zu beachten:** Die Zeitreihe gilt nur für Wohngebäude (770 GWh). Industrie und Gewerbe brauchen 2.580 GWh. (S. 43)
 - **Tempo:** Austauschrate der Heizungen steigt von 4,0% auf 5,5% pro Jahr. (S. 54)
@@ -794,6 +868,8 @@ BY, 141.185 Einwohner · Plan von 2024 · Zieljahr 2035 · [PDF](https://datenra
 | Wärmenetze | 12% | 29% | 51% |
 | Wärmepumpen und Strom | 0% | 7% | 14% |
 
+Wärmebedarf nach Sektoren (S. 24), 1.700 GWh: Haushalte 47,4%, Gewerbe 17,8%, Industrie 31,4%, Öffentliche Gebäude 3,3%.
+
 - **Stromnetz:** 138 GWh Strom für Wärmepumpen im Zielszenario 2035. (S. 43)
 
 ### Pforzheim
@@ -801,6 +877,8 @@ BY, 141.185 Einwohner · Plan von 2024 · Zieljahr 2035 · [PDF](https://datenra
 BW, 134.912 Einwohner · Plan von 2023 · kein Zieljahr für Wärme · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/082310000000/fdf82b05-2733-470d-92a3-3df527451018)
 
 Keine Zeitreihe für die ganze Stadt im Plan.
+
+Wärmebedarf nach Sektoren (S. 15), 2.000 GWh: Haushalte 69%, Gewerbe 18%, Andere 13%. Wert für 2021. „Andere“ sind Industrie, kommunale und nicht zugeordnete Gebäude.
 
 - **Heute:** Heute: 71% Gas, 17% Wärmenetz, 11% Öl. (S. 19)
 - **Gebäude:** Sanierungsrate heute 0,9%. Der Plan von 2023 prüft einzelne Gebiete und hat keine Zeitreihe für die ganze Stadt. (S. 87)
@@ -843,6 +921,8 @@ BY, 132.036 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenra
 | Wärmenetze | 5% | 23% | 41% | 67% |
 | Wärmepumpen und Strom | 3% | 8% | 13% | 26% |
 
+Endenergie nach Sektoren (S. 31): Haushalte 66%, Gewerbe 9%, Industrie 17%, Öffentliche Gebäude 8%.
+
 - **Tempo:** 1.260 neue Wärmepumpen pro Jahr bis 2040. (S. 89)
 
 ### Heilbronn
@@ -855,6 +935,8 @@ BW, 131.986 Einwohner · Plan von 2023 · Zieljahr 2035 · [PDF](https://datenra
 | Gas, Öl, Kohle | 85% | 40% | 0% |
 | Wärmenetze | 10% | 30% | 64% |
 | Wärmepumpen und Strom | 1% | 11% | 13% |
+
+Wärmebedarf nach Sektoren (S. 13), 1.525 GWh: Haushalte 64,6%, Gewerbe 11,9%, Industrie 17,2%, Öffentliche Gebäude 6,3%.
 
 - **Tempo:** 988 Wärmepumpen pro Jahr, gerechnet ab 2020; Ziel ist 2035. (S. 62)
 
@@ -883,6 +965,8 @@ NI, 129.560 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenra
 | Wärmenetze | 67% | 71% | 76% | 81% |
 | Wärmepumpen und Strom | 2% | 5% | 8% | 11% |
 
+Endenergie nach Sektoren (S. 35), 1.126 GWh: Haushalte 64,5%, Gewerbe und Industrie zusammen 21,6%, Öffentliche Gebäude 13,9%.
+
 - **Zu beachten:** Die Tabelle nennt für 2025 nur 41,6 GWh Gas und Öl, das Diagramm rund 330 GWh; hier gilt das Diagramm. Wärmenetze liefern schon 67%. (S. 78)
 
 ### Göttingen
@@ -895,6 +979,8 @@ NI, 127.259 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenra
 | Gas, Öl, Kohle | 57% | 35% | 1% |
 | Wärmenetze | 24% | 33% | 47% |
 | Wärmepumpen und Strom | 16% | 26% | 40% |
+
+Endenergie nach Sektoren (S. 20), 1.612 GWh: Haushalte 62%, Gewerbe und Industrie zusammen 25%, Andere 13%. „Andere“ nennt der Text des Plans nicht.
 
 - **Stromnetz:** Strom für Wärme steigt auf 392 GWh pro Jahr. (S. 58)
 - **Gebäude:** Sanierungsrate steigt von 1,2% auf 2%. (S. 73)
@@ -923,6 +1009,8 @@ HB, 118.610 Einwohner · Plan von 2025 · Zieljahr 2038 · [PDF](https://datenra
 | Wärmenetze | 12% | 25% | 31% | 47% |
 | Wärmepumpen und Strom | 0% | 5% | 9% | 13% |
 
+Endenergie nach Sektoren (S. 170), 1.378 GWh: Haushalte 823 GWh, Gewerbe 450 GWh, Industrie 57 GWh, Öffentliche Gebäude 48 GWh. „Gewerbe“ enthält auch Sonstige.
+
 - **Stromnetz:** Bis zu 44 GWh Strom für Wärmepumpen im Jahr 2030. (S. 92)
 - **Wärmenetze:** Fernwärme: 257 auf 329 GWh, Erdgas: 418 GWh auf null (Ziel 2038). (S. 157)
 
@@ -936,6 +1024,8 @@ NRW, 118.535 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 67% | 47% | 27% | 10% | 0% |
 | Wärmenetze | 25% | 27% | 31% | 35% | 38% |
 | Wärmepumpen und Strom | 8% | 25% | 40% | 52% | 59% |
+
+Endenergie nach Sektoren (S. 22), 1.137 GWh: Haushalte 54%, Gewerbe und Industrie zusammen 41%, Öffentliche Gebäude 4,8%. Mit Prozesswärme, zum Beispiel der Kokerei.
 
 - **Gebäude:** Sanierungsrate steigt von 1,7% auf 2,5%. (S. 65)
 - **Zu beachten:** Die Fernwärme nutzt bis etwa 2035 Gas aus der Kokerei. (S. 77)
@@ -951,6 +1041,8 @@ BY, 115.928 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenra
 | Wärmenetze | 25% | 47% | 57% | 69% |
 | Wärmepumpen und Strom | 1% | 4% | 7% | 12% |
 
+Wärmebedarf nach Sektoren (S. 16), 1.243 GWh: Haushalte 51%, Gewerbe 15%, Industrie 18%, Öffentliche Gebäude 16%.
+
 - **Stromnetz:** 96 GWh Strom für Wärmepumpen und 235 GWh für Ladesäulen im Jahr 2040. Ohne Gleichzeitigkeit gerechnet +460 MW. (S. 49)
 - **Abwärme und Quellen:** 2040 kommen 25% der Fernwärme aus der Abwärme eines Rechenzentrums. (S. 43)
 
@@ -964,6 +1056,8 @@ NRW, 115.344 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 65% | 53% | 28% | 10% | 0% |
 | Wärmenetze | 31% | 36% | 50% | 64% | 72% |
 | Wärmepumpen und Strom | 1% | 8% | 17% | 21% | 23% |
+
+Endenergie nach Sektoren (S. 29): Haushalte 68,7%, Gewerbe 21,3%, Industrie 4,1%, Öffentliche Gebäude 5,9%.
 
 - **Stromnetz:** Wärmepumpen erhöhen die Spitzenlast im Stromnetz deutlich, der Plan nennt aber keine Zahl. (S. 19)
 
@@ -1005,6 +1099,8 @@ NRW, 111.361 Einwohner · Plan von 2024 · Zieljahr 2045 · [PDF](https://datenr
 | Gas, Öl, Kohle | 94% | 81% | 66% | 28% | 0% |
 | Wärmenetze | 2% | 3% | 5% | 9% | 15% |
 | Wärmepumpen und Strom | 2% | 12% | 22% | 38% | 54% |
+
+Endenergie nach Sektoren (S. 43): Haushalte 59%, Gewerbe 22%, Industrie 17%, Öffentliche Gebäude 2%.
 
 - **Zu beachten:** 2045 kommen noch 26% aus synthetischem Methan. (S. 128)
 
@@ -1059,6 +1155,8 @@ NRW, 102.685 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 0% | 2% | 5% | 7% | 9% |
 | Wärmepumpen und Strom | 0% | 21% | 41% | 61% | 82% |
 
+Endenergie nach Sektoren (S. 33), 1.554 GWh: Haushalte 1.148 GWh, Gewerbe 190 GWh, Industrie 170 GWh, Öffentliche Gebäude 46 GWh. Ohne Prozesswärme der Industrie. Das Diagramm zum Heizungsmix zählt nur Wohngebäude.
+
 - **Zu beachten:** Die Zeitreihe gilt nur für Wohngebäude. 2045 liefern Wärmepumpen 82%. (S. 93)
 
 ### Moers
@@ -1071,6 +1169,8 @@ NRW, 101.503 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenr
 | Gas, Öl, Kohle | 63% | 51% | 37% | 0% |
 | Wärmenetze | 31% | 37% | 43% | 71% |
 | Wärmepumpen und Strom | 5% | 8% | 16% | 23% |
+
+Wärmebedarf nach Sektoren (S. 111): Haushalte 61%, Gewerbe 13%, Industrie 21%, Öffentliche Gebäude 5%.
 
 - **Stromnetz:** +18,2 MW Netzlast, so viel wie 45 Ortsnetzstationen. Der Wert ist je Einwohner viel kleiner als in Nachbarstädten. (S. 118)
 
@@ -1085,6 +1185,8 @@ NRW, 100.479 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenr
 | Wärmenetze | 1% | 3% | 5% | 10% | 12% |
 | Wärmepumpen und Strom | 3% | 16% | 31% | 55% | 77% |
 
+Wärmebedarf nach Sektoren (S. 21), 1.108 GWh: Haushalte 59,6%, Gewerbe und Industrie zusammen 34,7%, Öffentliche Gebäude 5,7%.
+
 - **Stromnetz:** +219 MW Spitzenlast, örtlich bis zum Doppelten. Strom für Wärme: 31 auf 462 GWh; die ganze Stadt braucht heute rund 570 GWh. (S. 50)
 - **Gebäude:** Sanierungsrate soll auf 2% steigen. (S. 42)
 
@@ -1098,6 +1200,8 @@ RLP, 100.426 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenr
 | Gas, Öl, Kohle | 73% | 54% | 33% | 8% |
 | Wärmenetze | 21% | 29% | 38% | 48% |
 | Wärmepumpen und Strom | 1% | 13% | 27% | 42% |
+
+Endenergie nach Sektoren (S. 33), 967 GWh: Haushalte 703 GWh, Gewerbe und Industrie zusammen 132 GWh, Öffentliche Gebäude 132 GWh.
 
 - **Tempo:** Pro Jahr 900 Wärmepumpen, 330 Anschlüsse ans Wärmenetz und 500 Sanierungen; 1.100 Öl- und Gaskessel ersetzen. (S. 65)
 - **Zu beachten:** Im Zieljahr 2040 bleiben 8% fossil. (S. 63)
@@ -1118,6 +1222,8 @@ BY, 72.940 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 84% | 50% | 14% | 0% | 0% |
 | Wärmenetze | 11% | 16% | 21% | 35% | 38% |
 | Wärmepumpen und Strom | 0% | 19% | 38% | 41% | 36% |
+
+Endenergie nach Sektoren (S. 89): Haushalte 61,7%, Gewerbe 36,2%, Andere 2,1%. Ohne Prozesswärme der Industrie.
 
 ### Hof
 
@@ -1142,6 +1248,8 @@ BY, 41.064 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmenetze | 13% | 42% | 62% | 77% |
 | Wärmepumpen und Strom | 3% | 6% | 9% | 13% |
 
+Endenergie nach Sektoren (S. 29): Haushalte 66,6%, Gewerbe 9,2%, Industrie 12,9%, Öffentliche Gebäude 11,3%.
+
 - **Stromnetz:** Im Stromnetz hängen schon rund 276 MW Photovoltaik und 14 MW Windkraft. (S. 98)
 
 ### Lichtenfels
@@ -1155,6 +1263,8 @@ BY, 20.488 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 2% | 4% | 24% | 28% | 38% |
 | Wärmepumpen und Strom | 4% | 24% | 40% | 47% | 42% |
 
+Endenergie nach Sektoren (S. 73): Haushalte 72,4%, Gewerbe und Industrie zusammen 26,1%, Andere 1,5%.
+
 ### Marktredwitz
 
 BY, 17.121 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/094790136136/e1742653-db05-4733-8dca-f6b7dcfa0c72)
@@ -1167,6 +1277,8 @@ BY, 17.121 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmepumpen und Strom | 3% | 13% | 31% |
 
 Hinweis: „Andere“ enthält 2040 86 GWh Wasserstoff.
+
+Endenergie nach Sektoren (S. 8): Haushalte 40%, Gewerbe und Industrie zusammen 53%, Öffentliche Gebäude 4%, Andere 3%.
 
 - **Zu beachten:** Der Plan setzt 2040 auf 86 GWh Wasserstoff. (S. 66)
 - **Abwärme und Quellen:** Nutzbar wären 16 GWh Abwärme der Industrie und 4 GWh aus Abwasser. (S. 10)
@@ -1197,6 +1309,8 @@ BY, 13.665 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 0% | 32% | 34% | 34% | 34% |
 | Wärmepumpen und Strom | 4% | 28% | 42% | 48% | 48% |
 
+Endenergie nach Sektoren (S. 63): Haushalte 66,7%, Gewerbe 27,9%, Industrie 4,5%, Andere 0,9%.
+
 ### Münchberg
 
 BY, 9.969 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://www.muenchberg.de/aktuelles/kommunale-waermeplanung-veroeffentlichung-waermeplan/kommunaler-waermeplan-stadt-muenchberg.pdf)
@@ -1219,6 +1333,8 @@ BY, 9.045 Einwohner · Plan von 2024 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 1% | 16% | 33% | 50% | 50% |
 | Wärmepumpen und Strom | 3% | 22% | 29% | 25% | 25% |
 
+Endenergie nach Sektoren (S. 62): Haushalte 65%, Gewerbe und Industrie zusammen 30%, Andere 5%.
+
 - **Abwärme und Quellen:** Eine Abwärmequelle könnte rund 15 GWh im Jahr liefern. (S. 87)
 
 ### Wunsiedel
@@ -1232,6 +1348,8 @@ BY, 8.970 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenraum
 | Wärmenetze | 2% | 10% | 16% | 22% |
 | Wärmepumpen und Strom | 0% | 15% | 21% | 27% |
 
+Endenergie nach Sektoren (S. 8): Haushalte 28%, Gewerbe und Industrie zusammen 67%, Öffentliche Gebäude 3%, Andere 3%.
+
 - **Abwärme und Quellen:** Der Plan will 12 GWh Abwärme im Jahr nutzen. (S. 11)
 
 ### Hallstadt
@@ -1244,6 +1362,8 @@ BY, 8.781 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 87% | 53% | 13% | 0% | 0% |
 | Wärmenetze | 5% | 8% | 19% | 27% | 31% |
 | Wärmepumpen und Strom | 5% | 28% | 47% | 52% | 49% |
+
+Endenergie nach Sektoren (S. 69): Haushalte 69,5%, Gewerbe 26,5%, Andere 4%. Ohne Prozesswärme der Industrie.
 
 ### Bad Rodach
 
@@ -1280,6 +1400,8 @@ BY, 4.908 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum
 | Wärmenetze | 3% | 7% | 15% | 25% |
 | Wärmepumpen und Strom | 4% | 32% | 38% | 52% |
 
+Endenergie nach Sektoren (S. 8): Haushalte 69%, Gewerbe und Industrie zusammen 26%, Öffentliche Gebäude 5%.
+
 - **Gebäude:** Angenommen sind 2% sanierte Wohngebäude pro Jahr, rund 37 Gebäude. (S. 11)
 
 ### Gräfenberg
@@ -1304,6 +1426,8 @@ BY, 3.122 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum
 | Wärmenetze | 0% | 16% | 31% |
 | Wärmepumpen und Strom | 4% | 40% | 49% |
 
+Endenergie nach Sektoren (S. 8): Haushalte 92%, Gewerbe und Industrie zusammen 6%, Öffentliche Gebäude 1%.
+
 - **Gebäude:** Angenommen sind 2,1% sanierte Wohngebäude pro Jahr, rund 27 Gebäude. (S. 11)
 
 ### Weißenstadt
@@ -1317,6 +1441,8 @@ BY, 2.880 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum
 | Wärmenetze | 7% | 20% | 36% |
 | Wärmepumpen und Strom | 1% | 13% | 17% |
 
+Endenergie nach Sektoren (S. 8): Haushalte 39%, Gewerbe und Industrie zusammen 60%, Öffentliche Gebäude 1%.
+
 - **Abwärme und Quellen:** Die Therme könnte 0,2 GWh Abwärme im Jahr liefern. (S. 11)
 
 ### Marktleuthen
@@ -1329,6 +1455,8 @@ BY, 2.820 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 59% | 34% | 0% |
 | Wärmenetze | 0% | 7% | 17% |
 | Wärmepumpen und Strom | 3% | 34% | 58% |
+
+Endenergie nach Sektoren (S. 8): Haushalte 88%, Gewerbe und Industrie zusammen 6%, Öffentliche Gebäude 6%.
 
 - **Abwärme und Quellen:** Aus dem gereinigten Abwasser wären 0,9 GWh Wärme im Jahr nutzbar. (S. 45)
 
@@ -1353,6 +1481,8 @@ BY, 1.049 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 63% | 37% | 6% | 0% | 0% |
 | Wärmenetze | 0% | 0% | 40% | 40% | 40% |
 | Wärmepumpen und Strom | 11% | 32% | 27% | 30% | 30% |
+
+Endenergie nach Sektoren (S. 47): Haushalte 85%, Gewerbe und Industrie zusammen 13%, Andere 2%.
 
 ### Ohne auswertbaren Plan
 
@@ -1417,6 +1547,8 @@ BY, 14.569 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 
 Hinweis: ohne Industrie.
 
+Wärmebedarf nach Sektoren (S. 36): Haushalte 69,7%, Gewerbe 28,2%, Öffentliche Gebäude 2,1%. Ohne Industrie, die laut Plan 88,7% des gesamten Wärmeverbrauchs der Stadt ausmacht.
+
 - **Abwärme und Quellen:** Rund 119 GWh Abwärme im Jahr stehen zur Verfügung, mit 4 bis 6 Wochen Pause für Revisionen. (S. 70)
 
 ### Neutraubling
@@ -1429,6 +1561,8 @@ BY, 14.224 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 93% | 58% | 30% | 0% |
 | Wärmenetze | 5% | 23% | 41% | 67% |
 | Wärmepumpen und Strom | 1% | 9% | 18% | 30% |
+
+Wärmebedarf nach Sektoren (S. 24), 161 GWh: Haushalte 71,7 GWh, Gewerbe und Industrie zusammen 79,6 GWh, Öffentliche Gebäude 9,7 GWh.
 
 ### Roding
 
@@ -1458,6 +1592,8 @@ BY, 9.408 Einwohner · Plan von 2024 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 2% | 7% | 9% | 15% | 15% |
 | Wärmepumpen und Strom | 9% | 33% | 55% | 70% | 70% |
 
+Wärmebedarf nach Sektoren (S. 17), 113 GWh: Haushalte 60%, Gewerbe und Industrie zusammen 34%, Öffentliche Gebäude 7%.
+
 ### Berching
 
 BY, 9.008 Einwohner · Plan von 2026 · Zieljahr 2045 · [Abschlusspräsentation, PDF](https://www.berching.de/pdf/energie/260224_abschlusspraesentation_kommunale-waermeplanung_berching.pdf)
@@ -1477,6 +1613,8 @@ BY, 8.846 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 3% | 16% | 23% | 36% | 36% |
 | Wärmepumpen und Strom | 5% | 31% | 45% | 42% | 42% |
 
+Endenergie nach Sektoren (S. 65): Haushalte 76,9%, Gewerbe und Industrie zusammen 22,4%, Andere 0,7%.
+
 ### Neunburg vorm Wald
 
 BY, 8.093 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/093760147147/4b494318-2798-44c7-b57c-6fed2c213ff5)
@@ -1487,6 +1625,8 @@ BY, 8.093 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 68% | 33% | 9% | 0% | 0% |
 | Wärmenetze | 4% | 16% | 20% | 20% | 20% |
 | Wärmepumpen und Strom | 2% | 30% | 43% | 48% | 48% |
+
+Endenergie nach Sektoren (S. 69), 184 GWh: Haushalte 37%, Gewerbe 17,7%, Industrie 44%, Andere 1,3%. „Industrie“ ist die Prozesswärme aller Betriebe.
 
 ### Vohenstrauß
 
@@ -1499,6 +1639,8 @@ BY, 7.576 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 7% | 10% | 18% | 18% | 19% |
 | Wärmepumpen und Strom | 2% | 8% | 15% | 22% | 28% |
 
+Wärmebedarf nach Sektoren (S. 33): Haushalte 79,2%, Gewerbe 14,5%, Industrie 4,3%, Öffentliche Gebäude 2%.
+
 ### Bad Kötzting
 
 BY, 7.494 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/093720137137/d6393e8a-a2ad-4e87-8a0f-60ff9fe99333)
@@ -1509,6 +1651,8 @@ BY, 7.494 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 60% | 47% | 31% | 14% | 0% |
 | Wärmenetze | 6% | 7% | 8% | 10% | 10% |
 | Wärmepumpen und Strom | 8% | 17% | 27% | 38% | 48% |
+
+Wärmebedarf nach Sektoren (S. 34): Haushalte 63%, Gewerbe 31,5%, Industrie 2%, Öffentliche Gebäude 3,5%.
 
 ### Vilseck
 
@@ -1521,6 +1665,8 @@ BY, 6.382 Einwohner · Plan von 2024 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 3% | 24% | 38% | 55% | 55% |
 | Wärmepumpen und Strom | 9% | 31% | 28% | 23% | 23% |
 
+Endenergie nach Sektoren (S. 67): Haushalte 84%, Gewerbe 15%, Andere 1%. Ohne den Verbrauch der Ziegelei, den der Plan nicht nennt.
+
 ### Grafenwöhr
 
 BY, 6.360 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/093740124124/8c80c81b-b7ba-4ec6-aabf-99547c20e8c0)
@@ -1532,6 +1678,8 @@ BY, 6.360 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 2% | 2% | 22% | 32% | 32% |
 | Wärmepumpen und Strom | 5% | 34% | 45% | 45% | 45% |
 
+Endenergie nach Sektoren (S. 62): Haushalte 81,7%, Gewerbe 17,4%, Andere 0,9%.
+
 ### Hirschau
 
 BY, 5.726 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/093710127127/ea267c6c-9987-4124-bc81-747d8f5fd2e5)
@@ -1542,6 +1690,8 @@ BY, 5.726 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 63% | 18% | 4% | 0% | 0% |
 | Wärmenetze | 9% | 51% | 59% | 59% | 59% |
 | Wärmepumpen und Strom | 4% | 15% | 18% | 21% | 21% |
+
+Endenergie nach Sektoren (S. 58): Haushalte 73%, Gewerbe 26%, Andere 0,5%. Ohne große Industriebetriebe, deren Verbrauch der Plan geheim hält.
 
 ### Erbendorf
 
@@ -1562,6 +1712,8 @@ BY, 4.943 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 0% | 0% | 20% | 46% | 46% |
 | Wärmepumpen und Strom | 3% | 27% | 34% | 28% | 28% |
 
+Endenergie nach Sektoren (S. 52-53): Haushalte 75%, Gewerbe und Industrie zusammen 24%, Andere 2,2%. Der Plan zählt die Industrie zum Gewerbe, um ihren Verbrauch geheim zu halten.
+
 ### Oberviechtach
 
 BY, 4.905 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/093760151151/ff728376-198f-419e-95bd-2e12958c0c23)
@@ -1574,6 +1726,8 @@ BY, 4.905 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 
 Hinweis: Wärmenetze sind nicht nach Energieträgern getrennt.
 
+Endenergie nach Sektoren (S. 37): Haushalte 70,2%, Gewerbe und Industrie zusammen 27,9%, Öffentliche Gebäude 1,9%.
+
 ### Waldershof
 
 BY, 4.315 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/093770157157/73e0202b-7b9b-491e-8887-81f2cbf1290e)
@@ -1584,6 +1738,8 @@ BY, 4.315 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 54% | 43% | 26% | 8% | 0% |
 | Wärmenetze | 3% | 10% | 21% | 35% | 36% |
 | Wärmepumpen und Strom | 6% | 8% | 13% | 15% | 19% |
+
+Wärmebedarf nach Sektoren (S. 28): Haushalte 74,6%, Gewerbe 13%, Industrie 10,3%, Öffentliche Gebäude 2%.
 
 ### Eschenbach in der Oberpfalz
 
@@ -1606,6 +1762,8 @@ BY, 4.217 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.press
 | Gas, Öl, Kohle | 63% | 51% | 32% | 13% | 0% |
 | Wärmenetze | 0% | 1% | 8% | 14% | 15% |
 | Wärmepumpen und Strom | 10% | 18% | 28% | 37% | 47% |
+
+Wärmebedarf nach Sektoren (S. 35): Haushalte 81,2%, Gewerbe und Industrie zusammen 17,4%, Öffentliche Gebäude 1,4%.
 
 ### Rötz
 
@@ -1659,6 +1817,8 @@ BY, 20.749 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 
 Keine Zeitreihe für die ganze Stadt im Plan.
 
+Endenergie nach Sektoren (S. 34), 745,7 GWh: Haushalte 163 GWh, Gewerbe und Industrie zusammen 568 GWh, Öffentliche Gebäude 14,7 GWh.
+
 - **Heute:** 745 GWh im Jahr 2022, davon 541,5 GWh Industrie. (S. 32)
 - **Heute:** Erdgas liefert 86% der Endenergie. (S. 40)
 - **Zu beachten:** 2045: 383 GWh Wasserstoff, 170 GWh Biomasse, 34 GWh Fernwärme und nur 10 GWh Strom für Wärmepumpen. (S. 91)
@@ -1674,6 +1834,8 @@ BY, 18.084 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.vils
 | Gesamt in GWh | 193 | – | – | – | 171 |
 | Wärmenetze | 2% | 3% | 5% | 11% | 15% |
 
+Wärmebedarf nach Sektoren (S. 36): Haushalte 79%, Gewerbe 18,3%, Industrie 1,6%, Öffentliche Gebäude 1,2%.
+
 - **Heute:** 46,2% Heizöl, 27,2% Erdgas, 19,9% Biomasse. (S. 34)
 - **Wärmenetze:** Ab 2030 entsteht das Netz Jahnallee und Stadtplatz; bis 2035 sollen dort 60% der Gebäude angeschlossen sein. (S. 94)
 
@@ -1688,6 +1850,8 @@ BY, 17.066 Einwohner · Plan von 2026 · Zieljahr 2045 · [Entwurf, PDF](https:/
 | Wärmenetze | 13% | 16% | 18% | 21% | 23% |
 | Wärmepumpen und Strom | 4% | 23% | 35% | 49% | 63% |
 
+Wärmebedarf nach Sektoren (S. 23), 662,8 GWh: Haushalte 113,6 GWh, Gewerbe 56,4 GWh, Industrie 473 GWh, Öffentliche Gebäude 19,9 GWh. Mit Industrie; das Diagramm zum Heizungsmix lässt sie weg. „Gewerbe“ enthält auch Sonstige.
+
 - **Heute:** 80% Erdgas; die Industrie verbraucht 525,95 GWh, das sind 72%. (S. 26)
 - **Zu beachten:** Das Zielszenario und die Zeitreihe lassen die Industrie aus (gezeigt ist Szenario 1). (S. 56)
 - **Zu beachten:** Die Datei heißt Endbericht, ist auf jeder Seite aber als Entwurf gekennzeichnet. (S. 1)
@@ -1701,6 +1865,8 @@ BY, 16.414 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://pocking.
 | Gesamt in GWh | 166 | 152 | 146 | 140 | 135 |
 | Gas, Öl, Kohle | 68% | 39% | 23% | 11% | 0% |
 | Wärmenetze | – | – | – | – | 10% |
+
+Wärmebedarf nach Sektoren (S. 36): Haushalte 71,9%, Gewerbe 21,1%, Industrie 5%, Öffentliche Gebäude 2%.
 
 - **Heute:** 2022 noch 78,8% fossil: 38,3% Erdgas und 33,4% Heizöl. (S. 96)
 - **Zu beachten:** Der Bedarf sinkt auch, weil ein Industriestandort schließt. (S. 78)
@@ -1729,6 +1895,8 @@ BY, 15.061 Einwohner · Plan von 2024 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmenetze | 8% | 19% | 29% | 43% | 43% |
 | Wärmepumpen und Strom | 1% | 10% | 20% | 35% | 34% |
 
+Wärmebedarf nach Sektoren (S. 11), 153 GWh: Haushalte 66%, Gewerbe und Industrie zusammen 26%, Öffentliche Gebäude 8%.
+
 - **Wärmenetze:** Gebäude am Wärmenetz: von 343 auf 1.124. (S. 59)
 - **Abwärme und Quellen:** Abwärme der Bayernoil-Raffinerie könnte 2045 77% der Netzwärme liefern. (S. 61)
 - **Gebäude:** Wärmepumpen decken 2045 65% des Wärmebedarfs. (S. 61)
@@ -1744,6 +1912,8 @@ BY, 14.778 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.neus
 | Wärmenetze | 5% | 22% | 40% | 54% | 60% |
 | Wärmepumpen und Strom | 0% | 9% | 16% | 24% | 34% |
 
+Wärmebedarf nach Sektoren (S. 129), 252 GWh: Haushalte 46%, Gewerbe und Industrie zusammen 45%, Öffentliche Gebäude 9%.
+
 - **Wärmenetze:** Gebäude am Wärmenetz: von 184 auf 2.486, dann 49%. (S. 80)
 - **Abwärme und Quellen:** 2045 kommen 96% der Netzwärme aus Abwärme von Bayernoil und der Kläranlage. (S. 82)
 
@@ -1757,6 +1927,8 @@ BY, 14.271 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 81% | 44% | 21% | 0% |
 | Wärmenetze | 6% | 15% | 21% | 27% |
 | Wärmepumpen und Strom | 7% | 31% | 48% | 66% |
+
+Wärmebedarf nach Sektoren (S. 24), 218,6 GWh: Haushalte 111,4 GWh, Gewerbe 44,4 GWh, Industrie 45,7 GWh, Öffentliche Gebäude 17,1 GWh.
 
 - **Wärmenetze:** Gebäude am Wärmenetz: von 78 auf 560. (S. 64)
 - **Gebäude:** Die Endenergie sinkt um 42%, vor allem durch Wärmepumpen. (S. 61)
@@ -1777,6 +1949,8 @@ Schätzung: aus Abbildung 50 des Plans abgelesen.
 
 Hinweis: „Andere“ ist ab 2035 vor allem Wasserstoff, 2045 567 von 644 GWh; ob die Leitung dafür kommt, ist offen. „Heute“ beruht auf Verbräuchen von 2022.
 
+Endenergie nach Sektoren (S. 43): Haushalte 15%, Gewerbe 6%, Industrie 78%, Öffentliche Gebäude 1%.
+
 - **Heute:** 98% fossil; 78% des Verbrauchs entfallen auf die Industrie. (S. 43)
 - **Zu beachten:** 2045 sind 567 GWh Wasserstoff eingeplant. (S. 77)
 - **Stromnetz:** Der gesamte Stromverbrauch steigt von 95 auf 168 GWh, die Winterspitze auf rund 30 MW im Jahr 2045. (S. 92)
@@ -1791,6 +1965,8 @@ BY, 12.764 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://pfarrkir
 | --- | ---: | ---: |
 | Gesamt in GWh | 138 | 55 |
 | Wärmenetze | – | 69% |
+
+Wärmebedarf nach Sektoren (S. 25), 137,6 GWh: Haushalte 59,5%, Gewerbe und Industrie zusammen 27,4%, Öffentliche Gebäude 13%.
 
 - **Heute:** 63% Erdgas, 20% Heizöl, 2,5% Wärmenetze. (S. 28)
 - **Tempo:** 177 neue Wärmepumpen pro Jahr. (S. 84)
@@ -1839,6 +2015,8 @@ BY, 10.453 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Gesamt in GWh | 227 | 198 | 164 | 132 | 113 |
 | Gas, Öl, Kohle | 88% | 60% | 45% | – | 0% |
+
+Endenergie nach Sektoren (S. 22-23), 225,9 GWh: Haushalte 100,3 GWh, Gewerbe 107,9 GWh, Industrie 14,2 GWh, Öffentliche Gebäude 3,5 GWh. „Gewerbe“ enthält auch Sonstige.
 
 - **Tempo:** Bis 2045 sind 3.705 Heizungen zu tauschen, rund 185 pro Jahr. (S. 82)
 - **Gebäude:** Angenommen sind 2% Sanierungen pro Jahr. (S. 71)
@@ -1889,6 +2067,8 @@ BY, 7.078 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.freyu
 | Gesamt in GWh | 120 | 115 | 110 | 105 | 100 |
 | Gas, Öl, Kohle | 60% | 48% | 32% | 14% | 0% |
 
+Wärmebedarf nach Sektoren (S. 34): Haushalte 66,1%, Gewerbe 30,7%, Industrie 1,7%, Öffentliche Gebäude 1,6%.
+
 - **Heute:** 45,9% Heizöl, 20,5% Erdgas, 20,2% Biomasse, 9,2% Nahwärme. (S. 32)
 - **Tempo:** Treibhausgase: von 27.476 auf 2.914 t. (S. 86)
 
@@ -1936,6 +2116,8 @@ BY, 73.091 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 4% | 4% | 4% | 4% | 4% |
 | Wärmepumpen und Strom | 3% | 27% | 44% | 59% | 76% |
 
+Wärmebedarf nach Sektoren (S. 34): Haushalte 46,4%, Gewerbe und Industrie zusammen 45,1%, Öffentliche Gebäude 8,5%. Ohne die Papierfabrik DS Smith.
+
 ### Bad Kissingen
 
 BY, 23.223 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/096720114114/ebe67c29-9a5e-4ed4-8763-1e27129ba828)
@@ -1945,6 +2127,8 @@ BY, 23.223 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Gesamt in GWh | 309 | 291 | 280 | 262 |
 | Gas, Öl, Kohle | 93% | 59% | 31% | 0% |
 | Wärmepumpen und Strom | 0% | 25% | 42% | 59% |
+
+Endenergie nach Sektoren (S. 29): Haushalte 69%, Gewerbe und Industrie zusammen 26%, Öffentliche Gebäude 5%.
 
 ### Kitzingen
 
@@ -1956,6 +2140,8 @@ BY, 22.936 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.stad
 | Gas, Öl, Kohle | 89% | 67% | 45% | 25% | 0% |
 | Wärmenetze | 2% | 10% | 22% | 29% | 38% |
 | Wärmepumpen und Strom | 6% | 20% | 30% | 42% | 58% |
+
+Wärmebedarf nach Sektoren (S. 12), 373 GWh: Haushalte 39%, Gewerbe und Industrie zusammen 56%, Öffentliche Gebäude 5%.
 
 ### Bad Neustadt an der Saale
 
@@ -1996,6 +2182,8 @@ BY, 14.739 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmenetze | 2% | 4% | 10% | 19% |
 | Wärmepumpen und Strom | 3% | 12% | 30% | 59% |
 
+Endenergie nach Sektoren (S. 18), 971 GWh: Haushalte 102,6 GWh, Gewerbe 34,5 GWh, Industrie 827,4 GWh, Öffentliche Gebäude 6,5 GWh. Mit Industrie; das Diagramm zum Heizungsmix lässt sie weg.
+
 - **Abwärme und Quellen:** Aus der Industrie sind 36.828 MWh Abwärme im Jahr gemeldet. (S. 62)
 
 ### Haßfurt
@@ -2009,6 +2197,8 @@ BY, 13.867 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 11% | 11% | 24% | 24% | 24% |
 | Wärmepumpen und Strom | 3% | 21% | 29% | 33% | 33% |
 
+Endenergie nach Sektoren (S. 69): Haushalte 73,4%, Gewerbe 25,8%, Andere 0,8%.
+
 ### Ochsenfurt
 
 BY, 11.219 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.ochsenfurt.de/fileadmin/Dateien/Bauplatzverwaltung/Dokumente/Wirtschaft_und_Stadtentwicklung/Bauverw/Kommunale_W%C3%A4rmeplanung/260603_Abschlussbericht_verkleinert.pdf)
@@ -2019,6 +2209,8 @@ BY, 11.219 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.ochs
 | Gas, Öl, Kohle | 71% | 42% | 10% | 0% | 0% |
 | Wärmenetze | 17% | 17% | 24% | 25% | 26% |
 | Wärmepumpen und Strom | 1% | 25% | 39% | 41% | 37% |
+
+Endenergie nach Sektoren (S. 84): Haushalte 73,8%, Gewerbe 23,7%, Andere 2,5%. Ohne Prozesswärme der Industrie.
 
 ### Hammelburg
 
@@ -2044,6 +2236,8 @@ BY, 9.717 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenraum
 
 Hinweis: Szenario A des Plans. „Andere“ enthält 2040 36 GWh Wasserstoff.
 
+Wärmebedarf nach Sektoren (S. 21), 84,3 GWh: Haushalte 65,1 GWh, Gewerbe 15,9 GWh, Öffentliche Gebäude 3,3 GWh.
+
 - **Zu beachten:** Szenario A setzt 2035 auf 58,73 GWh Wasserstoff. (S. 94)
 
 ### Miltenberg
@@ -2058,6 +2252,8 @@ BY, 9.351 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmepumpen und Strom | 7% | 15% | 24% | 35% | 45% |
 
 Hinweis: ohne Industrie.
+
+Wärmebedarf nach Sektoren (S. 33): Haushalte 60,3%, Gewerbe 38,3%, Öffentliche Gebäude 1,4%. Ohne Industrie.
 
 - **Abwärme und Quellen:** Eine Quelle liefert ganzjährig rund 86.000 MWh Abwärme mit 70 °C oder mehr. (S. 89)
 - **Stromnetz:** Das Stromnetz kann laut Plan für mehr Wärmepumpen ausgebaut werden. (S. 66)
@@ -2075,6 +2271,8 @@ BY, 8.575 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://www.obern
 
 Hinweis: Szenario A des Plans. „Andere“ enthält 2040 46 GWh Wasserstoff.
 
+Wärmebedarf nach Sektoren (S. 19): Haushalte 72%, Gewerbe 20%, Öffentliche Gebäude 8%.
+
 - **Zu beachten:** Szenario A setzt 2035 auf 66,40 GWh Wasserstoff. (S. 98)
 
 ### Münnerstadt
@@ -2088,6 +2286,8 @@ BY, 7.577 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 0% | 11% | 23% | 32% | 32% |
 | Wärmepumpen und Strom | 0% | 24% | 34% | 34% | 34% |
 
+Endenergie nach Sektoren (S. 60): Haushalte 80,1%, Gewerbe 17%, Andere 2,9%. Ohne Prozesswärme der Industrie.
+
 ### Dettelbach
 
 BY, 6.866 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/096750117117/dbc2c5d3-1127-471e-8791-355bcb699722)
@@ -2098,6 +2298,8 @@ BY, 6.866 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 78% | 39% | 7% | 0% | 0% |
 | Wärmenetze | 6% | 12% | 28% | 41% | 41% |
 | Wärmepumpen und Strom | 0% | 26% | 40% | 45% | 45% |
+
+Endenergie nach Sektoren (S. 58): Haushalte 34%, Gewerbe 33%, Industrie 26%, Andere 7%.
 
 ### Zeil am Main
 
@@ -2110,6 +2312,8 @@ BY, 5.540 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 0% | 9% | 17% | 21% | 40% |
 
 Hinweis: Wärmenetze sind nicht nach Energieträgern getrennt.
+
+Endenergie nach Sektoren (S. 39): Haushalte 77%, Gewerbe und Industrie zusammen 20%, Öffentliche Gebäude 3%.
 
 ### Eltmann
 
@@ -2133,6 +2337,8 @@ BY, 5.125 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 5% | 20% | 29% | 29% | 29% |
 | Wärmepumpen und Strom | 3% | 21% | 30% | 34% | 33% |
 
+Endenergie nach Sektoren (S. 61): Haushalte 74,9%, Gewerbe und Industrie zusammen 23,8%, Andere 1,3%.
+
 ### Iphofen
 
 BY, 4.768 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/096755616139/27a2b5ca-77dd-4f43-ab1f-4c52aa4d065f)
@@ -2143,6 +2349,8 @@ BY, 4.768 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 75% | 45% | 20% | 0% | 0% |
 | Wärmenetze | 6% | 9% | 18% | 25% | 25% |
 | Wärmepumpen und Strom | 2% | 25% | 40% | 52% | 52% |
+
+Endenergie nach Sektoren (S. 68): Haushalte 64,2%, Gewerbe und Industrie zusammen 34,2%, Andere 1,6%.
 
 ### Eibelstadt
 
@@ -2166,6 +2374,8 @@ BY, 1.868 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 62% | 56% | 17% | 8% | 0% |
 | Wärmenetze | 0% | 0% | 33% | 34% | 36% |
 
+Wärmebedarf nach Sektoren (S. 33): Haushalte 94,4%, Gewerbe 3,9%, Öffentliche Gebäude 1,7%.
+
 ### Ohne auswertbaren Plan
 
 - **Der Plan ist noch in Arbeit:** Schweinfurt, [Alzenau](https://www.alzenau.de/Quicknavigation/Hilfe/Alzenau-startet-die-Kommunale-W%C3%A4rmeplanung.php?object=tx,2413.7364.1), Volkach, Arnstein, Gerolzhofen, [Bad Königshofen im Grabfeld](https://bad-koenigshofen.de/aushang/eignungspruefung-nach-waermeplanungsgesetz-%c2%a713-abs-4/), Mellrichstadt, Wörth am Main, Bischofsheim in der Rhön, Amorbach, Marktbreit, Marktsteft, Stadtprozelten, Aub, Rothenfels
@@ -2185,6 +2395,8 @@ BY, 40.835 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://www.schw
 | Gas, Öl, Kohle | 88% | 60% | 32% | 0% |
 | Wärmenetze | – | – | – | 43% |
 | Wärmepumpen und Strom | – | – | – | 20% |
+
+Endenergie nach Sektoren (S. 22-23): Haushalte 77,5%, Gewerbe 9,6%, Industrie 7,7%, Öffentliche Gebäude 5,3%.
 
 ### Zirndorf
 
@@ -2209,6 +2421,8 @@ BY, 26.106 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 
 Hinweis: Klimaschutz-Szenario des Plans.
 
+Wärmebedarf nach Sektoren (S. 26), 297 GWh: Haushalte 60%, Gewerbe und Industrie zusammen 40%. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude.
+
 ### Roth
 
 BY, 25.458 Einwohner · Plan von 2026 · Zieljahr 2045 · [Entwurf, PDF](https://www.stadt-roth.de/fileadmin/Website_2024/Bilder/Umwelt_Mobilit%C3%A4t/Energie/entwurf_abschlussbericht_kwp_roth_091226.pdf)
@@ -2219,6 +2433,8 @@ BY, 25.458 Einwohner · Plan von 2026 · Zieljahr 2045 · [Entwurf, PDF](https:/
 | Gas, Öl, Kohle | 83% | 62% | 48% | 32% | 0% |
 | Wärmenetze | 1% | 6% | 13% | 19% | 35% |
 | Wärmepumpen und Strom | 4% | 9% | 16% | 26% | 56% |
+
+Endenergie nach Sektoren (S. 31): Haushalte 68,9%, Gewerbe 11,1%, Industrie 12,1%, Öffentliche Gebäude 8%.
 
 - **Abwärme und Quellen:** Rund 9 GWh Abwärme im Jahr an sechs Standorten. (S. 60)
 
@@ -2246,6 +2462,8 @@ BY, 18.345 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 4% | 24% | 32% | 35% | 35% |
 | Wärmepumpen und Strom | 6% | 18% | 33% | 33% | 34% |
 
+Endenergie nach Sektoren (S. 73): Haushalte 61%, Gewerbe und Industrie zusammen 37,7%, Andere 1,3%.
+
 - **Abwärme und Quellen:** Die Kläranlage könnte rund 9 GWh Wärme im Jahr liefern. (S. 131)
 
 ### Altdorf bei Nürnberg
@@ -2270,6 +2488,8 @@ BY, 14.866 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 11% | 13% | 21% | 35% | 36% |
 | Wärmepumpen und Strom | 0% | 19% | 32% | 31% | 30% |
 
+Endenergie nach Sektoren (S. 68): Haushalte 70,2%, Gewerbe und Industrie zusammen 28,5%, Andere 1,3%.
+
 ### Hilpoltstein
 
 BY, 13.654 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/095760127127/34436e30-8e13-477f-a2be-23a50402bf24)
@@ -2280,6 +2500,8 @@ BY, 13.654 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 74% | 64% | 52% | 39% | 28% |
 | Wärmenetze | 2% | 5% | 9% | 10% | 12% |
 | Wärmepumpen und Strom | 4% | 12% | 19% | 28% | 36% |
+
+Wärmebedarf nach Sektoren (S. 37): Haushalte 67,2%, Gewerbe 21,2%, Industrie 10,3%, Öffentliche Gebäude 1,3%.
 
 - **Zu beachten:** Das Diagramm zeigt auch für 2045 noch Gas und Öl. (S. 84)
 
@@ -2307,6 +2529,8 @@ BY, 13.159 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 
 Hinweis: Gas im Jahr 2040 laut Plan Biomethan.
 
+Wärmebedarf nach Sektoren (S. 22), 182 GWh: Haushalte 83,4%, Gewerbe 2%, Industrie 9,5%, Öffentliche Gebäude 5,1%.
+
 ### Röthenbach an der Pegnitz
 
 BY, 12.529 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/095740152152/0c91760a-5987-4e0c-89a6-0e35301cc047)
@@ -2330,6 +2554,8 @@ BY, 12.346 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 87% | 49% | 11% | 0% | 0% |
 | Wärmenetze | 9% | 18% | 34% | 36% | 36% |
 | Wärmepumpen und Strom | 0% | 18% | 31% | 37% | 37% |
+
+Endenergie nach Sektoren (S. 74): Haushalte 71,2%, Gewerbe 23,8%, Andere 5%. Ohne Prozesswärme der Industrie.
 
 - **Abwärme und Quellen:** Die Kläranlage könnte 14,8 GWh Wärme liefern, 10,5% des Verbrauchs. (S. 111)
 
@@ -2359,6 +2585,8 @@ BY, 8.295 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 10% | 15% | 19% | 22% | 25% |
 | Wärmepumpen und Strom | 1% | 1% | 2% | 5% | 10% |
 
+Wärmebedarf nach Sektoren (S. 34), 161,2 GWh: Haushalte 106,9 GWh, Gewerbe 27,3 GWh, Industrie 24,4 GWh, Öffentliche Gebäude 2,7 GWh. „Gewerbe“ enthält auch Sonstige.
+
 ### Greding
 
 BY, 7.154 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/095760122122/6197588b-1515-401c-ab19-c3cc1eca7178)
@@ -2369,6 +2597,8 @@ BY, 7.154 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 88% | 43% | 10% | 0% | 0% |
 | Wärmenetze | 2% | 13% | 26% | 30% | 30% |
 | Wärmepumpen und Strom | 3% | 26% | 38% | 42% | 42% |
+
+Endenergie nach Sektoren (S. 75): Haushalte 58%, Gewerbe und Industrie zusammen 12%, Andere 30%.
 
 ### Leutershausen
 
@@ -2393,6 +2623,8 @@ BY, 5.196 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 75% | 33% | 9% | 0% | 0% |
 | Wärmenetze | 6% | 25% | 25% | 41% | 41% |
 | Wärmepumpen und Strom | 2% | 29% | 46% | 42% | 41% |
+
+Endenergie nach Sektoren (S. 47): Haushalte 88,4%, Gewerbe 10,7%, Andere 0,9%.
 
 ### Wolframs-Eschenbach
 
@@ -2419,6 +2651,8 @@ BY, 67.645 Einwohner · Plan von 2025 · Zieljahr 2035 · [PDF](https://datenrau
 | Wärmenetze | 25% | 51% | 63% |
 | Wärmepumpen und Strom | 2% | 7% | 12% |
 
+Wärmebedarf nach Sektoren (S. 23-24), 746 GWh: Haushalte 52,9%, Gewerbe 2,6%, Industrie 36,9%, Öffentliche Gebäude 7,6%.
+
 ### Neu-Ulm
 
 BY, 62.641 Einwohner · Plan von 2025 · Zieljahr 2040 · [Seite der Stadt mit PDF](https://nu.neu-ulm.de/buerger-service/leben-in-neu-ulm/umwelt-natur/energie-klimaschutz/kommunaler-waermeplan)
@@ -2429,6 +2663,8 @@ BY, 62.641 Einwohner · Plan von 2025 · Zieljahr 2040 · [Seite der Stadt mit P
 | Gas, Öl, Kohle | 79% | 51% | 27% | 0% |
 | Wärmenetze | 7% | 13% | 20% | 28% |
 | Wärmepumpen und Strom | 5% | 20% | 32% | 41% |
+
+Endenergie nach Sektoren (S. 25): Haushalte 59%, Gewerbe und Industrie zusammen 40%, Öffentliche Gebäude 1%.
 
 - **Abwärme und Quellen:** 172 GWh Abwärme im Jahr wären nutzbar. (S. 57)
 
@@ -2456,6 +2692,8 @@ BY, 29.953 Einwohner · Plan von 2024 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmenetze | 1% | 23% | 39% | 62% |
 | Wärmepumpen und Strom | 5% | 13% | 18% | 25% |
 
+Wärmebedarf nach Sektoren (S. 33), 360 GWh: Haushalte 70,7%, Gewerbe 9,4%, Industrie 15,6%, Öffentliche Gebäude 4,3%.
+
 ### Königsbrunn
 
 BY, 27.879 Einwohner · Plan von 2025 · Zieljahr 2040 · [Gemeinsamer Plan mehrerer Kommunen, PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/097720163163/77a74387-2a62-4ed6-8f95-d182d8cc898d)
@@ -2481,6 +2719,8 @@ BY, 23.641 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.stad
 | Wärmenetze | 3% | 9% | 12% | 15% | 22% |
 | Wärmepumpen und Strom | 2% | 15% | 34% | 50% | 55% |
 
+Endenergie nach Sektoren (S. 15), 283 GWh: Haushalte 202 GWh, Gewerbe und Industrie zusammen 78 GWh, Öffentliche Gebäude 3,3 GWh.
+
 ### Gersthofen
 
 BY, 23.427 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://gersthofen.de/wp-content/uploads/2026/02/Abschlussbericht-KWP-Gersthofen-FINAL.pdf)
@@ -2491,6 +2731,8 @@ BY, 23.427 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://gersthof
 | Gas, Öl, Kohle | 47% | 40% | 17% | 0% | 0% |
 | Wärmenetze | 52% | 56% | 62% | 68% | 68% |
 | Wärmepumpen und Strom | 0% | 3% | 5% | 7% | 7% |
+
+Endenergie nach Sektoren (S. 42): Haushalte 39%, Gewerbe und Industrie zusammen 51%, Öffentliche Gebäude 4%, Andere 7%. „Andere“ sind Gebäude mit gemischter Nutzung.
 
 - **Abwärme und Quellen:** Drei Kläranlagen könnten etwa 20, 10 und 30 GWh Wärme im Jahr liefern. (S. 62)
 
@@ -2504,6 +2746,8 @@ BY, 21.734 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 79% | 67% | 41% | 1% |
 | Wärmenetze | 9% | 13% | 19% | 30% |
 | Wärmepumpen und Strom | 3% | 11% | 27% | 51% |
+
+Endenergie nach Sektoren (S. 17), 227 GWh: Haushalte 60%, Gewerbe 39%, Öffentliche Gebäude 1%.
 
 ### Günzburg
 
@@ -2549,6 +2793,8 @@ BY, 18.617 Einwohner · Plan von 2025 · Zieljahr 2045 · [Entwurf, PDF](https:/
 | Wärmenetze | 4% | 5% | 8% | 10% | 10% |
 | Wärmepumpen und Strom | 0% | 9% | 25% | 38% | 53% |
 
+Endenergie nach Sektoren (S. 28-29): Haushalte 43,2%, Gewerbe und Industrie zusammen 51,3%, Öffentliche Gebäude 5,5%.
+
 - **Kosten:** Die Wärmewende kostet bis 2045 rund 799 Mio. €. (S. 10)
 
 ### Illertissen
@@ -2590,6 +2836,8 @@ BY, 15.649 Einwohner · Plan von 2024 · Zieljahr 2040 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 90% | 63% | 30% | 0% |
 | Wärmepumpen und Strom | 2% | – | – | – |
 
+Wärmebedarf nach Sektoren (S. 27), 123 GWh: Haushalte 84,9%, Gewerbe 7,4%, Industrie 2,9%, Öffentliche Gebäude 4,8%.
+
 ### Füssen
 
 BY, 15.287 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/097770129129/668100e5-d1d1-4a07-a033-0fda8db71309)
@@ -2601,6 +2849,8 @@ BY, 15.287 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 0% | 0% | 8% | 11% | 13% |
 
 Hinweis: Wärmenetze sind nicht nach Energieträgern getrennt.
+
+Endenergie nach Sektoren (S. 34): Haushalte 72,2%, Gewerbe und Industrie zusammen 26,3%, Öffentliche Gebäude 1,5%.
 
 ### Schwabmünchen
 
@@ -2642,6 +2892,8 @@ BY, 14.186 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.weis
 
 Hinweis: Szenario mit Zieljahr 2045. „Andere“ ist 2045 vor allem Wasserstoff, 127 von 294 GWh.
 
+Wärmebedarf nach Sektoren (S. 24), 326,2 GWh: Haushalte 103,8 GWh, Gewerbe 21,8 GWh, Industrie 192,9 GWh, Öffentliche Gebäude 7,7 GWh. „Gewerbe“ enthält auch Sonstige.
+
 - **Zu beachten:** 2045 heizt die Stadt vor allem mit 127,4 GWh Wasserstoff. (S. 68)
 
 ### Lindenberg im Allgäu
@@ -2654,6 +2906,8 @@ BY, 11.587 Einwohner · Plan von 2026 · Zieljahr 2045 · [Entwurf, PDF](https:/
 | Gas, Öl, Kohle | 88% | 69% | 28% | 10% | 0% |
 | Wärmenetze | 0% | 11% | 16% | 21% | 23% |
 | Wärmepumpen und Strom | 2% | 9% | 44% | 56% | 62% |
+
+Wärmebedarf nach Sektoren (S. 12), 159 GWh: Haushalte 74,7%, Gewerbe und Industrie zusammen 21,9%, Öffentliche Gebäude 3,4%.
 
 - **Abwärme und Quellen:** Zwei Abwärmequellen liefern bald rund 8,3 GWh im Jahr, mit Wärmepumpen 10,9 GWh. (S. 23)
 
@@ -2669,6 +2923,8 @@ BY, 10.670 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmepumpen und Strom | 1% | 4% | 4% | 5% | 7% |
 
 Hinweis: „Andere“ ist 2045 vor allem Wasserstoff, 112 von 154 GWh.
+
+Endenergie nach Sektoren (S. 39): Haushalte 41%, Gewerbe 19%, Industrie 30%, Öffentliche Gebäude 10%.
 
 - **Zu beachten:** Der Plan sieht kein Wärmenetz vor; 2045 liefert Wasserstoff 112 GWh. (S. 76)
 
@@ -2698,6 +2954,8 @@ BY, 7.783 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum
 | Wärmenetze | 1% | 4% | 9% | 15% |
 | Wärmepumpen und Strom | 1% | 19% | 39% | 74% |
 
+Endenergie nach Sektoren (S. 27), 170,6 GWh: Haushalte 57,9 GWh, Gewerbe 19,4 GWh, Industrie 85,4 GWh, Öffentliche Gebäude 7,9 GWh. „Gewerbe“ enthält auch Sonstige.
+
 ### Wemding
 
 BY, 5.757 Einwohner · Plan von 2024 · Zieljahr 2040 · [PDF](https://www.wemding.de/pdf/planverfahren/bericht_kommunale-waermeplanung_stadt-wemding.pdf)
@@ -2717,6 +2975,8 @@ BY, 5.598 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenraum
 | Wärmenetze | 19% | 22% | 27% | 35% |
 | Wärmepumpen und Strom | 9% | 13% | 22% | 36% |
 
+Wärmebedarf nach Sektoren (S. 23): Haushalte 46,8 GWh, Gewerbe und Industrie zusammen 6,1 GWh, Öffentliche Gebäude 2,2 GWh.
+
 ### Ohne auswertbaren Plan
 
 - **Der Plan ist noch in Arbeit:** Kaufbeuren, [Aichach](https://www.aichach.de/B%C3%BCrger/Planen-Bauen-Umwelt-/Energie-Umwelt/Kommunale-W%C3%A4rmeplanung/), Dillingen an der Donau, Bad Wörishofen, Mindelheim, Vöhringen, [Buchloe](https://www.buchloe.de/klimaschutz/waermeplanung/status/), Lauingen (Donau), Wertingen, Ichenhausen, [Höchstädt an der Donau](https://www.vg-hoechstaedt.de/index.php/hoechstaedt?view=article&id=2667:hoechstaedt-a-d-donau-startet-kommunale-waermeplanung&catid=11), Thannhausen, Monheim, Oettingen in Bayern
@@ -2735,6 +2995,8 @@ BY, 48.928 Einwohner · Plan von 2025 · Zieljahr 2035 · [PDF](https://datenrau
 | Wärmenetze | 27% | 35% | 47% |
 | Wärmepumpen und Strom | 4% | 23% | 40% |
 
+Endenergie nach Sektoren (S. 22): Haushalte 56%, Gewerbe und Industrie zusammen 36%, Öffentliche Gebäude 8%.
+
 - **Abwärme und Quellen:** Die Industrie hat rund 58 GWh Abwärme im Jahr, das meiste davon Texas Instruments. (S. 31)
 
 ### Dachau
@@ -2748,6 +3010,8 @@ BY, 47.138 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmenetze | 2% | 19% | 47% |
 | Wärmepumpen und Strom | 1% | 9% | 34% |
 
+Wärmebedarf nach Sektoren (S. 21), 467 GWh: Haushalte 64,6%, Gewerbe 14,5%, Industrie 11,1%, Öffentliche Gebäude 9,8%.
+
 ### Landsberg am Lech
 
 BY, 29.257 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/091810130130/d74b999d-d3f4-4067-8d85-9a0940fd2085)
@@ -2758,6 +3022,8 @@ BY, 29.257 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 74% | 65% | 49% | 28% | 5% |
 | Wärmenetze | 3% | 5% | 7% | 10% | 15% |
 | Wärmepumpen und Strom | 19% | 27% | 38% | 54% | 69% |
+
+Wärmebedarf nach Sektoren (S. 13): Haushalte 69%, Gewerbe und Industrie zusammen 30%, Andere 1%.
 
 - **Abwärme und Quellen:** Tiefe Geothermie könnte 168 GWh im Jahr liefern, oberflächennahe 65 GWh. (S. 7)
 
@@ -2773,6 +3039,8 @@ BY, 26.996 Einwohner · Plan von 2024 · Zieljahr 2035 · [PDF](https://datenrau
 | Wärmepumpen und Strom | 4% | 14% | 34% |
 
 Hinweis: Szenario 1 des Plans (Netze verdichten, sonst dezentral).
+
+Endenergie nach Sektoren (S. 25), 368 GWh: Haushalte 60%, Gewerbe 26%, Industrie 12%, Öffentliche Gebäude 2%. Gesamtwert aus dem Anteil des Gewerbes zurückgerechnet.
 
 - **Kosten:** Wärmepumpen kosten im gewählten Szenario 95 Mio. €. (S. 87)
 
@@ -2814,6 +3082,8 @@ BY, 20.877 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 2% | 12% | 20% | 30% | 30% |
 | Wärmepumpen und Strom | 2% | 24% | 24% | 21% | 21% |
 
+Endenergie nach Sektoren (S. 76): Haushalte 56,7%, Gewerbe 24,2%, Industrie 17,1%, Andere 1,9%.
+
 - **Abwärme und Quellen:** Ein Betrieb hat rund 15 bis 24 GWh Abwärme im Jahr. (S. 119)
 
 ### Puchheim
@@ -2840,6 +3110,8 @@ BY, 20.012 Einwohner · Plan von 2025 · Zieljahr 2035 · [PDF](https://datenrau
 
 Hinweis: Szenario „Wärmenetz“ des Plans, Sektoren zusammengerechnet.
 
+Endenergie nach Sektoren (S. 30): Haushalte 120 GWh, Gewerbe und Industrie zusammen 206 GWh, Öffentliche Gebäude 4,8 GWh, Andere 8,4 GWh. „Andere“ sind Gebäude mit gemischter Nutzung.
+
 ### Wolfratshausen
 
 BY, 19.658 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/091730147147/74bdc63f-a499-4826-b7f6-136d5aea96e6)
@@ -2852,6 +3124,8 @@ BY, 19.658 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmepumpen und Strom | 2% | 11% | 21% | 27% | 34% |
 
 Hinweis: Szenario mit Fernwärme und Sanierungsrate 1,7%.
+
+Wärmebedarf nach Sektoren (S. 14): Haushalte 63,3%, Gewerbe und Industrie zusammen 30,3%, Öffentliche Gebäude 6,4%.
 
 - **Abwärme und Quellen:** Die Industrie meldet nur 5.712 MWh Abwärme im Jahr. (S. 71)
 
@@ -2867,6 +3141,8 @@ BY, 19.558 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmepumpen und Strom | 2% | 6% | 9% | 13% |
 
 Hinweis: ohne Industrie, Szenario 1 des Plans.
+
+Endenergie nach Sektoren (S. 30): Haushalte 74,4%, Gewerbe 8,8%, Öffentliche Gebäude 16,8%. Ohne Industrie. „Gewerbe“ enthält auch Sonstige.
 
 ### Kolbermoor
 
@@ -2890,6 +3166,8 @@ BY, 18.497 Einwohner · Plan von 2026 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmenetze | 5% | 23% | 40% | 65% |
 | Wärmepumpen und Strom | 2% | 6% | 10% | 16% |
 
+Wärmebedarf nach Sektoren (S. 22), 186,7 GWh: Haushalte 112,5 GWh, Gewerbe 36,7 GWh, Öffentliche Gebäude 37,5 GWh. „Gewerbe“ enthält auch Sonstige.
+
 ### Schrobenhausen
 
 BY, 17.815 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.schrobenhausen.de/ceasy/resource/?id=5480&download=1)
@@ -2902,6 +3180,8 @@ BY, 17.815 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://www.schr
 | Wärmepumpen und Strom | 7% | 11% | 26% | 34% | 40% |
 
 Hinweis: nichtindustrielle und industrielle Wärme (S. 84) zusammengerechnet, Wärmepumpen mit Solarthermie.
+
+Wärmebedarf nach Sektoren (S. 25), 409 GWh: Haushalte 40%, Gewerbe und Industrie zusammen 56%, Öffentliche Gebäude 4%. Mit Prozesswärme.
 
 - **Abwärme und Quellen:** Etwa 89 GWh Abwärme im Jahr, aber mit niedriger Temperatur. (S. 54)
 
@@ -2929,6 +3209,8 @@ BY, 17.619 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 4% | 13% | 13% | 20% | 23% |
 | Wärmepumpen und Strom | 0% | 11% | 22% | 34% | 45% |
 
+Wärmebedarf nach Sektoren (S. 39): Haushalte 53%, Gewerbe und Industrie zusammen 45,2%, Öffentliche Gebäude 1,8%.
+
 ### Grafing bei München
 
 BY, 13.942 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/091750122122/3b0a5618-033f-42aa-b96a-c87c0ee1c6d2)
@@ -2951,6 +3233,8 @@ BY, 13.891 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 16% | 24% | 26% | 25% | 26% |
 | Wärmepumpen und Strom | 2% | 17% | 29% | 41% | 52% |
 
+Endenergie nach Sektoren (S. 67): Haushalte 68,8%, Gewerbe und Industrie zusammen 29,5%, Andere 1,7%.
+
 ### Altötting
 
 BY, 13.138 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/091710111111/f33ee025-f502-4915-8e8f-09fd99baa5de)
@@ -2962,6 +3246,8 @@ BY, 13.138 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenrau
 | Wärmenetze | 42% | 55% | 66% | 79% |
 | Wärmepumpen und Strom | 1% | 5% | 9% | 13% |
 
+Wärmebedarf nach Sektoren (S. 24), 139,9 GWh: Haushalte 95,7 GWh, Gewerbe 10,6 GWh, Industrie 8,5 GWh, Öffentliche Gebäude 25 GWh.
+
 ### Ebersberg
 
 BY, 12.408 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/091750115115/5f9b822f-bb5d-4406-859c-314deb02cf7a)
@@ -2972,6 +3258,8 @@ BY, 12.408 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 | Gas, Öl, Kohle | 71% | 41% | 12% | 0% | 0% |
 | Wärmenetze | 11% | 19% | 19% | 29% | 29% |
 | Wärmepumpen und Strom | 6% | 28% | 48% | 51% | 50% |
+
+Endenergie nach Sektoren (S. 70): Haushalte 76,1%, Gewerbe und Industrie zusammen 23,3%, Andere 0,5%.
 
 ### Wasserburg am Inn
 
@@ -2985,6 +3273,8 @@ BY, 12.375 Einwohner · Plan von 2026 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmepumpen und Strom | 0% | 1% | 7% | 14% | 21% |
 
 Hinweis: „Andere“ ist 2045 vor allem Wasserstoff für die Industrie, 240 von 519 GWh.
+
+Endenergie nach Sektoren (S. 30), 603,7 GWh: Haushalte 83,4 GWh, Gewerbe 36,2 GWh, Industrie 431 GWh, Öffentliche Gebäude 53,2 GWh. „Gewerbe“ enthält auch Sonstige.
 
 - **Zu beachten:** 2045 stehen 239,8 GWh Wasserstoff in der Bilanz, vor allem für die Industrie. (S. 88)
 
@@ -3008,6 +3298,8 @@ BY, 10.218 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenrau
 | Wärmenetze | 5% | 10% | 16% | 22% | 33% |
 | Wärmepumpen und Strom | 4% | 36% | 51% | 52% | 45% |
 
+Endenergie nach Sektoren (S. 65): Haushalte 67,9%, Gewerbe und Industrie zusammen 31,4%, Andere 0,8%.
+
 ### Neuötting
 
 BY, 8.991 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/091710125125/0174bc7d-2760-4e0d-a2dd-466a1d9ffae2)
@@ -3018,6 +3310,8 @@ BY, 8.991 Einwohner · Plan von 2025 · Zieljahr 2040 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 75% | 48% | 26% | 0% |
 | Wärmenetze | 3% | 14% | 24% | 39% |
 | Wärmepumpen und Strom | 2% | 8% | 14% | 23% |
+
+Endenergie nach Sektoren (S. 22): Haushalte 78,2%, Gewerbe 11,3%, Industrie 0,2%, Öffentliche Gebäude 10,3%.
 
 ### Vohburg an der Donau
 
@@ -3030,11 +3324,15 @@ BY, 8.891 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Wärmenetze | 2% | 21% | 34% | 63% | 76% |
 | Wärmepumpen und Strom | 10% | 32% | 40% | 26% | 17% |
 
+Endenergie nach Sektoren (S. 61): Haushalte 79,8%, Gewerbe 19,4%, Andere 0,8%. Ohne große Industriebetriebe, deren Verbrauch der Plan geheim hält.
+
 ### Laufen
 
 BY, 7.336 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum-waermeplanung.de/public/v1/waermeplan/091720122122/0e3ba63e-ef51-40f5-b0c7-5a913d0ce97a)
 
 Keine Zeitreihe für die ganze Stadt im Plan.
+
+Wärmebedarf nach Sektoren (S. 18), 113,8 GWh: Haushalte 79,5 GWh, Gewerbe und Industrie zusammen 19,6 GWh, Öffentliche Gebäude 14,7 GWh.
 
 - **Heute:** Der Wärmebedarf liegt bei 114 GWh. (S. 18)
 - **Abwärme und Quellen:** Ein Betrieb hat 9.636 MWh nutzbare Abwärme im Jahr. (S. 66)
@@ -3049,6 +3347,8 @@ BY, 6.334 Einwohner · Plan von 2025 · Zieljahr 2045 · [PDF](https://datenraum
 | Gas, Öl, Kohle | 64% | 46% | 33% | 18% | 0% |
 | Wärmenetze | 4% | 10% | 15% | 21% | 27% |
 | Wärmepumpen und Strom | 2% | 5% | 8% | 11% | 14% |
+
+Wärmebedarf nach Sektoren (S. 17), 81,5 GWh: Haushalte 49,8 GWh, Gewerbe 12,7 GWh, Öffentliche Gebäude 14,1 GWh, Andere 4,9 GWh.
 
 - **Abwärme und Quellen:** Die Kläranlage könnte 6 bis 8 GWh Wärme im Jahr liefern. (S. 42)
 

@@ -24,12 +24,13 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
 **Ausblick**
 - **Bedarf**: Endenergie gesamt und Ziele; was 100 kWh im Auto, in der Heizung und als Licht
   leisten; Stromverbrauch 2037 und 2045 im gewählten Szenario des
-  Netzentwicklungsplans.
+  Netzentwicklungsplans und was die drei Szenarien unterscheidet.
 - **Bausteine**: Photovoltaik, Wind, Batterien, regelbare Kraftwerke, Elektrolyse, Wärmepumpen und
   Elektroautos heute, 2037 und 2045, je Szenario.
 - **Wärmepläne**: womit die Kommunen bis 2045 heizen wollen (377 ausgewertete Pläne, dazu gut 180
   einzelne Städte), ob das Tempo reicht und was das für das Stromnetz heißt. Ein Suchfeld im Diagramm
-  führt zum Wärmeplan jeder Großstadt und jeder Stadt in Bayern.
+  führt zum Wärmeplan jeder Großstadt und jeder Stadt in Bayern. Dazu der heutige Wärmebedarf der fünf
+  größten und zweier selbst gewählter Städte, insgesamt und je Einwohner, nach Haushalten, Gewerbe und Industrie.
 - **Ausbau**: Leistung heute gegen die gesetzlichen Ziele, Zubau der letzten zwölf Monate gegen den
   nötigen Zubau bis 2030, dazu Wind, Photovoltaik und Großbatterien je Bundesland; der am 10.12.2026 bestätigte Netzentwicklungsplan; wie viel je
   Netzebene gebaut wird.
@@ -37,7 +38,7 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
 - **Der Weg**: was in allen Szenarien nötig ist, und welche Fragen noch offen sind.
 
 Jede Überschrift ist ein Link auf ihren Abschnitt: Ein Klick setzt die Adresse und kopiert den
-Link zum Teilen. Jedes Diagramm hat eine Tabellenansicht, lässt sich mit der Tastatur lesen (Tab, dann Pfeiltasten)
+Link zum Teilen. In Diagrammen mit Umschalter führt er zur gezeigten Ansicht. Jedes Diagramm hat eine Tabellenansicht, lässt sich mit der Tastatur lesen (Tab, dann Pfeiltasten)
 und nennt seine Quelle. Hell und dunkel, vom Handy bis zum großen Bildschirm.
 
 ## Daten aktualisieren

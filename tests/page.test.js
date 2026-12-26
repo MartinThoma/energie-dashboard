@@ -11,6 +11,17 @@ test("ids on the page are unique, so that every link has one target", () => {
   assert.deepEqual(ids.filter((id, index) => ids.indexOf(id) !== index), []);
 });
 
+const pickers = [...main.matchAll(/<fieldset class="picker" id="([^"]+)">(.*?)<\/fieldset>/gs)];
+for (const [, id, inner] of pickers) {
+  test(`every view of a picker has a link of its own: ${id}`, () => {
+    const inputs = inner.match(/<input [^>]+>/g);
+    const views = inputs.map((input) => input.match(/ data-view="([^"]+)"/)?.[1]);
+    assert.ok(inputs.length > 1);
+    assert.deepEqual(views.filter((view) => !ids.includes(view)), [], "a view has no link or its link no target");
+    assert.equal(new Set(views).size, views.length, "two views share a link");
+  });
+}
+
 // h2 and h3; the h4 of the numbered steps and open questions are part of their section.
 const headings = [...main.matchAll(/<(h[23])[^>]*>(.*?)<\/\1>/g)];
 for (const [heading, , inner] of headings) {

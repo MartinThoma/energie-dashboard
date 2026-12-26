@@ -184,7 +184,11 @@ function createBarRow({ name, value, bar, share, detail }) {
   return row;
 }
 
-/** Horizontal stacked bars: rows of { label, total, parts, note }. All rows share one scale. */
+/** The name of a bar, with an icon before it and a hint behind it. */
+const createBarName = ({ label, hint, icon = null }) =>
+  createElement("span", {}, icon, createElement("strong", { text: label }), hint ? " " : null, hint ? createElement("span", { className: "bar-hint", text: hint.replaceAll(" ", "\u00a0") }) : null);
+
+/** Horizontal stacked bars: rows of { label, total, parts, hint, details }. All rows share one scale. `details` only show on hover. */
 export function createStackedBars({ rows, series, formatValue, formatTotal = formatValue, max = Math.max(...rows.map((row) => row.total)) }) {
   const chart = createElement("div", { className: "bars" });
   const marks = [];
@@ -193,9 +197,9 @@ export function createStackedBars({ rows, series, formatValue, formatTotal = for
     for (const [key, value] of Object.entries(row.parts)) {
       if (value > 0) bar.append(createSegment(key, value, formatValue(value).replace(/\s.*$/, "")));
     }
-    const line = createBarRow({ name: createElement("span", { text: row.label }), value: formatTotal(row.total, row), bar, share: row.total / max });
+    const line = createBarRow({ name: row.hint ? createBarName(row) : createElement("span", { text: row.label }), value: formatTotal(row.total, row), bar, share: row.total / max });
     chart.append(line);
-    marks.push([line, { title: `${row.label}, ${formatTotal(row.total, row)}`, rows: describeParts(row.parts, series, formatValue) }]);
+    marks.push([line, { title: `${row.label}, ${formatTotal(row.total, row)}`, rows: [...describeParts(row.parts, series, formatValue), ...(row.details ?? [])] }]);
   }
   connectMarks(chart, marks);
   return chart;
@@ -453,10 +457,33 @@ export function createSimpleBars({ rows, formatValue }) {
       bar.classList.add("parted");
       bar.append(part);
     }
-    const name = createElement("span", {}, row.icon ?? null, createElement("strong", { text: row.label }), row.hint ? " " : null, row.hint ? createElement("span", { className: "bar-hint", text: row.hint.replaceAll(" ", "\u00a0") }) : null);
-    const line = createBarRow({ name, value: formatValue(row.value), bar, share: row.value / max, detail: row.detail });
+    const line = createBarRow({ name: createBarName(row), value: formatValue(row.value), bar, share: row.value / max, detail: row.detail });
     chart.append(line);
     return [line, { title: row.label, rows: [{ series: row.series, value: formatValue(row.value), label: row.hint ?? "" }] }];
+  });
+  connectMarks(chart, marks);
+  return chart;
+}
+
+/**
+ * Places on a scale without values: rows of { name, icon, level, scenarios: [{ id, level }] }. Every row is
+ * a track from "niedrig" to "hoch" with one letter per scenario; the letter of `selected` is filled.
+ */
+export function createLevelTracks({ rows, levels, selected }) {
+  const chart = createElement("div", { className: "levels" });
+  const createScale = () => createElement("div", { className: "level-scale", "aria-hidden": "true" }, createElement("span", { text: "niedrig" }), createElement("span", { text: "hoch" }));
+  const marks = rows.map((row, index) => {
+    const track = createElement("div", { className: "level-track" });
+    for (const { id, level } of row.scenarios) {
+      const letter = createElement("span", { className: id === selected ? "level-mark selected" : "level-mark", text: id });
+      letter.style.left = `${(100 * (level - 1)) / (levels - 1)}%`;
+      track.append(letter);
+    }
+    const element = createElement("div", { className: "level-row" }, createElement("span", { className: "bar-name" }, row.icon, row.name), track);
+    // Two columns on wide screens, each with its own scale above it.
+    if (index % Math.ceil(rows.length / 2) === 0) chart.append(createElement("div", { className: "level-column" }, createScale()));
+    chart.lastElementChild.append(element);
+    return [element, { title: row.name, rows: row.scenarios.map(({ id, level }) => ({ value: `Stufe ${level} von ${levels}`, label: `Szenario ${id}` })) }];
   });
   connectMarks(chart, marks);
   return chart;

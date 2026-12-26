@@ -5,6 +5,7 @@
 import * as data from "./data.js";
 import { CITIES_WITHOUT_HEAT_PLAN, HEAT_PLAN_LINKS } from "./heat-plan-links.js";
 import { HEAT_PLAN_SERIES } from "./heat-plan-series.js";
+import { HEAT_DEMAND } from "./heat-demand.js";
 
 const PJ_PER_TWH = 3.6;
 const NORTHERN_WIND_STATES = ["Niedersachsen", "Schleswig-Holstein", "Brandenburg", "Mecklenburg-Vorpommern", "Sachsen-Anhalt"];
@@ -73,6 +74,24 @@ export const HEAT_GROUPS = {
   heatPumps: "Wärmepumpen, Stromheizungen",
   heatNetworks: "Wärmenetze",
   otherHeating: "Andere",
+};
+/** Who needs the heat of a city, in stacking order; checked like HEAT_GROUPS. `businesses` stands in for the two before it. */
+export const HEAT_USERS = {
+  households: "Haushalte",
+  services: "Gewerbe, Handel, Dienstleistungen",
+  industry: "Industrie",
+  businesses: "Gewerbe und Industrie, nicht getrennt (teils mit öffentlichen Gebäuden)",
+  publicBuildings: "Öffentliche Gebäude",
+  other: "Andere",
+  undivided: "nicht aufgeteilt",
+};
+/** `kind` in heat-demand.js: which quantity a plan names. */
+export const DEMAND_KINDS = { endenergie: "Endenergie", waerme: "Wärmebedarf (Nutzwärme)" };
+/** Why a city with a plan has no figure in the comparison; `missing` in heat-demand.js. */
+export const MISSING_DEMAND_REASONS = {
+  joint: "Energiemenge nur für mehrere Kommunen zusammen",
+  unread: "Plan nicht ausgewertet",
+  noFigure: "keine vergleichbare Energiemenge erfasst",
 };
 const HEAT_GROUP_OF_CARRIER = {
   gas: "fossilHeating",
@@ -186,6 +205,10 @@ export function getDemand(scenario) {
   return scenario ? rows.filter((row) => row.label === "2024" || row.label.startsWith(`${scenario} `)) : rows;
 }
 
+/** How the scenarios compare: which one stands on which level, per trait. */
+export const getScenarioProfile = () =>
+  data.SCENARIO_TRAITS.map(({ levels, ...trait }) => ({ ...trait, scenarios: Object.entries(levels).map(([id, level]) => ({ id, level })) }));
+
 /** Building blocks for scenario "A", "B" or "C": today, 2037, 2045 and the factor until 2045. */
 export function getBuildingBlocks(scenario) {
   const in2037 = data.SCENARIO_COLUMNS.indexOf(`${scenario} 2037`);
@@ -254,6 +277,9 @@ export const getCityNote = ({ status, noChart }) => status ?? (noChart ? "Plan o
 const UMLAUTS = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
 /** "Mülheim an der Ruhr" and "muelheim-an" have to meet: lower case, no umlauts, words apart by one space. */
 const simplifyName = (name) => name.toLowerCase().normalize("NFC").replace(/[äöüß]/g, (letter) => UMLAUTS[letter]).replace(/[^a-z0-9]+/g, " ").trim();
+/** The part of a link that stands for a city: "muelheim-an-der-ruhr". */
+export const createCitySlug = (name) => simplifyName(name).replaceAll(" ", "-");
+export const getCityBySlug = (slug) => ALL_CITIES.find(({ name }) => createCitySlug(name) === slug);
 /** The same for people who leave out the dots: "Koln", "Munster". */
 const dropUmlauts = (name) => simplifyName(name.normalize("NFD").replace(/\p{Mn}/gu, ""));
 
@@ -266,6 +292,28 @@ export function findHeatPlans(query) {
   const matches = ALL_CITIES.filter(({ name }) => isMatch(simplifyName(name)) || isMatch(dropUmlauts(name)));
   return [...matches.filter(isStart), ...matches.filter((city) => !isStart(city))];
 }
+
+/** The five largest cities always show in the comparison of the demand; the next two are the first choice for the rest. */
+export const LARGEST_CITIES = HEAT_DEMAND.slice(0, 5).map((city) => city.name);
+export const FIRST_CHOICE = HEAT_DEMAND.slice(5, 7).map((city) => city.name);
+
+/** What the plan of a city says about the energy for heat today; without `total` if it does not say it. */
+export const getHeatDemand = (name) => HEAT_DEMAND.find((city) => city.name === name) ?? { name };
+
+/** What the city list says about a city whose demand has no figure or no sectors. */
+export function getDemandNote({ name, status }) {
+  const { missing, parts } = getHeatDemand(name);
+  return status ?? MISSING_DEMAND_REASONS[missing] ?? (parts ? "" : "ohne Aufteilung");
+}
+
+/** The cities to compare: `total` and `parts` in GWh, or in MWh per person if `isPerPerson`. */
+export const compareHeatDemand = (names, isPerPerson) =>
+  names.map((name) => {
+    const { total = 0, parts = total ? { undivided: total } : {}, people, ...city } = getHeatDemand(name);
+    const scale = isPerPerson ? 1000 / people : 1;
+    const scaled = Object.keys(HEAT_USERS).filter((key) => parts[key]).map((key) => [key, parts[key] * scale]);
+    return { ...city, label: name, people, gwh: total, perPerson: total ? (total * 1000) / people : 0, total: total ? total * scale : 0, parts: Object.fromEntries(scaled) };
+  });
 
 /** The share of fossil heating in percent that a plan leaves in a year. */
 export const getFossilHeating = (id, year) => getHeatPlan(id).rows.find((row) => row.label === year).parts.fossilHeating;
@@ -331,8 +379,8 @@ export function getCarRanges() {
 /** Useful heat in the house from 100 kWh of electricity, gas or oil. */
 export const getHeat = () => data.HEATERS.map((heater) => ({ ...heater, heat: heater.factor * data.EFFICIENCY_BASE_KWH }));
 
-/** Hours of light at 800 lumen from 100 kWh. */
-export const getLightHours = () => data.LAMPS_800_LM.map((lamp) => ({ ...lamp, hours: (1000 * data.EFFICIENCY_BASE_KWH) / lamp.watts }));
+/** Days of light at 800 lumen from 100 kWh, with the lamp on for 24 hours a day. */
+export const getLightDays = () => data.LAMPS_800_LM.map((lamp) => ({ ...lamp, days: (1000 * data.EFFICIENCY_BASE_KWH) / lamp.watts / 24 }));
 
 /** Every computed number the text of index.html mentions, formatted the way it appears there. */
 /** Sum of the distribution plans in both periods, in billion € ("bn") or thousand km ("km"). */

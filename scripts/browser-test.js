@@ -83,7 +83,7 @@ try {
   await page.keyboard.press("Escape");
 
   logStep("feature: every figure is drawn and names its source");
-  const figures = ["intro-chart", "sector-chart", "purpose-chart", "power-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "distribution-chart", "heat-plan-chart", "target-chart", "pace-chart", "battery-chart", "cost-chart"];
+  const figures = ["intro-chart", "sector-chart", "purpose-chart", "power-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "distribution-chart", "heat-plan-chart", "heat-demand-chart", "target-chart", "pace-chart", "battery-chart", "cost-chart"];
   for (const id of figures) assert.ok(await page.locator(`#${id} .mark`).count(), `${id} shows no data`);
   assert.equal(await page.locator("figure").count(), await page.locator("figure:has(.source a[href^='https://'])").count(), "a figure has no source");
   assert.equal(await page.locator('a[data-source]:not([href^="https://"])').count(), 0, "a source link in the text is dead");
@@ -135,7 +135,7 @@ try {
   assert.equal(await page.locator("#efficiency-chart .bar-row").count(), 5);
   assert.match(await page.textContent("#efficiency-summary"), /Wärme/);
   await page.click('#efficiency-picker label:has([value="light"])');
-  assert.match(await page.textContent("#efficiency-chart .bars"), /Glühlampe/);
+  assert.match(await page.textContent("#efficiency-chart .bars"), /Glühlampe.*69 Tage/s);
   assert.equal(await page.locator("#distribution-chart .bar-row").count(), 5);
   await page.click('#distribution-picker label:has([value="km"])');
   assert.equal(await page.locator("#distribution-chart .bar-row").count(), 3);
@@ -273,6 +273,59 @@ try {
   await page.evaluate(() => (location.hash = "#karte-netze-strom"));
   await page.waitForSelector("#network-map svg.power");
   await page.click('#power-picker label:has([value="stack"])');
+
+  logStep("feature: each view of every picker has a link of its own");
+  const views = await page.locator(".picker input").evaluateAll((inputs) => inputs.map(({ dataset, name, value }) => ({ view: dataset.view, name, value })));
+  const readHeadingLink = (target, view) => target.evaluate((id) => document.getElementById(id).closest("figure").querySelector("a.anchor").hash, view);
+  const readHash = () => page.evaluate(() => location.hash);
+  for (const { view, name, value } of views) {
+    const label = page.locator(`.picker label:has([name="${name}"][value="${value}"])`);
+    const isChange = !(await label.locator("input").isChecked());
+    await label.click();
+    assert.equal(await readHeadingLink(page, view), `#${view}`);
+    if (isChange) assert.equal(await readHash(), `#${view}`);
+  }
+  // The links to a city name something the page only creates when the link is opened.
+  const cityViews = ["waerme-mix-koeln", "waermebedarf-je-einwohner+passau+plattling"];
+  const isShown = (id) => {
+    const heading = document.getElementById(id)?.closest("figure").querySelector("h3");
+    const { top, bottom } = heading?.getBoundingClientRect() ?? {};
+    return top >= document.getElementById("sections").getBoundingClientRect().bottom - 1 && bottom < innerHeight / 2;
+  };
+  const checkDirectLink = async ({ view, width }) => {
+    const direct = await context.newPage();
+    await direct.setViewportSize({ width, height: 740 });
+    await direct.goto(`${base}#${view}`);
+    await direct.waitForFunction(isShown, view, { timeout: 10_000 }).catch(() => assert.fail(`#${view} does not show its heading at ${width} px`));
+    assert.equal(await readHeadingLink(direct, view), `#${view}`);
+    const input = views.find((entry) => entry.view === view);
+    if (input) assert.equal(await direct.inputValue(`.picker input[name="${input.name}"]:checked`), input.value, view);
+    await direct.close();
+  };
+  const links = [1024, 360].flatMap((width) => [...views.map((entry) => entry.view), ...cityViews].map((view) => ({ view, width })));
+  // A few at a time: one after the other takes long, all at once would overload the computer.
+  while (links.length) await Promise.all(links.splice(0, 6).map(checkDirectLink));
+
+  logStep("feature: the heat demand of two chosen cities is compared with the five largest");
+  await page.click('#heat-demand-picker label:has([value="total"])');
+  const readCities = () => page.locator("#heat-demand-chart .bar-row strong").allTextContents();
+  assert.deepEqual(await readCities(), ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Düsseldorf", "Stuttgart"]);
+  await page.fill("#demand-city-1", "koln");
+  assert.equal(await page.locator("#demand-list-1 [role=option]").count(), 0, "a city that always shows is not offered");
+  await page.fill("#demand-city-1", "bremen");
+  await page.press("#demand-city-1", "Enter");
+  await page.fill("#demand-city-2", "platt");
+  await page.press("#demand-city-2", "Enter");
+  assert.deepEqual((await readCities()).slice(5), ["Bremen", "Plattling"]);
+  assert.equal(await readHash(), "#waermebedarf-gesamt+bremen+plattling");
+  await page.click('#heat-demand-picker label:has([value="person"])');
+  assert.equal(await readHash(), "#waermebedarf-je-einwohner+bremen+plattling");
+  assert.match(await page.textContent("#heat-demand-summary"), /Bremen braucht 6\.960 GWh.*Plattling braucht 715 GWh/s);
+  assert.match(await page.textContent("#heat-demand-chart .plan-notes"), /Bremen: Endenergie\. Ohne das Stahlwerk/);
+  await page.evaluate(() => (location.hash = "#waermebedarf-gesamt+passau"));
+  await page.waitForFunction(() => document.getElementById("demand-city-1").value === "Passau");
+  assert.deepEqual((await readCities()).slice(5), ["Passau", "Düsseldorf"]);
+  assert.match(await page.textContent("#heat-demand-chart .bars"), /Passau.*keine Angabe/s);
 
   logStep("feature: the navigation marks the section being read");
   await page.click('#sections a[href="#kosten"]');

@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as data from "../src/data.js";
 import { CITIES_WITHOUT_HEAT_PLAN, HEAT_PLAN_LINKS } from "../src/heat-plan-links.js";
+import { HEAT_DEMAND } from "../src/heat-demand.js";
 import { HEAT_PLAN_SERIES } from "../src/heat-plan-series.js";
 import { STATE_SHAPES } from "../src/map-data.js";
 import * as model from "../src/model.js";
@@ -223,6 +224,68 @@ test("every city of the search has a chart, a reason why not, or the status of i
   }
 });
 
+test("every city of the search has a link of its own that leads back to it", () => {
+  const names = model.findHeatPlans("").map((city) => city.name);
+  const slugs = names.map(model.createCitySlug);
+  assert.deepEqual(slugs.filter((slug, index) => slugs.indexOf(slug) !== index), []);
+  assert.ok(slugs.every((slug) => /^[a-z0-9-]+$/.test(slug) && slug !== "alle"));
+  assert.deepEqual(slugs.map((slug) => model.getCityBySlug(slug).name), names);
+});
+
+test("the heat demand covers every city with a plan and names the page and quantity of each figure", () => {
+  assert.deepEqual(HEAT_DEMAND.map((city) => city.name), HEAT_PLAN_LINKS.map((city) => city.name));
+  for (const { name, total, kind, page, people, missing } of HEAT_DEMAND) {
+    assert.ok(people > 500, name);
+    assert.ok(total ? page && model.DEMAND_KINDS[kind] : model.MISSING_DEMAND_REASONS[missing], name);
+  }
+});
+
+test("the sectors of the heat demand add up to the demand of the city", () => {
+  for (const { name, total, parts } of HEAT_DEMAND) {
+    if (!parts) continue;
+    assert.ok(Object.keys(parts).every((key) => key in model.HEAT_USERS && key !== "undivided"), name);
+    // Every part is rounded to three figures.
+    assert.ok(Math.abs(sum(Object.values(parts)) / total - 1) < 0.01, `${name}: ${sum(Object.values(parts))} of ${total}`);
+  }
+});
+
+test("a plan for several towns gives no energy per person of one of them", () => {
+  const joint = HEAT_PLAN_LINKS.filter((city) => city.kind?.startsWith("Gemeinsamer Plan mehrerer Kommunen"));
+  assert.ok(joint.length > 3);
+  for (const { name } of joint) {
+    assert.equal(model.getHeatDemand(name).total, undefined, name);
+    assert.match(model.getDemandNote({ name }), /mehrere Kommunen/);
+  }
+});
+
+test("the comparison shows the five largest cities and offers two more as a start", () => {
+  const people = HEAT_DEMAND.map((city) => city.people);
+  assert.deepEqual(people, people.toSorted((a, b) => b - a));
+  assert.deepEqual(model.LARGEST_CITIES, ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main"]);
+  assert.deepEqual(model.FIRST_CHOICE, ["Düsseldorf", "Stuttgart"]);
+});
+
+for (const [id, name, isPerPerson, total, keys] of [
+  ["with-sectors-in-gwh", "Köln", false, 9200, ["households", "services", "industry", "publicBuildings", "other"]],
+  ["with-sectors-per-person", "Köln", true, 8.98, ["households", "services", "industry", "publicBuildings", "other"]],
+  ["without-sectors", "Hamburg", false, 16800, ["undivided"]],
+  ["without-a-figure", "Passau", true, 0, []],
+  ["without-a-plan", "Dortmund", true, 0, []],
+]) {
+  test(`the heat demand of a city can be compared: ${id}`, () => {
+    const [row] = model.compareHeatDemand([name], isPerPerson);
+    assertClose(row.total, total, 0.01);
+    assert.deepEqual(Object.keys(row.parts), keys);
+  });
+}
+
+test("every trait of the scenarios has a level on the scale for all three", () => {
+  for (const { name, scenarios } of model.getScenarioProfile()) {
+    assert.deepEqual(scenarios.map((scenario) => scenario.id), ["A", "B", "C"], name);
+    assert.ok(scenarios.every(({ level }) => Number.isInteger(level) && level >= 1 && level <= data.SCENARIO_LEVELS), name);
+  }
+});
+
 for (const plan of data.HEAT_PLANS) {
   test(`the carriers of a heat plan add up to its total in every year: ${plan.id}`, () => {
     plan.years.forEach((year, i) => {
@@ -338,6 +401,6 @@ test("heaters turn 100 kWh into heat by their performance factor", () => {
 });
 
 test("lamps of 800 lumen shine longer the fewer watts they need", () => {
-  const hours = model.getLightHours().map((lamp) => Math.round(lamp.hours));
-  assert.deepEqual(hours, [14286, 7692, 2326, 1667]);
+  const days = model.getLightDays().map((lamp) => Math.round(lamp.days));
+  assert.deepEqual(days, [595, 321, 97, 69]);
 });

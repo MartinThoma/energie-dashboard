@@ -15,7 +15,8 @@ Wärmeplanung des Bundes, sonst von den Seiten der Städte und ihrer Versorger.
 | `texte/*.txt.xz` | Volltext von 230 Plänen, lesen mit `xz -dc` | nein, nur lokal |
 
 Nach einer Änderung an den JSON-Dateien: `node scripts/build-heat-plan-notes.mjs`. Das schreibt auch
-`src/heat-plan-links.js` für die Städtesuche und `src/heat-plan-series.js` für das Diagramm der App. Ein neu geladenes PDF prüft
+`src/heat-plan-links.js` für die Städtesuche, `src/heat-plan-series.js` für den Heizungsmix und `src/heat-demand.js` für den
+Vergleich des Wärmebedarfs. Ein neu geladenes PDF prüft
 `sha256sum --ignore-missing -c SHA256SUMS`. Im Volltext trennt ein Seitenvorschub die PDF-Seiten.
 Leipzig und Regensburg haben keine Textebene, bei Wemding ist sie unlesbar; ihre Werte sind von den
 Seitenbildern abgelesen.
@@ -31,6 +32,12 @@ Seitenbildern abgelesen.
 - `geschaetzt` in `zeitreihe`: woher die Werte stammen, wenn die App sie als Schätzung kennzeichnen soll,
   etwa „aus Abbildung 50 des Plans abgelesen“. Gesetzt bei Plattling; ältere abgelesene Reihen haben die
   Kennzeichnung noch nicht.
+- `einwohner`: Destatis, Städte nach Fläche und Bevölkerung, 31.12.2024.
+- `sektoren`: Aufteilung der heutigen Energie auf Haushalte, Gewerbe (`ghd`), Industrie, öffentliche Gebäude und
+  Andere, bei 150 Städten. `betriebe` heißt: Der Plan nennt Gewerbe und Industrie nur zusammen oder nur
+  „Nichtwohngebäude“. Werte als `prozent` oder `gwh`, wie der Plan sie nennt; `bezug` ist die Endenergie oder der
+  Wärmebedarf (`waerme`). `gesamtGWh` nur, wenn die Aufteilung zu einem anderen Gesamtwert gehört als
+  `zeitreihe`. Gefunden mit einer Textsuche: Fehlt das Feld, kann die Aufteilung trotzdem in einem Diagramm stehen.
 - `spitzenlast`: zusätzliche Last im Stromnetz durch Wärme, wo der Plan sie nennt.
 - `fakten`: Tempo, Stromnetz, Wärmenetze, Gebäude, Kosten, Besonderheiten, je mit PDF-Seite.
 

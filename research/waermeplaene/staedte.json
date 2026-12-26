@@ -40,6 +40,17 @@
     "2045": 43
    }
   },
+  "sektoren": {
+   "seite": "138",
+   "bezug": "waerme",
+   "gesamtGWh": 31100,
+   "prozent": {
+    "haushalte": 60,
+    "betriebe": 30,
+    "andere": 10
+   },
+   "hinweis": "Ohne Prozesswärme; das Diagramm zum Heizungsmix zählt sie mit und nennt die Endenergie. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude, „Andere“ sind Gebäude mit Wohnungen und Gewerbe"
+  },
   "fakten": [
    {
     "thema": "gebaeude",
@@ -100,6 +111,10 @@
     "2040": 43
    }
   },
+  "sektoren": {
+   "seite": "17, 21",
+   "hinweis": "Nur Gebäude. Die Prozesswärme der Betriebe brauchte 2024 noch einmal 9,5 TWh"
+  },
   "fakten": [
    {
     "thema": "tempo",
@@ -159,6 +174,10 @@
     "2045": 33
    }
   },
+  "sektoren": {
+   "seite": "17",
+   "hinweis": "Ohne Prozesswärme"
+  },
   "fakten": [
    {
     "thema": "geld",
@@ -211,6 +230,17 @@
     "2035": 24,
     "2040": 37,
     "2045": 52
+   }
+  },
+  "sektoren": {
+   "seite": "47",
+   "bezug": "endenergie",
+   "gwh": {
+    "haushalte": 5800,
+    "ghd": 1900,
+    "industrie": 520,
+    "oeffentlich": 800,
+    "andere": 110
    }
   },
   "fakten": [
@@ -288,6 +318,18 @@
    "jahr": 2045,
    "seite": 62
   },
+  "sektoren": {
+   "seite": "70",
+   "bezug": "endenergie",
+   "gesamtGWh": 10846,
+   "gwh": {
+    "haushalte": 4367,
+    "ghd": 2156,
+    "industrie": 3408,
+    "oeffentlich": 915
+   },
+   "hinweis": "Mit Prozesswärme der Industrie; das Diagramm zum Heizungsmix lässt sie weg"
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -352,6 +394,16 @@
     "2045": 48
    }
   },
+  "sektoren": {
+   "seite": "29",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 55,
+    "ghd": 8,
+    "industrie": 28,
+    "oeffentlich": 9
+   }
+  },
   "fakten": [
    {
     "thema": "gebaeude",
@@ -397,6 +449,16 @@
     "2030": 21,
     "2035": 41
    }
+  },
+  "sektoren": {
+   "seite": "14",
+   "bezug": "endenergie",
+   "gesamtGWh": 6479,
+   "prozent": {
+    "haushalte": 50,
+    "betriebe": 50
+   },
+   "hinweis": "Wert für 2019. „Gewerbe und Industrie“ enthält auch öffentliche Gebäude"
   },
   "fakten": [
    {
@@ -533,6 +595,18 @@
    "jahr": 2038,
    "seite": 186
   },
+  "sektoren": {
+   "seite": "17",
+   "bezug": "endenergie",
+   "gesamtGWh": 6957,
+   "gwh": {
+    "haushalte": 3529,
+    "ghd": 1237,
+    "industrie": 1467,
+    "oeffentlich": 724
+   },
+   "hinweis": "Ohne das Stahlwerk, das mit 8.220 GWh mehr Wärme braucht als die ganze übrige Stadt"
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -596,6 +670,15 @@
    "jahr": 2045,
    "seite": 79
   },
+  "sektoren": {
+   "seite": "26",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 70,
+    "betriebe": 30
+   },
+   "hinweis": "„Gewerbe und Industrie“ enthält auch öffentliche Gebäude"
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -655,6 +738,17 @@
    "bisMW": 195,
    "jahr": 2045,
    "seite": 32
+  },
+  "sektoren": {
+   "seite": "40",
+   "bezug": "endenergie",
+   "gwh": {
+    "haushalte": 3071,
+    "ghd": 1461,
+    "industrie": 32,
+    "oeffentlich": 128
+   },
+   "hinweis": "Ohne Prozesswärme der Industrie"
   },
   "fakten": [
    {
@@ -720,6 +814,15 @@
     "2045": 38
    }
   },
+  "sektoren": {
+   "seite": "41",
+   "bezug": "endenergie",
+   "gwh": {
+    "haushalte": 2716,
+    "betriebe": 3073,
+    "oeffentlich": 172
+   }
+  },
   "fakten": [
    {
     "thema": "gebaeude",
@@ -770,6 +873,15 @@
     "2040": 27,
     "2045": 34
    }
+  },
+  "sektoren": {
+   "seite": "13",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 57,
+    "betriebe": 43
+   },
+   "hinweis": "„Gewerbe und Industrie“ enthält auch öffentliche Gebäude"
   },
   "fakten": [
    {
@@ -831,6 +943,18 @@
    "jahr": 2045,
    "seite": 133
   },
+  "sektoren": {
+   "seite": "27",
+   "bezug": "waerme",
+   "gesamtGWh": 3512,
+   "prozent": {
+    "haushalte": 68,
+    "ghd": 9,
+    "industrie": 9,
+    "oeffentlich": 14
+   },
+   "hinweis": "Ohne die Schwerindustrie, deren Prozesswärme der Plan mit rund 57 TWh ansetzt"
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -889,6 +1013,18 @@
     "2040": 48,
     "2045": 63
    }
+  },
+  "sektoren": {
+   "seite": "18",
+   "bezug": "endenergie",
+   "gesamtGWh": 3180,
+   "prozent": {
+    "haushalte": 57,
+    "ghd": 15,
+    "industrie": 11,
+    "oeffentlich": 15
+   },
+   "hinweis": "„Gewerbe“ enthält auch Verkehr und Sonstige"
   },
   "fakten": [
    {
@@ -949,6 +1085,16 @@
     "2045": 33
    }
   },
+  "sektoren": {
+   "seite": "28",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 47.2,
+    "ghd": 15.6,
+    "industrie": 25.7,
+    "oeffentlich": 11.5
+   }
+  },
   "fakten": [
    {
     "thema": "gebaeude",
@@ -993,6 +1139,17 @@
     "heute": 1,
     "2030": 7,
     "2040": 17
+   }
+  },
+  "sektoren": {
+   "seite": "23",
+   "bezug": "waerme",
+   "gesamtGWh": 2823,
+   "prozent": {
+    "haushalte": 64.3,
+    "ghd": 12.2,
+    "industrie": 15.1,
+    "oeffentlich": 8.4
    }
   },
   "fakten": [
@@ -1146,6 +1303,17 @@
     "2040": 42
    }
   },
+  "sektoren": {
+   "seite": "30",
+   "bezug": "waerme",
+   "gesamtGWh": 3150,
+   "prozent": {
+    "haushalte": 62.5,
+    "betriebe": 34.5,
+    "oeffentlich": 3
+   },
+   "hinweis": "Wert für 2019"
+  },
   "fakten": [
    {
     "thema": "besonderes",
@@ -1198,6 +1366,16 @@
     "2035": 18,
     "2040": 28,
     "2045": 41
+   }
+  },
+  "sektoren": {
+   "seite": "56",
+   "bezug": "waerme",
+   "gesamtGWh": 2617,
+   "prozent": {
+    "haushalte": 65.3,
+    "ghd": 13.9,
+    "oeffentlich": 16.7
    }
   },
   "fakten": [
@@ -1344,6 +1522,17 @@
     "2045": 60
    }
   },
+  "sektoren": {
+   "seite": "20-21",
+   "bezug": "endenergie",
+   "gesamtGWh": 18199,
+   "prozent": {
+    "haushalte": 7,
+    "betriebe": 92,
+    "oeffentlich": 1
+   },
+   "hinweis": "Mit zwei Raffinerien. Ohne Industrie sind es 1.784 GWh, davon 73% in Wohngebäuden"
+  },
   "fakten": [
    {
     "thema": "besonderes",
@@ -1429,6 +1618,16 @@
    "bisMW": 230,
    "jahr": 2045,
    "seite": 136
+  },
+  "sektoren": {
+   "seite": "50",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 56,
+    "ghd": 38,
+    "industrie": 6
+   },
+   "hinweis": "„Gewerbe“ enthält auch produzierende Betriebe"
   },
   "fakten": [
    {
@@ -1693,6 +1892,17 @@
    "jahr": 2045,
    "seite": 87
   },
+  "sektoren": {
+   "seite": "31",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 52,
+    "betriebe": 35,
+    "oeffentlich": 6,
+    "andere": 8
+   },
+   "hinweis": "„Andere“ sind Gebäude mit Wohnungen und Gewerbe"
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -1797,6 +2007,17 @@
     "2040": 50
    }
   },
+  "sektoren": {
+   "seite": "26",
+   "bezug": "endenergie",
+   "gesamtGWh": 2562,
+   "gwh": {
+    "haushalte": 1575.7,
+    "betriebe": 705.5,
+    "oeffentlich": 278,
+    "andere": 1
+   }
+  },
   "fakten": [
    {
     "thema": "gebaeude",
@@ -1846,6 +2067,17 @@
     "2045": 4
    }
   },
+  "sektoren": {
+   "seite": "69",
+   "bezug": "endenergie",
+   "gesamtGWh": 1770,
+   "gwh": {
+    "haushalte": 972.7,
+    "ghd": 508.7,
+    "industrie": 289.1
+   },
+   "hinweis": "Wert für 2023"
+  },
   "fakten": [
    {
     "thema": "besonderes",
@@ -1890,6 +2122,17 @@
     "heute": 8,
     "2030": 14,
     "2040": 18
+   }
+  },
+  "sektoren": {
+   "seite": "28",
+   "bezug": "waerme",
+   "gesamtGWh": 2500,
+   "prozent": {
+    "haushalte": 57.3,
+    "ghd": 15.9,
+    "industrie": 14.6,
+    "oeffentlich": 12.2
    }
   },
   "fakten": [
@@ -2063,6 +2306,16 @@
     "2045": 76
    }
   },
+  "sektoren": {
+   "seite": "19",
+   "bezug": "endenergie",
+   "gwh": {
+    "haushalte": 961.3,
+    "ghd": 446.9,
+    "industrie": 1408.3,
+    "oeffentlich": 56.3
+   }
+  },
   "fakten": [
    {
     "thema": "tempo",
@@ -2117,6 +2370,16 @@
     "2045": 36
    }
   },
+  "sektoren": {
+   "seite": "16",
+   "bezug": "endenergie",
+   "gwh": {
+    "haushalte": 919,
+    "ghd": 335,
+    "industrie": 46,
+    "oeffentlich": 50
+   }
+  },
   "fakten": [
    {
     "thema": "netze",
@@ -2157,6 +2420,17 @@
    "waermepumpen": {
     "heute": 3,
     "2045": 34
+   }
+  },
+  "sektoren": {
+   "seite": "28",
+   "bezug": "waerme",
+   "gesamtGWh": 1800,
+   "prozent": {
+    "haushalte": 76.7,
+    "ghd": 7.3,
+    "industrie": 3.9,
+    "oeffentlich": 12.2
    }
   },
   "fakten": [
@@ -2213,6 +2487,16 @@
     "2045": 53
    }
   },
+  "sektoren": {
+   "seite": "6",
+   "bezug": "endenergie",
+   "gwh": {
+    "haushalte": 1130,
+    "ghd": 186,
+    "industrie": 156,
+    "oeffentlich": 69
+   }
+  },
   "fakten": [
    {
     "thema": "gebaeude",
@@ -2261,6 +2545,17 @@
     "2040": 23,
     "2045": 32
    }
+  },
+  "sektoren": {
+   "seite": "29-30",
+   "bezug": "waerme",
+   "gesamtGWh": 1205,
+   "prozent": {
+    "haushalte": 70.8,
+    "ghd": 20.3,
+    "oeffentlich": 8.9
+   },
+   "hinweis": "Ohne den Chemiekonzern BASF"
   },
   "fakten": [
    {
@@ -2311,6 +2606,17 @@
     "heute": 1,
     "2030": 23,
     "2035": 45
+   }
+  },
+  "sektoren": {
+   "seite": "37",
+   "bezug": "waerme",
+   "gesamtGWh": 1628,
+   "prozent": {
+    "haushalte": 69,
+    "ghd": 14.3,
+    "industrie": 8.8,
+    "oeffentlich": 8
    }
   },
   "fakten": [
@@ -2367,6 +2673,16 @@
    "bisMW": 230,
    "jahr": 2045,
    "seite": 120
+  },
+  "sektoren": {
+   "seite": "38",
+   "bezug": "waerme",
+   "gesamtGWh": 1567,
+   "prozent": {
+    "haushalte": 58.6,
+    "betriebe": 34.8,
+    "oeffentlich": 6.6
+   }
   },
   "fakten": [
    {
@@ -2427,6 +2743,19 @@
     "2045": 56
    }
   },
+  "sektoren": {
+   "seite": "57",
+   "bezug": "waerme",
+   "gesamtGWh": 1286,
+   "gwh": {
+    "haushalte": 955,
+    "ghd": 101,
+    "industrie": 62,
+    "oeffentlich": 59,
+    "andere": 109
+   },
+   "hinweis": "Ohne Prozesswärme der Industrie"
+  },
   "fakten": [
    {
     "thema": "besonderes",
@@ -2472,6 +2801,17 @@
     "2035": 30,
     "2045": 65
    }
+  },
+  "sektoren": {
+   "seite": "53",
+   "bezug": "waerme",
+   "gesamtGWh": 1383,
+   "gwh": {
+    "haushalte": 975.3,
+    "betriebe": 326.4,
+    "andere": 81.2
+   },
+   "hinweis": "„Gewerbe und Industrie“ enthält auch öffentliche Gebäude, „Andere“ sind Gebäude mit gemischter Nutzung"
   },
   "fakten": [
    {
@@ -2521,6 +2861,15 @@
     "2040": 51,
     "2045": 61
    }
+  },
+  "sektoren": {
+   "seite": "60",
+   "bezug": "endenergie",
+   "gwh": {
+    "haushalte": 1438.5,
+    "betriebe": 891.4
+   },
+   "hinweis": "„Gewerbe und Industrie“ enthält auch öffentliche Gebäude"
   },
   "fakten": [
    {
@@ -2582,6 +2931,16 @@
    "jahr": 2045,
    "seite": 125
   },
+  "sektoren": {
+   "seite": "38",
+   "bezug": "waerme",
+   "gesamtGWh": 1430,
+   "prozent": {
+    "haushalte": 71,
+    "ghd": 22,
+    "oeffentlich": 7
+   }
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -2635,6 +2994,18 @@
     "2040": 54,
     "2045": 54
    }
+  },
+  "sektoren": {
+   "seite": "29",
+   "bezug": "waerme",
+   "gesamtGWh": 1792,
+   "gwh": {
+    "haushalte": 715,
+    "ghd": 662,
+    "industrie": 287,
+    "oeffentlich": 128
+   },
+   "hinweis": "„Gewerbe“ enthält auch Sonstige"
   },
   "fakten": [
    {
@@ -2691,6 +3062,18 @@
    "jahr": 2045,
    "seite": 69
   },
+  "sektoren": {
+   "seite": "22",
+   "bezug": "waerme",
+   "gesamtGWh": 1594,
+   "gwh": {
+    "haushalte": 696.5,
+    "ghd": 175.6,
+    "industrie": 628.4,
+    "oeffentlich": 93.6
+   },
+   "hinweis": "Mit Prozesswärme der Industrie; das Diagramm zum Heizungsmix lässt sie weg"
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -2741,6 +3124,18 @@
     "2030": 3,
     "2040": 4
    }
+  },
+  "sektoren": {
+   "seite": "47",
+   "bezug": "waerme",
+   "gesamtGWh": 1381,
+   "prozent": {
+    "haushalte": 58,
+    "ghd": 33,
+    "industrie": 6,
+    "oeffentlich": 3
+   },
+   "hinweis": "Wert für 2020"
   },
   "fakten": [
    {
@@ -2800,6 +3195,17 @@
     "2040": 45,
     "2045": 66
    }
+  },
+  "sektoren": {
+   "seite": "59",
+   "bezug": "endenergie",
+   "gesamtGWh": 3400,
+   "prozent": {
+    "haushalte": 22,
+    "betriebe": 77,
+    "oeffentlich": 1
+   },
+   "hinweis": "Gesamtwert ungefähr. Das Diagramm zum Heizungsmix zählt nur Wohngebäude"
   },
   "fakten": [
    {
@@ -2907,6 +3313,17 @@
     "2035": 14
    }
   },
+  "sektoren": {
+   "seite": "24",
+   "bezug": "waerme",
+   "gesamtGWh": 1700,
+   "prozent": {
+    "haushalte": 47.4,
+    "ghd": 17.8,
+    "industrie": 31.4,
+    "oeffentlich": 3.3
+   }
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -2923,6 +3340,17 @@
   "planjahr": 2023,
   "datei": "pforzheim-waermeplan-2023.pdf",
   "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/082310000000/fdf82b05-2733-470d-92a3-3df527451018",
+  "sektoren": {
+   "seite": "15",
+   "bezug": "waerme",
+   "gesamtGWh": 2000,
+   "prozent": {
+    "haushalte": 69,
+    "ghd": 18,
+    "andere": 13
+   },
+   "hinweis": "Wert für 2021. „Andere“ sind Industrie, kommunale und nicht zugeordnete Gebäude"
+  },
   "fakten": [
    {
     "thema": "heute",
@@ -3064,6 +3492,16 @@
     "2040": 26
    }
   },
+  "sektoren": {
+   "seite": "31",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 66,
+    "ghd": 9,
+    "industrie": 17,
+    "oeffentlich": 8
+   }
+  },
   "fakten": [
    {
     "thema": "tempo",
@@ -3103,6 +3541,17 @@
     "heute": 1,
     "2030": 11,
     "2035": 13
+   }
+  },
+  "sektoren": {
+   "seite": "13",
+   "bezug": "waerme",
+   "gesamtGWh": 1525,
+   "prozent": {
+    "haushalte": 64.6,
+    "ghd": 11.9,
+    "industrie": 17.2,
+    "oeffentlich": 6.3
    }
   },
   "fakten": [
@@ -3196,6 +3645,16 @@
     "2040": 11
    }
   },
+  "sektoren": {
+   "seite": "35",
+   "bezug": "endenergie",
+   "gesamtGWh": 1126,
+   "prozent": {
+    "haushalte": 64.5,
+    "betriebe": 21.6,
+    "oeffentlich": 13.9
+   }
+  },
   "fakten": [
    {
     "thema": "besonderes",
@@ -3236,6 +3695,17 @@
     "2035": 26,
     "2040": 40
    }
+  },
+  "sektoren": {
+   "seite": "20",
+   "bezug": "endenergie",
+   "gesamtGWh": 1612,
+   "prozent": {
+    "haushalte": 62,
+    "betriebe": 25,
+    "andere": 13
+   },
+   "hinweis": "„Andere“ nennt der Text des Plans nicht"
   },
   "fakten": [
    {
@@ -3328,6 +3798,18 @@
     "2038": 13
    }
   },
+  "sektoren": {
+   "seite": "170",
+   "bezug": "endenergie",
+   "gesamtGWh": 1378,
+   "gwh": {
+    "haushalte": 823,
+    "ghd": 450,
+    "industrie": 57,
+    "oeffentlich": 48
+   },
+   "hinweis": "„Gewerbe“ enthält auch Sonstige"
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -3382,6 +3864,17 @@
     "2045": 59
    }
   },
+  "sektoren": {
+   "seite": "22",
+   "bezug": "endenergie",
+   "gesamtGWh": 1137,
+   "prozent": {
+    "haushalte": 54,
+    "betriebe": 41,
+    "oeffentlich": 4.8
+   },
+   "hinweis": "Mit Prozesswärme, zum Beispiel der Kokerei"
+  },
   "fakten": [
    {
     "thema": "gebaeude",
@@ -3430,6 +3923,17 @@
     "2030": 4,
     "2035": 7,
     "2040": 12
+   }
+  },
+  "sektoren": {
+   "seite": "16",
+   "bezug": "waerme",
+   "gesamtGWh": 1243,
+   "prozent": {
+    "haushalte": 51,
+    "ghd": 15,
+    "industrie": 18,
+    "oeffentlich": 16
    }
   },
   "fakten": [
@@ -3484,6 +3988,16 @@
     "2035": 17,
     "2040": 21,
     "2045": 23
+   }
+  },
+  "sektoren": {
+   "seite": "29",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 68.7,
+    "ghd": 21.3,
+    "industrie": 4.1,
+    "oeffentlich": 5.9
    }
   },
   "fakten": [
@@ -3639,6 +4153,16 @@
     "2035": 22,
     "2040": 38,
     "2045": 54
+   }
+  },
+  "sektoren": {
+   "seite": "43",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 59,
+    "ghd": 22,
+    "industrie": 17,
+    "oeffentlich": 2
    }
   },
   "fakten": [
@@ -3830,6 +4354,18 @@
     "2045": 82
    }
   },
+  "sektoren": {
+   "seite": "33",
+   "bezug": "endenergie",
+   "gesamtGWh": 1554,
+   "gwh": {
+    "haushalte": 1148,
+    "ghd": 190,
+    "industrie": 170,
+    "oeffentlich": 46
+   },
+   "hinweis": "Ohne Prozesswärme der Industrie. Das Diagramm zum Heizungsmix zählt nur Wohngebäude"
+  },
   "fakten": [
    {
     "thema": "besonderes",
@@ -3880,6 +4416,16 @@
    "bisMW": 18.2,
    "jahr": 2040,
    "seite": 118
+  },
+  "sektoren": {
+   "seite": "111",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 61,
+    "ghd": 13,
+    "industrie": 21,
+    "oeffentlich": 5
+   }
   },
   "fakten": [
    {
@@ -3936,6 +4482,16 @@
    "jahr": 2045,
    "seite": 50
   },
+  "sektoren": {
+   "seite": "21",
+   "bezug": "waerme",
+   "gesamtGWh": 1108,
+   "prozent": {
+    "haushalte": 59.6,
+    "betriebe": 34.7,
+    "oeffentlich": 5.7
+   }
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -3984,6 +4540,16 @@
     "2030": 13,
     "2035": 27,
     "2040": 42
+   }
+  },
+  "sektoren": {
+   "seite": "33",
+   "bezug": "endenergie",
+   "gesamtGWh": 967,
+   "gwh": {
+    "haushalte": 703,
+    "betriebe": 132,
+    "oeffentlich": 132
    }
   },
   "fakten": [
@@ -4040,6 +4606,16 @@
     "2045": 76
    }
   },
+  "sektoren": {
+   "seite": "34",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 46.4,
+    "betriebe": 45.1,
+    "oeffentlich": 8.5
+   },
+   "hinweis": "Ohne die Papierfabrik DS Smith"
+  },
   "fakten": []
  },
  {
@@ -4083,6 +4659,16 @@
     "2045": 36
    }
   },
+  "sektoren": {
+   "seite": "89",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 61.7,
+    "ghd": 36.2,
+    "andere": 2.1
+   },
+   "hinweis": "Ohne Prozesswärme der Industrie"
+  },
   "fakten": []
  },
  {
@@ -4116,6 +4702,17 @@
     "heute": 2,
     "2030": 7,
     "2035": 12
+   }
+  },
+  "sektoren": {
+   "seite": "23-24",
+   "bezug": "waerme",
+   "gesamtGWh": 746,
+   "prozent": {
+    "haushalte": 52.9,
+    "ghd": 2.6,
+    "industrie": 36.9,
+    "oeffentlich": 7.6
    }
   },
   "fakten": []
@@ -4156,6 +4753,15 @@
     "2030": 20,
     "2035": 32,
     "2040": 41
+   }
+  },
+  "sektoren": {
+   "seite": "25",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 59,
+    "betriebe": 40,
+    "oeffentlich": 1
    }
   },
   "fakten": [
@@ -4231,6 +4837,15 @@
     "2035": 40
    }
   },
+  "sektoren": {
+   "seite": "22",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 56,
+    "betriebe": 36,
+    "oeffentlich": 8
+   }
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -4270,6 +4885,17 @@
     "heute": 1,
     "2030": 9,
     "2040": 34
+   }
+  },
+  "sektoren": {
+   "seite": "21",
+   "bezug": "waerme",
+   "gesamtGWh": 467,
+   "prozent": {
+    "haushalte": 64.6,
+    "ghd": 14.5,
+    "industrie": 11.1,
+    "oeffentlich": 9.8
    }
   },
   "fakten": []
@@ -4428,6 +5054,16 @@
     "2040": 13
    }
   },
+  "sektoren": {
+   "seite": "29",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 66.6,
+    "ghd": 9.2,
+    "industrie": 12.9,
+    "oeffentlich": 11.3
+   }
+  },
   "fakten": [
    {
     "thema": "strom",
@@ -4465,6 +5101,16 @@
    },
    "waermepumpen": {
     "2040": 20
+   }
+  },
+  "sektoren": {
+   "seite": "22-23",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 77.5,
+    "ghd": 9.6,
+    "industrie": 7.7,
+    "oeffentlich": 5.3
    }
   },
   "fakten": []
@@ -4565,6 +5211,17 @@
     "2040": 25
    }
   },
+  "sektoren": {
+   "seite": "33",
+   "bezug": "waerme",
+   "gesamtGWh": 360,
+   "prozent": {
+    "haushalte": 70.7,
+    "ghd": 9.4,
+    "industrie": 15.6,
+    "oeffentlich": 4.3
+   }
+  },
   "fakten": []
  },
  {
@@ -4604,6 +5261,9 @@
     "2040": 38
    },
    "hinweis": "nur Wohnen und Kleinverbraucher, ohne Industrie"
+  },
+  "sektoren": {
+   "hinweis": "Nur Wohnen und Kleinverbraucher, ohne Industrie"
   },
   "fakten": []
  },
@@ -4646,6 +5306,15 @@
     "2035": 38,
     "2040": 54,
     "2045": 69
+   }
+  },
+  "sektoren": {
+   "seite": "13",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 69,
+    "betriebe": 30,
+    "andere": 1
    }
   },
   "fakten": [
@@ -4728,6 +5397,18 @@
    },
    "hinweis": "Szenario 1 des Plans (Netze verdichten, sonst dezentral)"
   },
+  "sektoren": {
+   "seite": "25",
+   "bezug": "endenergie",
+   "gesamtGWh": 368,
+   "prozent": {
+    "haushalte": 60,
+    "ghd": 26,
+    "industrie": 12,
+    "oeffentlich": 2
+   },
+   "hinweis": "Gesamtwert aus dem Anteil des Gewerbes zurückgerechnet"
+  },
   "fakten": [
    {
     "thema": "geld",
@@ -4802,6 +5483,16 @@
     "2045": 63
    },
    "hinweis": "Klimaschutz-Szenario des Plans"
+  },
+  "sektoren": {
+   "seite": "26",
+   "bezug": "waerme",
+   "gesamtGWh": 297,
+   "prozent": {
+    "haushalte": 60,
+    "betriebe": 40
+   },
+   "hinweis": "„Gewerbe und Industrie“ enthält auch öffentliche Gebäude"
   },
   "fakten": []
  },
@@ -4901,6 +5592,16 @@
     "2045": 56
    }
   },
+  "sektoren": {
+   "seite": "31",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 68.9,
+    "ghd": 11.1,
+    "industrie": 12.1,
+    "oeffentlich": 8
+   }
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -4947,6 +5648,9 @@
    },
    "hinweis": "Szenario 1 des Plans, ohne öffentliche Einrichtungen"
   },
+  "sektoren": {
+   "hinweis": "Ohne öffentliche Einrichtungen"
+  },
   "fakten": []
  },
  {
@@ -4988,6 +5692,16 @@
     "2035": 34,
     "2040": 50,
     "2045": 55
+   }
+  },
+  "sektoren": {
+   "seite": "15",
+   "bezug": "endenergie",
+   "gesamtGWh": 283,
+   "gwh": {
+    "haushalte": 202,
+    "betriebe": 78,
+    "oeffentlich": 3.3
    }
   },
   "fakten": []
@@ -5032,6 +5746,17 @@
     "2040": 7,
     "2045": 7
    }
+  },
+  "sektoren": {
+   "seite": "42",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 39,
+    "betriebe": 51,
+    "oeffentlich": 4,
+    "andere": 7
+   },
+   "hinweis": "„Andere“ sind Gebäude mit gemischter Nutzung"
   },
   "fakten": [
    {
@@ -5116,6 +5841,15 @@
     "2045": 59
    }
   },
+  "sektoren": {
+   "seite": "29",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 69,
+    "betriebe": 26,
+    "oeffentlich": 5
+   }
+  },
   "fakten": []
  },
  {
@@ -5159,6 +5893,16 @@
     "2045": 58
    }
   },
+  "sektoren": {
+   "seite": "12",
+   "bezug": "waerme",
+   "gesamtGWh": 373,
+   "prozent": {
+    "haushalte": 39,
+    "betriebe": 56,
+    "oeffentlich": 5
+   }
+  },
   "fakten": []
  },
  {
@@ -5196,6 +5940,16 @@
     "2030": 11,
     "2035": 27,
     "2040": 51
+   }
+  },
+  "sektoren": {
+   "seite": "17",
+   "bezug": "endenergie",
+   "gesamtGWh": 227,
+   "prozent": {
+    "haushalte": 60,
+    "ghd": 39,
+    "oeffentlich": 1
    }
   },
   "fakten": []
@@ -5284,6 +6038,16 @@
     "2045": 21
    }
   },
+  "sektoren": {
+   "seite": "76",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 56.7,
+    "ghd": 24.2,
+    "industrie": 17.1,
+    "andere": 1.9
+   }
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -5344,6 +6108,16 @@
   "datei": "dingolfing-waermeplan-2026.pdf",
   "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/092790112112/b0333171-4f7f-4364-bf8f-4976abc2a3ab",
   "zieljahr": 2045,
+  "sektoren": {
+   "seite": "34",
+   "bezug": "endenergie",
+   "gesamtGWh": 745.7,
+   "gwh": {
+    "haushalte": 163,
+    "betriebe": 568,
+    "oeffentlich": 14.7
+   }
+  },
   "fakten": [
    {
     "thema": "heute",
@@ -5411,6 +6185,15 @@
     "2035": 40,
     "2040": 47,
     "2045": 42
+   }
+  },
+  "sektoren": {
+   "seite": "73",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 72.4,
+    "betriebe": 26.1,
+    "andere": 1.5
    }
   },
   "fakten": []
@@ -5492,6 +6275,17 @@
    },
    "hinweis": "Szenario „Wärmenetz“ des Plans, Sektoren zusammengerechnet"
   },
+  "sektoren": {
+   "seite": "30",
+   "bezug": "endenergie",
+   "gwh": {
+    "haushalte": 120,
+    "betriebe": 206,
+    "oeffentlich": 4.8,
+    "andere": 8.4
+   },
+   "hinweis": "„Andere“ sind Gebäude mit gemischter Nutzung"
+  },
   "fakten": []
  },
  {
@@ -5571,6 +6365,15 @@
    },
    "hinweis": "Szenario mit Fernwärme und Sanierungsrate 1,7%"
   },
+  "sektoren": {
+   "seite": "14",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 63.3,
+    "betriebe": 30.3,
+    "oeffentlich": 6.4
+   }
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -5617,6 +6420,16 @@
    },
    "hinweis": "ohne Industrie, Szenario 1 des Plans"
   },
+  "sektoren": {
+   "seite": "30",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 74.4,
+    "ghd": 8.8,
+    "oeffentlich": 16.8
+   },
+   "hinweis": "Ohne Industrie. „Gewerbe“ enthält auch Sonstige"
+  },
   "fakten": []
  },
  {
@@ -5652,6 +6465,9 @@
     "2040": 49
    },
    "hinweis": "nur private Haushalte und Kleingewerbe"
+  },
+  "sektoren": {
+   "hinweis": "Nur Haushalte und Kleingewerbe"
   },
   "fakten": [
    {
@@ -5746,6 +6562,15 @@
     "2045": 53
    }
   },
+  "sektoren": {
+   "seite": "28-29",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 43.2,
+    "betriebe": 51.3,
+    "oeffentlich": 5.5
+   }
+  },
   "fakten": [
    {
     "thema": "geld",
@@ -5790,6 +6615,17 @@
     "2035": 10,
     "2040": 16
    }
+  },
+  "sektoren": {
+   "seite": "22",
+   "bezug": "waerme",
+   "gesamtGWh": 186.7,
+   "gwh": {
+    "haushalte": 112.5,
+    "ghd": 36.7,
+    "oeffentlich": 37.5
+   },
+   "hinweis": "„Gewerbe“ enthält auch Sonstige"
   },
   "fakten": []
  },
@@ -5880,6 +6716,15 @@
     "2045": 34
    }
   },
+  "sektoren": {
+   "seite": "73",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 61,
+    "betriebe": 37.7,
+    "andere": 1.3
+   }
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -5910,6 +6755,16 @@
     "2035": 5,
     "2040": 11,
     "2045": 15
+   }
+  },
+  "sektoren": {
+   "seite": "36",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 79,
+    "ghd": 18.3,
+    "industrie": 1.6,
+    "oeffentlich": 1.2
    }
   },
   "fakten": [
@@ -6004,6 +6859,17 @@
     "2045": 40
    },
    "hinweis": "nichtindustrielle und industrielle Wärme (S. 84) zusammengerechnet, Wärmepumpen mit Solarthermie"
+  },
+  "sektoren": {
+   "seite": "25",
+   "bezug": "waerme",
+   "gesamtGWh": 409,
+   "prozent": {
+    "haushalte": 40,
+    "betriebe": 56,
+    "oeffentlich": 4
+   },
+   "hinweis": "Mit Prozesswärme"
   },
   "fakten": [
    {
@@ -6103,6 +6969,15 @@
     "2045": 45
    }
   },
+  "sektoren": {
+   "seite": "39",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 53,
+    "betriebe": 45.2,
+    "oeffentlich": 1.8
+   }
+  },
   "fakten": []
  },
  {
@@ -6138,6 +7013,16 @@
     "2040": 31
    },
    "hinweis": "„Andere“ enthält 2040 86 GWh Wasserstoff"
+  },
+  "sektoren": {
+   "seite": "8",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 40,
+    "betriebe": 53,
+    "oeffentlich": 4,
+    "andere": 3
+   }
   },
   "fakten": [
    {
@@ -6194,6 +7079,18 @@
     "2045": 63
    }
   },
+  "sektoren": {
+   "seite": "23",
+   "bezug": "waerme",
+   "gesamtGWh": 662.8,
+   "gwh": {
+    "haushalte": 113.6,
+    "ghd": 56.4,
+    "industrie": 473,
+    "oeffentlich": 19.9
+   },
+   "hinweis": "Mit Industrie; das Diagramm zum Heizungsmix lässt sie weg. „Gewerbe“ enthält auch Sonstige"
+  },
   "fakten": [
    {
     "thema": "heute",
@@ -6242,6 +7139,16 @@
     "2045": 10
    }
   },
+  "sektoren": {
+   "seite": "36",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 71.9,
+    "ghd": 21.1,
+    "industrie": 5,
+    "oeffentlich": 2
+   }
+  },
   "fakten": [
    {
     "thema": "heute",
@@ -6281,6 +7188,17 @@
    },
    "waermepumpen": {
     "heute": 2
+   }
+  },
+  "sektoren": {
+   "seite": "27",
+   "bezug": "waerme",
+   "gesamtGWh": 123,
+   "prozent": {
+    "haushalte": 84.9,
+    "ghd": 7.4,
+    "industrie": 2.9,
+    "oeffentlich": 4.8
    }
   },
   "fakten": []
@@ -6366,6 +7284,9 @@
    },
    "hinweis": "ohne öffentliche Einrichtungen"
   },
+  "sektoren": {
+   "hinweis": "Ohne öffentliche Einrichtungen"
+  },
   "fakten": []
  },
  {
@@ -6402,6 +7323,15 @@
     "2045": 13
    },
    "hinweis": "Wärmenetze sind nicht nach Energieträgern getrennt"
+  },
+  "sektoren": {
+   "seite": "34",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 72.2,
+    "betriebe": 26.3,
+    "oeffentlich": 1.5
+   }
   },
   "fakten": []
  },
@@ -6528,6 +7458,16 @@
     "2045": 34
    }
   },
+  "sektoren": {
+   "seite": "11",
+   "bezug": "waerme",
+   "gesamtGWh": 153,
+   "prozent": {
+    "haushalte": 66,
+    "betriebe": 26,
+    "oeffentlich": 8
+   }
+  },
   "fakten": [
    {
     "thema": "netze",
@@ -6634,6 +7574,15 @@
     "2045": 30
    }
   },
+  "sektoren": {
+   "seite": "68",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 70.2,
+    "betriebe": 28.5,
+    "andere": 1.3
+   }
+  },
   "fakten": []
  },
  {
@@ -6675,6 +7624,16 @@
     "2035": 16,
     "2040": 24,
     "2045": 34
+   }
+  },
+  "sektoren": {
+   "seite": "129",
+   "bezug": "waerme",
+   "gesamtGWh": 252,
+   "prozent": {
+    "haushalte": 46,
+    "betriebe": 45,
+    "oeffentlich": 9
    }
   },
   "fakten": [
@@ -6765,6 +7724,18 @@
     "2040": 59
    }
   },
+  "sektoren": {
+   "seite": "18",
+   "bezug": "endenergie",
+   "gesamtGWh": 971,
+   "gwh": {
+    "haushalte": 102.6,
+    "ghd": 34.5,
+    "industrie": 827.4,
+    "oeffentlich": 6.5
+   },
+   "hinweis": "Mit Industrie; das Diagramm zum Heizungsmix lässt sie weg"
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -6814,6 +7785,16 @@
     "2045": 45
    },
    "hinweis": "ohne Industrie"
+  },
+  "sektoren": {
+   "seite": "36",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 69.7,
+    "ghd": 28.2,
+    "oeffentlich": 2.1
+   },
+   "hinweis": "Ohne Industrie, die laut Plan 88,7% des gesamten Wärmeverbrauchs der Stadt ausmacht"
   },
   "fakten": [
    {
@@ -6905,6 +7886,17 @@
     "2040": 66
    }
   },
+  "sektoren": {
+   "seite": "24",
+   "bezug": "waerme",
+   "gesamtGWh": 218.6,
+   "gwh": {
+    "haushalte": 111.4,
+    "ghd": 44.4,
+    "industrie": 45.7,
+    "oeffentlich": 17.1
+   }
+  },
   "fakten": [
    {
     "thema": "netze",
@@ -6960,6 +7952,16 @@
     "2040": 30
    }
   },
+  "sektoren": {
+   "seite": "24",
+   "bezug": "waerme",
+   "gesamtGWh": 161,
+   "gwh": {
+    "haushalte": 71.7,
+    "betriebe": 79.6,
+    "oeffentlich": 9.7
+   }
+  },
   "fakten": []
  },
  {
@@ -7003,6 +8005,18 @@
     "2045": 3
    },
    "hinweis": "Szenario mit Zieljahr 2045. „Andere“ ist 2045 vor allem Wasserstoff, 127 von 294 GWh"
+  },
+  "sektoren": {
+   "seite": "24",
+   "bezug": "waerme",
+   "gesamtGWh": 326.2,
+   "gwh": {
+    "haushalte": 103.8,
+    "ghd": 21.8,
+    "industrie": 192.9,
+    "oeffentlich": 7.7
+   },
+   "hinweis": "„Gewerbe“ enthält auch Sonstige"
   },
   "fakten": [
    {
@@ -7096,6 +8110,15 @@
     "2045": 52
    }
   },
+  "sektoren": {
+   "seite": "67",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 68.8,
+    "betriebe": 29.5,
+    "andere": 1.7
+   }
+  },
   "fakten": []
  },
  {
@@ -7137,6 +8160,15 @@
     "2035": 29,
     "2040": 33,
     "2045": 33
+   }
+  },
+  "sektoren": {
+   "seite": "69",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 73.4,
+    "ghd": 25.8,
+    "andere": 0.8
    }
   },
   "fakten": []
@@ -7182,6 +8214,16 @@
     "2045": 48
    }
   },
+  "sektoren": {
+   "seite": "63",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 66.7,
+    "ghd": 27.9,
+    "industrie": 4.5,
+    "andere": 0.9
+   }
+  },
   "fakten": []
  },
  {
@@ -7223,6 +8265,16 @@
     "2035": 19,
     "2040": 28,
     "2045": 36
+   }
+  },
+  "sektoren": {
+   "seite": "37",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 67.2,
+    "ghd": 21.2,
+    "industrie": 10.3,
+    "oeffentlich": 1.3
    }
   },
   "fakten": [
@@ -7320,6 +8372,16 @@
    },
    "hinweis": "„Andere“ ist ab 2035 vor allem Wasserstoff, 2045 567 von 644 GWh; ob die Leitung dafür kommt, ist offen. „Heute“ beruht auf Verbräuchen von 2022"
   },
+  "sektoren": {
+   "seite": "43",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 15,
+    "ghd": 6,
+    "industrie": 78,
+    "oeffentlich": 1
+   }
+  },
   "fakten": [
    {
     "thema": "heute",
@@ -7382,6 +8444,17 @@
    },
    "hinweis": "Gas im Jahr 2040 laut Plan Biomethan"
   },
+  "sektoren": {
+   "seite": "22",
+   "bezug": "waerme",
+   "gesamtGWh": 182,
+   "prozent": {
+    "haushalte": 83.4,
+    "ghd": 2,
+    "industrie": 9.5,
+    "oeffentlich": 5.1
+   }
+  },
   "fakten": []
  },
  {
@@ -7430,6 +8503,17 @@
     "2040": 13
    }
   },
+  "sektoren": {
+   "seite": "24",
+   "bezug": "waerme",
+   "gesamtGWh": 139.9,
+   "gwh": {
+    "haushalte": 95.7,
+    "ghd": 10.6,
+    "industrie": 8.5,
+    "oeffentlich": 25
+   }
+  },
   "fakten": []
  },
  {
@@ -7450,6 +8534,16 @@
    },
    "waermenetze": {
     "2045": 69
+   }
+  },
+  "sektoren": {
+   "seite": "25",
+   "bezug": "waerme",
+   "gesamtGWh": 137.6,
+   "prozent": {
+    "haushalte": 59.5,
+    "betriebe": 27.4,
+    "oeffentlich": 13
    }
   },
   "fakten": [
@@ -7513,6 +8607,9 @@
    },
    "hinweis": "ohne öffentliche Einrichtungen"
   },
+  "sektoren": {
+   "hinweis": "Ohne öffentliche Einrichtungen"
+  },
   "fakten": []
  },
  {
@@ -7554,6 +8651,15 @@
     "2035": 48,
     "2040": 51,
     "2045": 50
+   }
+  },
+  "sektoren": {
+   "seite": "70",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 76.1,
+    "betriebe": 23.3,
+    "andere": 0.5
    }
   },
   "fakten": []
@@ -7599,6 +8705,18 @@
     "2045": 21
    },
    "hinweis": "„Andere“ ist 2045 vor allem Wasserstoff für die Industrie, 240 von 519 GWh"
+  },
+  "sektoren": {
+   "seite": "30",
+   "bezug": "endenergie",
+   "gesamtGWh": 603.7,
+   "gwh": {
+    "haushalte": 83.4,
+    "ghd": 36.2,
+    "industrie": 431,
+    "oeffentlich": 53.2
+   },
+   "hinweis": "„Gewerbe“ enthält auch Sonstige"
   },
   "fakten": [
    {
@@ -7648,6 +8766,16 @@
     "2040": 37,
     "2045": 37
    }
+  },
+  "sektoren": {
+   "seite": "74",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 71.2,
+    "ghd": 23.8,
+    "andere": 5
+   },
+   "hinweis": "Ohne Prozesswärme der Industrie"
   },
   "fakten": [
    {
@@ -7798,6 +8926,16 @@
     "2045": 62
    }
   },
+  "sektoren": {
+   "seite": "12",
+   "bezug": "waerme",
+   "gesamtGWh": 159,
+   "prozent": {
+    "haushalte": 74.7,
+    "betriebe": 21.9,
+    "oeffentlich": 3.4
+   }
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -7891,6 +9029,16 @@
     "2045": 37
    }
   },
+  "sektoren": {
+   "seite": "84",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 73.8,
+    "ghd": 23.7,
+    "andere": 2.5
+   },
+   "hinweis": "Ohne Prozesswärme der Industrie"
+  },
   "fakten": []
  },
  {
@@ -7978,6 +9126,16 @@
    },
    "hinweis": "„Andere“ ist 2045 vor allem Wasserstoff, 112 von 154 GWh"
   },
+  "sektoren": {
+   "seite": "39",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 41,
+    "ghd": 19,
+    "industrie": 30,
+    "oeffentlich": 10
+   }
+  },
   "fakten": [
    {
     "thema": "besonderes",
@@ -8011,6 +9169,18 @@
     "2035": 45,
     "2045": 0
    }
+  },
+  "sektoren": {
+   "seite": "22-23",
+   "bezug": "endenergie",
+   "gesamtGWh": 225.9,
+   "gwh": {
+    "haushalte": 100.3,
+    "ghd": 107.9,
+    "industrie": 14.2,
+    "oeffentlich": 3.5
+   },
+   "hinweis": "„Gewerbe“ enthält auch Sonstige"
   },
   "fakten": [
    {
@@ -8122,6 +9292,15 @@
     "2045": 45
    }
   },
+  "sektoren": {
+   "seite": "65",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 67.9,
+    "betriebe": 31.4,
+    "andere": 0.8
+   }
+  },
   "fakten": []
  },
  {
@@ -8205,6 +9384,16 @@
    },
    "hinweis": "Szenario A des Plans. „Andere“ enthält 2040 36 GWh Wasserstoff"
   },
+  "sektoren": {
+   "seite": "21",
+   "bezug": "waerme",
+   "gesamtGWh": 84.3,
+   "gwh": {
+    "haushalte": 65.1,
+    "ghd": 15.9,
+    "oeffentlich": 3.3
+   }
+  },
   "fakten": [
    {
     "thema": "besonderes",
@@ -8254,6 +9443,16 @@
     "2045": 70
    }
   },
+  "sektoren": {
+   "seite": "17",
+   "bezug": "waerme",
+   "gesamtGWh": 113,
+   "prozent": {
+    "haushalte": 60,
+    "betriebe": 34,
+    "oeffentlich": 7
+   }
+  },
   "fakten": []
  },
  {
@@ -8297,6 +9496,16 @@
     "2045": 45
    },
    "hinweis": "ohne Industrie"
+  },
+  "sektoren": {
+   "seite": "33",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 60.3,
+    "ghd": 38.3,
+    "oeffentlich": 1.4
+   },
+   "hinweis": "Ohne Industrie"
   },
   "fakten": [
    {
@@ -8456,6 +9665,15 @@
     "2045": 25
    }
   },
+  "sektoren": {
+   "seite": "62",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 65,
+    "betriebe": 30,
+    "andere": 5
+   }
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -8519,6 +9737,16 @@
     "2040": 23
    }
   },
+  "sektoren": {
+   "seite": "22",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 78.2,
+    "ghd": 11.3,
+    "industrie": 0.2,
+    "oeffentlich": 10.3
+   }
+  },
   "fakten": []
  },
  {
@@ -8556,6 +9784,16 @@
     "2030": 15,
     "2035": 21,
     "2040": 27
+   }
+  },
+  "sektoren": {
+   "seite": "8",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 28,
+    "betriebe": 67,
+    "oeffentlich": 3,
+    "andere": 3
    }
   },
   "fakten": [
@@ -8607,6 +9845,16 @@
     "2045": 17
    }
   },
+  "sektoren": {
+   "seite": "61",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 79.8,
+    "ghd": 19.4,
+    "andere": 0.8
+   },
+   "hinweis": "Ohne große Industriebetriebe, deren Verbrauch der Plan geheim hält"
+  },
   "fakten": []
  },
  {
@@ -8648,6 +9896,15 @@
     "2035": 45,
     "2040": 42,
     "2045": 42
+   }
+  },
+  "sektoren": {
+   "seite": "65",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 76.9,
+    "betriebe": 22.4,
+    "andere": 0.7
    }
   },
   "fakten": []
@@ -8693,6 +9950,16 @@
     "2045": 49
    }
   },
+  "sektoren": {
+   "seite": "69",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 69.5,
+    "ghd": 26.5,
+    "andere": 4
+   },
+   "hinweis": "Ohne Prozesswärme der Industrie"
+  },
   "fakten": []
  },
  {
@@ -8732,6 +9999,15 @@
     "2040": 36
    },
    "hinweis": "Szenario A des Plans. „Andere“ enthält 2040 46 GWh Wasserstoff"
+  },
+  "sektoren": {
+   "seite": "19",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 72,
+    "ghd": 20,
+    "oeffentlich": 8
+   }
   },
   "fakten": [
    {
@@ -8813,6 +10089,18 @@
     "2045": 10
    }
   },
+  "sektoren": {
+   "seite": "34",
+   "bezug": "waerme",
+   "gesamtGWh": 161.2,
+   "gwh": {
+    "haushalte": 106.9,
+    "ghd": 27.3,
+    "industrie": 24.4,
+    "oeffentlich": 2.7
+   },
+   "hinweis": "„Gewerbe“ enthält auch Sonstige"
+  },
   "fakten": []
  },
  {
@@ -8884,6 +10172,18 @@
     "2045": 48
    }
   },
+  "sektoren": {
+   "seite": "69",
+   "bezug": "endenergie",
+   "gesamtGWh": 184,
+   "prozent": {
+    "haushalte": 37,
+    "ghd": 17.7,
+    "industrie": 44,
+    "andere": 1.3
+   },
+   "hinweis": "„Industrie“ ist die Prozesswärme aller Betriebe"
+  },
   "fakten": []
  },
  {
@@ -8922,6 +10222,18 @@
     "2035": 39,
     "2040": 74
    }
+  },
+  "sektoren": {
+   "seite": "27",
+   "bezug": "endenergie",
+   "gesamtGWh": 170.6,
+   "gwh": {
+    "haushalte": 57.9,
+    "ghd": 19.4,
+    "industrie": 85.4,
+    "oeffentlich": 7.9
+   },
+   "hinweis": "„Gewerbe“ enthält auch Sonstige"
   },
   "fakten": []
  },
@@ -8966,6 +10278,16 @@
     "2045": 34
    }
   },
+  "sektoren": {
+   "seite": "60",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 80.1,
+    "ghd": 17,
+    "andere": 2.9
+   },
+   "hinweis": "Ohne Prozesswärme der Industrie"
+  },
   "fakten": []
  },
  {
@@ -9007,6 +10329,16 @@
     "2035": 15,
     "2040": 22,
     "2045": 28
+   }
+  },
+  "sektoren": {
+   "seite": "33",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 79.2,
+    "ghd": 14.5,
+    "industrie": 4.3,
+    "oeffentlich": 2
    }
   },
   "fakten": []
@@ -9052,6 +10384,16 @@
     "2045": 48
    }
   },
+  "sektoren": {
+   "seite": "34",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 63,
+    "ghd": 31.5,
+    "industrie": 2,
+    "oeffentlich": 3.5
+   }
+  },
   "fakten": []
  },
  {
@@ -9063,6 +10405,16 @@
   "datei": "laufen-waermeplan-2025.pdf",
   "quelle": "https://datenraum-waermeplanung.de/public/v1/waermeplan/091720122122/0e3ba63e-ef51-40f5-b0c7-5a913d0ce97a",
   "zieljahr": 2045,
+  "sektoren": {
+   "seite": "18",
+   "bezug": "waerme",
+   "gesamtGWh": 113.8,
+   "gwh": {
+    "haushalte": 79.5,
+    "betriebe": 19.6,
+    "oeffentlich": 14.7
+   }
+  },
   "fakten": [
    {
     "thema": "heute",
@@ -9117,6 +10469,15 @@
     "2045": 42
    }
   },
+  "sektoren": {
+   "seite": "75",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 58,
+    "betriebe": 12,
+    "andere": 30
+   }
+  },
   "fakten": []
  },
  {
@@ -9144,6 +10505,16 @@
     "2035": 32,
     "2040": 14,
     "2045": 0
+   }
+  },
+  "sektoren": {
+   "seite": "34",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 66.1,
+    "ghd": 30.7,
+    "industrie": 1.7,
+    "oeffentlich": 1.6
    }
   },
   "fakten": [
@@ -9227,6 +10598,16 @@
     "2045": 45
    }
   },
+  "sektoren": {
+   "seite": "58",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 34,
+    "ghd": 33,
+    "industrie": 26,
+    "andere": 7
+   }
+  },
   "fakten": []
  },
  {
@@ -9269,6 +10650,16 @@
     "2040": 23,
     "2045": 23
    }
+  },
+  "sektoren": {
+   "seite": "67",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 84,
+    "ghd": 15,
+    "andere": 1
+   },
+   "hinweis": "Ohne den Verbrauch der Ziegelei, den der Plan nicht nennt"
   },
   "fakten": []
  },
@@ -9313,6 +10704,15 @@
     "2045": 45
    }
   },
+  "sektoren": {
+   "seite": "62",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 81.7,
+    "ghd": 17.4,
+    "andere": 0.9
+   }
+  },
   "fakten": []
  },
  {
@@ -9354,6 +10754,17 @@
     "2035": 8,
     "2040": 11,
     "2045": 14
+   }
+  },
+  "sektoren": {
+   "seite": "17",
+   "bezug": "waerme",
+   "gesamtGWh": 81.5,
+   "gwh": {
+    "haushalte": 49.8,
+    "ghd": 12.7,
+    "oeffentlich": 14.1,
+    "andere": 4.9
    }
   },
   "fakten": [
@@ -9591,6 +11002,16 @@
     "2045": 21
    }
   },
+  "sektoren": {
+   "seite": "58",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 73,
+    "ghd": 26,
+    "andere": 0.5
+   },
+   "hinweis": "Ohne große Industriebetriebe, deren Verbrauch der Plan geheim hält"
+  },
   "fakten": []
  },
  {
@@ -9628,6 +11049,15 @@
     "2030": 13,
     "2035": 22,
     "2040": 36
+   }
+  },
+  "sektoren": {
+   "seite": "23",
+   "bezug": "waerme",
+   "gwh": {
+    "haushalte": 46.8,
+    "betriebe": 6.1,
+    "oeffentlich": 2.2
    }
   },
   "fakten": []
@@ -9711,6 +11141,15 @@
     "2045": 40
    },
    "hinweis": "Wärmenetze sind nicht nach Energieträgern getrennt"
+  },
+  "sektoren": {
+   "seite": "39",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 77,
+    "betriebe": 20,
+    "oeffentlich": 3
+   }
   },
   "fakten": []
  },
@@ -9798,6 +11237,15 @@
     "2045": 41
    }
   },
+  "sektoren": {
+   "seite": "47",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 88.4,
+    "ghd": 10.7,
+    "andere": 0.9
+   }
+  },
   "fakten": []
  },
  {
@@ -9839,6 +11287,15 @@
     "2035": 30,
     "2040": 34,
     "2045": 33
+   }
+  },
+  "sektoren": {
+   "seite": "61",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 74.9,
+    "betriebe": 23.8,
+    "andere": 1.3
    }
   },
   "fakten": []
@@ -9901,6 +11358,16 @@
     "2045": 28
    }
   },
+  "sektoren": {
+   "seite": "52-53",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 75,
+    "betriebe": 24,
+    "andere": 2.2
+   },
+   "hinweis": "Der Plan zählt die Industrie zum Gewerbe, um ihren Verbrauch geheim zu halten"
+  },
   "fakten": []
  },
  {
@@ -9938,6 +11405,15 @@
     "2030": 32,
     "2035": 38,
     "2040": 52
+   }
+  },
+  "sektoren": {
+   "seite": "8",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 69,
+    "betriebe": 26,
+    "oeffentlich": 5
    }
   },
   "fakten": [
@@ -9983,6 +11459,15 @@
    },
    "hinweis": "Wärmenetze sind nicht nach Energieträgern getrennt"
   },
+  "sektoren": {
+   "seite": "37",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 70.2,
+    "betriebe": 27.9,
+    "oeffentlich": 1.9
+   }
+  },
   "fakten": []
  },
  {
@@ -10026,6 +11511,15 @@
     "2045": 52
    }
   },
+  "sektoren": {
+   "seite": "68",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 64.2,
+    "betriebe": 34.2,
+    "andere": 1.6
+   }
+  },
   "fakten": []
  },
  {
@@ -10067,6 +11561,16 @@
     "2035": 13,
     "2040": 15,
     "2045": 19
+   }
+  },
+  "sektoren": {
+   "seite": "28",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 74.6,
+    "ghd": 13,
+    "industrie": 10.3,
+    "oeffentlich": 2
    }
   },
   "fakten": []
@@ -10153,6 +11657,15 @@
     "2035": 28,
     "2040": 37,
     "2045": 47
+   }
+  },
+  "sektoren": {
+   "seite": "35",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 81.2,
+    "betriebe": 17.4,
+    "oeffentlich": 1.4
    }
   },
   "fakten": []
@@ -10286,6 +11799,15 @@
     "2040": 49
    }
   },
+  "sektoren": {
+   "seite": "8",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 92,
+    "betriebe": 6,
+    "oeffentlich": 1
+   }
+  },
   "fakten": [
    {
     "thema": "gebaeude",
@@ -10367,6 +11889,15 @@
     "2040": 17
    }
   },
+  "sektoren": {
+   "seite": "8",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 39,
+    "betriebe": 60,
+    "oeffentlich": 1
+   }
+  },
   "fakten": [
    {
     "thema": "abwaerme",
@@ -10406,6 +11937,15 @@
     "heute": 3,
     "2030": 34,
     "2040": 58
+   }
+  },
+  "sektoren": {
+   "seite": "8",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 88,
+    "betriebe": 6,
+    "oeffentlich": 6
    }
   },
   "fakten": [
@@ -10448,6 +11988,15 @@
     "2035": 33,
     "2040": 34,
     "2045": 36
+   }
+  },
+  "sektoren": {
+   "seite": "33",
+   "bezug": "waerme",
+   "prozent": {
+    "haushalte": 94.4,
+    "ghd": 3.9,
+    "oeffentlich": 1.7
    }
   },
   "fakten": []
@@ -10534,6 +12083,15 @@
     "2035": 27,
     "2040": 30,
     "2045": 30
+   }
+  },
+  "sektoren": {
+   "seite": "47",
+   "bezug": "endenergie",
+   "prozent": {
+    "haushalte": 85,
+    "betriebe": 13,
+    "andere": 2
    }
   },
   "fakten": []
