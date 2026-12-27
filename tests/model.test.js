@@ -187,6 +187,28 @@ for (const [technology, key, tolerance] of [
   });
 }
 
+test("the wind turbines of the states add up to the published number", () => {
+  assert.deepEqual(Object.keys(data.STATE_TURBINES).sort(), data.STATES.map((state) => state.name).sort());
+  assert.equal(sum(Object.values(data.STATE_TURBINES)), data.TURBINES_TOTAL);
+});
+
+test("the planned wind turbines cover every state and leave the gap to the national total that the source has", () => {
+  const rows = model.getWindPipeline();
+  assert.deepEqual(rows.map((row) => row.name).sort(), data.STATES.map((state) => state.name).sort());
+  assert.deepEqual(rows.slice(0, 2).map((row) => [row.name, row.turbines]), [["Niedersachsen", 3094], ["Nordrhein-Westfalen", 3023]]);
+  assert.equal(data.WIND_PIPELINE_TOTALS.turbines - sum(rows.map((row) => row.turbines)), 196);
+  assertClose(sum(rows.map((row) => row.inProcedure.gw)), 49.83, 0.01);
+  assertClose(sum(rows.map((row) => row.approved.gw)), 56.0, 0.1);
+});
+
+for (const [scenario, added, total] of [["A", 10833, 21893], ["C", 15792, 26851]]) {
+  test(`the capacity of a scenario converts into a number of wind turbines: ${scenario}`, () => {
+    const demand = model.getTurbineDemand(scenario);
+    assertClose(demand.added, added, 1);
+    assertClose(demand.total, total, 1);
+  });
+}
+
 test("the pace of a state is set against what it needs, the largest gap first", () => {
   const rows = model.getStatePace("wind");
   assert.equal(rows[0].name, "Brandenburg");

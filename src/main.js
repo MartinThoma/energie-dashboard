@@ -1200,10 +1200,12 @@ function renderStatePace(technology) {
   const shrinking = rows.filter((row) => row.pace < 0).map((row) => row.name);
   const formatPace = (value) => formatNumber(value, 2);
   const isWind = technology === "wind";
+  const countTurbines = ({ name }) => data.STATE_TURBINES[name] ?? data.TURBINES_TOTAL;
   const describeRow = (row) => [
     { value: `${formatPace(row.pace)} GW`, label: "Zubau pro Jahr" },
     { value: `${formatPace(row.needed)} GW`, label: "nötig pro Jahr" },
     { value: `${formatNumber(row.current, 1)} GW`, label: "heute in Betrieb" },
+    ...(isWind ? [{ value: formatNumber(countTurbines(row)), label: "Windräder heute" }] : []),
     { value: `${formatNumber(row.plan2037, 1)} GW`, label: "Szenario B 2037" },
     ...(isWind ? [{ value: `${formatNumber(row.approved, 1)} GW`, label: "2026 genehmigt" }] : []),
   ];
@@ -1222,10 +1224,44 @@ function renderStatePace(technology) {
     }),
     createTable({
       caption: `${isWind ? "Wind an Land" : "Photovoltaik"} je Bundesland in GW`,
-      head: ["Bundesland", "Zubau pro Jahr", "nötig pro Jahr", "in Betrieb, Nov. 2026", "Szenario B 2037", ...(isWind ? ["2026 genehmigt"] : [])],
-      rows: [...all, model.getTotalPace(technology)].map((row) => [row.name, formatPace(row.pace), formatPace(row.needed), formatNumber(row.current, 1), formatNumber(row.plan2037, 1), ...(isWind ? [formatNumber(row.approved, 1)] : [])]),
+      head: ["Bundesland", "Zubau pro Jahr", "nötig pro Jahr", "in Betrieb, Nov. 2026", "Szenario B 2037", ...(isWind ? ["2026 genehmigt", "Windräder in Betrieb"] : [])],
+      rows: [...all, model.getTotalPace(technology)].map((row) => [row.name, formatPace(row.pace), formatPace(row.needed), formatNumber(row.current, 1), formatNumber(row.plan2037, 1), ...(isWind ? [formatNumber(row.approved, 1), formatNumber(countTurbines(row))] : [])]),
     }),
     createSourceLine("renewables", "gridPlan"),
+  );
+}
+
+function renderWindPipeline() {
+  const all = model.getWindPipeline();
+  // The city states have five approved turbines between them.
+  const rows = all.filter((row) => row.turbines > 5);
+  const omitted = all.filter((row) => row.turbines <= 5).map((row) => row.name);
+  const describeStage = ({ turbines, gw }) => `${formatNumber(turbines)} (${formatNumber(gw, 1)}\u00a0GW)`;
+  const listed = all.reduce((total, row) => total + row.turbines, 0);
+  const { turbines, gw } = data.WIND_PIPELINE_TOTALS;
+  const official = data.WIND_APPROVED_OFFICIAL;
+  getElement("wind-pipeline-chart").replaceChildren(
+    createStateLegend([["first", "genehmigt, noch nicht in Betrieb"], ["later", "im Genehmigungsverfahren"]]),
+    charts.createSimpleBars({
+      rows: rows.map((row) => ({ label: row.name, value: row.turbines, firstPart: row.approved.turbines, detail: `genehmigt: ${describeStage(row.approved)}, im Verfahren: ${describeStage(row.inProcedure)}` })),
+      formatValue: (value) => formatNumber(value),
+    }),
+    createElement("p", {
+      className: "source",
+      text: [
+        "Ohmnify ist ein kommerzieller Anbieter, der Daten der Länder und Behörden zusammenführt; eine amtliche bundesweite Zahl der laufenden Verfahren ist uns nicht bekannt.",
+        `Für die genehmigten Anlagen nennt die Bundesnetzagentur ${formatNumber(official.turbines)} Windräder mit ${formatNumber(official.mw / 1000)} GW.`,
+        "Verfahren, die seit über fünf Jahren nicht vorankommen, fehlen. Für Sachsen-Anhalt gibt es keine Landesquelle, dort können Anlagen fehlen.",
+        `Die Länder ergeben zusammen ${formatNumber(listed)} Anlagen, bundesweit nennt Ohmnify ${formatNumber(turbines)}.`,
+        `${joinNames(omitted)} haben höchstens drei und sind nur in der Tabelle.`,
+      ].join(" "),
+    }),
+    createTable({
+      caption: `Geplante Windräder an Land je Bundesland, bundesweit ${formatNumber(turbines)} mit ${formatNumber(gw, 1)} GW`,
+      head: ["Bundesland", "im Verfahren", "im Verfahren, GW", "genehmigt", "genehmigt, GW"],
+      rows: all.map((row) => [row.name, ...[row.inProcedure, row.approved].flatMap((stage) => [formatNumber(stage.turbines), formatNumber(stage.gw, 1)])]),
+    }),
+    createSourceLine("windPipeline", "renewables"),
   );
 }
 
@@ -1404,6 +1440,7 @@ renderExpansion();
 startHeatMixes();
 startHeatDemand();
 startPicker("pace-picker", renderStatePace);
+renderWindPipeline();
 renderStateBatteries();
 renderBatteryCapacity();
 renderCosts();

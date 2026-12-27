@@ -83,7 +83,10 @@ Installations- und Versionsdialog kommen aus den generischen Dateien `src/instal
   es auf den stärksten Rückgang fällt. Es heißt „praktisch nur noch LEDs“, weil Ausnahmen und Restbestände erlaubt sind.
 - Der Strompreis steht in drei Balken einer Farbe statt in einem geteilten Balken: Der Vergleich der Teile ist
   die Aussage, und es braucht keine neue Farbreihenfolge.
-- Teile einer Menge sind Stufen einer Farbe: gebaut und fehlend, bis 2033 und danach.
+- Teile einer Menge sind Stufen einer Farbe: gebaut und fehlend, bis 2033 und danach, genehmigt und im Verfahren.
+- Geplante Windräder je Bundesland: nur Daten von Ohmnify, denn der Bestand kommt aus einer anderen Quelle mit anderem
+  Stichtag. Er steht in der Tabelle und im Tooltip des Diagramms zum Zubau. Die Länder ergeben 196 Anlagen weniger als
+  die Summe der Quelle; das steht unter dem Diagramm und ein Test prüft genau diese Lücke.
 - Die Blasenkarten haben eine Größenlegende. Beide Karten beginnen auf derselben Höhe (Subgrid).
 
 - Dunkelflaute: eine Woche mit 7 × 24 Stunden als gestapelte Flächen, darüber die Verbrauchslinie. Keine

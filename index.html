@@ -445,6 +445,35 @@
         <p id="pace-summary" class="scenario-note" aria-live="polite"></p>
         <div id="pace-chart"></div>
       </figure>
+      <div class="text">
+        <h3 id="windraeder"><a class="anchor" href="#windraeder">Wie viele Windräder es gibt und wie viele nötig wären</a></h3>
+        <p>Ende November 2026 standen <data data-fact="turbines">30.648</data> Windräder an Land mit zusammen <data data-fact="turbinesGw">72,5</data> GW, im Schnitt <data data-fact="turbineMw">2,4</data> MW je Anlage. Neue sind viel größer: Die 2026 genehmigten haben im Schnitt <data data-fact="newTurbineMw">6,6</data> MW (<a data-source="renewables">Bundesnetzagentur</a>).</p>
+        <p>Szenario C braucht 2045 <data data-fact="turbineTargetC">176</data> GW Wind an Land. Mit Anlagen dieser Größe wären das rund <data data-fact="turbinesTotalC">26.900</data> Windräder, wenn bis dahin alle heutigen ersetzt sind, also weniger als heute. Blieben alle heutigen stehen, kämen rund <data data-fact="turbinesAddedC">15.800</data> dazu. Szenario A kommt mit <data data-fact="turbineTargetA">144</data> GW und rund <data data-fact="turbinesTotalA">21.900</data> Windrädern aus. Die Szenarien nennen nur die Leistung; die Stückzahlen hat diese Seite umgerechnet.</p>
+        <p>Geplant sind bereits <data data-fact="pipelineTurbines">17.111</data> Windräder mit <data data-fact="pipelineGw">107</data> GW: <data data-fact="pipelineProcedure">51</data> GW im Genehmigungsverfahren und <data data-fact="pipelineApproved">56</data> GW genehmigt, aber noch nicht in Betrieb (<a data-source="windPipeline">Ohmnify</a>). Nicht jedes Projekt wird gebaut, und viele ersetzen alte Anlagen.</p>
+      </div>
+      <figure class="figure">
+        <figcaption><h3 id="windraeder-je-land"><a class="anchor" href="#windraeder-je-land">Geplante Windräder je Bundesland: genehmigt und im Verfahren</a></h3><p>Anzahl der Anlagen an Land, Stand 22. Dezember 2026</p></figcaption>
+        <div id="wind-pipeline-chart"></div>
+      </figure>
+      <div class="text">
+        <h3 id="genehmigungsdauer"><a class="anchor" href="#genehmigungsdauer">Warum Genehmigungen lange dauern</a></h3>
+        <p>Wer 2025 eine Genehmigung für ein Windrad bekam, hatte im Schnitt <data data-fact="permitMonths">17</data> Monate darauf gewartet. 2024 waren es noch <data data-fact="permitMonths2024">21</data>. Zwischen den Ländern liegen Welten: von <data data-fact="permitMonthsShortest">8</data> Monaten in Bremen bis <data data-fact="permitMonthsLongest">42</data> in Mecklenburg-Vorpommern (<a data-source="permitReport">Bund-Länder-Bericht</a>), wo auch jahrelang ruhende Verfahren abgeschlossen wurden (<a data-source="windStatus">Fachagentur Wind und Solar</a>).</p>
+        <p>Der größere Teil der Zeit vergeht, bevor die eigentliche Prüffrist beginnt: rund <data data-fact="permitMonthsIncomplete">9</data> Monate, bis alle Unterlagen vollständig sind, danach noch <data data-fact="permitMonthsComplete">8</data> bis zur Genehmigung. Als Gründe nennen die Länder im selben Bericht:</p>
+        <ul>
+          <li><strong>Unvollständige Anträge:</strong> Fehlen Unterlagen, müssen sie nachgereicht werden.</li>
+          <li><strong>Zu wenig digital:</strong> Digitale Lösungen werden nicht überall genutzt.</li>
+          <li><strong>Zu wenig Personal:</strong> Mehreren Ländern fehlen Leute in den Genehmigungs- und Fachbehörden.</li>
+        </ul>
+        <h3 id="genehmigung-beschleunigen"><a class="anchor" href="#genehmigung-beschleunigen">Was Genehmigungen schneller machen soll</a></h3>
+        <p>Einiges gilt schon, anderes wird erprobt oder gefordert:</p>
+        <ul>
+          <li><strong>Gilt seit August 2025:</strong> In ausgewiesenen Beschleunigungsgebieten entfallen die eigene Umweltverträglichkeits- und die Artenschutzprüfung für das einzelne Windrad. Stattdessen prüft die Behörde vorhandene Daten in höchstens 45 Tagen (<a data-source="windAreaAct">WindBG</a>).</li>
+          <li><strong>Gilt ebenfalls:</strong> Die Behörde muss innerhalb von 30 oder 45 Tagen bestätigen, dass ein Antrag vollständig ist, oder Fehlendes nachfordern. Seit dem 21. November 2025 läuft das Verfahren elektronisch (<a data-source="emissionControlAct">BImSchG</a>).</li>
+          <li><strong>Wird erprobt:</strong> Baden-Württemberg entwickelt eine KI, die Anträge auf Vollständigkeit prüft, und führt Antragsteller digital durch das Verfahren (<a data-source="permitDigital">Umweltministerium</a>).</li>
+          <li><strong>Wünschen sich Länder:</strong> Konflikte mit Militär und Luftverkehr schon bei der Auswahl der Flächen klären, neue Gesetze verständlich erläutern, und die Akzeptanz vor Ort fördern, etwa durch Geld für die Gemeinden (<a data-source="permitReport">Bund-Länder-Bericht</a>).</li>
+        </ul>
+        <p>Schnellere Genehmigungen allein reichen nicht: Genehmigt und noch nicht in Betrieb ist rund <data data-fact="pipelineYears">10</data>-mal so viel Leistung, wie 2026 bis kurz vor Weihnachten ans Netz ging (<data data-fact="pipelineBuilt">5,8</data> GW). Als weitere Hürden nennen die Länder knappe Netzanschlüsse und lange Lieferzeiten.</p>
+      </div>
       <div class="split">
       <div class="text">
         <h3 id="grossbatterien"><a class="anchor" href="#grossbatterien">Großbatterien wachsen schnell, von kleiner Basis</a></h3>
@@ -610,6 +639,7 @@
           <li><b>Endenergie</b> ist, was bei Verbrauchern ankommt. <b>Primärenergie</b> enthält zusätzlich die Verluste in Kraftwerken und Raffinerien.</li>
           <li>Die Energiebilanz rechnet in Petajoule; umgerechnet wird mit 3,6 Petajoule je Terawattstunde.</li>
           <li>Der nötige Zubau ist die Lücke zum Ziel für 2030, verteilt auf die 49 Monate von Ende November 2026 bis Ende 2030.</li>
+          <li>Die Zahl der nötigen Windräder ist die Leistung im Szenario geteilt durch die mittlere Leistung der Anlagen, die von Januar bis November 2026 genehmigt wurden und noch nicht laufen. Werden künftige Anlagen noch größer, braucht es weniger.</li>
           <li>Leistung von Wind und Sonne ist Bruttoleistung, die von Kohle und Gas Nettoleistung.</li>
           <li id="rechnung-dunkelflaute"><b>Rechnung zur Dunkelflaute:</b> Wind und Sonne folgen der Erzeugung von 2025 je Stunde (<a data-source="smard">SMARD</a>), umgerechnet auf die Leistung und die Volllaststunden aus Szenario C. Der Verbrauch 2045 stammt aus dem <a data-source="gridPlanResults">Netzentwicklungsplan</a>. Geräte und Industrie haben den heutigen Tagesverlauf, Rechenzentren laufen gleichmäßig, Heizungen folgen der Temperatur (<a data-source="dwd">DWD</a>) mit dem Wirkungsgrad von Wärmepumpen nach <a data-source="heatPumpEfficiency">Ruhnau u. a.</a> Reichen Wind, Sonne, Wasser und Biomasse nicht, kommen erst Speicher, dann Wasserstoffkraftwerke, dann Importe; vor Engpässen laufen die Kraftwerke früher an und füllen die Speicher. Für die Pumpspeicher ist die heutige Kapazität von 39 GWh angenommen (<a data-source="pumpedStorage">Bundeswirtschaftsministerium</a>).</li>
           <li>Studien von Verbänden und Unternehmen vertreten auch Interessen. Auftraggeber sind genannt, wo sie bekannt sind.</li>

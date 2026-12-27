@@ -91,7 +91,7 @@ try {
   await page.keyboard.press("Escape");
 
   logStep("feature: every figure is drawn and names its source");
-  const figures = ["intro-chart", "sector-chart", "purpose-chart", "emissions-chart", "power-chart", "power-price-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "lull-chart", "distribution-chart", "heat-plan-chart", "heat-demand-chart", "target-chart", "pace-chart", "battery-chart", "cost-chart"];
+  const figures = ["intro-chart", "sector-chart", "purpose-chart", "emissions-chart", "power-chart", "power-price-chart", "grid-chart", "investment-chart", "capacity-map", "withdrawal-map", "efficiency-chart", "demand-chart", "lull-chart", "distribution-chart", "heat-plan-chart", "heat-demand-chart", "target-chart", "pace-chart", "wind-pipeline-chart", "battery-chart", "cost-chart"];
   for (const id of figures) assert.ok(await page.locator(`#${id} .mark`).count(), `${id} shows no data`);
   assert.equal(await page.locator("figure").count(), await page.locator("figure:has(.source a[href^='https://'])").count(), "a figure has no source");
   assert.equal(await page.locator('a[data-source]:not([href^="https://"])').count(), 0, "a source link in the text is dead");
@@ -154,8 +154,11 @@ try {
   await page.click('#distribution-picker label:has([value="km"])');
   assert.equal(await page.locator("#distribution-chart .bar-row").count(), 3);
   assert.equal(await page.locator("#pace-chart .pace-row").count(), 13);
+  assert.match(await readTableRow("pace-chart", "Niedersachsen"), /6\.417$/);
   await page.click('#pace-picker label:has([value="solar"])');
   assert.equal(await page.locator("#pace-chart .pace-row").count(), 16);
+  assert.equal(await page.locator("#wind-pipeline-chart .bar-row").count(), 13);
+  assert.match(await readTableRow("wind-pipeline-chart", "Baden-Württemberg"), /1\.299.*8,6.*305.*1,9/);
   assert.equal(await page.locator("#battery-chart .pace-row").count(), 13);
 
   logStep("feature: cities can be removed from the comparison of the heat plans and added to it");

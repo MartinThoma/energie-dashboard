@@ -50,6 +50,12 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    - Wo der Zubau fehlt: Zubau 2026 gegen nötigen Zubau je Bundesland, für Wind an Land und
      Photovoltaik. Maßstab ist Szenario B 2037 des Netzentwicklungsplans, weil das EEG keine
      Länderziele nennt; die App sagt, dass es kein Ziel der Länder ist.
+   - Windräder an Land: wie viele es gibt (je Bundesland), wie viele Szenario C und A bei heutiger Größe neuer Anlagen
+     bedeuten, und wie viele je Bundesland genehmigt oder im Verfahren sind (Ohmnify, ein kommerzieller Anbieter; die App
+     sagt das und nennt die amtliche Zahl der Genehmigungen daneben).
+   - Warum Genehmigungen lange dauern und was sie schneller machen soll: getrennt nach dem, was gilt, erprobt oder
+     gefordert wird, jeweils mit Quelle und ohne eigene Empfehlung. Gründe für Ablehnungen, Klagen und fehlende Flächen
+     sind keine Gründe für die Dauer und stehen dort nicht.
    - Großbatterien je Bundesland: in Betrieb und in Szenario B 2037. Der Planwert beruht auf gemeldeten
      Projekten, deshalb nennt die App ihn nicht „nötig“; wie viele Batterien es braucht, steht bei den offenen Fragen.
    - Speicherkapazität der Großbatterien in GWh, die Projekte der LEAG in der Lausitz als Beispiel und was
@@ -110,7 +116,8 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
 ## Keine Ziele
 
 - Keine eigene Modellrechnung, mit einer Ausnahme: der Dunkelflaute, weil keine Quelle das Wetter von 2025 auf die
-  Anlagen von 2045 überträgt. Annahmen und Abweichungen vom Netzentwicklungsplan stehen auf der Seite.
+  Anlagen von 2045 überträgt. Umrechnungen wie Leistung in Windräder sind keine Modellrechnung, sind aber als eigene
+  Rechnung benannt. Annahmen und Abweichungen vom Netzentwicklungsplan stehen auf der Seite.
 - Keine eigene Empfehlung eines „besten“ Szenarios: die Seite zeigt,
   was in allen Szenarien gilt, und benennt die offenen Fragen.
 - Keine Live-Daten (Börsenstrompreise, aktuelle Einspeisung); der Datenstand ist auf der Seite genannt.

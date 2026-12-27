@@ -36,7 +36,8 @@ Sie funktioniert nach dem ersten Besuch auch offline und lässt sich als App ins
   führt zum Wärmeplan jeder Großstadt und jeder Stadt in Bayern. Dazu der heutige Wärmebedarf der fünf
   größten und zweier selbst gewählter Städte, insgesamt und je Einwohner, nach Haushalten, Gewerbe und Industrie.
 - **Ausbau**: Leistung heute gegen die gesetzlichen Ziele, Zubau der letzten zwölf Monate gegen den
-  nötigen Zubau bis 2030, dazu Wind, Photovoltaik und Großbatterien je Bundesland; der am 10.12.2026 bestätigte Netzentwicklungsplan; wie viel je
+  nötigen Zubau bis 2030, dazu Wind, Photovoltaik und Großbatterien je Bundesland; wie viele Windräder stehen,
+  geplant und nötig sind, warum Genehmigungen dauern und was sie beschleunigen soll; der am 10.12.2026 bestätigte Netzentwicklungsplan; wie viel je
   Netzebene gebaut wird.
 - **Kosten**: Stromgestehungskosten neuer Anlagen und die großen Kostenposten bis 2045.
 - **Der Weg**: was in allen Szenarien nötig ist, und welche Fragen noch offen sind.

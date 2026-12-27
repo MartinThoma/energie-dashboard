@@ -191,6 +191,42 @@ export const SOURCES = {
     asOf: "abgerufen im Dezember 2026",
     url: "https://www.gesetze-im-internet.de/eeg_2014/__4.html",
   },
+  windPipeline: {
+    publisher: "Ohmnify",
+    title: "Jahresrückblick 2026: Erneuerbare in Zahlen",
+    asOf: "22.12.2026",
+    url: "https://www.ohmnify.io/reports/jahresrueckblick/2026",
+  },
+  permitReport: {
+    publisher: "Bundesministerium für Wirtschaft und Energie",
+    title: "Bericht des Bund-Länder-Kooperationsausschusses 2026",
+    asOf: "Oktober 2026",
+    url: "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Downloads/E/EEG-Kooperationsausschuss/2026/bericht-bund-laender-kooperationsausschuss-2026.pdf?__blob=publicationFile&v=2",
+  },
+  windStatus: {
+    publisher: "Fachagentur Wind und Solar",
+    title: "Status des Windenergieausbaus an Land in Deutschland, 1. Halbjahr 2026 (im Auftrag von BWE und VDMA)",
+    asOf: "23.07.2026",
+    url: "https://www.wind-energie.de/fileadmin/redaktion/dokumente/publikationen-oeffentlich/themen/06-zahlen-und-fakten/20260723_Status_des_Windenergieausbaus_an_Land_Halbjahr_2026_DE.pdf",
+  },
+  windAreaAct: {
+    publisher: "Bundesrecht",
+    title: "Windenergieflächenbedarfsgesetz, §\u00a06b",
+    asOf: "abgerufen im Dezember 2026",
+    url: "https://www.gesetze-im-internet.de/windbg/__6b.html",
+  },
+  emissionControlAct: {
+    publisher: "Bundesrecht",
+    title: "Bundes-Immissionsschutzgesetz, §\u00a010a",
+    asOf: "abgerufen im Dezember 2026",
+    url: "https://www.gesetze-im-internet.de/bimschg/__10a.html",
+  },
+  permitDigital: {
+    publisher: "Umweltministerium Baden-Württemberg",
+    title: "Schnellere Genehmigungen für Windkraft-Anlagen durch Digitalisierung",
+    asOf: "24.02.2026",
+    url: "https://um.baden-wuerttemberg.de/de/presse-service/presse/pressemitteilung/pid/schnellere-genehmigungen-fuer-windkraft-anlagen-durch-digitalisierung-1",
+  },
   offshoreAct: {
     publisher: "Bundesrecht",
     title: "Windenergie-auf-See-Gesetz, §\u00a01",
@@ -1624,6 +1660,56 @@ export const STATE_EXPANSION_TOTALS = {
   wind: { added: 4395.8, plan2037: 158.0, approved: 18136.9 },
 };
 export const MONTHS_OF_ADDITIONS = 11;
+
+/** Onshore wind turbines in operation, `renewables`, table 4, end of November 2026. Includes very small ones. */
+export const STATE_TURBINES = {
+  "Baden-Württemberg": 962, "Bayern": 1396, "Berlin": 8, "Brandenburg": 4134, "Bremen": 86, "Hamburg": 67, "Hessen": 1269,
+  "Mecklenburg-Vorpommern": 1953, "Niedersachsen": 6417, "Nordrhein-Westfalen": 4120, "Rheinland-Pfalz": 1825, "Saarland": 229,
+  "Sachsen": 943, "Sachsen-Anhalt": 2657, "Schleswig-Holstein": 3679, "Thüringen": 903,
+};
+export const TURBINES_TOTAL = 30648;
+/** Turbines approved from January to November 2026 and not yet running, `renewables`, table 10: how large new ones are. */
+export const NEW_TURBINES = { count: 2767, mw: 18136.9 };
+
+/**
+ * `windPipeline`, pages of the states: onshore turbines in the permit procedure and approved but not yet
+ * running, as [turbines, MW]. The source prints Niedersachsen and Nordrhein-Westfalen approved only in whole
+ * 0.1 GW. It leaves out procedures without progress for more than five years, and has no state source
+ * for Sachsen-Anhalt.
+ */
+export const WIND_PIPELINE = {
+  "Baden-Württemberg": { inProcedure: [1299, 8577], approved: [305, 1946] },
+  "Bayern": { inProcedure: [635, 4022], approved: [437, 2889] },
+  "Berlin": { inProcedure: [0, 0], approved: [0, 0] },
+  "Brandenburg": { inProcedure: [711, 4602], approved: [990, 6082] },
+  "Bremen": { inProcedure: [0, 0], approved: [2, 14] },
+  "Hamburg": { inProcedure: [0, 0], approved: [3, 12] },
+  "Hessen": { inProcedure: [324, 2133], approved: [551, 3277] },
+  "Mecklenburg-Vorpommern": { inProcedure: [517, 2282], approved: [715, 4255] },
+  "Niedersachsen": { inProcedure: [1368, 8957], approved: [1726, 11000] },
+  "Nordrhein-Westfalen": { inProcedure: [759, 4701], approved: [2264, 14000] },
+  "Rheinland-Pfalz": { inProcedure: [617, 3987], approved: [540, 3333] },
+  "Saarland": { inProcedure: [37, 255], approved: [49, 297] },
+  "Sachsen": { inProcedure: [293, 1823], approved: [210, 1332] },
+  "Sachsen-Anhalt": { inProcedure: [369, 2418], approved: [391, 2548] },
+  "Schleswig-Holstein": { inProcedure: [475, 3046], approved: [555, 3166] },
+  "Thüringen": { inProcedure: [472, 3031], approved: [301, 1846] },
+};
+/** National totals of `windPipeline` in GW and turbines, a little above the sum of its states; built: gross additions in 2026 until 22 December. */
+export const WIND_PIPELINE_TOTALS = { inProcedureGw: 50.6, approvedGw: 56.1, gw: 106.6, turbines: 17111, builtGw: 5.8 };
+/** `renewables`, table 9: approved and not yet running, the official figure to compare with. */
+export const WIND_APPROVED_OFFICIAL = { turbines: 2364 + 3310 + 2767, mw: 13897.4 + 20853.5 + 18136.9 };
+
+/**
+ * `permitReport`, table 16: average months until a wind permit, from filing and from complete documents.
+ * shortest and longest are states, from filing.
+ */
+export const PERMIT_MONTHS = {
+  2024: { fromFiling: 21.4, fromComplete: 9.8 },
+  2025: { fromFiling: 16.6, fromComplete: 7.7 },
+  shortest: { name: "Bremen", fromFiling: 8.0 },
+  longest: { name: "Mecklenburg-Vorpommern", fromFiling: 41.9 },
+};
 /** From the end of November 2026 to the end of 2037. */
 export const MONTHS_TO_2037 = 133;
 

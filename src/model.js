@@ -436,6 +436,25 @@ export function getStatePace(technology) {
 /** The same comparison for all states together. */
 export const getTotalPace = (technology) => createPaceRow("Deutschland", sum(data.STATES.map((state) => state[technology])), data.STATE_EXPANSION_TOTALS[technology]);
 
+/** Onshore wind turbines that are planned, per state, the most first: total, and split by stage as { turbines, gw }. */
+export function getWindPipeline() {
+  const createStage = ([turbines, mw]) => ({ turbines, gw: mw / 1000 });
+  return Object.entries(data.WIND_PIPELINE)
+    .map(([name, { inProcedure, approved }]) => ({ name, turbines: inProcedure[0] + approved[0], inProcedure: createStage(inProcedure), approved: createStage(approved) }))
+    .sort((a, b) => b.turbines - a.turbines);
+}
+
+/**
+ * How many onshore turbines scenario "A", "B" or "C" means in 2045 if new ones are as large as those approved
+ * in 2026: `added` if every turbine of today stays, `total` if all of them are replaced.
+ */
+export function getTurbineDemand(scenario) {
+  const newMw = data.NEW_TURBINES.mw / data.NEW_TURBINES.count;
+  const currentMw = data.CAPACITY_TOTALS_MW.wind;
+  const targetMw = 1000 * data.BUILDING_BLOCKS.find(({ id }) => id === "windOnshore").values[data.SCENARIO_COLUMNS.indexOf(`${scenario} 2045`)];
+  return { targetGw: targetMw / 1000, added: (targetMw - currentMw) / newMw, total: targetMw / newMw };
+}
+
 /** Sum of the batteries of LEAG: GW, GWh and the GWh that are built or under construction. */
 export function getLeagTotals() {
   const sumOf = (rows, key) => rows.reduce((sum, row) => sum + row[key], 0);
@@ -500,6 +519,9 @@ export function getFacts() {
   const investment = Object.fromEntries(data.TRANSMISSION_INVESTMENT);
   const lull = getLullTotals();
   const plan = data.GRID_PLAN_C_2045;
+  const pipeline = data.WIND_PIPELINE_TOTALS;
+  const permits = data.PERMIT_MONTHS;
+  const roundToHundreds = (value) => formatNumber(100 * Math.round(value / 100));
   const percent = (part, whole) => formatNumber((100 * part) / whole);
   return {
     finalEnergy: formatNumber(convertPjToTwh(all.total[final2024])),
@@ -564,6 +586,27 @@ export function getFacts() {
     stateWindNeeded: formatNumber(getTotalPace("wind").needed, 1),
     stateSolarPace: formatNumber(getTotalPace("solar").pace, 1),
     stateSolarNeeded: formatNumber(getTotalPace("solar").needed, 1),
+    turbines: formatNumber(data.TURBINES_TOTAL),
+    turbinesGw: formatNumber(data.CAPACITY_TOTALS_MW.wind / 1000, 1),
+    turbineMw: formatNumber(data.CAPACITY_TOTALS_MW.wind / data.TURBINES_TOTAL, 1),
+    newTurbineMw: formatNumber(data.NEW_TURBINES.mw / data.NEW_TURBINES.count, 1),
+    turbineTargetC: formatNumber(getTurbineDemand("C").targetGw),
+    turbinesAddedC: roundToHundreds(getTurbineDemand("C").added),
+    turbinesTotalC: roundToHundreds(getTurbineDemand("C").total),
+    turbineTargetA: formatNumber(getTurbineDemand("A").targetGw),
+    turbinesTotalA: roundToHundreds(getTurbineDemand("A").total),
+    pipelineGw: formatNumber(pipeline.gw),
+    pipelineTurbines: formatNumber(pipeline.turbines),
+    pipelineProcedure: formatNumber(pipeline.inProcedureGw),
+    pipelineApproved: formatNumber(pipeline.approvedGw),
+    pipelineBuilt: formatNumber(pipeline.builtGw, 1),
+    pipelineYears: formatNumber(pipeline.approvedGw / pipeline.builtGw),
+    permitMonths: formatNumber(permits[2025].fromFiling),
+    permitMonths2024: formatNumber(permits[2024].fromFiling),
+    permitMonthsIncomplete: formatNumber(permits[2025].fromFiling - permits[2025].fromComplete),
+    permitMonthsComplete: formatNumber(permits[2025].fromComplete),
+    permitMonthsShortest: formatNumber(permits.shortest.fromFiling),
+    permitMonthsLongest: formatNumber(permits.longest.fromFiling),
     offshorePace: formatNumber(windOffshore.pace, 1),
     offshoreNeeded: formatNumber(windOffshore.needed, 1),
     minSolar: formatNumber(getRobustMinimum("solar")),
