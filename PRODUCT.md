@@ -111,7 +111,9 @@ erst die Lage, dann den Fahrplan und was er braucht. Teilen soll leicht sein.
    `#waermebedarf-gesamt+bremen~berlin`) und jede Woche der Dunkelflaute (`#dunkelflaute-kw-3`).
    Adresszeile und Überschrift verlinken immer die gezeigte Ansicht. Die
    Kennungen sind kurze deutsche Wörter (`#netzebenen`) und bleiben stabil, weil geteilte Links sie enthalten.
-6. Funktioniert offline nach dem ersten Besuch; installierbar.
+6. Die Fußzeile verlinkt auf das Impressum von martin-thoma.com, sagt, dass die Seite zu großen Teilen von einer KI
+   erzeugt wurde, und bittet um Hinweise auf Falsches, Veraltetes und Missverständliches (E-Mail oder GitHub-Issue).
+7. Funktioniert offline nach dem ersten Besuch; installierbar.
 
 ## Keine Ziele
 

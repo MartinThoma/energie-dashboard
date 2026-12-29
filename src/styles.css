@@ -331,7 +331,9 @@ main section[id] { padding-top: clamp(3.5rem, 8vw, 6rem); outline: none; }
 .source-list li { padding: 0.7rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .source-list span { display: block; color: var(--muted); font-size: 0.88rem; }
 
-.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; margin-top: 4rem; padding-block: 1rem; color: var(--muted); font-size: 0.85rem; }
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; margin-top: 4rem; padding-block: 1rem; color: var(--muted); font-size: 0.85rem; }
+.footer-note { flex-basis: 100%; padding-right: max(0px, 100% - 42rem); }
+.footer-link { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- Charts ---------- */
 
